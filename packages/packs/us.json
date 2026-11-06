@@ -1,0 +1,109 @@
+{
+  "meta": {
+    "country": "US",
+    "version": "0.1.0-draft",
+    "lastVerified": "2026-11-06",
+    "locales": ["en"],
+    "note": "DRAFT: re-verify every value on the official source before the demo."
+  },
+  "steps": [
+    { "id": "tell", "titleKey": "ritual.step.tell.title", "critical": true },
+    { "id": "evidence", "titleKey": "ritual.step.evidence.title", "critical": true },
+    { "id": "confirm", "titleKey": "ritual.step.confirm.title", "critical": true },
+    { "id": "call_bank", "titleKey": "ritual.step.callBank.title", "contactRef": "own_bank", "critical": true },
+    { "id": "save_ack", "titleKey": "ritual.step.saveAck.title", "critical": true },
+    { "id": "report_ftc", "titleKey": "ritual.step.reportFtc.title", "contactRef": "ftc", "critical": false },
+    { "id": "report_ic3", "titleKey": "ritual.step.reportIc3.title", "contactRef": "ic3", "critical": false }
+  ],
+  "contacts": [
+    {
+      "id": "own_bank",
+      "name": "Your bank or money transfer service's fraud line",
+      "value": "Use the number on your card, statement or the official app. Ask for a recall of the transfer.",
+      "type": "instruction",
+      "purposeKey": "contact.ownBank.purpose",
+      "sourceUrl": "https://www2.helpwithmybank.gov/help-topics/fraud-scams/scams/wire-transfer-scams/wire-transfer-scams-victim.html"
+    },
+    {
+      "id": "ftc",
+      "name": "Federal Trade Commission — ReportFraud",
+      "value": "https://reportfraud.ftc.gov",
+      "type": "url",
+      "purposeKey": "contact.ftc.purpose",
+      "sourceUrl": "https://www.scamwarners.com/report-a-scam"
+    },
+    {
+      "id": "ic3",
+      "name": "FBI Internet Crime Complaint Center (IC3)",
+      "value": "https://www.ic3.gov",
+      "type": "url",
+      "purposeKey": "contact.ic3.purpose",
+      "sourceUrl": "https://www.scamwarners.com/report-a-scam"
+    },
+    {
+      "id": "identitytheft",
+      "name": "IdentityTheft.gov",
+      "value": "https://www.identitytheft.gov",
+      "type": "url",
+      "purposeKey": "contact.identityTheft.purpose",
+      "sourceUrl": "https://www.scamwarners.com/report-a-scam"
+    }
+  ],
+  "deadlines": [
+    {
+      "id": "wire_recall",
+      "rule": "asap",
+      "messageKey": "deadline.wireRecall",
+      "sourceUrl": "https://www2.helpwithmybank.gov/help-topics/fraud-scams/scams/wire-transfer-scams/wire-transfer-scams-victim.html"
+    }
+  ],
+  "holidays": [],
+  "refFormats": [
+    { "mode": "wire", "label": "Wire confirmation / reference number", "pattern": "^[A-Za-z0-9-]{6,35}$", "minLen": 6, "maxLen": 35 },
+    { "mode": "p2p", "label": "Payment app transaction ID", "pattern": "^[A-Za-z0-9-]{6,40}$", "minLen": 6, "maxLen": 40 }
+  ],
+  "scamScripts": [
+    {
+      "id": "task_job",
+      "redFlags": { "en": ["work from home", "task", "rate products", "pay to unlock", "Telegram", "crypto deposit"] },
+      "factCardKey": "fact.taskJob"
+    },
+    {
+      "id": "tech_support",
+      "redFlags": { "en": ["your computer is infected", "Microsoft support", "remote access", "AnyDesk", "refund overpaid"] },
+      "factCardKey": "fact.techSupport"
+    },
+    {
+      "id": "gov_impersonation",
+      "redFlags": { "en": ["IRS", "Social Security suspended", "warrant", "pay with gift cards", "bitcoin ATM"] },
+      "factCardKey": "fact.govImpersonation"
+    },
+    {
+      "id": "grandparent",
+      "redFlags": { "en": ["grandma it's me", "I'm in jail", "bail money", "don't tell mom", "accident"] },
+      "factCardKey": "fact.grandparent"
+    }
+  ],
+  "packetFields": [
+    { "portalField": "Bank or payment service", "caseField": "bankOrApp" },
+    { "portalField": "Transaction / confirmation number", "caseField": "transactionRef" },
+    { "portalField": "Date and time", "caseField": "transactionTime" },
+    { "portalField": "Amount (USD)", "caseField": "amount" },
+    { "portalField": "Who you paid (name, account, handle)", "caseField": "beneficiary" },
+    { "portalField": "How the scammer contacted you", "caseField": "contactMethod" },
+    { "portalField": "What happened", "caseField": "description" }
+  ],
+  "messages": {
+    "en": {
+      "contact.ownBank.purpose": "Call first. Ask them to recall or stop the transfer and secure your account.",
+      "contact.ftc.purpose": "Report the scam to the FTC. It feeds national law enforcement.",
+      "contact.ic3.purpose": "Report online scams to the FBI's IC3, especially large losses.",
+      "contact.identityTheft.purpose": "Use this if your personal information was stolen.",
+      "deadline.wireRecall": "Contact your bank right away. A recall works best within hours.",
+      "fact.taskJob": "Real jobs never ask you to pay to earn money.",
+      "fact.techSupport": "Real tech companies don't call you about viruses or ask for remote access.",
+      "fact.govImpersonation": "Government agencies never demand payment by gift card, crypto or wire.",
+      "fact.grandparent": "Hang up and call your family member back on their usual number."
+    }
+  }
+}

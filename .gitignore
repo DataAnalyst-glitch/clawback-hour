@@ -1,0 +1,17 @@
+# Dependencies and builds
+node_modules/
+dist/
+.netlify/
+coverage/
+playwright-report/
+test-results/
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# OS / editor
+.DS_Store
+
+# IMPORTANT: never add .kiro/ here — the Kiroween rules require it in the repo.

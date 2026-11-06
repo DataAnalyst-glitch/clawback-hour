@@ -1,0 +1,333 @@
+{
+  "meta": {
+    "country": "IN",
+    "version": "0.1.0-draft",
+    "lastVerified": "2026-11-06",
+    "locales": [
+      "en",
+      "te",
+      "hi"
+    ],
+    "note": "DRAFT: re-verify every value on the official source before the demo."
+  },
+  "steps": [
+    {
+      "id": "tell",
+      "titleKey": "ritual.step.tell.title",
+      "critical": true
+    },
+    {
+      "id": "evidence",
+      "titleKey": "ritual.step.evidence.title",
+      "critical": true
+    },
+    {
+      "id": "confirm",
+      "titleKey": "ritual.step.confirm.title",
+      "critical": true
+    },
+    {
+      "id": "call_1930",
+      "titleKey": "ritual.step.call1930.title",
+      "contactRef": "helpline_1930",
+      "critical": true
+    },
+    {
+      "id": "save_ack",
+      "titleKey": "ritual.step.saveAck.title",
+      "critical": true
+    },
+    {
+      "id": "bank_block",
+      "titleKey": "ritual.step.bankBlock.title",
+      "contactRef": "own_bank",
+      "critical": false
+    },
+    {
+      "id": "portal_complaint",
+      "titleKey": "ritual.step.portal.title",
+      "contactRef": "ncrp_portal",
+      "critical": false
+    }
+  ],
+  "contacts": [
+    {
+      "id": "helpline_1930",
+      "name": "National Cyber Crime Helpline",
+      "value": "1930",
+      "type": "phone",
+      "purposeKey": "contact.helpline1930.purpose",
+      "sourceUrl": "https://taxguru.in/?p=1065400"
+    },
+    {
+      "id": "ncrp_portal",
+      "name": "National Cyber Crime Reporting Portal",
+      "value": "https://cybercrime.gov.in",
+      "type": "url",
+      "purposeKey": "contact.ncrp.purpose",
+      "sourceUrl": "https://telanganatoday.com/cyber-talk-know-how-to-raise-complaints-regarding-online-transactions"
+    },
+    {
+      "id": "own_bank",
+      "name": "Your bank's official fraud line",
+      "value": "Use the number printed on your card or in your bank's official app",
+      "type": "instruction",
+      "purposeKey": "contact.ownBank.purpose",
+      "sourceUrl": "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=11040"
+    },
+    {
+      "id": "chakshu",
+      "name": "Sanchar Saathi - Chakshu (report suspected fraud communication)",
+      "value": "https://sancharsaathi.gov.in",
+      "type": "url",
+      "purposeKey": "contact.chakshu.purpose",
+      "sourceUrl": "https://www.hdfc.bank.in/hindi/important-messages/reporting-of-suspicious-fraudulent-communication"
+    }
+  ],
+  "deadlines": [
+    {
+      "id": "bank_zero_liability",
+      "rule": {
+        "workingDays": 3
+      },
+      "messageKey": "deadline.bankZeroLiability",
+      "sourceUrl": "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=11040"
+    },
+    {
+      "id": "report_1930",
+      "rule": "asap",
+      "messageKey": "deadline.report1930",
+      "sourceUrl": "https://www.deccanherald.com/india/maharashtra/mumbai-fights-back-complaints-on-cyber-crime-helpline-1930-touches-1-lakh-mark-rs-241-cr-saved-3491941"
+    }
+  ],
+  "holidays": [],
+  "refFormats": [
+    {
+      "mode": "upi",
+      "label": "UPI UTR / transaction ID",
+      "pattern": "^[0-9]{12}$",
+      "minLen": 12,
+      "maxLen": 12
+    },
+    {
+      "mode": "imps",
+      "label": "IMPS reference number",
+      "pattern": "^[0-9]{12}$",
+      "minLen": 12,
+      "maxLen": 12
+    },
+    {
+      "mode": "card",
+      "label": "Card transaction reference",
+      "pattern": "^[A-Za-z0-9]{6,24}$",
+      "minLen": 6,
+      "maxLen": 24
+    }
+  ],
+  "scamScripts": [
+    {
+      "id": "task_job",
+      "redFlags": {
+        "en": [
+          "work from home",
+          "task",
+          "like videos",
+          "rate hotels",
+          "registration fee",
+          "prepaid task",
+          "Telegram"
+        ],
+        "te": [
+          "వర్క్ ఫ్రమ్ హోమ్",
+          "టాస్క్",
+          "రిజిస్ట్రేషన్ ఫీజు",
+          "వీడియోలు లైక్",
+          "టెలిగ్రామ్"
+        ],
+        "hi": [
+          "वर्क फ्रॉम होम",
+          "टास्क",
+          "रजिस्ट्रेशन फीस",
+          "वीडियो लाइक",
+          "टेलीग्राम"
+        ]
+      },
+      "factCardKey": "fact.taskJob"
+    },
+    {
+      "id": "digital_arrest",
+      "redFlags": {
+        "en": [
+          "digital arrest",
+          "CBI",
+          "money laundering",
+          "do not tell anyone",
+          "stay on video call",
+          "verification transfer"
+        ],
+        "te": [
+          "డిజిటల్ అరెస్ట్",
+          "సీబీఐ",
+          "మనీ లాండరింగ్",
+          "ఎవరికీ చెప్పొద్దు",
+          "వీడియో కాల్‌లోనే ఉండండి"
+        ],
+        "hi": [
+          "डिजिटल अरेस्ट",
+          "सीबीआई",
+          "मनी लॉन्ड्रिंग",
+          "किसी को मत बताना",
+          "वीडियो कॉल पर रहें"
+        ]
+      },
+      "factCardKey": "fact.digitalArrest"
+    },
+    {
+      "id": "courier_parcel",
+      "redFlags": {
+        "en": [
+          "parcel",
+          "courier",
+          "drugs found",
+          "customs",
+          "FedEx",
+          "illegal items"
+        ],
+        "te": [
+          "పార్సెల్",
+          "కొరియర్",
+          "డ్రగ్స్",
+          "కస్టమ్స్"
+        ],
+        "hi": [
+          "पार्सल",
+          "कूरियर",
+          "ड्रग्स",
+          "कस्टम्स"
+        ]
+      },
+      "factCardKey": "fact.courierParcel"
+    },
+    {
+      "id": "kyc_block",
+      "redFlags": {
+        "en": [
+          "KYC",
+          "account will be blocked",
+          "update PAN",
+          "click this link",
+          "share OTP"
+        ],
+        "te": [
+          "కేవైసీ",
+          "అకౌంట్ బ్లాక్",
+          "లింక్ క్లిక్",
+          "ఓటీపీ చెప్పండి"
+        ],
+        "hi": [
+          "केवाईसी",
+          "खाता बंद",
+          "लिंक पर क्लिक",
+          "ओटीपी बताएं"
+        ]
+      },
+      "factCardKey": "fact.kycBlock"
+    },
+    {
+      "id": "investment",
+      "redFlags": {
+        "en": [
+          "guaranteed returns",
+          "double your money",
+          "trading group",
+          "task earning",
+          "Telegram group"
+        ],
+        "te": [
+          "గ్యారంటీ లాభం",
+          "డబ్బు డబుల్",
+          "ట్రేడింగ్ గ్రూప్",
+          "టాస్క్"
+        ],
+        "hi": [
+          "गारंटीड रिटर्न",
+          "पैसा डबल",
+          "ट्रेडिंग ग्रुप",
+          "टास्क"
+        ]
+      },
+      "factCardKey": "fact.investment"
+    }
+  ],
+  "packetFields": [
+    {
+      "portalField": "Bank / wallet / merchant name",
+      "caseField": "bankOrApp"
+    },
+    {
+      "portalField": "Transaction ID / UTR",
+      "caseField": "transactionRef"
+    },
+    {
+      "portalField": "Transaction date and time",
+      "caseField": "transactionTime"
+    },
+    {
+      "portalField": "Amount",
+      "caseField": "amount"
+    },
+    {
+      "portalField": "Beneficiary UPI ID / account",
+      "caseField": "beneficiary"
+    },
+    {
+      "portalField": "1930 acknowledgement number",
+      "caseField": "ackNumber"
+    },
+    {
+      "portalField": "Incident description",
+      "caseField": "description"
+    }
+  ],
+  "messages": {
+    "en": {
+      "contact.helpline1930.purpose": "Call first. They can alert banks to hold the money.",
+      "contact.ncrp.purpose": "File the full written complaint here.",
+      "contact.ownBank.purpose": "Ask your bank to block your card or UPI and record the fraud.",
+      "contact.chakshu.purpose": "Report the scam call or message to protect others.",
+      "deadline.bankZeroLiability": "Tell your bank within 3 working days. This protects your rights.",
+      "deadline.report1930": "Call 1930 as soon as you can. Every minute helps.",
+      "fact.digitalArrest": "There is no such thing as a \"digital arrest\". Real police never arrest or demand money on a video call.",
+      "fact.courierParcel": "Courier and customs officers do not ask you to transfer money over a phone call.",
+      "fact.kycBlock": "Banks never ask for your OTP or PIN, or send links to update KYC.",
+      "fact.investment": "Guaranteed or doubled returns are a sign of a scam.",
+      "fact.taskJob": "Real jobs never ask you to pay a fee or deposit money to earn."
+    },
+    "te": {
+      "contact.helpline1930.purpose": "ముందు ఇక్కడికి కాల్ చేయండి. డబ్బు ఆపమని బ్యాంకులకు వీళ్ళు చెప్పగలరు.",
+      "contact.ncrp.purpose": "పూర్తి ఫిర్యాదును ఇక్కడ నమోదు చేయండి.",
+      "contact.ownBank.purpose": "మీ కార్డు లేదా UPI బ్లాక్ చేయమని మీ బ్యాంకును అడగండి.",
+      "contact.chakshu.purpose": "ఇతరులను కాపాడటానికి ఆ మోసపు కాల్‌ను రిపోర్ట్ చేయండి.",
+      "deadline.bankZeroLiability": "3 పని దినాల్లోగా మీ బ్యాంకుకు చెప్పండి. ఇది మీ హక్కులను కాపాడుతుంది.",
+      "deadline.report1930": "వీలైనంత త్వరగా 1930 కి కాల్ చేయండి. ప్రతి నిమిషం ముఖ్యం.",
+      "fact.digitalArrest": "\"డిజిటల్ అరెస్ట్\" అనేది చట్టంలో లేదు. నిజమైన పోలీసులు వీడియో కాల్‌లో అరెస్ట్ చేయరు, డబ్బు అడగరు.",
+      "fact.courierParcel": "కొరియర్, కస్టమ్స్ అధికారులు ఫోన్‌లో డబ్బు పంపమని అడగరు.",
+      "fact.kycBlock": "బ్యాంకులు మీ OTP, PIN అడగవు. KYC కోసం లింక్‌లు పంపవు.",
+      "fact.investment": "గ్యారంటీ లాభం, డబ్బు డబుల్ అనేవి మోసానికి సంకేతాలు.",
+      "fact.taskJob": "నిజమైన ఉద్యోగాలు సంపాదించడానికి ముందుగా ఫీజు లేదా డబ్బు కట్టమని అడగవు."
+    },
+    "hi": {
+      "contact.helpline1930.purpose": "सबसे पहले यहाँ कॉल करें। वे बैंकों को पैसा रोकने के लिए कह सकते हैं।",
+      "contact.ncrp.purpose": "पूरी लिखित शिकायत यहाँ दर्ज करें।",
+      "contact.ownBank.purpose": "अपने बैंक से कार्ड या UPI ब्लॉक करने को कहें।",
+      "contact.chakshu.purpose": "दूसरों को बचाने के लिए धोखाधड़ी वाली कॉल की रिपोर्ट करें।",
+      "deadline.bankZeroLiability": "3 कार्य दिवसों में अपने बैंक को बताएं। इससे आपके अधिकार सुरक्षित रहते हैं।",
+      "deadline.report1930": "जितनी जल्दी हो सके 1930 पर कॉल करें। हर मिनट मायने रखता है।",
+      "fact.digitalArrest": "\"डिजिटल अरेस्ट\" जैसी कोई चीज़ नहीं होती। असली पुलिस वीडियो कॉल पर गिरफ्तार नहीं करती, पैसे नहीं मांगती।",
+      "fact.courierParcel": "कूरियर और कस्टम्स अधिकारी फ़ोन पर पैसे भेजने को नहीं कहते।",
+      "fact.kycBlock": "बैंक कभी आपका OTP या PIN नहीं मांगते, न ही KYC के लिए लिंक भेजते हैं।",
+      "fact.investment": "गारंटीड या डबल रिटर्न धोखाधड़ी का संकेत है।",
+      "fact.taskJob": "असली नौकरी कमाने के लिए पहले फीस या पैसे जमा करने को नहीं कहती।"
+    }
+  }
+}

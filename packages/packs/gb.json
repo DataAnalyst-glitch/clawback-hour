@@ -1,0 +1,125 @@
+{
+  "meta": {
+    "country": "GB",
+    "version": "0.1.0-draft",
+    "lastVerified": "2026-11-06",
+    "locales": ["en"],
+    "note": "DRAFT: re-verify every value on the official source before the demo. Report Fraud covers England, Wales and Northern Ireland; Scotland uses Police Scotland 101."
+  },
+  "steps": [
+    { "id": "tell", "titleKey": "ritual.step.tell.title", "critical": true },
+    { "id": "evidence", "titleKey": "ritual.step.evidence.title", "critical": true },
+    { "id": "confirm", "titleKey": "ritual.step.confirm.title", "critical": true },
+    { "id": "call_159", "titleKey": "ritual.step.call159.title", "contactRef": "bank_159", "critical": true },
+    { "id": "save_ack", "titleKey": "ritual.step.saveAck.title", "critical": true },
+    { "id": "report_fraud", "titleKey": "ritual.step.reportFraud.title", "contactRef": "report_fraud", "critical": false },
+    { "id": "forward_texts", "titleKey": "ritual.step.forwardTexts.title", "contactRef": "spam_7726", "critical": false }
+  ],
+  "contacts": [
+    {
+      "id": "bank_159",
+      "name": "159 — connects to your bank's fraud line",
+      "value": "159",
+      "type": "phone",
+      "purposeKey": "contact.bank159.purpose",
+      "sourceUrl": "https://www.ageuk.org.uk/bp-assets/contentassets/df288358e91d4102873eb524615b94e1/issue-62-january-newsletter.pdf"
+    },
+    {
+      "id": "report_fraud",
+      "name": "Report Fraud (replaced Action Fraud)",
+      "value": "https://www.reportfraud.police.uk",
+      "type": "url",
+      "purposeKey": "contact.reportFraud.purpose",
+      "sourceUrl": "https://www.cityoflondon.police.uk/news/city-of-london/news/2025/december/report-fraud-service-goes-live-with-full-public-launch-in-january-2026/"
+    },
+    {
+      "id": "report_fraud_phone",
+      "name": "Report Fraud phone line",
+      "value": "0300 123 2040",
+      "type": "phone",
+      "purposeKey": "contact.reportFraudPhone.purpose",
+      "sourceUrl": "https://www.techuk.org/insights/news/report-fraud-service-replaces-action-fraud-as-uk-s-official-fraud-reporting-portal"
+    },
+    {
+      "id": "police_scotland",
+      "name": "Police Scotland (Scotland only)",
+      "value": "101",
+      "type": "phone",
+      "purposeKey": "contact.policeScotland.purpose",
+      "sourceUrl": "https://www.cityoflondon.police.uk/news/city-of-london/news/2025/december/report-fraud-service-goes-live-with-full-public-launch-in-january-2026/"
+    },
+    {
+      "id": "spam_7726",
+      "name": "Forward scam texts",
+      "value": "7726",
+      "type": "phone",
+      "purposeKey": "contact.spam7726.purpose",
+      "sourceUrl": "https://signaltools.pages.dev/scamsupport/blog/action-fraud-to-report-fraud-2026"
+    }
+  ],
+  "deadlines": [
+    {
+      "id": "bank_contact",
+      "rule": "asap",
+      "messageKey": "deadline.bankContact",
+      "sourceUrl": "https://signaltools.pages.dev/scamsupport/blog/action-fraud-to-report-fraud-2026"
+    },
+    {
+      "id": "app_reimbursement_claim",
+      "rule": { "months": 13 },
+      "messageKey": "deadline.appClaim",
+      "sourceUrl": "https://www.zemplerbank.com/app-fraud-reimbursement-rules/"
+    }
+  ],
+  "holidays": [],
+  "refFormats": [
+    { "mode": "faster_payments", "label": "Faster Payments reference", "pattern": "^[A-Za-z0-9 -]{1,35}$", "minLen": 1, "maxLen": 35 },
+    { "mode": "card", "label": "Card transaction reference", "pattern": "^[A-Za-z0-9]{6,24}$", "minLen": 6, "maxLen": 24 }
+  ],
+  "scamScripts": [
+    {
+      "id": "task_job",
+      "redFlags": { "en": ["work from home", "task", "review products", "pay to unlock", "WhatsApp recruiter", "crypto"] },
+      "factCardKey": "fact.taskJob"
+    },
+    {
+      "id": "safe_account",
+      "redFlags": { "en": ["safe account", "your account is compromised", "move your money", "bank fraud team", "don't tell the branch"] },
+      "factCardKey": "fact.safeAccount"
+    },
+    {
+      "id": "rental",
+      "redFlags": { "en": ["deposit before viewing", "landlord abroad", "keys by post", "pay holding fee now"] },
+      "factCardKey": "fact.rental"
+    },
+    {
+      "id": "purchase",
+      "redFlags": { "en": ["bank transfer only", "no PayPal", "too good to be true", "pay outside the platform"] },
+      "factCardKey": "fact.purchase"
+    }
+  ],
+  "packetFields": [
+    { "portalField": "Bank or payment provider", "caseField": "bankOrApp" },
+    { "portalField": "Payment reference", "caseField": "transactionRef" },
+    { "portalField": "Date and time", "caseField": "transactionTime" },
+    { "portalField": "Amount (GBP)", "caseField": "amount" },
+    { "portalField": "Payee name, sort code / account (as shown)", "caseField": "beneficiary" },
+    { "portalField": "Bank case reference", "caseField": "ackNumber" },
+    { "portalField": "What happened", "caseField": "description" }
+  ],
+  "messages": {
+    "en": {
+      "contact.bank159.purpose": "Call first. Your bank can try to stop or recall the payment.",
+      "contact.reportFraud.purpose": "Report to the national fraud service (England, Wales, Northern Ireland).",
+      "contact.reportFraudPhone.purpose": "Prefer the phone? Report Fraud's advice line.",
+      "contact.policeScotland.purpose": "In Scotland, report to Police Scotland on 101.",
+      "contact.spam7726.purpose": "Forward scam texts to 7726 to help stop them.",
+      "deadline.bankContact": "Call your bank now. Recovery is far more likely in the first hours.",
+      "deadline.appClaim": "Bank transfer scam? Claim reimbursement within 13 months of the last payment.",
+      "fact.taskJob": "Real jobs never ask you to pay to earn money.",
+      "fact.safeAccount": "Your bank will never ask you to move money to a \"safe account\".",
+      "fact.rental": "Never pay a deposit before viewing a property and checking the landlord.",
+      "fact.purchase": "Sellers who insist on bank transfer only are a common scam sign."
+    }
+  }
+}
