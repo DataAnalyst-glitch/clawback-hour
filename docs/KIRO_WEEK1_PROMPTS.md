@@ -27,7 +27,10 @@ Check that the Kiro panel lists the specs and steering files.
 > Create a spec named `foundation`: npm workspaces monorepo per `structure.md`; TypeScript strict;
 > Vitest + fast-check; Playwright + axe-core; ESLint; `npm run check` (typecheck, lint, unit and property
 > tests, pack validator, locale parity, copy lint, secret scan); GitHub Actions CI running `npm run check`
-> on every PR; `.env.example` with placeholders only. In design.md include an **Error Handling** table and
+> on every PR; `.env.example` with placeholders only. Per D89: the case in `packages/core` is an append-only,
+> SHA-256 hash-chained event log with a pure reducer; case transitions are an explicit state machine tested with
+> fast-check model-based (command) tests; the web app ships a strict CSP with Trusted Types and a
+> Permissions-Policy that disables camera, microphone and geolocation. In design.md include an **Error Handling** table and
 > **Correctness Properties**, each marked "Validates: Requirements x.y".
 
 Before running the tasks: click **Make task required** on every property-test task for `packages/core`.
