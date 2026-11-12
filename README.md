@@ -6,18 +6,82 @@ Clawback Hour guides a scam victim through the first hour after money leaves the
 the case across cyber cell, bank and escalation. India is the full pack; the US and UK are data-only packs.
 
 > Kiroween 2026 · Category: Frankenstein · Status: work in progress
-> Demo video: _(YouTube link)_ · Live app: _(URL)_
+> Demo video: _(YouTube link)_ · Live app: _(URL)_ · CI: _(badge)_
+
+## The problem in 30 seconds
+_(To write once facts are verified from official sources; no unverified statistics.)_
+
+## What we do differently
+A case that stays with you for weeks, rules that are proven, and AI that must show its source. India has the full flow; the US and UK have data-only packs with official sources.
+
+## What existing tools do, and what we improve
+| Typical scam-help tool | Clawback Hour |
+| --- | --- |
+| A one-time checklist | A case tracked for weeks across cyber cell, bank and escalation (Case Board) |
+| Static advice | Effective-dated rules engine that decides what applies and why, with property tests |
+| AI text you must trust | Cite-or-drop: every AI claim quotes your own input or an official source, plus an eval suite |
+| A downloadable summary | A sealed case record anyone can verify (SHA-256 Case Seal) |
+| One country, one language | Country packs as open data, English and Telugu, and a Kiro Power to add a new country |
+
+## For judges: 2-minute path
+_(Keyless demo mode; no login. Steps to be filled when the hero flow is built.)_
+
+## Where to look (for judges)
+| Criterion | Evidence |
+| --- | --- |
+| Potential Impact | _(video timestamp; five-person drill results)_ |
+| Technological Implementation | `npm run judge-demo` scorecard; proof table below |
+| Design | _(video timestamp: panic screens vs Seance Ring)_ |
+| Innovation | Rules engine with property tests; cite-or-drop; Judge Lab |
+| Presentation | _(video link)_ |
+
+## Five-person drill
+_(3-5 people, synthetic case, Drill mode: time-to-ready and one-line quotes. Planned.)_
 
 ## The chimera
 1970s-style text pages with a 2026 AI case assistant. An exorcism ritual with a cybercrime complaint procedure.
 Probabilistic AI with deterministic validators. A SHA-256 hash with a hand-drawn sigil.
+
+One brain, four bodies: the same tested core renders a case as a rich UI, as text pages for slow phones, as a printable card and as a WhatsApp message. An MCP server is the fifth body: the same core as an API.
+
+### Why these should not work together
+| This organ | Stitched to | Why they clash |
+| --- | --- | --- |
+| LLM (probabilistic) | Validators (deterministic) | One guesses, the other proves |
+| 1970s Teletext page (40x24 grid, 8 colours) | A 2026 AI case assistant | Fifty years apart |
+| Paper A6 card (offline, frozen) | Live Case Board | One never changes, the other changes daily |
+| WhatsApp plain text | Rich UI | No formatting vs full interface |
+| SHA-256 seal (immutable) | A victim's case (always evolving) | Unchangeable vs editable |
+
+Stitch View shows one case in all five bodies side by side: rich UI, Teletext page, A6 card, WhatsApp text and MCP JSON.
+
+_(Franken-Stack diagram: LLM · JSON Schema validator · SHA-256 seal · Teletext-style Spirit Pages · paper A6 + QR · WhatsApp wa.me · MCP.)_
+
+## Proof table
+Every claim links to code and a test. Status is honest: Built, Partial or Planned.
+
+| Claim | Code | Test | Status |
+| --- | --- | --- | --- |
+| 3-tap panic triage | _(path)_ | _(test)_ | Planned |
+| Cite-or-drop grounding on every AI output | _(path)_ | _(eval suite)_ | Planned |
+| No identifier ever appears in a share link or QR | _(path)_ | _(property test)_ | Planned |
+| Case Seal detects any edit | _(path)_ | _(property test)_ | Planned |
+| 1930 button works offline | _(path)_ | _(e2e failure drill)_ | Planned |
+| Hostile pastes are handled safely; the canary never leaks | _(path)_ | _(hostile-input e2e, canary property test)_ | Planned |
+| `npm run judge-demo` passes offline with no keys | _(path)_ | _(scorecard)_ | Planned |
+
+## Production thinking
+- **Security:** threat model and controls in `docs/SECURITY.md`.
+- **Privacy:** local-first; never stores OTP, PIN, CVV, passwords, card numbers or raw pasted messages.
+- **Errors:** every failure has a code and a calm next step; AI is optional (`.kiro/steering/reliability-error-handling.md`).
+- **Reliability:** failure modes and their tests in `docs/RELIABILITY.md`; runbook in `docs/RUNBOOK.md`.
 
 ## Safety notice
 Independent project; not affiliated with any government, bank or police body. Not legal advice. No promise of
 recovery. We never ask for your OTP, PIN or password, and never submit anything on your behalf.
 
 ## How Kiro is used
-Specs in `.kiro/specs`, steering in `.kiro/steering`, hooks in `.kiro/hooks`. Daily notes: `docs/kiro-journal.md`.
+Specs in `.kiro/specs`, steering in `.kiro/steering`, hooks in `.kiro/hooks`, custom agents in `.kiro/agents`, workflow recipes in `.kiro/workflows`, and a Kiro Power in `power/clawback-pack-builder` that lets anyone add their country's pack. Judge-facing summary: `docs/KIRO_USAGE.md`. Daily notes: `docs/kiro-journal.md`.
 Friction we hit: `docs/FRICTION_LOG.md`. Files drafted outside Kiro are listed in the journal.
 
 ## Architecture
