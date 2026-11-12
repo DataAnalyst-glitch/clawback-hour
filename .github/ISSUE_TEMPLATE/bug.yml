@@ -1,0 +1,30 @@
+name: Bug report
+description: Something does not work as the spec says
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: "Never paste real personal data, OTPs, account or card numbers. Use synthetic examples only."
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+    validations:
+      required: true
+  - type: input
+    id: req
+    attributes:
+      label: Related requirement or spec (if known)
+  - type: dropdown
+    id: severity
+    attributes:
+      label: Severity
+      options: [Blocks a victim from getting help, Wrong information shown, Cosmetic]
+    validations:
+      required: true

@@ -31,7 +31,8 @@ Project type: AI application + offline-first mobile PWA + high-risk domain (mone
 | 22 | Configuration | Local / PR preview / production; env vars; kill switch acts as a feature flag | D70 | Planned |
 | 23 | Backup and recovery | Device autosave + export/import of the sealed case file; stateless server; RPO and RTO stated (D82) | D82, `docs/RUNBOOK.md` | Planned |
 | 24 | Documentation | README, KIRO_USAGE, RELIABILITY, RUNBOOK, SECURITY, known limitations | `docs/` | Planned |
-| 25 | Release and maintenance | Release tags, CHANGELOG, dependency audit, rollback until judging ends | D70 | Planned |
+| 25 | Release and maintenance | Release tags, CHANGELOG, Dependabot, CodeQL, rollback until judging ends | D70, D83, `.github/` | Planned |
+| + | Team process | PR template with Definition of Done, issue templates, CONTRIBUTING, Code of Conduct, branch protection on main | D83, `.github/` | Planned |
 
 Project-specific extras: AI hallucination and injection (cite-or-drop D48, eval suite), agentic tool
 permissions (sandbox, permissions.yaml, read-only critic-judge), mobile offline support (PWA cache).
