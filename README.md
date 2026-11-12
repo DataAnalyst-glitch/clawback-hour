@@ -9,7 +9,18 @@ the case across cyber cell, bank and escalation. India is the full pack; the US 
 > Demo video: _(YouTube link)_ · Live app: _(URL)_ · CI: _(badge)_
 
 ## The problem in 30 seconds
-_(To write once facts are verified from official sources; no unverified statistics.)_
+Victims do tell someone, usually family. But the family does not know what to do either: what to say on 1930,
+what goes in which field of the cybercrime portal, what to write to the bank, or that the bank must be told
+within 3 working days for zero liability (RBI). So they search online, and the first "help" they find is often a
+recovery scammer. **Clawback Hour is what the family opens:** the first-aid book for the hour after a scam.
+
+_(Statistics are added only from `docs/facts.json` entries marked verified-official.)_
+
+## How it helps, in plain words
+1. **Tell us what happened** (three taps). It is not your fault; scammers are professionals.
+2. **Do the next right thing now:** call 1930 with a ready script, block the money at the bank, stop further loss.
+3. **Keep a case card** that says who to contact, how, and what to say at each step, with deadlines, for weeks.
+4. **Family mode:** a son or daughter can follow and guide a parent's case from their own phone (read-only link).
 
 ## What we do differently
 A case that stays with you for weeks, rules that are proven, and AI that must show its source. India has the full flow; the US and UK have data-only packs with official sources.
