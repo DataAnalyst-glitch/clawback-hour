@@ -147,3 +147,13 @@ Scope frozen again after D83.
 
 D84: D59 Pack Watcher moves from Tier 3 to Tier 2 and is built on Kiro Crew as its own small app, aimed at the Best Kiro Crew App bonus ($1,000; bonus prizes stack with a category or overall prize). Shape: a separate public repo (same GitHub account as the main submission) where a Crew of agents checks the official source pages listed in each pack's `sourceUrl` once a week, drafts a pack diff with the changed text quoted, and opens a PR on clawback-hour for human review; it never auto-merges, never touches portals or forms, and stops on any page that disallows automated access. Built in Week 3 only after Tier 1 is live; about 6-8 hours plus one-time WSL setup on Windows. Before building, Ram pastes the official bonus rules text from the Devpost rules page so the exact eligibility (separate repo, video, write-up) is checked.
 Scope frozen again after D84.
+
+## Added 13 Nov 2026: D85 let others plug Clawback in (owner approved)
+
+D85 builds on D53 (Kiro Power) and D54 (MCP server); no new core features.
+(a) Publish the D54 MCP server as an npm package (`npx clawback-hour-mcp`), keyless by default (pack data and rules only; no AI key needed), with copy-paste config for Kiro, Claude and other MCP clients in `mcp/clawback-server/README.md`; list it in the public MCP registry if time allows (Tier 1.5, Week 3-4; Ram's npm account).
+(b) "Use Clawback in your product" README section: banks, telcos, helplines and NGOs can call the MCP tools or embed the PWA via a link with a country preset; MIT licence; no data is sent to us because there is no server copy (Week 4, docs only).
+(c) Country packs stay the extension point: anyone can add a country with the Kiro Power (D53); packs must cite official sources.
+(d) After the hackathon (not built now): an embeddable web widget for bank and helpline websites, a versioned public API, and a Claude/Kiro plugin bundle.
+Safety holds for every integration: tools never return or log identifiers, never submit anything to an authority, and never say "safe".
+Scope frozen again after D85.
