@@ -39,3 +39,47 @@ Add a screenshot to `docs/screenshots/` whenever something notable happens.
   all of `.kiro/steering/*`, `AGENTS.md`, `LICENSE`, `README.md`, `docs/DECISIONS.md`, `docs/SECURITY.md`,
   `docs/facts.json`, `.kiro/specs/*/requirements.md`, and the draft packs in `packages/packs/`.
   Kiro generates every `design.md` and `tasks.md` and all application code, tests and hooks.
+
+### 2026-11-07 (later)
+- Kiro feature: none yet
+- What happened: after a critic review, added decisions D42-D52 (chimera story and Stitch View, Complaint Packet, Your Situation engine, follow-through, stronger AI role with cite-or-drop grounding and an eval suite). Updated `docs/DECISIONS.md`, `.kiro/steering/product.md` and `README.md`. These edits were drafted outside Kiro and imported.
+
+### 2026-11-08
+- Kiro feature: none yet (planning)
+- What happened: added decisions D53-D59 (Kiro Power, MCP server, Workflows, custom agents, property tests, keyless judge demo, Kiro Crew Pack Watcher). Updated `docs/DECISIONS.md`, `.kiro/steering/product.md`, `README.md`.
+- Provenance (honest record): drafted outside Kiro in a Claude chat and imported: `.kiro/agents/safety-reviewer.json`, `.kiro/agents/pack-researcher.json`, `power/clawback-pack-builder/POWER.md`, `power/clawback-pack-builder/steering/pack-rules.md`, and the edits above. Kiro will write the MCP server, workflow recipes, property tests and keyless adapter.
+
+### 2026-11-08 (later)
+- Kiro feature: none yet (planning)
+- What happened: after a judge-perspective review of public Kiroween repos, competing scam-recovery tools and AI-judging practice, added D60-D70 (Franken-Stack naming, KIRO_USAGE, hook scripts, seal tamper demo, Kiro Web review PRs, proof table, commit hygiene, submission QA, error handling, reliability tests, deployment readiness).
+- Provenance (honest record): drafted outside Kiro in a Claude chat and imported: `docs/DECISIONS.md` (D60-D70), `.kiro/steering/product.md`, `.kiro/steering/reliability-error-handling.md`, `.kiro/steering/commit-pr-hygiene.md`, `README.md` (restructured skeleton), and the skeletons `docs/KIRO_USAGE.md`, `docs/RELIABILITY.md`, `docs/RUNBOOK.md`, `docs/SUBMISSION_QA.md`. Kiro writes all code, tests and hooks.
+
+### 2026-11-08 (final)
+- Kiro feature: none yet (planning)
+- What happened: critic review added D71-D75 (judge-demo command, Judge Lab with canary, five-person drill, pitch fixes) and froze scope at D75. Corrected the UK source to Report Fraud (replaced Action Fraud in Jan 2026).
+- Provenance (honest record): these doc and steering edits were drafted outside Kiro in a Claude chat and imported.
+
+### 2026-11-08 (sandbox)
+- Kiro feature: local command sandbox (config only, not yet run)
+- What happened: added `.kiro/settings/sandbox.json` (enabled, COMMON_DEPENDENCIES). Windows admin setup to be done when Kiro IDE prompts.
+- Provenance (honest record): file drafted outside Kiro in a Claude chat and imported.
+
+### 2026-11-08 (D76)
+- Kiro feature: none yet (planning)
+- What happened: scope reopened once for D76 (Frankenstein visibility: clash table, Teletext limits, stitching sequence in video, Stitch View to Tier 1, Seams trail Tier 1.5; Pass the Flame L1-2 to Tier 2). Scope frozen again.
+- Provenance (honest record): doc, steering and README edits drafted outside Kiro in a Claude chat and imported.
+
+### 2026-11-08 (D77)
+- Kiro feature: none yet (planning)
+- What happened: after reviewing a real Nov 2026 fake e-challan APK case and AI-driven attacks, added D77 (link/APK check, Tier 1.5) and content additions (AI impersonation, fake government APK, compromised-phone stop-loss, hero demo case). Scope frozen again.
+- Provenance (honest record): these doc and steering edits were drafted outside Kiro in a Claude chat and imported.
+
+### 2026-11-12 (D78-D80)
+- Kiro feature: none yet (planning)
+- What happened: added D78 Pause Gate, D79 judge and safety polish, D80 lessons from Kiroween 2025 winners; new always-on steering `safety.md` and `no-spec-gaming.md`. Scope frozen again.
+- Provenance (honest record): doc and steering edits drafted outside Kiro in a Claude chat and imported.
+
+### 2026-11-13 (D81)
+- Kiro feature: none yet (planning)
+- What happened: compared the plan with a general hackathon build-strategy checklist; added D81 (Kiro-generated tech/structure steering, critic-judge agent, "Why no login" + Known limitations, submission checks). Scope frozen again.
+- Provenance (honest record): doc edits drafted outside Kiro in a Claude chat and imported.

@@ -17,3 +17,114 @@ D39 Pass the Flame levels 1-2 Tier 1.5, level 3 Tier 3 (sample data). D40 Never 
 Full rationale: PRD v2, Design Document, Technical Document and Kiro & Delivery Playbook (Claude Docs).
 Specs under .kiro/specs/ predate this lock (they mention voice intake, Hindi, judge login, WhatsApp as core).
 Where they conflict with the decisions above, the decisions win; Kiro should reconcile each spec in its requirements step.
+
+## Added after lock (owner approved, 7 Nov 2026)
+
+D42 "One brain, four bodies" chimera story + Stitch View screen (Tier 1.5): one tested core renders the same case as rich UI, Spirit Pages, A6 printable card and WhatsApp text.
+D43 Franken-Stack diagram opens README, Devpost text and video.
+D44 Week 2 stranger test decides category: if a stranger cannot name the four stitched technologies from the video, submit under Costume Contest.
+D45 Complaint Packet (Tier 1): 1930 call script, field-by-field NCRP cheat sheet in portal order, bank block request draft, from confirmed facts, sealed. We prepare; the user submits.
+D46 Your Situation engine (Tier 1): effective-dated rules in core decide what applies and why; property tests.
+D47 Follow-through (Tier 1.5): calculated .ics calendar and pre-written escalation letter drafts.
+D48 Cite-or-drop grounding check on every AI output + AI eval suite (about 30 synthetic fixtures incl. injection; field accuracy, groundedness rate, injection resistance; recorded model calls replayed in CI) (Tier 1).
+D49 Incident Narrator (Tier 1): draft from confirmed facts only; reject any number, date or name not in the confirmed set.
+D50 Reply Decoder (Tier 1.5): classify a pasted bank/police reply into a fixed set with a quote; core maps class to next pack step.
+D51 Tactic Highlighter (Tier 1.5): mark secrecy/urgency/authority tactics with quoted spans; feeds shield and share cards.
+D52 Ask About My Case (Tier 2): answers only from pack entries and case facts with citations, else says it does not know.
+
+Open: runtime AI provider, API key and monthly cap (not Kiro credits) to be chosen before the end of Week 1; demo must work from recorded fixtures if the provider fails.
+Cut order if credits run short: ask-about-my-case, tactic-highlighter, follow-through, reply-decoder. Never cut the grounding check and eval suite.
+
+## Added 8 Nov 2026: Kiro tooling (owner approved)
+
+No user-facing features; must never delay Tier 1. Tooling budget about 300 credits.
+
+D53 Kiro Power `clawback-pack-builder` in `power/clawback-pack-builder/` (Tier 1): asked to "add a Kenya pack", Kiro writes a pack in `packages/packs/` that passes the validator.
+D54 Clawback MCP server in `mcp/clawback-server/`: `triage`, `check_before_pay`, `country_steps` (Tier 1.5); never returns or logs identifiers; keyless fixtures without an AI key; README pitches it as the B2B API for banks and telcos.
+D55 Kiro Workflows recipes in `.kiro/workflows/` (Tier 1): `new-pack` (research, draft, independent safety review, eval suite) and `parallel-build` (modules in separate git worktrees). Kiro generates the recipes.
+D56 Custom agents `safety-reviewer` and `pack-researcher` in `.kiro/agents/` (Tier 1); IDE or CLI only (custom agents do not run in Kiro Web).
+D57 Property-based tests in `packages/core/**/*.prop.test.ts` (Tier 1): redaction (no phone, account, UPI or card identifier in any Spirit Page, share link or QR, for any input); every Your Situation outcome has a next step and deadlines stay in time order; every Complaint Packet has all required fields; any change to a sealed record fails verification. Log at least one real bug caught in `docs/FRICTION_LOG.md`.
+D58 Keyless judge demo (Tier 1): `demo/cases/*.json` + demo adapter in the AI boundary; judge link defaults to demo mode; a failing live key never breaks it.
+D59 Kiro Crew Pack Watcher in `crew/pack-watcher/` (Tier 3, the existing Pack Watcher run on Kiro Crew): drafts pack diffs from official pages (RBI, cybercrime.gov.in, FTC, Report Fraud UK) for human review, never auto-merge; drop if Windows/WSL setup fights back.
+
+When: Week 1 D56, D58. Week 2 D53, D55, D57. Week 3 D54. D59 only if time is left before the Dec 1 freeze.
+
+## Added 8 Nov 2026 (later): judging readiness (owner approved)
+
+From a review of public Kiroween 2026 repos, competing scam-recovery tools, and how human and AI judges read submissions. No new end-user feature except D63 and the D68 failure drill.
+
+D60 Franken-Stack diagram names a real technology per organ (LLM, JSON Schema validator, SHA-256 seal, Teletext-style Spirit Pages, paper A6 + QR, WhatsApp wa.me) and shows the MCP server (D54) as a fifth body. README story leads with "probabilistic AI stitched to a cryptographic seal", not "WhatsApp + paper". README gets a "Why Clawback is different" table without naming other tools and without "first" or "only" claims.
+D61 `docs/KIRO_USAGE.md` organised by the rules' Kiro questions, each with Verified / Not yet verified. README order: problem in 30 seconds; what existing tools do and what we improve; 2-minute judge path (keyless, D58); proof table (D65); production thinking (security, privacy, errors, reliability); Kiro usage.
+D62 Hook logic lives in tested scripts under `scripts/hooks/`; hooks only call them; the same scripts run in the pre-commit and CI backstop (D14).
+D63 Case Seal "Try to tamper" demo (Tier 1.5): edits a disposable copy, verification fails, the original stays intact.
+D64 Kiro Web opens review-only PRs for README and KIRO_USAGE.md (no code), as visible evidence of another Kiro surface.
+D65 Proof table: every claim in README and Devpost links to a file path and a test name, with status Built / Partial / Planned. Never mark unbuilt work Built. Truth labels and source.asOf are shown as evidence.
+D66 Commit and PR hygiene: small commits every working day, one PR per task, conventional messages, no end-of-project mega commit (steering: `commit-pr-hygiene.md`).
+D67 Submission QA ritual in the last two days: link check, incognito judge-path test, live path walked five times, video recorded twice, Devpost text matches README claims (`docs/SUBMISSION_QA.md`).
+D68 Error handling (Tier 1): the 1930 call button and first steps work with no network, AI or server (offline cache); autosave after every step; error codes (E-AI-TIMEOUT, E-OFFLINE, E-VALIDATION, E-STORAGE, E-RATE-LIMIT) with calm English and Telugu next-step messages, never raw errors; AI failure falls back to manual entry; storage-full, private-mode and wrong-clock cases handled (core receives "now" as an input). Judge mode has a Failure Drill switch: AI down, offline, slow network (steering: `reliability-error-handling.md`).
+D69 Testing and reliability: AI output contract tests against the JSON schema; golden snapshots of the Complaint Packet in English and Telugu; one e2e test per Failure Drill mode; hero flow e2e under slow 3G and CPU throttling; `docs/RELIABILITY.md` maps failure, what the user sees, what the system does, and the covering test (Tier 1). Mutation testing on core and Lighthouse CI budgets of 90+ for performance, PWA and accessibility (Tier 1.5; first to cut).
+D70 Deployment readiness (Tier 1): CI gates on every PR (typecheck, lint, unit and property tests, e2e, axe, secret scan, dependency audit, pack validator, AI eval suite) with a README badge; local, PR preview and production environments with branch protection; `/api/health` returns app version, pack versions and AI status, and the footer shows the version; a kill switch moves the app to demo or manual mode when the spend cap is hit or the AI key fails; free uptime monitor, Supabase keep-alive, release tags, CHANGELOG and one-click rollback until 29 Jan 2027; `docs/RUNBOOK.md` for site down, key leak and spend cap.
+
+Budget for D60-D70: about 150-200 credits, mostly inside Week 1 foundation work. They ride alongside Tier 1 features and never replace them.
+
+## Added 8 Nov 2026 (final): critic fixes and scope freeze (owner approved)
+
+D71 `npm run judge-demo`: one command, offline, no keys; replays recorded AI calls, runs the eval suite, property tests and a seal tamper check, and prints a pass/fail scorecard. README gets a five-row "Where to look" table (criterion -> video timestamp, file or test), evidence links only, no self-scores.
+D72 Judge Lab "Try to break it" (tests Tier 1, panel UI Tier 1.5): preset hostile pastes (instructions to ask for an OTP, script tags, fake bank links, very long text, misleading Unicode) shown being handled safely; a synthetic canary account number in demo data must never appear in any share link, QR, log or AI output. Hostile-input e2e tests and a canary property test back it.
+D73 Five-person drill: 3 to 5 people run the hero flow in Drill mode on a synthetic case; record time-to-ready (target 3 minutes, D20) and one-line quotes with consent; no real victim data. Results go in README.
+D74 Pitch fixes: headline is "a case that stays with you for weeks + rules that are proven + AI that must show its source"; the Case Seal is supporting proof, not the novelty claim. Spooky elements live in the Seance Ring, Spirit Pages and ritual narration, never on panic screens; the video shows this contrast. One-line context for non-Indian judges ("1930 is India's national cyber-fraud helpline"), English subtitles, and a 5-second switch to the US and UK packs. Country claim stays honest: India full flow; US and UK data-only packs with official sources.
+D75 Scope freeze: no new decisions after D75 unless Ram explicitly reopens scope or a verified fact forces a change. Build order: hero flow (triage, ritual, extractor, seal, board) first; existing cut order unchanged.
+
+Harness note under D14/D15 (not a new decision; scope stays frozen): Kiro local command sandbox on for this repo via `.kiro/settings/sandbox.json` (enabled, network mode COMMON_DEPENDENCIES so package installs work). Windows needs the one-time administrator setup that Kiro IDE prompts for. Kiro Web tasks (D64 review PRs) run in Kiro's cloud sandbox, where hooks do not run.
+
+## Scope reopened once (8 Nov 2026): D76 Frankenstein visibility (owner approved)
+
+D76 Make the stitches visible. (a) README "Why these should not work together" table: LLM vs validators, 1970s Teletext vs a 2026 AI case, offline paper card vs live board, WhatsApp plain text vs rich UI, immutable SHA-256 seal vs an evolving case. (b) Spirit Pages keep real Teletext limits (40x24 grid, 8 colours). (c) Video "stitching sequence": one case passes AI proposed -> user confirmed -> validator passed -> sealed -> rendered five ways, with seam labels. (d) Stitch View (S12, D42) moves from Tier 1.5 to Tier 1: one case side by side as rich UI, Teletext page, A6 card, WhatsApp text and MCP JSON. Trade to keep scope flat: Pass the Flame levels 1-2 (D39) move from Tier 1.5 to Tier 2. Drill mode stays at Tier 1.5 because the five-person drill (D73) uses it. (e) Seams provenance trail (Tier 1.5): a small stitch mark beside each field opens which organ produced it and who verified it (AI, user, validator, seal), built on truth labels (D33).
+
+Note from the official rules: theme fit is a Stage 1 pass/fail check, and category prizes go to the highest Stage 2 score in the category on the same five criteria. D76 therefore mainly lifts Innovation, Design and Presentation, and secures Stage 1. Scope is frozen again after D76.
+
+## Scope reopened once more (8 Nov 2026): D77 and content additions (owner approved)
+
+D77 Link and APK check (Tier 1.5): in share-to-check and before-you-pay, a pasted link is compared with a bundled snapshot of an open-source phishing blocklist (offline, no keys; licence checked first; no scraping, D35). A hit shows "known dangerous link"; a miss never says "safe", only "not on the list, stay careful". Deterministic rule: any .apk file or APK link received on WhatsApp or SMS is a red flag ("government departments do not send APK files").
+Content additions (no new feature; Week 2 pack and coaching work; every step verified from official sources such as CERT-In, RBI and cybercrime.gov.in before it enters a pack):
+- New scam types under D7: "AI impersonation" (voice-cloned relative asking for urgent money, deepfake video "digital arrest", AI-written phishing) and "fake government APK" (e-challan, electricity bill, KYC, scheme).
+- Before-you-pay (D5) question: "Did someone you know ask for urgent money from a new number?" -> hang up and call back on the number you already have; family safe word coaching card.
+- Stop-further-loss (D4) rule for a compromised phone: if debits keep arriving, switch off mobile data or use airplane mode, call the bank from another phone to block, then 1930, and do no banking on that phone.
+- Hero demo case: a synthetic farmer whose crop money is drained after opening a fake e-challan APK from a WhatsApp group, inspired by a real Nov 2026 Telangana news report; no real name or place is used.
+Scope frozen again after D77.
+
+## Scope reopened (12 Nov 2026): D78 Pause Gate and D79 judge and safety polish (owner approved)
+
+D78 Pause Gate (Tier 1, builds on before-you-pay D5): the first screen asks one question, "Have you already sent money, an OTP or a code?" No -> five deterministic red-flag ticks (urgency or cut-off threat; asked to install an app or APK; asked for a secret code or OTP; unusual payment method; unofficial link or phone number). Any tick -> "Stop. Call the official number yourself", plus the call-back question and family safe word card (D77). No tick -> "No known scam pattern found. That does not mean it is genuine." The app never says "safe". Yes -> straight into the golden-hour flow. No AI and no message parsing on this screen; rules only, each with a rule ID and a property test. Tagline support: "Pause before you tap. Check before you pay."
+D79 Judge and safety polish (Tier 1):
+(a) Try demo / Reset demo: a fictional demo case opens the full flow in one tap, and one tap resets it. Merged with Drill mode (D73); fictional data only, no brand names.
+(b) Escalation triggers: deterministic rules show "Talk to a person now" (1930 and the bank's official number) when the loss is large, a compromised phone is suspected, or the user reports high distress (then Tele-MANAS 14416 as well, after fact verification).
+(c) Idempotency: tapping the same action twice never creates a duplicate case, report or seal; a rule in reliability steering plus one property test.
+(d) README test badge showing the real count of passing tests from CI; never a hand-typed number.
+Principle line for README and video: "AI suggests, rules decide, the person approves."
+Roadmap line (not built): a company support bot's "already paid" case could hand off to Clawback Hour.
+Build rule: every part is written fresh through Kiro specs in this repo during the submission period; no code is copied from other projects.
+Budget: about 9-12 hours. Scope frozen again after D79.
+
+## Added 12 Nov 2026: D80 lessons from Kiroween 2025 winners (owner approved)
+
+D80 (mostly writing and hooks, no new product features):
+(a) Kiro numbers: `npm run kiro-stats` counts specs, requirements, tasks, hooks, steering files, property and unit tests from the repo and writes the table in `docs/KIRO_USAGE.md` and the README; never hand-typed (Tier 1, Week 4; Kiro writes the script).
+(b) Smart hook H-pack: adding `packages/packs/*.json` triggers Kiro to scaffold the pack's fast-check and Playwright smoke tests and update the README country list (replaces one simple lint hook; Tier 1, Week 2).
+(c) Steering `safety.md` and `no-spec-gaming.md` (always included) (Tier 1, now).
+(d) Write-up section "Where Kiro got it wrong and how we caught it", filled from journal entries (Tier 1, Week 4).
+(e) Dev-time MCP: the D54 Clawback MCP server gains a `validate_pack` tool (schema, official-source URL present, helpline number format) and is registered in `.kiro/settings/mcp.json` so Kiro calls it while building packs; dead-link checks run in CI only, never in the app (Tier 1.5, with D54).
+(f) Video: the golden-hour reason ("acting in the first hour gives the best chance to stop the money") is said in the first 20 seconds.
+(g) Bonus prizes: one dev.to blog post (Blog bonus) and the Social Blitz posts in Week 4.
+Already covered, no change: recorded-response fallback with no judge keys (D70, D71); voiceover and video order (webinar notes); specs for core and vibe for UI polish (journal).
+Budget: about 6-8 hours. Scope frozen again after D80.
+
+## Added 13 Nov 2026: D81 gaps from a general build-strategy review (owner approved)
+
+D81 (no new product features; about 2-3 hours):
+(a) Steering `tech.md` and `structure.md` already exist (imported); in Week 1 Kiro reviews and refines them against the repo (every 2025 winner had product, tech and structure files).
+(b) Custom agent `critic-judge` (created in Kiro, Week 1): read-only; scores the repo on the five official criteria with evidence links and lists the top three weaknesses; run every two days, results logged in kiro-journal.
+(c) README "Why no login or database": privacy-first and local-first by design (the case stays on the device; no accounts means no victim data to leak); plus a "Known limitations" section that feeds the honest built/not-built table.
+(d) Submission checks: `.env.example` with no real values; Social Blitz posts start with #KiroweenHackathon26; the blog says it was written for the Kiroween 2026 hackathon and is published inside the submission period.
+Not adopted (does not fit, or already covered): login, RBAC, SQL database and migrations (no accounts by design); load testing (static PWA on a CDN); eight separate planning .md files (the PRD, Technical and Design docs already exist); a demo order with Kiro at 2:15 (we follow the judge's order: why, Kiro, how, innovation).
+Scope frozen again after D81.
