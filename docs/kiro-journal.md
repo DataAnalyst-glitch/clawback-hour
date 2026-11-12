@@ -113,3 +113,8 @@ Add a screenshot to `docs/screenshots/` whenever something notable happens.
 - Kiro feature: none yet (planning)
 - What happened: added D89 technical depth through build method (event-sourced hash-chained case, state machine with model-based property tests, signed packs, SBOM/provenance, strict CSP + Trusted Types); foundation prompt updated. FINAL LOCK at D89.
 - Provenance (honest record): drafted outside Kiro in a Claude chat and imported.
+
+### 2026-11-13 (D90)
+- Kiro feature: none yet (planning)
+- What happened: added D90 Kiro usage at senior-team depth (least-privilege agent team with two-key review, traceability as code, weekly spec health, dev-time MCPs, async Kiro Web backlog, metrics ledger); Week 1 prompt 5a added. FINAL LOCK at D90.
+- Provenance (honest record): drafted outside Kiro in a Claude chat and imported.

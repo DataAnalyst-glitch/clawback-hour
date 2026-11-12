@@ -198,3 +198,16 @@ D89 deepens the engineering of features already in scope. Most items are a build
 Proof: each item has a test or CI artifact listed in the README proof table and `docs/ENGINEERING_COVERAGE.md`.
 Cut order inside D89: (d) then (c); (a), (b), (e) stay because they are how the core is built.
 FINAL LOCK remains at D89.
+
+## Added 13 Nov 2026: D90 Kiro usage at senior-team depth (owner approved; no new user features)
+
+D90 makes Kiro the engineering system, organised the way a large senior team runs delivery. It extends D53-D59, D64, D80 and D84; nothing here adds product scope.
+(a) Agent team with least privilege and a two-key rule (Week 1): custom agents `architect` (read-only; reviews design.md against steering), `implementer` (writes code only inside the files of its task), `test-author` (writes tests only), `safety-reviewer` (read-only), `critic-judge` (read-only), `pack-researcher` (official sources only). The agent that wrote a change never approves it: every PR gets a review from a different agent in a clean context, on a different model for `packages/core` and the AI boundary (D55 workflow).
+(b) Traceability as code (Week 2): `npm run trace` reads requirement IDs in `.kiro/specs/*/requirements.md`, "Validates: Requirements x.y" in design.md, task IDs in tasks.md, test names and PR titles, and writes `docs/TRACEABILITY.md` (requirement -> property -> task -> test -> PR). CI fails if a Tier 1 requirement has no test. Kiro writes the script.
+(c) Spec health checks (weekly): run `kiro-cli` `/spec analyze_requirements` on each spec (command seen in the Kiro CLI 3.0 demo; confirm availability on our machine before relying on it) and save the output under `docs/evidence/spec-health/` with the date.
+(d) Dev-time MCP for agents (Week 2-3): besides `validate_pack` (D80), register the Playwright MCP and Chrome DevTools MCP so agents run e2e, performance and accessibility audits themselves and attach results to PRs; a GitHub MCP (or Kiro Web) for issue -> PR flow. Least privilege: read-only where possible, never production secrets.
+(e) Async agent backlog (Week 2 onward): well-scoped GitHub issues labelled `kiro-web` are handed to Kiro Web to run while Ram is offline; each returns a PR reviewed the next morning (frontier-teams practice "feed agents, don't babysit"). Cloud sandbox: no hooks there, so CI is the gate.
+(f) Engineering metrics ledger (Week 4): `docs/KIRO_METRICS.md` from `npm run kiro-stats` plus the journal: specs, requirements, tasks done, tests added per task, hook catches, agent-review findings fixed, PR count and lead time, Kiro credits per spec (from the Est. Credits Used line). Real numbers only.
+(g) Evidence rule: every Kiro feature claimed in KIRO_USAGE.md links to a file, PR, screenshot or CI run; anything not done is marked Planned.
+Budget: about 6-8 hours spread over the weeks; most of it is configuration Kiro creates. Cut order: (f) then (c), then (e); (a), (b), (d) stay.
+FINAL LOCK remains at D90.

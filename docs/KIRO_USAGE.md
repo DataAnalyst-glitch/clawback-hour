@@ -13,6 +13,11 @@ Organised by the Kiroween 2026 write-up questions. Every row says whether it is 
 | Property-based testing: a real bug caught | _to fill_ (shrunk input) | `packages/core/**/*.prop.test.ts` | Not yet verified |
 | Kiro Powers | _to fill_ | `power/clawback-pack-builder/` | Not yet verified |
 | Workflows | _to fill_ | `.kiro/workflows/` | Not yet verified |
+| Agent team + two-key review (D90) | _to fill_ | `.kiro/agents/`, PR reviews | Not yet verified |
+| Traceability as code: requirement -> property -> task -> test -> PR | _to fill_ | `docs/TRACEABILITY.md`, CI | Not yet verified |
+| Spec health (`/spec analyze_requirements`) | _to fill_ | `docs/evidence/spec-health/` | Not yet verified |
+| Async agent backlog (Kiro Web, issue -> PR) | _to fill_ | issues labelled `kiro-web` | Not yet verified |
+| Engineering metrics ledger | _to fill_ | `docs/KIRO_METRICS.md` | Not yet verified |
 | Steering `safety.md`, `no-spec-gaming.md`: what they stopped | _to fill_ | `.kiro/steering/` | Not yet verified |
 | Dev-time MCP `validate_pack` used by Kiro while building packs | _to fill_ | `.kiro/settings/mcp.json` | Not yet verified |
 | Sandbox: local command sandbox (IDE) and cloud sandbox (Web) | _to fill_ (what it blocked) | `.kiro/settings/sandbox.json` | Not yet verified |
