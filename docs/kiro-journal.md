@@ -98,3 +98,8 @@ Add a screenshot to `docs/screenshots/` whenever something notable happens.
 - Kiro feature: none yet (repo hygiene)
 - What happened: added PR/issue templates, CONTRIBUTING, Code of Conduct, Dependabot, CodeQL workflow, accessibility statement and privacy notice (D83).
 - Provenance (honest record): drafted outside Kiro in a Claude chat and imported. The main CI workflow (`npm run check`) will be created by Kiro in the foundation spec.
+
+### 2026-11-13 (D86, FINAL LOCK)
+- Kiro feature: none yet (planning)
+- What happened: last research pass on real victim needs and official channels; added D86 (integrations widget/API/plugin bundle, official channels in packs, read aloud, shame-free first words) and the FINAL LOCK. Facts F8-F11 added.
+- Provenance (honest record): drafted outside Kiro in a Claude chat and imported.

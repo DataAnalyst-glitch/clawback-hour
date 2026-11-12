@@ -73,6 +73,47 @@
       "usedIn": [
         "video"
       ]
+    },
+    {
+      "id": "F8",
+      "claim": "In the ITRC 2026 Consumer Impact Report, 78.9% of victims who sought ITRC help said recovery scammers targeted them, and about 88% said an organisation they approached never responded.",
+      "source": "https://www.idtheftcenter.org/ (ITRC 2026 Consumer Impact Report; reported by Help Net Security, 29 Oct 2026)",
+      "asOf": "2026-10-29",
+      "status": "needs-official-url",
+      "note": "Non-government research; link the report page itself before quoting; survey of 197 victims who contacted ITRC, not all victims.",
+      "usedIn": []
+    },
+    {
+      "id": "F9",
+      "claim": "Chakshu on Sanchar Saathi (DoT) is for reporting suspected fraud communication by call, SMS or WhatsApp; it is not for frauds that already caused loss (use 1930 / cybercrime.gov.in for those).",
+      "source": "https://www.sancharsaathi.gov.in/",
+      "asOf": "2026-11-13",
+      "status": "verified-official",
+      "usedIn": [
+        "pack:in",
+        "pause-gate"
+      ]
+    },
+    {
+      "id": "F10",
+      "claim": "UK: Stop Scams UK's 159 connects most UK bank customers directly to their bank: stop, hang up, call 159.",
+      "source": "https://www.stopscamsuk.org.uk/159",
+      "asOf": "2026-11-13",
+      "status": "verified-official",
+      "usedIn": [
+        "pack:gb",
+        "pause-gate"
+      ]
+    },
+    {
+      "id": "F11",
+      "claim": "India: a complaint about a UPI transaction can be raised in the PSP/TPAP UPI app under NPCI's UPI dispute redressal mechanism.",
+      "source": "https://www.npci.org.in/what-we-do/upi/dispute-redressal-mechanism",
+      "asOf": "2026-11-13",
+      "status": "verified-official",
+      "usedIn": [
+        "pack:in"
+      ]
     }
   ]
 }

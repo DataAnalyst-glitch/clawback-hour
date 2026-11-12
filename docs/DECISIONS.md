@@ -157,3 +157,14 @@ D85 builds on D53 (Kiro Power) and D54 (MCP server); no new core features.
 (d) After the hackathon (not built now): an embeddable web widget for bank and helpline websites, a versioned public API, and a Claude/Kiro plugin bundle.
 Safety holds for every integration: tools never return or log identifiers, never submit anything to an authority, and never say "safe".
 Scope frozen again after D85.
+
+## Added 13 Nov 2026: D86 final additions, then FINAL LOCK (owner approved)
+
+Research basis: ITRC 2026 Consumer Impact Report (victims who sought help: 78.9% were targeted by recovery scammers, about 88% said an organisation never responded); official channels checked on government and industry sites (Sanchar Saathi/Chakshu, NPCI UPI dispute redressal, Stop Scams UK 159).
+(a) Integrations brought into the hackathon (Tier 1.5, after Tier 1 is live; about 6-8 hours, built on D54): an embeddable widget (one script tag or iframe with a country preset) that banks, helplines and NGOs can drop on their site; a versioned public API `/api/v1` over the existing functions with the OpenAPI file (to-do already listed); a plugin bundle (Kiro Power + MCP config + Claude client config) in `integrations/`. Same safety rules; no identifiers leave the device.
+(b) Official channels added to packs (Week 2 content, about 3-4 hours; links and steps only, never auto-submission): India - Chakshu on Sanchar Saathi for reporting a fraud attempt that has not caused loss yet (Pause Gate "No" path), CEIR block for a lost or compromised phone, "Know mobile connections in your name", and the UPI dispute path inside the user's UPI app (NPCI dispute redressal); UK - Stop Scams UK 159 in the Pause Gate ("stop, hang up, call 159"); US - IdentityTheft.gov recovery plan. Every entry cites its official page and asOf date.
+(c) Read aloud (Tier 1.5, about 3-4 hours): each golden-hour step can be read aloud in English or Telugu using the device's built-in speech; if the device has no voice for that language, the text stays and nothing breaks. Helps elderly, low-literacy and panicking users; covered by an e2e test with speech mocked.
+(d) Shame-free first words (Tier 1, microcopy only): the first screen after "I already paid" says it is not their fault and that scammers are professionals, before any task; aftercare asks "How are you doing?" not "How much did you lose?".
+Cut order if time runs short: (c) then (a) widget, then (a) plugin bundle; (b) and (d) always stay.
+
+FINAL LOCK: scope is locked at D86. No new features or decisions until submission. Only verified facts, bug fixes and items already listed may change. Anything new goes to `docs/AFTER_HACKATHON.md`.
