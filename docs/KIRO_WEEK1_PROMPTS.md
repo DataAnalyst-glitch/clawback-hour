@@ -58,6 +58,10 @@ Order: `golden-hour-ritual` -> `evidence-extractor` -> `country-packs` -> `recov
 
 Do not run these tasks yet; foundation must pass first.
 
+## 6b. Threat model (Vibe chat)
+> Read `.kiro/steering/security.md`, `safety.md` and `docs/DECISIONS.md`. Add a one-page STRIDE threat model
+> table to `docs/SECURITY.md` (threat, example, control, test that proves it). Mark controls Planned until tested.
+
 ## 7. Checks before calling Week 1 done
 - `npm run check` passes locally and in CI on a PR.
 - Hooks fire once each (screenshot for KIRO_USAGE.md).

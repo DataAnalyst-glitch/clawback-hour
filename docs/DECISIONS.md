@@ -128,3 +128,12 @@ D81 (no new product features; about 2-3 hours):
 (d) Submission checks: `.env.example` with no real values; Social Blitz posts start with #KiroweenHackathon26; the blog says it was written for the Kiroween 2026 hackathon and is published inside the submission period.
 Not adopted (does not fit, or already covered): login, RBAC, SQL database and migrations (no accounts by design); load testing (static PWA on a CDN); eight separate planning .md files (the PRD, Technical and Design docs already exist); a demo order with Kiro at 2:15 (we follow the judge's order: why, Kiro, how, innovation).
 Scope frozen again after D81.
+
+## Added 13 Nov 2026: D82 data lifecycle and threat model in the repo (owner approved)
+
+D82 (Tier 1, about 3-4 hours; found by mapping the plan to a 25-dimension engineering checklist, see `docs/ENGINEERING_COVERAGE.md`):
+(a) Delete my case: one clear button wipes the case, its seal and cached data from the device, with a confirm step; a property test checks nothing remains in storage.
+(b) Retention: the app keeps nothing on any server; on the device the case stays until the user deletes it, and the app shows a gentle reminder after 90 days. Stated in README and the privacy note.
+(c) Backup and restore: export the sealed case as a file and import it on another device; the seal is re-verified on import (tampered files are rejected). RPO = the last completed step (autosave); RTO = one import. Stated in `docs/RUNBOOK.md`.
+(d) Threat model in the repo: a one-page STRIDE table in `docs/SECURITY.md` (Kiro drafts it from the Technical doc and steering), so judges see it without leaving GitHub.
+Scope frozen again after D82.

@@ -8,7 +8,7 @@ inclusion: always
 
 Clawback Hour guides a scam victim through the first hour after money leaves their account, then
 tracks the case across cyber cell, bank and escalation. India is the full pack; US and UK are
-data-only packs. Decisions D1-D81 are in `docs/DECISIONS.md` and override older text in specs.
+data-only packs. Decisions D1-D82 are in `docs/DECISIONS.md` and override older text in specs.
 
 ## Tiers
 - **Tier 1 (must):** panic triage (3 taps), Golden Hour ritual, evidence extractor (paste, validate,
@@ -27,6 +27,7 @@ data-only packs. Decisions D1-D81 are in `docs/DECISIONS.md` and override older 
 - **D78-D79 (scope reopened 12 Nov):** Pause Gate first screen (already sent? -> 5 red-flag ticks, never says "safe"; Tier 1); Try/Reset demo, escalation triggers, idempotency, real CI test badge (Tier 1). Principle: "AI suggests, rules decide, the person approves." Scope frozen again.
 - **D80 (12 Nov, from 2025 winners):** auto-counted Kiro numbers, smart new-pack hook, safety + no-spec-gaming steering, "Where Kiro got it wrong" section, `validate_pack` MCP tool used by Kiro at dev time (Tier 1.5), golden-hour reason in first 20s of video, blog + social bonus. Scope frozen again.
 - **D81 (13 Nov):** Kiro refines the existing tech.md + structure.md, read-only critic-judge agent every 2 days, README "Why no login or database" + Known limitations, .env.example and bonus-post rules. Scope frozen again.
+- **D82 (13 Nov):** Delete my case, 90-day reminder retention, sealed case export/import (RPO last step, RTO one import), STRIDE threat model in docs/SECURITY.md. Scope frozen again.
 - **Dropped:** haunted map, live call/SMS detection, deepfake detection, callback IVR.
 
 ## AI rule (D48)
