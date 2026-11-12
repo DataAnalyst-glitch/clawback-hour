@@ -8,7 +8,7 @@ inclusion: always
 
 Clawback Hour guides a scam victim through the first hour after money leaves their account, then
 tracks the case across cyber cell, bank and escalation. India is the full pack; US and UK are
-data-only packs. Decisions D1-D82 are in `docs/DECISIONS.md` and override older text in specs.
+data-only packs. Decisions D1-D83 are in `docs/DECISIONS.md` and override older text in specs.
 
 ## Tiers
 - **Tier 1 (must):** panic triage (3 taps), Golden Hour ritual, evidence extractor (paste, validate,

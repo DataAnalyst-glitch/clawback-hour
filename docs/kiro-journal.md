@@ -93,3 +93,8 @@ Add a screenshot to `docs/screenshots/` whenever something notable happens.
 - Kiro feature: none yet (planning)
 - What happened: mapped the plan to a 25-dimension engineering checklist (`docs/ENGINEERING_COVERAGE.md`); gaps found and added as D82 (delete my case, retention, export/import with RPO/RTO, STRIDE threat model in the repo). Scope frozen again.
 - Provenance (honest record): drafted outside Kiro in a Claude chat and imported.
+
+### 2026-11-13 (D83)
+- Kiro feature: none yet (repo hygiene)
+- What happened: added PR/issue templates, CONTRIBUTING, Code of Conduct, Dependabot, CodeQL workflow, accessibility statement and privacy notice (D83).
+- Provenance (honest record): drafted outside Kiro in a Claude chat and imported. The main CI workflow (`npm run check`) will be created by Kiro in the foundation spec.

@@ -75,6 +75,8 @@ Every claim links to code and a test. Status is honest: Built, Partial or Planne
 - **Privacy:** local-first; never stores OTP, PIN, CVV, passwords, card numbers or raw pasted messages.
 - **Errors:** every failure has a code and a calm next step; AI is optional (`.kiro/steering/reliability-error-handling.md`).
 - **Reliability:** failure modes and their tests in `docs/RELIABILITY.md`; runbook in `docs/RUNBOOK.md`.
+- **Accessibility and privacy:** `docs/ACCESSIBILITY.md` (WCAG 2.2 AA target), `docs/PRIVACY.md` (plain-language notice).
+- **Engineering coverage:** 25-dimension map in `docs/ENGINEERING_COVERAGE.md`. Contributing: `CONTRIBUTING.md`.
 
 ## Safety notice
 Independent project; not affiliated with any government, bank or police body. Not legal advice. No promise of

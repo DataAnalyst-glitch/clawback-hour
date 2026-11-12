@@ -137,3 +137,8 @@ D82 (Tier 1, about 3-4 hours; found by mapping the plan to a 25-dimension engine
 (c) Backup and restore: export the sealed case as a file and import it on another device; the seal is re-verified on import (tampered files are rejected). RPO = the last completed step (autosave); RTO = one import. Stated in `docs/RUNBOOK.md`.
 (d) Threat model in the repo: a one-page STRIDE table in `docs/SECURITY.md` (Kiro drafts it from the Technical doc and steering), so judges see it without leaving GitHub.
 Scope frozen again after D82.
+
+## Added 13 Nov 2026: D83 senior-team repo hygiene (owner approved)
+
+D83 (about 1 hour, docs and config only): PR template carrying the Definition of Done; bug and feature/country-pack issue templates (no real data warning; security reports go to private advisories); CONTRIBUTING.md (Conventional Commits with requirement IDs) and CODE_OF_CONDUCT.md; Dependabot (npm + GitHub Actions, weekly) and a CodeQL workflow; `docs/ACCESSIBILITY.md` (WCAG 2.2 AA target) and `docs/PRIVACY.md` (plain-language notice); branch protection on `main` (require PR + passing CI) set by the owner in GitHub settings. Not adopted: CODEOWNERS (single maintainer), a separate ADR folder (DECISIONS.md already serves as the decision log), Storybook and OpenAPI files before the code exists (Kiro may add OpenAPI for the functions in Week 2 if time allows).
+Scope frozen again after D83.
