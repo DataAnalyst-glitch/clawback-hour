@@ -186,3 +186,15 @@ D88 Mobile-first, worldwide, simple (applies to all UI work; no new features):
 Cut order unchanged: read aloud first, then the widget, then the plugin bundle; D87 cards stay after six cards are done.
 
 FINAL LOCK (again): scope is locked at D88. No new features until submission; new ideas go to `docs/AFTER_HACKATHON.md`.
+
+## Added 13 Nov 2026: D89 technical depth through how we build (owner approved; no new user features)
+
+D89 deepens the engineering of features already in scope. Most items are a build method chosen from day one, so they cost little extra if the foundation spec includes them.
+(a) Event-sourced case (Tier 1): the case is an append-only log of typed events (fact confirmed, step done, reply decoded, deadline set). Current state is a pure reducer over the log in `packages/core`. Each event carries the SHA-256 of the previous one (a hash chain), so the Case Seal (D25) covers the whole history, not just a snapshot. This gives idempotency (D79), export/import (D82) and undo by design.
+(b) Explicit case state machine with model-based property tests (Tier 1): golden-hour and Case Board transitions are a finite state machine; fast-check model-based (command) tests run random sequences of user actions against a simple reference model and check invariants (the helpline is always reachable, no step is done before its prerequisite, deadlines never move backwards, replaying the log gives the same state).
+(c) Signed country packs (Tier 1.5): CI signs each pack JSON with an Ed25519 key; the app verifies the signature before using a pack and refuses tampered or unsigned packs (fallback: the bundled last-good pack). Protects the official helpline numbers from tampering.
+(d) Supply chain (Tier 1.5): CI produces an SBOM (CycloneDX) and a GitHub build-provenance attestation for each release; dependencies pinned; CodeQL and Dependabot already on (D83).
+(e) Browser hardening (Tier 1): strict Content-Security-Policy with no inline scripts, Trusted Types for DOM writes, and `Permissions-Policy` that disables camera, microphone and geolocation (the app needs none).
+Proof: each item has a test or CI artifact listed in the README proof table and `docs/ENGINEERING_COVERAGE.md`.
+Cut order inside D89: (d) then (c); (a), (b), (e) stay because they are how the core is built.
+FINAL LOCK remains at D89.

@@ -108,3 +108,8 @@ Add a screenshot to `docs/screenshots/` whenever something notable happens.
 - Kiro feature: none yet (planning)
 - What happened: added D87 Scam Alert Cards with pressure check (IN/US/UK official "never" lines, forward to family, digital-arrest tick, isolation breaker, bank pressure-check API; Pass the Flame retired into it) and D88 mobile-first worldwide UX rules; facts F12-F14; FINAL LOCK at D88.
 - Provenance (honest record): drafted outside Kiro in a Claude chat and imported.
+
+### 2026-11-13 (D89)
+- Kiro feature: none yet (planning)
+- What happened: added D89 technical depth through build method (event-sourced hash-chained case, state machine with model-based property tests, signed packs, SBOM/provenance, strict CSP + Trusted Types); foundation prompt updated. FINAL LOCK at D89.
+- Provenance (honest record): drafted outside Kiro in a Claude chat and imported.
