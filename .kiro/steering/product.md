@@ -8,7 +8,7 @@ inclusion: always
 
 Clawback Hour guides a scam victim through the first hour after money leaves their account, then
 tracks the case across cyber cell, bank and escalation. India is the full pack; US and UK are
-data-only packs. Decisions D1-D83 are in `docs/DECISIONS.md` and override older text in specs.
+data-only packs. Decisions D1-D84 are in `docs/DECISIONS.md` and override older text in specs.
 
 ## Tiers
 - **Tier 1 (must):** panic triage (3 taps), Golden Hour ritual, evidence extractor (paste, validate,
@@ -17,7 +17,7 @@ data-only packs. Decisions D1-D83 are in `docs/DECISIONS.md` and override older 
   India pack full, US/UK packs data-only, login-less start, English + Telugu.
 - **Also Tier 1 (added 7 Nov):** Complaint Packet, Your Situation rules engine, Incident Narrator, AI grounding check + eval suite (D45, D46, D48, D49).
 - **Tier 1.5:** before-you-pay check, share-to-check, Spirit Pages + A6 card, Drill mode, follow-through (.ics + letters), Reply Decoder, Tactic Highlighter (D42, D47, D50, D51).
-- **Tier 2:** lean WhatsApp bot (flag), Hindi, Pass the Flame levels 1-2 (moved by D76), state packs (official sources only), Ask About My Case (D52).
+- **Tier 2:** lean WhatsApp bot (flag), Hindi, Pass the Flame levels 1-2 (moved by D76), Kiro Crew Pack Watcher as its own app for the Crew bonus (D84), state packs (official sources only), Ask About My Case (D52).
 - **Tier 3:** Pack Watcher, Pass the Flame level 3 (labelled sample data).
 - **Kiro tooling (added 8 Nov, D53-D59, no user-facing features):** pack-builder Power, MCP server (1.5), Workflows recipes, custom agents safety-reviewer and pack-researcher, property tests, keyless judge demo; Kiro Crew Pack Watcher only in Tier 3.
 - **Judging readiness (added 8 Nov, D60-D70):** Franken-Stack with named technologies, proof table, KIRO_USAGE.md, testable hook scripts, commit/PR hygiene, submission QA, error handling with an offline-safe helpline and a Failure Drill switch, reliability tests, deployment readiness (CI gates, previews, health endpoint, kill switch, runbook). Seal tamper demo is Tier 1.5.
