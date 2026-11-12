@@ -103,3 +103,8 @@ Add a screenshot to `docs/screenshots/` whenever something notable happens.
 - Kiro feature: none yet (planning)
 - What happened: last research pass on real victim needs and official channels; added D86 (integrations widget/API/plugin bundle, official channels in packs, read aloud, shame-free first words) and the FINAL LOCK. Facts F8-F11 added.
 - Provenance (honest record): drafted outside Kiro in a Claude chat and imported.
+
+### 2026-11-13 (D87-D88, FINAL LOCK)
+- Kiro feature: none yet (planning)
+- What happened: added D87 Scam Alert Cards with pressure check (IN/US/UK official "never" lines, forward to family, digital-arrest tick, isolation breaker, bank pressure-check API; Pass the Flame retired into it) and D88 mobile-first worldwide UX rules; facts F12-F14; FINAL LOCK at D88.
+- Provenance (honest record): drafted outside Kiro in a Claude chat and imported.

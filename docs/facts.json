@@ -114,6 +114,40 @@
       "usedIn": [
         "pack:in"
       ]
+    },
+    {
+      "id": "F12",
+      "claim": "I4C advisory: CBI, police, customs, ED or judges do not arrest anyone on a video call ('digital arrest' is a scam); report at 1930 or cybercrime.gov.in.",
+      "source": "I4C public advisory, Oct 2024 (find the PIB/I4C page; reported by PTI/Deccan Herald)",
+      "asOf": "2024-10-05",
+      "status": "needs-official-url",
+      "usedIn": [
+        "card:digital-arrest"
+      ]
+    },
+    {
+      "id": "F13",
+      "claim": "US FTC: no government agency will demand payment by wire, gift cards, cryptocurrency or a payment app; the government will never say your money is not safe and must be moved. Report at ReportFraud.ftc.gov.",
+      "source": "https://consumer.ftc.gov/articles/how-avoid-government-impersonation-scam",
+      "asOf": "2026-11-13",
+      "status": "verified-official",
+      "usedIn": [
+        "card:gov-impersonation",
+        "card:safe-account",
+        "pack:us"
+      ]
+    },
+    {
+      "id": "F14",
+      "claim": "UK: banks and police will never ask you to move money to a 'safe account' or send a courier to collect cards, cash or valuables; stop, hang up, call 159; report to Report Fraud (0300 123 2040, reportfraud.police.uk).",
+      "source": "https://www.takefive-stopfraud.org.uk/advice/general-advice/impersonation-fraud/",
+      "asOf": "2026-11-13",
+      "status": "verified-official",
+      "usedIn": [
+        "card:courier",
+        "card:safe-account",
+        "pack:gb"
+      ]
     }
   ]
 }

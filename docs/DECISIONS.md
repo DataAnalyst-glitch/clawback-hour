@@ -168,3 +168,21 @@ Research basis: ITRC 2026 Consumer Impact Report (victims who sought help: 78.9%
 Cut order if time runs short: (c) then (a) widget, then (a) plugin bundle; (b) and (d) always stay.
 
 FINAL LOCK: scope is locked at D86. No new features or decisions until submission. Only verified facts, bug fixes and items already listed may change. Anything new goes to `docs/AFTER_HACKATHON.md`.
+
+## Added 13 Nov 2026: D87 Scam Alert Cards + pressure check, D88 mobile-first worldwide UX (owner approved), then FINAL LOCK again
+
+D87 Scam Alert Cards and pressure check (Tier 1.5, about 8-10 hours; merges Pass the Flame D39 into it, so D39 is retired):
+(a) Cards: one card per major scam type, per country (IN, US, UK), each with red flags, the official "never" line with its source link, what to do now (IN 1930 / cybercrime.gov.in; UK 159 and Report Fraud; US ReportFraud.ftc.gov), and a "Forward to family" button that opens a ready warning message in WhatsApp or the share sheet (the user sends it; nothing is sent automatically). First six: digital/police arrest (IN) and courier fraud (UK); "move your money to a safe account"; government impersonation demanding gift cards, crypto, wire or payment apps; AI voice-clone family emergency; fake APK / e-challan / delivery link; investment, task and job scams.
+(b) Matching: ticked Pause Gate flags or words in a pasted message are matched to cards by deterministic rules with rule IDs; optional AI tactic highlighting (D51) must quote the matching span (cite-or-drop). A match shows the card; no match never says "safe".
+(c) Digital arrest specifics: a Pause Gate tick ("someone on a video call says you are under arrest, or told you not to tell anyone or end the call") shows the I4C line that police and agencies do not arrest anyone on a video call, calm reassurance, and the next steps; an isolation breaker sends a pre-written "someone is scaring me, call me now" message to a trusted person in one tap (user sends it).
+(d) Bank pressure check (part of `/api/v1`, D86): a bank that detects an unusual transfer in its own systems can call our API for the three pressure questions (being threatened? on a video call? told to keep it secret?) and the matching card text. The bank observes transactions; Clawback never sees bank data.
+Official sources recorded in `docs/facts.json` (F12-F14) before any card text is shown.
+
+D88 Mobile-first, worldwide, simple (applies to all UI work; no new features):
+(a) Installable PWA ("Add to Home Screen"), works offline after first visit, update prompt instead of silent reloads.
+(b) Budgets for low-end Android: initial JS under 200 KB gzipped, first screen usable on slow 3G within 5 seconds, 360 px wide layout, one-thumb reach for the main action.
+(c) Simple UX rules: one main action per screen; helpline reachable in at most 2 taps from anywhere; plain words with icons; large text option; every screen works in English and Telugu (packs carry country language later).
+(d) Halloween, creatively and only where it helps: Scam Alert Cards look like a "Wanted: this trick" poster (the trick, never a person), a small original lantern guide appears on non-panic screens, the Case Board keeps its ring, candles and lanterns; panic and golden-hour screens stay calm (D74).
+Cut order unchanged: read aloud first, then the widget, then the plugin bundle; D87 cards stay after six cards are done.
+
+FINAL LOCK (again): scope is locked at D88. No new features until submission; new ideas go to `docs/AFTER_HACKATHON.md`.

@@ -8,7 +8,7 @@ inclusion: always
 
 Clawback Hour guides a scam victim through the first hour after money leaves their account, then
 tracks the case across cyber cell, bank and escalation. India is the full pack; US and UK are
-data-only packs. Decisions D1-D86 (FINAL LOCK at D86) are in `docs/DECISIONS.md` and override older text in specs.
+data-only packs. Decisions D1-D88 (FINAL LOCK at D88) are in `docs/DECISIONS.md` and override older text in specs.
 
 ## Tiers
 - **Tier 1 (must):** panic triage (3 taps), Golden Hour ritual, evidence extractor (paste, validate,
@@ -17,7 +17,7 @@ data-only packs. Decisions D1-D86 (FINAL LOCK at D86) are in `docs/DECISIONS.md`
   India pack full, US/UK packs data-only, login-less start, English + Telugu.
 - **Also Tier 1 (added 7 Nov):** Complaint Packet, Your Situation rules engine, Incident Narrator, AI grounding check + eval suite (D45, D46, D48, D49).
 - **Tier 1.5:** before-you-pay check, share-to-check, Spirit Pages + A6 card, Drill mode, follow-through (.ics + letters), Reply Decoder, Tactic Highlighter (D42, D47, D50, D51).
-- **Tier 2:** lean WhatsApp bot (flag), Hindi, Pass the Flame levels 1-2 (moved by D76), Kiro Crew Pack Watcher as its own app for the Crew bonus (D84), state packs (official sources only), Ask About My Case (D52).
+- **Tier 2:** lean WhatsApp bot (flag), Hindi, Kiro Crew Pack Watcher as its own app for the Crew bonus (D84), state packs (official sources only), Ask About My Case (D52).
 - **Tier 3:** Pack Watcher, Pass the Flame level 3 (labelled sample data).
 - **Kiro tooling (added 8 Nov, D53-D59, no user-facing features):** pack-builder Power, MCP server (1.5), Workflows recipes, custom agents safety-reviewer and pack-researcher, property tests, keyless judge demo; Kiro Crew Pack Watcher only in Tier 3.
 - **Judging readiness (added 8 Nov, D60-D70):** Franken-Stack with named technologies, proof table, KIRO_USAGE.md, testable hook scripts, commit/PR hygiene, submission QA, error handling with an offline-safe helpline and a Failure Drill switch, reliability tests, deployment readiness (CI gates, previews, health endpoint, kill switch, runbook). Seal tamper demo is Tier 1.5.
@@ -28,7 +28,7 @@ data-only packs. Decisions D1-D86 (FINAL LOCK at D86) are in `docs/DECISIONS.md`
 - **D80 (12 Nov, from 2025 winners):** auto-counted Kiro numbers, smart new-pack hook, safety + no-spec-gaming steering, "Where Kiro got it wrong" section, `validate_pack` MCP tool used by Kiro at dev time (Tier 1.5), golden-hour reason in first 20s of video, blog + social bonus. Scope frozen again.
 - **D81 (13 Nov):** Kiro refines the existing tech.md + structure.md, read-only critic-judge agent every 2 days, README "Why no login or database" + Known limitations, .env.example and bonus-post rules. Scope frozen again.
 - **D82 (13 Nov):** Delete my case, 90-day reminder retention, sealed case export/import (RPO last step, RTO one import), STRIDE threat model in docs/SECURITY.md. Scope frozen again.
-- **D83-D86 (13 Nov):** repo hygiene; Crew Pack Watcher (Tier 2, own repo); MCP on npm; widget + `/api/v1` + plugin bundle (Tier 1.5); Chakshu/CEIR/UPI dispute/159/IdentityTheft.gov in packs; read aloud EN/TE (Tier 1.5); shame-free first words (Tier 1). **FINAL LOCK at D86**; new ideas go to docs/AFTER_HACKATHON.md.
+- **D83-D86 (13 Nov):** repo hygiene; Crew Pack Watcher (Tier 2, own repo); MCP on npm; widget + `/api/v1` + plugin bundle (Tier 1.5); Chakshu/CEIR/UPI dispute/159/IdentityTheft.gov in packs; read aloud EN/TE (Tier 1.5); shame-free first words (Tier 1). D87 Scam Alert Cards (IN/US/UK, forward to family, digital-arrest tick, isolation breaker, bank pressure-check API; replaces Pass the Flame); D88 mobile-first installable PWA with low-end budgets and simple UX. **FINAL LOCK at D88**; new ideas go to docs/AFTER_HACKATHON.md.
 - **Dropped:** haunted map, live call/SMS detection, deepfake detection, callback IVR.
 
 ## AI rule (D48)
