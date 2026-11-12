@@ -83,3 +83,8 @@ Add a screenshot to `docs/screenshots/` whenever something notable happens.
 - Kiro feature: none yet (planning)
 - What happened: compared the plan with a general hackathon build-strategy checklist; added D81 (Kiro-generated tech/structure steering, critic-judge agent, "Why no login" + Known limitations, submission checks). Scope frozen again.
 - Provenance (honest record): doc edits drafted outside Kiro in a Claude chat and imported.
+
+### 2026-11-13 (Week 1 prep)
+- Kiro feature: none yet (preparation)
+- What happened: filled `docs/facts.json` with verified official facts (PIB/MHA 1930 data, RBI 3-working-day zero liability, Tele-MANAS); two figures marked needs-official-url. Added `docs/LICENCE_CHECKS.md` (D77: Phishing.Database, MIT, chosen; URLhaus and OpenPhish not bundled). Added `docs/KIRO_WEEK1_PROMPTS.md` as a step checklist; all Week 1 outputs will be produced inside Kiro.
+- Provenance (honest record): drafted outside Kiro in a Claude chat and imported.

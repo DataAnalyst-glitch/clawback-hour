@@ -1,1 +1,78 @@
-{ "_policy": "Every statistic used in the video, README or Devpost text must appear here with a source URL (official preferred) and an asOf date. Unverified figures are not quoted.", "facts": [] }
+{
+  "_policy": "Every statistic used in the video, README or Devpost text must appear here with a source URL (official preferred) and an asOf date. Unverified figures are not quoted. status: verified-official = read on an official page; needs-official-url = figure seen in reporting of an official statement, find the PIB/MHA page before quoting.",
+  "facts": [
+    {
+      "id": "F1",
+      "claim": "1930 is India's national toll-free helpline for reporting financial cyber fraud, run under I4C (Ministry of Home Affairs); complaints can also be filed at cybercrime.gov.in.",
+      "source": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2226441",
+      "asOf": "2026-02-11",
+      "status": "verified-official",
+      "usedIn": [
+        "pack:in",
+        "video"
+      ]
+    },
+    {
+      "id": "F2",
+      "claim": "Financial cyber fraud complaints on NCRP and amount reported: 2021 2,62,846 (Rs 551 cr); 2022 6,94,446 (Rs 2,290 cr); 2023 13,10,357 (Rs 7,465 cr); 2024 19,18,835 (Rs 22,848 cr); 2025 24,02,579 (Rs 22,495 cr). Data is dynamic.",
+      "source": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2226441",
+      "asOf": "2026-02-11",
+      "status": "verified-official",
+      "usedIn": [
+        "readme",
+        "video"
+      ]
+    },
+    {
+      "id": "F3",
+      "claim": "Via CFCFRMS (1930), more than Rs 8,189 crore saved in more than 23.61 lakh complaints till 31 Dec 2025.",
+      "source": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2226441",
+      "asOf": "2025-12-31",
+      "status": "verified-official",
+      "usedIn": [
+        "readme"
+      ]
+    },
+    {
+      "id": "F4",
+      "claim": "More than Rs 11,158 crore saved across more than 32.80 lakh complaints till 30 June 2026 (MHA reply in Parliament, July 2026). 'Saved' means held by banks, not yet returned.",
+      "source": "PIB/MHA Lok Sabha reply, July 2026 (official URL to find)",
+      "asOf": "2026-06-30",
+      "status": "needs-official-url",
+      "usedIn": []
+    },
+    {
+      "id": "F5",
+      "claim": "RBI: customer has zero liability for an unauthorised electronic banking transaction caused by a third-party breach if the bank is notified within 3 working days of receiving the bank's communication; 4-7 working days = limited liability; beyond 7 = bank's Board policy. Bank must shadow-credit within 10 working days of notification.",
+      "source": "https://www.rbi.org.in/Scripts/BS_ViewMasCirculardetails.aspx?id=11040",
+      "asOf": "2017-07-06",
+      "status": "verified-official",
+      "usedIn": [
+        "pack:in",
+        "deadline-rules"
+      ]
+    },
+    {
+      "id": "F6",
+      "claim": "Tele-MANAS, the national tele-mental-health helpline (MoHFW), is free and 24x7 on 14416 or 1-800-891-4416, in about 20 languages.",
+      "source": "https://telemanas.mohfw.gov.in/home",
+      "asOf": "2026-11-13",
+      "status": "verified-official",
+      "usedIn": [
+        "pack:in",
+        "escalation"
+      ]
+    },
+    {
+      "id": "F7",
+      "claim": "Golden hour: reporting quickly to 1930 lets banks freeze the money before it is moved or withdrawn; delay sharply lowers the chance.",
+      "source": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2226441",
+      "asOf": "2026-02-11",
+      "status": "needs-official-url",
+      "note": "Concept described in MHA/I4C material and news; find an official page that states the freeze-before-withdrawal logic in words before quoting it as a fact.",
+      "usedIn": [
+        "video"
+      ]
+    }
+  ]
+}
