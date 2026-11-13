@@ -2,11 +2,13 @@
 
 **Claw back from scams in the golden hour.**
 
+[![CI](https://github.com/DataAnalyst-glitch/clawback-hour/actions/workflows/ci.yml/badge.svg)](https://github.com/DataAnalyst-glitch/clawback-hour/actions/workflows/ci.yml)
+
 Clawback Hour guides a scam victim through the first hour after money leaves their account, then tracks
 the case across cyber cell, bank and escalation. India is the full pack; the US and UK are data-only packs.
 
 > Kiroween 2026 · Category: Frankenstein · Status: work in progress
-> Demo video: _(YouTube link)_ · Live app: _(URL)_ · CI: _(badge)_
+> Demo video: _(YouTube link)_ · Live app: _(URL)_
 
 ## The problem in 30 seconds
 Victims do tell someone, usually family. But the family does not know what to do either: what to say on 1930,
@@ -98,8 +100,59 @@ Specs in `.kiro/specs`, steering in `.kiro/steering`, hooks in `.kiro/hooks`, cu
 Friction we hit: `docs/FRICTION_LOG.md`. Files drafted outside Kiro are listed in the journal.
 
 ## Architecture
-Pure TypeScript `core` shared by all channels. Country differences live in versioned JSON packs with an
-official source for every value. AI proposes; validators dispose.
+Pure TypeScript `core` shared by all channels. Planned: country differences live in versioned JSON packs with
+an official source for every value (the starter packs are drafts; sources are not yet verified). AI proposes;
+validators dispose.
+
+Status: the web shell and the core exist. Storage, functions, AI, family links and packs code are **Planned**.
+All diagrams, flows B and C and the component view are in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+
+System context:
+
+```mermaid
+C4Context
+  title Clawback Hour: system context
+  Person(victim, "Person who was targeted", "Uses the app on a phone")
+  System(app, "Clawback Hour", "Installable web app. The case stays on the device")
+  System_Ext(helpline, "Official channels", "1930, cybercrime.gov.in, the bank's official number")
+  System_Ext(ai, "AI provider", "Optional, server side only (planned)")
+  Rel(victim, app, "Follows steps")
+  Rel(victim, helpline, "Calls or reports; the person sends it, not the app")
+  Rel(app, ai, "Masked text only (planned)")
+```
+
+Containers:
+
+```mermaid
+C4Container
+  title Clawback Hour: containers
+  Person(victim, "Person who was targeted")
+  System_Boundary(device, "Device") {
+    Container(web, "Web shell (apps/web)", "React, Vite, PWA", "Built: empty installable shell")
+    Container(core, "Core (packages/core)", "TypeScript, no I/O", "Built: event log, reducer, state machine")
+    ContainerDb(store, "Device storage", "Browser storage", "Planned: the case log")
+  }
+  Container(fn, "Functions (netlify/functions)", "Netlify Functions", "Planned: the only place AI is called")
+  Rel(victim, web, "Uses")
+  Rel(web, core, "Will call (planned: the shell does not import core yet)")
+  Rel(web, store, "Saves and restores (planned)")
+  Rel(web, fn, "HTTPS, same origin (planned)")
+```
+
+Flow A, the case on the device:
+
+```mermaid
+flowchart LR
+  subgraph Device["Device (trust boundary)"]
+    UI["Web shell (apps/web), not wired to core yet (planned)"] -.-> Act["applyAction (packages/core)"]
+    Act --> Log[("Event log with hash chain")]
+    Log --> Red["reduceCase (packages/core)"]
+    Red -.-> UI
+    Log --> Store[("Device storage (planned)")]
+  end
+  Server["No case data is stored on any server"]
+  Device -.- Server
+```
 
 ## Licence
 MIT. See `LICENSE`.

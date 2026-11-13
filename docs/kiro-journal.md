@@ -221,3 +221,26 @@ Add a screenshot to `docs/screenshots/` whenever something notable happens.
 - Kiro got it wrong: requirement IDs in new test titles pointed at the wrong criteria (R10.10, R10.2). Caught by the reviewers, not by a tool.
 - Open: T-071 in docs/TODO.md. The human still needs to run `npm run check`.
 - credits: to be filled from the account panel
+
+### 2026-11-14 (foundation wave 9)
+
+- Kiro feature: custom agents (Coven): web-weaver wrote tests, pumpkin-smith built, night-watch and count-architect reviewed read-only, grim-judge wrote the verdict (foundation tasks 5.5 and 8.1)
+- Model: Auto
+- What happened: wave 10 was skipped (wave 9 has 2 tasks, wave 10 has 5; 7 is more than 6). Built `.github/workflows/ci.yml` (SHA-pinned actions, PR title only through `env:`, failure-only artifacts) and a README CI badge. Added `apply-action.prop.test.ts` (R10.2, R10.9) and `scripts/ci-workflow.test.ts` (R5.1 to R5.6, R18.6). Task 5.5 code already existed, so its new tests are characterisation, not red-first.
+- What did not happen: nothing was run. Tests were written first but not run by Kiro (the sandbox cannot run vitest, npm, eslint or prettier). Reviewers had no shell, so they read files only. Red was never observed. Tasks 5.5 and 8.1 are not ticked. Task 5.5 text asks for 6.2 (P14 to P19) to go green, but the 6.2 tests do not exist yet. Tracked as T-072.
+- Where Kiro got it wrong: count-architect (first pass FAIL) caught the 5.5 vs 6.2 gap. A formatting pass was needed on two new test files (lines over 100 columns), found by reading.
+- Review: night-watch PASS, count-architect FAIL then fixed by notes, grim-judge PASS. Report: `docs/evidence/reviews/wave-9-review-2026-11-14.md`.
+- Credits: to be filled from the account panel
+- Provenance (honest record): written inside Kiro. Action SHAs were resolved from the GitHub API on 14 Nov 2026 and not checked against tags by a second source.
+
+### 2026-11-14 (foundation wave 10 and task 6.2)
+
+- Kiro feature: custom agents (Coven): web-weaver wrote tests, pumpkin-smith built, night-watch and count-architect reviewed read-only, grim-judge wrote the verdict. Model: Auto.
+- Built: task 6.2 tests (`case-machine.prop.test.ts`, `case-machine.model.prop.test.ts`, P14 to P19, with an independent reference model from `test/log-fixtures.ts`); a 3-line null-narrowing fix in `apply-action.prop.test.ts`; 6.4 tests (`core-purity.test.ts`, `exports-covered.test.ts`, `exports-gap.prop.test.ts`); `checkTestTitles` and `checkDiagrams` in `scripts/hygiene.mjs` (9.5, 9.1); `docs/ARCHITECTURE.md` and README diagrams; core error rows in `docs/RELIABILITY.md` (8.2).
+- Tests written before the code: `hygiene-titles.test.ts` and `hygiene-diagrams.test.ts` (then the code). Written after or with existing code (characterisation, not red-first): all 6.2 and 6.4 tests, because `decide`, `applyAction` and core already existed.
+- Skipped: task 9.4 (seed and setup). `seed-demo.mjs` cannot run under plain `node` against TypeScript core, and there is no TS runner or build. Needs an owner decision (T-072a).
+- Not run by Kiro: every test, lint, typecheck and format. The sandbox cannot run them. Reviewers had no shell and read files only. Red was never observed. Nothing is ticked.
+- Where Kiro got it wrong: the first `TITLE_EXEMPT` was a plain array, but its own test needed a reason in the data. Both reviewers caught it by reading. The docs also first showed web-to-core and core-to-packs edges that do not exist; count-architect caught that. Process deviation: the lead edited the 3-line type fix directly instead of through web-weaver. The lead also saved the two reviewer reports as condensed copies, not word for word.
+- Review: night-watch FAIL, count-architect FAIL (same blocker, fixed after review, no re-review). grim-judge: FIX FIRST. Report: `docs/evidence/reviews/wave-10-review-2026-11-14.md`.
+- Open: T-072a. The human runs `npm run format` and `npm run check`.
+- credits: to be filled from the account panel

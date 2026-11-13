@@ -1,5 +1,6 @@
 // Hygiene stage of `npm run check` (foundation R1.5, R3.5, R6.3, R6.4).
-// Later tasks add the test-title rule (R15.2) and the diagram check (R16.6) here.
+// Also: test titles start with a requirement ID (R15.2) and the architecture diagrams exist
+// in docs/ARCHITECTURE.md and README.md (R16.6).
 import { readFileSync } from 'node:fs';
 import { basename } from 'node:path';
 import { pathToFileURL } from 'node:url';
@@ -62,6 +63,140 @@ export function checkFileNames(paths) {
     .map((p) => `GATE-NAME ${p}: use kebab-case`);
 }
 
+/**
+ * Test files that do not need a "foundation R<x.y>:" title.
+ * scripts/transcripts.test.ts is owned by D93b, not the foundation spec, and uses D93b-style
+ * titles. T-070(4) tracks moving it to an ID format; remove it from this list then.
+ * @type {readonly { path: string, reason: string }[]}
+ */
+export const TITLE_EXEMPT = [
+  {
+    path: 'scripts/transcripts.test.ts',
+    reason: 'Owned by D93b, not the foundation spec; titles use D93b style (T-070 item 4)',
+  },
+];
+
+const TITLE_ID = /['"`]foundation R\d+\.\d+(?: R\d+\.\d+)*:/;
+const UNIT_TEST = /\.test\.tsx?$/;
+const E2E_SPEC = /(?:^|\/)e2e\/(?:.*\/)?[^/]+\.spec\.tsx?$/;
+
+/**
+ * @param {string} path repository-relative path with forward slashes
+ * @returns {boolean}
+ */
+function isTestFile(path) {
+  if (path.split('/').some((segment) => SKIP_DIRS.has(segment))) return false;
+  return UNIT_TEST.test(path) || E2E_SPEC.test(path);
+}
+
+/**
+ * GATE-TITLE problems for test files with no title that starts with a foundation requirement ID.
+ * @param {readonly { path: string, text: string }[]} files
+ * @returns {string[]}
+ */
+export function checkTestTitles(files) {
+  return files
+    .filter(
+      (f) =>
+        isTestFile(f.path) &&
+        !TITLE_EXEMPT.some((e) => e.path === f.path) &&
+        !TITLE_ID.test(f.text),
+    )
+    .map((f) => `GATE-TITLE ${f.path}: add a test title that starts with "foundation R<x.y>:"`);
+}
+
+/**
+ * @param {string | null} text
+ * @returns {string[]} bodies of fenced mermaid blocks
+ */
+function mermaidBlocks(text) {
+  if (text === null) return [];
+  return [...text.matchAll(/^```mermaid[^\n]*\n([\s\S]*?)^```/gm)].map((m) => m[1] ?? '');
+}
+
+/**
+ * GATE-DIAGRAM problems for the architecture document and the README.
+ * @param {string | null} architectureText
+ * @param {string | null} readmeText
+ * @returns {string[]}
+ */
+export function checkDiagrams(architectureText, readmeText) {
+  /** @type {string[]} */
+  const problems = [];
+  if (architectureText === null) {
+    problems.push('GATE-DIAGRAM docs/ARCHITECTURE.md: file is missing');
+  } else {
+    const blocks = mermaidBlocks(architectureText);
+    for (const word of ['C4Context', 'C4Container', 'C4Component']) {
+      if (!blocks.some((b) => b.includes(word))) {
+        problems.push(`GATE-DIAGRAM docs/ARCHITECTURE.md: add a mermaid block with ${word}`);
+      }
+    }
+    const hasFlow = blocks.some(
+      (b) =>
+        (b.split('\n').find((line) => line.trim() !== '') ?? '').trim().startsWith('flowchart') &&
+        /\bDevice\b/.test(b),
+    );
+    if (!hasFlow) {
+      problems.push(
+        'GATE-DIAGRAM docs/ARCHITECTURE.md: add a mermaid flowchart block that shows the Device',
+      );
+    }
+  }
+  if (readmeText === null) {
+    problems.push('GATE-DIAGRAM README.md: file is missing');
+  } else {
+    if (mermaidBlocks(readmeText).length < 3) {
+      problems.push('GATE-DIAGRAM README.md: add at least three mermaid diagrams');
+    }
+    if (!readmeText.includes('docs/ARCHITECTURE.md')) {
+      problems.push('GATE-DIAGRAM README.md: link to docs/ARCHITECTURE.md');
+    }
+  }
+  return problems;
+}
+
+/**
+ * @param {string} path
+ * @returns {{ text: string | null, problem: string | null }} text is null when the file is missing
+ */
+function readOptional(path) {
+  try {
+    return { text: readFileSync(path, 'utf8'), problem: null };
+  } catch (err) {
+    if (err instanceof Error && 'code' in err && err.code === 'ENOENT') {
+      return { text: null, problem: null };
+    }
+    return { text: null, problem: `GATE-HYGIENE ${path}: cannot read` };
+  }
+}
+
+/**
+ * @param {readonly string[]} files
+ * @returns {string[]}
+ */
+function checkAllTitles(files) {
+  /** @type {string[]} */
+  const problems = [];
+  /** @type {{ path: string, text: string }[]} */
+  const read = [];
+  for (const path of files.filter(isTestFile)) {
+    const { text, problem } = readOptional(path);
+    if (problem !== null) problems.push(problem);
+    else if (text !== null) read.push({ path, text });
+  }
+  return [...problems, ...checkTestTitles(read)];
+}
+
+/** @returns {string[]} */
+function checkAllDiagrams() {
+  const arch = readOptional('docs/ARCHITECTURE.md');
+  const readme = readOptional('README.md');
+  const readProblems = [arch.problem, readme.problem].filter((p) => p !== null);
+  if (readProblems.length > 0) return readProblems;
+  return checkDiagrams(arch.text, readme.text);
+}
+
 /** @returns {string[]} tracked and untracked (not ignored) files */
 function listFiles() {
   return gitOutput(['ls-files', '--cached', '--others', '--exclude-standard', '-z'], 'GATE-HYGIENE')
@@ -93,7 +228,13 @@ function checkAllPins(files) {
 /** @returns {number} exit code */
 export function main() {
   const files = listFiles();
-  const problems = [...checkAllPins(files), ...checkFileNames(files), ...runEnvGuard(files)];
+  const problems = [
+    ...checkAllPins(files),
+    ...checkFileNames(files),
+    ...runEnvGuard(files),
+    ...checkAllTitles(files),
+    ...checkAllDiagrams(),
+  ];
   for (const p of problems) process.stderr.write(`${p}\n`);
   if (problems.length === 0) process.stdout.write('hygiene ok\n');
   return problems.length === 0 ? 0 : 1;

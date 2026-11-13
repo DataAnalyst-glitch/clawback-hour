@@ -162,6 +162,7 @@ flowchart TD
     - Write `reduce-case.prop.test.ts` for P11, P12, P13 (build forged logs by re-hashing), plus P25 (undo by replay: `reduceCase` of every prefix equals the state recorded while building the log, prefix hashes unchanged), and a fixture generator of legal action sequences from a generated `MachineConfig`. Show the red run.
     - _Requirements: 9.1, 9.2, 9.4, 9.5, 9.6, 11.2, 15.1_
   - [ ] 5.5 Implement `reduceCase` and `applyAction` (wave 9)
+    - Note (14 Nov, wave 9): code exists (`reduce-case.ts`, `apply-action.ts`) and `apply-action.prop.test.ts` was added (R10.2, R10.9; characterisation, not red). NOT ticked: no run output yet. Update (14 Nov, wave 10): the 6.2 tests now exist (`case-machine.prop.test.ts`, `case-machine.model.prop.test.ts`), so the clause "make 6.2 (P14 to P19) green" can be checked once the human runs them. Not ticked until the human reports green results. Tracked as T-072.
     - `reduceCase`: `verifyChain`, then fold through `decide` (from 6.3) and a pure `applyEvent`. `applyAction`: reduce, duplicate check by `id` first, then `decide`, then `appendEvent`; denied or invalid actions leave the log unchanged. Make 5.4 (P11, P12, P13) and 6.2 (P14 to P19) green; show output.
     - _Requirements: 9.1, 9.2, 9.3, 9.4, 9.5, 9.6, 10.2, 10.9_
 
@@ -171,12 +172,14 @@ flowchart TD
     - Test first: P21 (`validateMachineConfig` exact) and P16 (`selectHelpline`). Implement `machine-config.ts` validation, `case-transitions.ts` (`CASE_TRANSITIONS`, `Phase`, `phaseRank`), `select-helpline.ts`. Add stub signatures for `decide` and `applyAction`.
     - _Requirements: 10.1, 10.6, 10.10, 10.11_
   - [ ] 6.2 **REQUIRED PROPERTY TESTS** state machine and model-based test (wave 7)
+    - Note (14 Nov, wave 10): both files written (P14, P15, P17, P18 and P19). NOT run, no red run seen: `decide` and `applyAction` already existed, so these are characterisation tests, not red-first. Left unticked until the human reports results. Prettier may need `npm run format` on both files.
     - `case-machine.prop.test.ts` for P14, P15, P17, P18; `case-machine.model.prop.test.ts` using `fc.commands` and `fc.modelRun` for P19 with the commands in R11.1 and the invariants in R11.2. The reference model is a separate simple object in the test, not a call into the code under test. Show the red run.
     - _Requirements: 10.2, 10.3, 10.4, 10.5, 10.7, 10.8, 10.9, 11.1, 11.2_
   - [ ] 6.3 Implement `decide` (wave 8)
     - Pure guard over `(state, draft, config)`: transition table, prerequisites, repeated steps, deadline order, critical-step completion to `BOUND`, terminal `CLOSED`. Returns the next phase or `E-TRANSITION-DENIED`. Unit-test it with example cases from the design table; the property tests turn green in 5.5.
     - _Requirements: 10.1, 10.3, 10.4, 10.5, 10.7, 10.8, 10.10_
   - [ ] 6.4 Purity, export coverage, regressions, coverage threshold (wave 10)
+    - Note (14 Nov, wave 10): `core-purity.test.ts`, `exports-covered.test.ts` and `exports-gap.prop.test.ts` (gap tests for `EVENT_TYPES` and `decide`) written; characterisation, not red-first; NOT run. No shrunk failure exists in the friction log or journal, so no `regression:` test was added. NOT done: the 90% threshold simulation (needs a run, human step). Unticked.
     - `core-purity.test.ts` (P22): scan core imports (only the two `@noble/hashes` entry points allowed) and check `package.json` lists exactly one runtime dependency, `@noble/hashes`, with an exact version. `exports-covered.test.ts` (R11.4). Pin every shrunk failure found so far as `regression:` example tests. Confirm the 90% threshold fails the `unit` stage when lowered coverage is simulated, then restore.
     - Any real bug the properties caught: log it in `docs/FRICTION_LOG.md` (D57).
     - _Requirements: 3.3, 7.3, 7.4, 7.6, 11.4, 11.5, 11.6, 11.7_
@@ -213,10 +216,12 @@ flowchart TD
 
 - [ ] 8. CI, docs, review, final run
   - [ ] 8.1 GitHub Actions CI and badge (wave 9)
+    - Note (14 Nov, wave 9): `.github/workflows/ci.yml` and the README badge are written, with action SHAs resolved from the GitHub API on 14 Nov 2026 (checkout v7.0.1, setup-node v7.1.0, upload-artifact v7.0.2). NOT ticked: no pull request has run it, and `scripts/ci-workflow.test.ts` has not been run. Owner step still open: mark job `ci` as required.
     - `.github/workflows/ci.yml` per design (R5.1 to R5.5), including the commit check step from 9.3 (R18.6; PR title through `env:`); resolve and pin action commit SHAs; add the README badge (R5.6). Do not run or claim a CI result until a pull request has actually run it.
     - Owner step (manual): mark job `ci` as a required status check in branch protection.
     - _Requirements: 5.1, 5.2, 5.3, 5.4, 5.5, 5.6, 17.5, 18.6_
   - [ ] 8.2 Docs (wave 10)
+    - Note (14 Nov, wave 10): `docs/RELIABILITY.md` has a row per core error code with a covering test name (all Planned until a green run). `docs/ENGINEERING_COVERAGE.md` untouched: nothing is proven by a run yet. Journal line added. Unticked.
     - Add a row per core error code to `docs/RELIABILITY.md` with the covering test name; update `docs/ENGINEERING_COVERAGE.md` statuses only for items proven by a run; add one journal line to `docs/kiro-journal.md`.
     - _Requirements: 14.4_
   - [ ] 8.3 Independent review (wave 11)
@@ -228,6 +233,7 @@ flowchart TD
 
 - [ ] 9. D91a additions and decision checks (added in revision 2; IDs of groups 1 to 8 are unchanged)
   - [ ] 9.1 C4 and data-flow diagrams (wave 10)
+    - Note (14 Nov, wave 10): `docs/ARCHITECTURE.md` written (C4 context, container, component, flows A, B, C); README embeds context, container and flow A and links the file. `checkDiagrams` added to `scripts/hygiene.mjs` with `scripts/hygiene-diagrams.test.ts` written first. NOT run. Mermaid not rendered or checked by any tool; a human must look at the GitHub page once. Unticked.
     - Write `docs/ARCHITECTURE.md` with Mermaid `C4Context`, `C4Container`, `C4Component` (core) and the three `flowchart` data flows from the design, trust boundaries marked, unbuilt boxes marked "planned". Embed the context diagram, the container diagram and flow A in the README, link the file, and mark anything unproven "Planned" (R16.7). Add the diagram check to `hygiene` (test first: a fixture missing a block must fail).
     - Look at the rendered page on GitHub once and note it in the PR; no tool in this spec parses Mermaid.
     - _Requirements: 16.1, 16.2, 16.3, 16.4, 16.5, 16.6, 16.7_
@@ -239,10 +245,12 @@ flowchart TD
     - Test first: P26 property test and example tests (valid and invalid headers, 72-character limit, requirement ID rule, GitHub merge commit ignored, fix hint printed). Implement `scripts/hooks/check-commit-message.mjs` (`checkCommitMessage` plus CLI with `--file`, `--range`, `--title`) and `npm run commit-check` (`origin/main..HEAD`). Do not install any git hook and do not change git config.
     - _Requirements: 18.3, 18.4, 18.5, 18.7_
   - [ ] 9.4 `npm run setup` and demo seed data (wave 10)
+    - Note (14 Nov, wave 10): SKIPPED, nothing written. `scripts/seed-demo.mjs` must import `@clawback/core`, which is TypeScript with extensionless relative imports, and the repo has no TypeScript runner for plain `node` (no `tsx`, and `packages/core/package.json` has no build or `main`). Running it needs a new dependency or a build step, which the spec does not decide. Tracked as T-072.
     - Test first: P27 (deterministic bytes, logs pass `parseLog` and `reduceCase`, `BOUND` and `GOLDEN_HOUR` cases, `DEMO-` values, no identifier shapes) and a runner-based test of setup step order with a fake spawn. Implement `scripts/seed-demo.mjs`, `demo/cases/*.json` and `scripts/setup.mjs` per design. Setup never touches `.env`, downloads the browser only with `--e2e`, and ends with the `Run the app` and `Check the code` lines. Add the root scripts `dev` and `preview` (Vite in `apps/web`).
     - Verify: run `npm run seed:demo` twice and show identical output; run `npm run setup` once on a clean checkout only if the owner agrees (it installs packages).
     - _Requirements: 19.1, 19.2, 19.3, 19.4, 19.5, 19.6, 19.7, 4.6_
   - [ ] 9.5 Test-title traceability check (wave 10)
+    - Note (14 Nov, wave 10): `checkTestTitles` added to `scripts/hygiene.mjs`, tests first in `scripts/hygiene-titles.test.ts`; NOT run. Two test files had no ID title when checked by a file scan: `apps/web/src/main.test.ts` (it has `foundation R13.1 R12.4:` style titles that the rule accepts, so it passes) and `scripts/transcripts.test.ts` (D93b, no foundation requirement exists for it). The second is on an explicit exemption list `TITLE_EXEMPT` instead of inventing an ID. This exemption is a decision outside the spec: owner to confirm (T-072). Unticked.
     - Add the R15.2 rule to `hygiene` (test first with fixture files, one with a `foundation R<x.y>:` title and one without). Fix any spec-owned test whose title lacks an ID.
     - _Requirements: 15.2_
 
