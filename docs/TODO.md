@@ -1,0 +1,66 @@
+# Clawback Hour to-do list
+
+Every item has an ID. Say "T-0xx done" to close one. Scope is locked at D91; new ideas go to `AFTER_HACKATHON.md`.
+Status: Open, Doing, Done. Last updated 13 Nov 2026.
+
+## Week 1 (14-20 Nov): foundation and Kiro setup
+| ID | Item | Source | Status |
+| --- | --- | --- | --- |
+| T-001 | Foundation spec: run waves 6-12, then PR to main | foundation spec | Doing (waves 1-2 done, 3-5 running) |
+| T-002 | Check typescript-eslint supports TypeScript 7.0.2 before the lint task; else pin the newest supported TypeScript | wave 1-2 review | Open |
+| T-003 | Verify the `.env.example` write once when the foundation creates it | permissions | Open |
+| T-004 | Hooks H1-H6 | KIRO_WEEK1_PROMPTS 4 | Open |
+| T-005 | Agent team with two-key rule (architect, implementer, test-author, safety-reviewer, critic-judge, pack-researcher) | D90a | Open |
+| T-006 | Remake the imported agents and the Power inside Kiro | prompt 5b | Open |
+| T-007 | STRIDE threat model, including the device-lock/app-PIN question | prompt 6b | Open |
+| T-008 | Refine and run specs one at a time: golden-hour-ritual, evidence-extractor, country-packs, recovery-shield, safe-word, aftercare, i18n-toggle | prompt 6 | Open |
+| T-009 | Decide runtime AI provider, API key and monthly cap (not Kiro credits) | scope notes | Open |
+| T-040 | Apply D92: Kiro adds the three rules (AI never does money/date maths, unknown is not zero, resume per AI stage) to ai-boundaries.md and reliability-error-handling.md, and as requirements plus property tests in evidence-extractor and recovery-shield specs | D92 | Open |
+| T-041 | Save redacted Kiro session transcripts (about 8 key sessions) in docs/evidence/transcripts/ with an index in KIRO_USAGE.md; start now with steering review, permissions, foundation spec | D93b | Open |
+| T-042 | SYNTHETIC DEMO mark on all demo screens/data/video frames plus a test that fails without it (Kiro adds in the demo/judge-mode work) | D93a | Open |
+| T-010 | Daily: read credits panel, send the number; Claude logs it in the journal | credits-budget | Doing |
+
+## Week 2 (21-27 Nov): Tier 1 content and live
+| ID | Item | Source | Status |
+| --- | --- | --- | --- |
+| T-011 | Facts F4, F7, F8, F12 need official URLs | facts.json | Open |
+| T-012 | Add generic "fake crypto-exchange refund" pattern to shield examples and Tactic Highlighter fixtures (no brand names) | Nov 8 to-do | Open |
+| T-013 | Check scam-type branching (D7) covers fake job interviews that ask to install an app or run code | Nov 8 to-do | Open |
+| T-014 | Traceability script `npm run trace` and docs/TRACEABILITY.md | D90b | Open |
+| T-015 | Weekly spec health checks (`/spec analyze_requirements`), saved under docs/evidence/spec-health/ | D90c | Open |
+| T-016 | Dev-time MCP: Playwright MCP, Chrome DevTools MCP, GitHub MCP | D90d | Open |
+| T-017 | Async agent backlog on Kiro Web; Kiro Android app signs in on this account (tested 13 Nov); use only for small safe tasks; CI and review stay the gate | D90e | Open |
+| T-018 | Category decision: stranger test decides Frankenstein or Costume Contest | D44 | Open |
+| T-019 | Tier 1 live on Netlify by 24 Nov | plan | Open |
+| T-020 | i18n-toggle: Telugu error messages need native review | foundation spec | Open |
+
+## Week 3 (28 Nov - 1 Dec): hardening and Tier 1.5
+| ID | Item | Source | Status |
+| --- | --- | --- | --- |
+| T-021 | Mutation testing (Stryker) on packages/core | D91b | Open |
+| T-022 | Supply-chain gates: gitleaks, licence check, npm audit, OpenSSF Scorecard | D91b | Open |
+| T-023 | AI eval report docs/AI_EVAL_REPORT.md | D91b | Open |
+| T-024 | Game-day drill (AI down, offline, bad pack) with blameless write-up | D91b | Open |
+| T-025 | OpenAPI docs for the Netlify Functions (after code exists) | Nov 13 to-do | Open |
+| T-026 | Storybook component catalogue (only if Tier 1 is done) | Nov 13 to-do | Open |
+| T-027 | D84 Crew Pack Watcher: paste official bonus rules from the Devpost rules page first; Windows needs WSL | D84 | Open |
+| T-028 | npm account for D85 | D85 | Open |
+| T-029 | Tier 1.5 in cut order; feature freeze 1 Dec | plan | Open |
+
+## Week 4 (1-3 Dec): submit
+| ID | Item | Source | Status |
+| --- | --- | --- | --- |
+| T-030 | Make repo public, MIT licence visible, branch protection (require Code Owners review), private vulnerability reporting | D83, D91 | Open |
+| T-031 | Verify the sample "recovery" numbers before the video | video plan | Open |
+| T-032 | Delete stale feature branches on GitHub | cleanup | Open |
+| T-033 | Regenerate README and KIRO_USAGE.md from evidence; KIRO_METRICS.md | D90f, D90g | Open |
+| T-034 | SUBMISSION_QA checklist | docs | Open |
+| T-035 | Demo video (voiceover, order why-Kiro-how-innovation, AI-team shot from real runs saved in docs/evidence/video/) | video plan | Open |
+| T-036 | Blog post and social posts with #KiroweenHackathon26 | bonus prizes | Open |
+| T-037 | Optional: LinkedIn profile and website for Best Startup bonus | prizes | Open |
+| T-038 | Submit on 3 Dec IST (deadline 5 Dec 3:30 am IST) | plan | Open |
+
+## Spare time
+| ID | Item | Source | Status |
+| --- | --- | --- | --- |
+| T-039 | Oyez side entry, only in spare time | plan | Open |

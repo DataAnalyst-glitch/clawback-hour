@@ -225,3 +225,21 @@ Not doing (-> `docs/AFTER_HACKATHON.md`): visual regression, k6 load tests, chao
 Evidence rule: nothing is claimed in the README until a file, CI run or screenshot exists; otherwise it is marked Planned.
 Budget: about 5-7 hours, mostly configuration Kiro creates. Cut order: game-day, then Scorecard, then mutation testing; (a) stays.
 FINAL LOCK remains at D91.
+
+## Added 13 Nov 2026: D92 Numbers, unknowns and resume rules (owner approved; rules only, no new user features)
+
+Lessons from a winning-style write-up, mapped to our design. They are engineering rules that Kiro adds to steering and to the specs that touch them.
+(a) AI never does money or date maths: amounts, totals, deadlines (for example the RBI 3-working-day window) and "time since the scam" are computed only by pure code in `packages/core` and checked by property tests. Any number or date in AI output is treated as a claim: shown only if the pure core recomputes the same value from confirmed facts, otherwise dropped (extends D48 cite-or-drop).
+(b) Unknown is not zero: a missing amount, time or fact is an explicit `unknown` value that the UI shows as "not known yet" and that blocks any step needing it, with an error code from the error table. Code never defaults a missing value to 0, "today" or an empty string. Property test: reducer and deadline functions never turn unknown into a number.
+(c) Resume after interruption: each AI stage (extract, decode, narrate) saves its result as an event when it finishes; if the AI quota runs out or the network drops midway, finished stages stay in the case log and the user continues manually or retries only the missing stage. Builds on D79 (kill switch, idempotency) and D89a (event log).
+(d) Live AI in the demo stays as in D58: judge link defaults to the keyless demo; a "live AI" toggle is optional and a failing key falls back to the demo without breaking the page.
+Budget: about 1-2 hours, mostly requirements and property tests Kiro writes in the existing specs. Tracked as T-040.
+FINAL LOCK remains at D92.
+
+## Added 13 Nov 2026: D93 Synthetic labels and development transcripts (owner approved; rules only, no new user features)
+
+Two more lessons from a winning-style write-up, mapped to our design. Offline checking by judges is already covered by D71 (`npm run judge-demo`: offline, no keys, scorecard).
+(a) Synthetic is always labelled: every demo case, screen, Teletext page, QR, share card and video frame built from invented data carries a visible "SYNTHETIC DEMO" mark (and the data files carry `"synthetic": true`). A test fails if a demo-mode screen lacks the mark. Keeps the hero farmer case and the fake helpline (0000, example.org) from being mistaken for real data or real numbers.
+(b) Development transcripts: the key Kiro sessions are saved as redacted transcripts in `docs/evidence/transcripts/` (about 8: steering review, permissions, foundation spec, foundation build, core property tests, one feature spec, one hook, one agent review), each with a one-line index entry in `docs/KIRO_USAGE.md`. Remove secrets, tokens and personal data before saving; mark any text drafted outside Kiro. Evidence only; no extra Kiro credits.
+Budget: about 1 hour in total. Tracked as T-041 and T-042.
+FINAL LOCK remains at D93.
