@@ -15,6 +15,7 @@ Status: Open, Doing, Done. Last updated 13 Nov 2026.
 | T-007 | STRIDE threat model, including the device-lock/app-PIN question | prompt 6b | Open |
 | T-008 | Refine and run specs one at a time: golden-hour-ritual, evidence-extractor, country-packs, recovery-shield, safe-word, aftercare, i18n-toggle | prompt 6 | Open |
 | T-009 | Decide runtime AI provider, API key and monthly cap (not Kiro credits) | scope notes | Open |
+| T-040 | Apply D92: Kiro adds the three rules (AI never does money/date maths, unknown is not zero, resume per AI stage) to ai-boundaries.md and reliability-error-handling.md, and as requirements plus property tests in evidence-extractor and recovery-shield specs | D92 | Open |
 | T-010 | Daily: read credits panel, send the number; Claude logs it in the journal | credits-budget | Doing |
 
 ## Week 2 (21-27 Nov): Tier 1 content and live
