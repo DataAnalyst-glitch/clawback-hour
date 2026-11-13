@@ -284,3 +284,15 @@ FINAL LOCK remains at D96.
 (g) Correction: Kiro Crew is NOT dropped. D84 stands (Pack Watcher on Kiro Crew for the Best Kiro Crew App bonus); WSL setup is a one-time cost.
 (h) Memorable theme, zero new features: The Coven costume sheet (T-060), judge-demo "treat/trick" scorecard wording (T-061), video cold-open (T-062). Limits: panic screens, helpline and instructions stay calm and plain (D74); no graveyard imagery; no third-party characters or brands; animations respect reduced-motion; contrast tests unchanged; test logic unchanged.
 FINAL LOCK remains at D96; D97 adds no product features.
+
+## D98 Money Restoration track (scope reopened once by Ram on 14 Nov 2026; Tier 1.5, about 6-8 hours)
+Why: the story today ends at "freeze the money in the first hour". India's 2026 system continues after the freeze: an MHA SOP (January 2026) with a Money Restoration Module (MRM) for victims and a Grievance Redressal Module (GRM) for frozen or lien-marked accounts, both live since April 2026. Victims mostly do not know this step exists. Clawback Hour adds it so the case runs from hour one to money back, without promising any recovery.
+(a) Restoration track inside aftercare (D28) and Your Situation (D46): after the bank confirms a freeze or lien, the case shows the restoration step, what to prepare, and which official portal to use. Deadlines and amounts are computed by pure code (D92); effective-dated rules.
+(b) Facts to verify before any text is shown (T-064): the official MRM and GRM portal addresses; whether refunds below Rs 50,000 can be processed without a court order; the rule that a freeze is lifted within 90 days when no court or restoration order exists. Today these come only from secondary news pages, so they stay "Not yet verified" in `docs/facts.json` until a PIB, MHA or I4C page is recorded. If a fact cannot be verified, that line is not shown (no guessing).
+(c) Reuse, no new infrastructure: calculated .ics reminders (D47), Complaint Packet fields (D45), sealed case (D25), Spirit Page and A6 card renderings (D26). We prepare the application details; the person submits on the official portal. Never auto-submit (D35).
+(d) Wording: "may be eligible", never "you will get your money back"; a freeze or lien is not a refund (D28).
+(e) Cut order: this goes before Tactic Highlighter (D51) in the Tier 1.5 cut order, because it carries more of the story.
+(f) Video: the story arc becomes "first hour, freeze, restoration", ending on a calm Day-90 reminder.
+Not added (kept in AFTER_HACKATHON): GRM persona for people whose own accounts were frozen (a different user), bank-side integrations beyond D86.
+FINAL LOCK returns at D98; no further reopening without a verified-fact reason.
+
