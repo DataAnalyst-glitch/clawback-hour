@@ -16,6 +16,8 @@ Status: Open, Doing, Done. Last updated 13 Nov 2026.
 | T-008 | Refine and run specs one at a time: golden-hour-ritual, evidence-extractor, country-packs, recovery-shield, safe-word, aftercare, i18n-toggle | prompt 6 | Open |
 | T-009 | Decide runtime AI provider, API key and monthly cap (not Kiro credits) | scope notes | Open |
 | T-040 | Apply D92: Kiro adds the three rules (AI never does money/date maths, unknown is not zero, resume per AI stage) to ai-boundaries.md and reliability-error-handling.md, and as requirements plus property tests in evidence-extractor and recovery-shield specs | D92 | Open |
+| T-041 | Save redacted Kiro session transcripts (about 8 key sessions) in docs/evidence/transcripts/ with an index in KIRO_USAGE.md; start now with steering review, permissions, foundation spec | D93b | Open |
+| T-042 | SYNTHETIC DEMO mark on all demo screens/data/video frames plus a test that fails without it (Kiro adds in the demo/judge-mode work) | D93a | Open |
 | T-010 | Daily: read credits panel, send the number; Claude logs it in the journal | credits-budget | Doing |
 
 ## Week 2 (21-27 Nov): Tier 1 content and live
