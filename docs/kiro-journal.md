@@ -212,3 +212,12 @@ Add a screenshot to `docs/screenshots/` whenever something notable happens.
 - Reviewers (night-watch, count-architect, grim-judge) had no shell. Both reviews ended in PASS. Nothing was executed. The human still needs to run `npm run check`.
 - Open: parseLog totality (T-070a), design.md update (T-070e). Deferred items are in docs/TODO.md under T-070.
 - credits: to be filled from the account panel
+
+## 2026-11-14 Wave 8 (foundation tasks 6.3 and 3.3)
+
+- Built: `check:ci` is wired. Four ci stages (build, budgets, e2e, lhci) are in the stage registry after the check stages, and `scripts.check:ci` now calls the gate runner. Added `scripts/check-ci.test.ts` (order, prefix-stop property, package.json scripts) and `packages/core/src/decide.test.ts` (example cases from the design state diagram).
+- Tests were written first by web-weaver, but nothing was run, so red was NOT observed. `decide.ts` already existed from wave 7, so the 6.3 tests are characterisation tests of existing code, not red-first tests.
+- Reviewers (night-watch, count-architect, grim-judge) had no shell and ran nothing. Both first reviews said FAIL (wrong requirement IDs on tests, one brittle assertion). web-weaver fixed titles only and added gap tests. grim-judge then wrote PASS in docs/evidence/reviews/wave-8-review-2026-11-14.md from file reads only.
+- Kiro got it wrong: requirement IDs in new test titles pointed at the wrong criteria (R10.10, R10.2). Caught by the reviewers, not by a tool.
+- Open: T-071 in docs/TODO.md. The human still needs to run `npm run check`.
+- credits: to be filled from the account panel

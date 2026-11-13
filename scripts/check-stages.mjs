@@ -15,7 +15,10 @@ export const STAGES = Object.freeze([
   { id: 'typecheck', run: ['npm', 'run', 'typecheck'], group: 'check' },
   { id: 'hygiene', run: ['node', 'scripts/hygiene.mjs'], group: 'check' },
   { id: 'unit', run: ['npm', 'run', 'test'], group: 'check' },
-  // Task 3.3 registers the ci group: build, budgets, e2e, lhci.
+  { id: 'build', run: ['npm', 'run', 'build'], group: 'ci' },
+  { id: 'budgets', run: ['npm', 'run', 'budgets'], group: 'ci' },
+  { id: 'e2e', run: ['npm', 'run', 'e2e'], group: 'ci' },
+  { id: 'lhci', run: ['npm', 'run', 'lhci'], group: 'ci' },
 ]);
 
 /**

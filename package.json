@@ -31,7 +31,7 @@
     "check": "node scripts/check.mjs check",
     "hygiene": "node scripts/hygiene.mjs",
     "transcripts": "node scripts/transcripts.mjs",
-    "check:ci": "echo \"stub: check:ci (task 3.3)\"",
+    "check:ci": "node scripts/check.mjs check:ci",
     "dev": "echo \"stub: dev (task 9.4)\"",
     "preview": "echo \"stub: preview (task 9.4)\"",
     "commit-check": "node scripts/hooks/check-commit-message.mjs --range origin/main..HEAD",
