@@ -148,6 +148,48 @@
         "card:safe-account",
         "pack:gb"
       ]
+    },
+    {
+      "id": "F15",
+      "claim": "UK (PSR): for authorised push payment fraud on payments made on or after 7 October 2024, report to your bank as soon as possible and within 13 months of the payment; the firm should reimburse within 5 business days of the claim (it may pause the clock for information but must decide within 35 business days); maximum reimbursement GBP 85,000; optional excess up to GBP 100, never for vulnerable consumers; if you disagree with the decision you can refer it to the Financial Ombudsman Service (compensation limit GBP 430,000).",
+      "source": "https://www.psr.org.uk/information-for-consumers/app-fraud-reimbursement-protections",
+      "asOf": "2026-11-14",
+      "status": "verified-official",
+      "usedIn": [
+        "pack:gb",
+        "followup:gb"
+      ]
+    },
+    {
+      "id": "F16",
+      "claim": "US (CFPB, Regulation E, 12 CFR 1005.11): after notice of an error on an electronic fund transfer, the financial institution investigates promptly and decides within 10 business days of the notice, reports results within 3 business days after finishing, and corrects an error within 1 business day of finding it; it may take up to 45 days if it provisionally credits the account within the 10 business days. A transfer made by someone using account access details obtained from you by fraud counts as unauthorised under Regulation E (CFPB EFT FAQs); a payment you yourself authorised may not be covered, so the app says 'ask your bank' and never promises a refund.",
+      "source": "https://www.consumerfinance.gov/rules-policy/regulations/1005/11/",
+      "asOf": "2026-11-14",
+      "status": "verified-official",
+      "usedIn": [
+        "pack:us",
+        "followup:us"
+      ]
+    },
+    {
+      "id": "F17",
+      "claim": "India: since April 2026 a Money Restoration Module and a Grievance Redressal Module under the NCRP-CFCFRMS framework exist to return frozen or recovered money to victims and to review frozen or lien-marked accounts, under an MHA SOP of January 2026.",
+      "source": "https://www.impriindia.com/?p=74595",
+      "asOf": "2026-11-14",
+      "status": "needs-official-url",
+      "usedIn": [
+        "followup:in"
+      ]
+    },
+    {
+      "id": "F18",
+      "claim": "India: refunds below Rs 50,000 without a court order, and lifting a freeze within 90 days when there is no court or restoration order (reported summary of the January 2026 SOP).",
+      "source": "https://www.drishtiias.com/daily-updates/daily-news-analysis/mhas-new-sop-on-cyber-financial-frauds",
+      "asOf": "2026-11-14",
+      "status": "needs-official-url",
+      "usedIn": [
+        "followup:in"
+      ]
     }
   ]
 }
