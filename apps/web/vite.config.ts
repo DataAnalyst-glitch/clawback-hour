@@ -55,6 +55,10 @@ export default defineConfig({
         ],
       },
       workbox: {
+        // The default sw.js loads workbox with importScripts(string). Under our Trusted Types
+        // header that throws inside the worker, so no fetch handler is ever registered.
+        // Inline the runtime so sw.js is one file with no importScripts.
+        inlineWorkboxRuntime: true,
         clientsClaim: false,
         skipWaiting: false,
         navigateFallback: '/index.html',

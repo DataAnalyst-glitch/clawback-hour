@@ -88,6 +88,8 @@ test.describe('Web Shell', () => {
     });
     // The worker does not claim this page (prompt-style updates), so reload once to be controlled.
     await page.reload();
+    // Wait until the worker controls this page; going offline earlier would race it.
+    await page.waitForFunction(() => navigator.serviceWorker.controller !== null);
     await context.setOffline(true);
     await page.reload();
     await expect(page.locator('h1')).toHaveText('Clawback Hour');
