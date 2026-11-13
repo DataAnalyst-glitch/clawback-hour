@@ -1,6 +1,7 @@
-// STUB (task 5.1). Implemented in task 5.3 (foundation R8.9).
-import type { CaseLog } from './case-event';
+// Head hash of a log (foundation R8.9): the last event hash, or the genesis hash for an empty log.
+import { GENESIS_HASH, type CaseLog } from './case-event';
 
-export function headHash(_log: CaseLog): string {
-  throw new Error('not implemented');
+export function headHash(log: CaseLog): string {
+  const last = log[log.length - 1];
+  return last === undefined ? GENESIS_HASH : last.hash;
 }

@@ -1,15 +1,41 @@
-// STUB (task 6.1). Implemented in task 6.3 (foundation R10.3 to R10.8).
+// Transition guard (foundation R10.1 to R10.8). Returns the phase after the draft, or E-TRANSITION-DENIED.
 import type { EventDraft } from './case-event';
 import type { CaseState } from './case-state';
-import type { Phase } from './case-transitions';
-import type { CoreError } from './core-error';
+import { CASE_TRANSITIONS, type Phase } from './case-transitions';
+import { coreError, type CoreError } from './core-error';
 import type { MachineConfig } from './machine-config';
-import type { Result } from './result';
+import { err, ok, type Result } from './result';
+
+const denied = (): Result<never, CoreError> => err(coreError('E-TRANSITION-DENIED'));
 
 export function decide(
-  _state: CaseState,
-  _draft: EventDraft,
-  _config: MachineConfig,
+  state: CaseState,
+  draft: EventDraft,
+  config: MachineConfig,
 ): Result<Phase, CoreError> {
-  throw new Error('not implemented');
+  if (!CASE_TRANSITIONS[state.phase].includes(draft.type)) return denied();
+  switch (draft.type) {
+    case 'CASE_OPENED':
+      return ok('GOLDEN_HOUR');
+    case 'STEP_COMPLETED': {
+      const stepId = draft.payload.stepId;
+      const step = config.steps.find((s) => s.id === stepId);
+      if (step === undefined || state.completedSteps.includes(step.id)) return denied();
+      if (!step.requires.every((r) => state.completedSteps.includes(r))) return denied();
+      const done = [...state.completedSteps, step.id];
+      const allCritical = config.steps.filter((s) => s.critical).every((s) => done.includes(s.id));
+      return ok(state.phase === 'GOLDEN_HOUR' && allCritical ? 'BOUND' : state.phase);
+    }
+    case 'FACT_CONFIRMED':
+      return ok(state.phase);
+    case 'DEADLINE_SET': {
+      const current = state.deadlines[draft.payload.deadlineId];
+      if (current !== undefined && draft.payload.dueAt < current) return denied();
+      return ok(state.phase);
+    }
+    case 'TRACKING_STARTED':
+      return ok('TRACKING');
+    case 'CASE_CLOSED':
+      return ok('CLOSED');
+  }
 }

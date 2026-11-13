@@ -194,3 +194,13 @@ Add a screenshot to `docs/screenshots/` whenever something notable happens.
 - Open for the human: run `git ls-files .lighthouseci` (and `git rm --cached -r .lighthouseci` if tracked); decide the transcripts ignore rule; add RELIABILITY.md rows for E-TRUSTED-TYPES and E-SW-REGISTER.
 - Credits: to be filled from the account panel | Task: review of waves 1-6 and re-review | Model: Auto
 - Provenance (honest record): reviews, tests and fixes were written inside Kiro by the named agents. The journal entry was written by the lead agent.
+
+## 2026-11-14 Wave 7 (foundation tasks 5.3 and 5.5)
+
+- Wave 7 was coded by one agent (pumpkin-smith). Tests were written first by web-weaver.
+- First human run outside the sandbox: 219 passed, 1 failed. Of the 41 red tests for this wave, 40 passed first time.
+- The one failure was P20 ("foundation R14.3: no error contains text from the draft") in packages/core/src/append-event.prop.test.ts. The builder said its 4th draft was valid, but the builder must not judge its own test. count-architect ruled independently: draft 4 is valid, because appendEvent is stateless and the id rule (validate-draft.ts L14) accepts it. So the test was wrong, not the code.
+- Exactly one line changed, by web-weaver: line 173, `{ id: canary, type: 'TRACKING_STARTED', payload: {} }` became `{ id: canary + ' x', type: 'TRACKING_STARTED', payload: {} }`. The draft is now invalid and still carries the canary. The edit has not been re-run yet.
+- Reviewers (night-watch, count-architect, grim-judge) had no shell and ran nothing. night-watch: FAIL. count-architect: PASS. grim-judge: FIX FIRST (duplicate ids pass verifyChain, parseLog totality not shown, no array guard). See docs/evidence/reviews/wave-7-review-2026-11-14.md.
+- Kiro got it wrong: the builder called a test wrong; this was only accepted after an independent ruling.
+- credits: to be filled from the account panel

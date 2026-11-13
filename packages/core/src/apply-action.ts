@@ -1,14 +1,29 @@
-// STUB (task 6.1). Implemented in task 5.5 (foundation R10.2, R10.9).
+// Apply one action (foundation R10.2, R10.9): duplicate id first, then the transition guard, then append.
+// On any error the input log is returned unchanged by the caller (nothing is mutated).
+import { appendEvent, classifyId } from './append-event';
 import type { CaseLog, EventDraft } from './case-event';
-import type { CoreError } from './core-error';
+import { coreError, type CoreError } from './core-error';
+import { decide } from './decide';
 import type { MachineConfig } from './machine-config';
-import type { Result } from './result';
+import { reduceCase } from './reduce-case';
+import { err, ok, type Result } from './result';
+import { validateDraft } from './validate-draft';
 
 export function applyAction(
-  _log: CaseLog,
-  _draft: EventDraft,
-  _now: number,
-  _config: MachineConfig,
+  log: CaseLog,
+  draft: EventDraft,
+  now: number,
+  config: MachineConfig,
 ): Result<CaseLog, CoreError> {
-  throw new Error('not implemented');
+  const checked = validateDraft(draft);
+  if (!checked.ok) return err(checked.error);
+  const dup = classifyId(log, checked.value);
+  if (dup === 'same') return ok(log);
+  if (dup === 'conflict') return err(coreError('E-EVENT-CONFLICT'));
+
+  const state = reduceCase(log, config);
+  if (!state.ok) return err(state.error);
+  const next = decide(state.value, checked.value, config);
+  if (!next.ok) return err(next.error);
+  return appendEvent(log, checked.value, now);
 }

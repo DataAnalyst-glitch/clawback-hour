@@ -170,7 +170,7 @@ describe('appendEvent: errors leak nothing (P20)', () => {
             payload: { key: 'utr', value: canary, [canary]: canary },
           },
           { id: 'e0', type: 'FACT_CONFIRMED', payload: { key: 'utr', value: canary } }, // conflict
-          { id: canary, type: 'TRACKING_STARTED', payload: {} },
+          { id: canary + ' x', type: 'TRACKING_STARTED', payload: {} },
           { [canary]: canary },
         ];
         for (const d of drafts) {
