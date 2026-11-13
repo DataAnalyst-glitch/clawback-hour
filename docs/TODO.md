@@ -1,6 +1,6 @@
 # Clawback Hour to-do list
 
-Every item has an ID. Say "T-0xx done" to close one. Scope is locked at D91; new ideas go to `AFTER_HACKATHON.md`.
+Every item has an ID. Say "T-0xx done" to close one. This file and docs/REPO_CLEANUP.md are scaffolding: they are archived and removed from main before the repo goes public (T-068). Scope is locked at D99; new ideas go to `AFTER_HACKATHON.md`.
 Status: Open, Doing, Done. Last updated 13 Nov 2026.
 
 ## Week 1 (14-20 Nov): foundation and Kiro setup
@@ -18,6 +18,17 @@ Status: Open, Doing, Done. Last updated 13 Nov 2026.
 | T-040 | Apply D92: Kiro adds the three rules (AI never does money/date maths, unknown is not zero, resume per AI stage) to ai-boundaries.md and reliability-error-handling.md, and as requirements plus property tests in evidence-extractor and recovery-shield specs | D92 | Open |
 | T-041 | Save redacted Kiro session transcripts (about 8 key sessions) in docs/evidence/transcripts/ with an index in KIRO_USAGE.md; start now with steering review, permissions, foundation spec | D93b | Open |
 | T-042 | SYNTHETIC DEMO mark on all demo screens/data/video frames plus a test that fails without it (Kiro adds in the demo/judge-mode work) | D93a | Open |
+| T-043 | Surface parity test: the same fixtures through app, share-to-check, before-you-pay, Stitch View, MCP and demo give the same verdict class; one verdict function in core | D94a | Open |
+| T-044 | README "Known limitations" section written from the D94(b) list, each limit linked to its decision or test; tick it in SUBMISSION_QA | D94b | Open |
+| T-045 | README "Five engineering rules" table (AI is not final authority; evidence first; least privilege; fail secure; human approval), each row linked to the decision, steering file or test that enforces it (D48/D92a, D90g, D90a + permissions, D92b, AGENTS rule 1/D94) | Nov 13 review | Open |
+| T-046 | Output guard `guardOutput` in core (8 checks, fail closed) as requirements and property tests in evidence-extractor, aftercare and recovery-shield specs; add rules 9-11 to ai-boundaries.md | D95a, D95d | Open |
+| T-047 | Guard drills: 60+ hostile cases in the classes of D95b, CI gates, weekly dated log in docs/evidence/guard-drills/, feed AI_EVAL_REPORT | D95b, D95c | Open |
+| T-048 | Storage durability: persist() request, backup nudge, missing/corrupt storage message with import path, iOS clearing note; tests with cleared and corrupted storage | D96a | Open |
+| T-049 | Browser matrix: feature-detect Trusted Types in apps/web/src/trusted-types.ts (check right after foundation wave 7), Playwright WebKit and Firefox smoke tests in check:ci, README support matrix | D96b | Open |
+| T-050 | Telugu font subset WOFF2, loaded for te only, precached, font budget in size gate, one real low-end phone check with screenshot | D96c | Open |
+| T-051 | Data-protection: PRIVACY.md mapping to DPDP/GDPR principles, plain-language notice before first AI use with manual-mode skip, provider no-retention setting recorded, privacy contact in README | D96d | Open |
+| T-052 | Pack freshness: last-verified date shown, banner when older than 90 days, CI check for verified date and official URL on Tier 1 facts | D96e | Open |
+| T-053 | Optional expert read-through of India steps and Telugu text, recorded in docs/evidence/expert-review.md | D96f | Open |
 | T-010 | Daily: read credits panel, send the number; Claude logs it in the journal | credits-budget | Doing |
 
 ## Week 2 (21-27 Nov): Tier 1 content and live
@@ -43,7 +54,7 @@ Status: Open, Doing, Done. Last updated 13 Nov 2026.
 | T-024 | Game-day drill (AI down, offline, bad pack) with blameless write-up | D91b | Open |
 | T-025 | OpenAPI docs for the Netlify Functions (after code exists) | Nov 13 to-do | Open |
 | T-026 | Storybook component catalogue (only if Tier 1 is done) | Nov 13 to-do | Open |
-| T-027 | D84 Crew Pack Watcher: paste official bonus rules from the Devpost rules page first; Windows needs WSL | D84 | Open |
+| T-027 | D84 Crew Pack Watcher (Best Kiro Crew App bonus, stays in plan): paste official bonus rules from the Devpost rules page first; Windows needs WSL (one-time setup) | D84, D97g | Open |
 | T-028 | npm account for D85 | D85 | Open |
 | T-029 | Tier 1.5 in cut order; feature freeze 1 Dec | plan | Open |
 
@@ -64,3 +75,24 @@ Status: Open, Doing, Done. Last updated 13 Nov 2026.
 | ID | Item | Source | Status |
 | --- | --- | --- | --- |
 | T-039 | Oyez side entry, only in spare time | plan | Open |
+
+## Added 14 Nov (tooling and process, D97)
+| ID | Item | Source | Status |
+| --- | --- | --- | --- |
+| T-054 | Workflow recipes in .kiro/workflows/ (feature-pipeline style: implementer, test-author, two independent reviewers) used from wave 7 on | D97b | Open |
+| T-055 | Pre/Post Compaction hook that saves a copy of the conversation (feeds T-041 transcripts) | D97c | Open |
+| T-056 | Run Analyze Requirements on the 19 foundation requirements, log findings | D97d | Open |
+| T-057 | Record real runs as they happen (agent team, workflows, reviews) into docs/evidence/video/; no staged re-enactments | D97e | Open |
+| T-058 | Safety-review rules packaged as a skill/Power (ties to D85) | D97f | Open |
+| T-059 | Overnight helpers night-janitor and ghost-scribe: reports only in docs/evidence/overnight/ | D97a | Open |
+| T-060 | The Coven costume sheet (docs/COVEN.md + SVGs) used in README, Devpost and the AI-team video shot; add journal line that SVGs were drafted outside Kiro | D97h | Drafted, journal line open |
+| T-061 | judge-demo scorecard prints pass as "treat" and fail as "trick" (text only; checks themselves unchanged); Kiro does it | D97h | Open |
+| T-062 | Video cold-open title card (5 s, dark): "The first hour is the golden hour", then calm screens | D97h | Open |
+| T-063 | (part of T-067) D98: extend aftercare and Your Situation specs with the Money Restoration track (Kiro refines spec first, then builds; Tier 1.5) | D98 | Open |
+| T-064 | D98: verify MRM/GRM portal URLs, the Rs 50,000 rule and the 90-day lien rule from PIB/MHA/I4C pages and record them in docs/facts.json (Ram or Claude pastes official pages; unverified lines are not shown) | D98b | Open |
+| T-065 | D99: find the official CFPB/FTC page for the 60-day notice window and the CFPB complaint step; record as facts F19/F20 | D99d | Open |
+| T-066 | (part of T-067) D99: pack `followUp` milestones for in/gb/us as data via the pack-builder Power (Kiro), only from facts marked verified-official; spec update with D98 (T-063) | D99a | Open |
+| T-067 | Build D98 (Money Restoration) and D99 (follow-up tracker) together: one spec `follow-up-tracker`, one PR; covers T-063 and T-066; starts only after Tier 1 is live; verified-official facts only | D98, D99 | Open |
+| T-068 | Pre-submission repo clean-up per docs/REPO_CLEANUP.md: archive branch, remove scaffolding, wording scrub (names, emails, paths), final checks, then make public | REPO_CLEANUP | Open |
+| T-069 | Pre-flight check by Claude at the start of every session (see docs/REPO_CLEANUP.md); Ram can say "pre-flight" any time to trigger it | REPO_CLEANUP | Doing |
+
