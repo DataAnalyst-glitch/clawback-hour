@@ -85,4 +85,6 @@ Status: Open, Doing, Done. Last updated 13 Nov 2026.
 | T-057 | Record real runs as they happen (agent team, workflows, reviews) into docs/evidence/video/; no staged re-enactments | D97e | Open |
 | T-058 | Safety-review rules packaged as a skill/Power (ties to D85) | D97f | Open |
 | T-059 | Overnight helpers night-janitor and ghost-scribe: reports only in docs/evidence/overnight/ | D97a | Open |
-
+| T-060 | The Coven costume sheet (docs/COVEN.md + SVGs) used in README, Devpost and the AI-team video shot; add journal line that SVGs were drafted outside Kiro | D97h | Drafted, journal line open |
+| T-061 | judge-demo scorecard prints pass as "treat" and fail as "trick" (text only; checks themselves unchanged); Kiro does it | D97h | Open |
+| T-062 | Video cold-open title card (5 s, dark): "The first hour is the golden hour", then calm screens | D97h | Open |
