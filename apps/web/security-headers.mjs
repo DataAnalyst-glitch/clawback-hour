@@ -31,6 +31,21 @@ export const securityHeaders = Object.freeze({
 });
 
 /**
+ * Headers for `vite preview`. Identical to `securityHeaders`, except that when
+ * CLAWBACK_LHCI=1 (set only by scripts/lhci.mjs) Cross-Origin-Opener-Policy is left out,
+ * because COOP swaps the browsing context and breaks Lighthouse tracing (NO_NAVSTART).
+ * Nothing else is skipped. dist/_headers always uses `securityHeaders` (see toNetlifyHeaders).
+ * The real COOP header is verified by e2e R12.7.
+ * @param {Readonly<Record<string, string | undefined>>} [env]
+ * @returns {Record<string, string>}
+ */
+export function previewHeaders(env = {}) {
+  const headers = { ...securityHeaders };
+  if (env['CLAWBACK_LHCI'] === '1') delete headers['Cross-Origin-Opener-Policy'];
+  return headers;
+}
+
+/**
  * Netlify `_headers` file text: every header applies to every path.
  * @returns {string}
  */

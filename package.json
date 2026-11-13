@@ -26,7 +26,7 @@
     "build": "npm run build -w @clawback/web",
     "budgets": "npm run size && node scripts/bundle-scan.mjs",
     "e2e": "playwright test",
-    "lhci": "lhci autorun --config=lighthouserc.json",
+    "lhci": "node scripts/lhci.mjs",
     "size": "node scripts/size.mjs",
     "check": "node scripts/check.mjs check",
     "hygiene": "node scripts/hygiene.mjs",

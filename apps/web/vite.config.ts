@@ -4,7 +4,7 @@
 // that relaxation never ships.
 import { defineConfig, type Plugin } from 'vite';
 import { VitePWA } from 'vite-plugin-pwa';
-import { securityHeaders, toNetlifyHeaders } from './security-headers.mjs';
+import { previewHeaders, toNetlifyHeaders } from './security-headers.mjs';
 
 const INK = '#0E1021';
 
@@ -13,7 +13,9 @@ function securityHeadersPlugin(): Plugin {
     name: 'clawback-security-headers',
     configurePreviewServer(server) {
       server.middlewares.use((_req, res, next) => {
-        for (const [name, value] of Object.entries(securityHeaders)) res.setHeader(name, value);
+        // Same headers as production, except COOP when CLAWBACK_LHCI=1 (Lighthouse run only).
+        for (const [name, value] of Object.entries(previewHeaders(process.env)))
+          res.setHeader(name, value);
         next();
       });
     },

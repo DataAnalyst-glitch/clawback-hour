@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest';
-import { securityHeaders, toNetlifyHeaders } from './security-headers.mjs';
+import { previewHeaders, securityHeaders, toNetlifyHeaders } from './security-headers.mjs';
 
 const headers: Record<string, string> = securityHeaders;
 
@@ -88,5 +88,29 @@ describe('security headers', () => {
       expect(lines).toContain(`  ${name}: ${value}`);
     }
     expect(text.toLowerCase()).not.toContain('access-control-');
+  });
+});
+
+describe('preview headers (Lighthouse COOP skip)', () => {
+  test('foundation R12.7: without CLAWBACK_LHCI the preview headers equal production', () => {
+    expect(previewHeaders({})).toEqual(securityHeaders);
+    expect(previewHeaders({ CLAWBACK_LHCI: '0' })).toEqual(securityHeaders);
+    expect(previewHeaders({})['Cross-Origin-Opener-Policy']).toBe('same-origin');
+  });
+
+  test('foundation R12.7: CLAWBACK_LHCI=1 skips only Cross-Origin-Opener-Policy', () => {
+    const lhci = previewHeaders({ CLAWBACK_LHCI: '1' });
+    expect(lhci['Cross-Origin-Opener-Policy']).toBeUndefined();
+    const { 'Cross-Origin-Opener-Policy': _coop, ...rest } = securityHeaders;
+    expect(lhci).toEqual(rest);
+    expect(lhci['Content-Security-Policy']).toBe(securityHeaders['Content-Security-Policy']);
+  });
+
+  test('foundation R12.1: the variable never changes the shared headers or dist/_headers text', () => {
+    const before = toNetlifyHeaders();
+    previewHeaders({ CLAWBACK_LHCI: '1' });
+    expect(Object.isFrozen(securityHeaders)).toBe(true);
+    expect(toNetlifyHeaders()).toBe(before);
+    expect(before).toContain('  Cross-Origin-Opener-Policy: same-origin');
   });
 });
