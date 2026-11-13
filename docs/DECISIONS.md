@@ -243,3 +243,11 @@ Two more lessons from a winning-style write-up, mapped to our design. Offline ch
 (b) Development transcripts: the key Kiro sessions are saved as redacted transcripts in `docs/evidence/transcripts/` (about 8: steering review, permissions, foundation spec, foundation build, core property tests, one feature spec, one hook, one agent review), each with a one-line index entry in `docs/KIRO_USAGE.md`. Remove secrets, tokens and personal data before saving; mark any text drafted outside Kiro. Evidence only; no extra Kiro credits.
 Budget: about 1 hour in total. Tracked as T-041 and T-042.
 FINAL LOCK remains at D93.
+
+## Added 13 Nov 2026: D94 One verdict everywhere and stated limits (owner approved; rules only, no new user features)
+
+Lessons from a winning-style write-up (one registry, two pipelines, "cleared" means the same in both; human decides; limits stated), mapped to our design. Human-in-the-loop is already AGENTS rule 1 (no auto-submission): AI prepares, the person decides.
+(a) One verdict, every surface: each check result (pack steps, link/APK check D77, "Your Situation" D46, safe-word and shield rules) comes from one function in `packages/core`. The app, share-to-check, before-you-pay, Stitch View (D76), the MCP server (D54) and demo mode only render it; none re-implement it. Same words, same meaning: "known dangerous link", "not on the list, stay careful", never "safe". Parity test: the same fixtures run through every surface and must give the same verdict class.
+(b) Limits stated, not hidden: the README "Known limitations" section (SUBMISSION_QA) is written from this list: no legal advice; no promise that money comes back; no automatic report to police, bank, telecom or government; no watching of bank accounts or transactions; no voice or deepfake detection; no platform-wide scam monitoring; US and UK are data-only; AI output can be wrong, so rules validate it and the person decides. Each limit links to the decision or test that enforces it.
+Budget: about 1-2 hours (parity test inside existing specs; limitations section in Week 4). Tracked as T-043 and T-044.
+FINAL LOCK remains at D94.
