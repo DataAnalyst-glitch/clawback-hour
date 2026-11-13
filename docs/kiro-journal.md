@@ -118,3 +118,15 @@ Add a screenshot to `docs/screenshots/` whenever something notable happens.
 - Kiro feature: none yet (planning)
 - What happened: added D90 Kiro usage at senior-team depth (least-privilege agent team with two-key review, traceability as code, weekly spec health, dev-time MCPs, async Kiro Web backlog, metrics ledger); Week 1 prompt 5a added. FINAL LOCK at D90.
 - Provenance (honest record): drafted outside Kiro in a Claude chat and imported.
+
+### 2026-11-13 (steering review)
+
+- Kiro feature: steering review with Kiro (vibe chat), credits-budget steering created
+- Model: Auto
+- What happened: reviewed 18 steering files against D1-D90; found S-001 to S-020 (duplicates, conflicts, stale Supabase references); merged and fixed them; created `credits-budget.md`.
+- Kiro got it wrong / caught:
+  - Supabase: tech.md still listed Supabase sync, against D81c and D82b (nothing on a server); it also lingered in the RUNBOOK and ENGINEERING_COVERAGE.
+  - Glob: ai-boundaries.md matched `functions/**`, so it likely never loaded for `netlify/functions` (not tested).
+  - Requirement IDs: three formats (FR-n, M1.4, spec numbers); now one, `<spec-slug> R<x.y>`.
+- Credits: 2.97 (steering review) + 1 (follow-up) = 3.97 | Model: Auto
+- Provenance (honest record): these steering files are now edited inside Kiro.

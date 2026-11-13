@@ -17,9 +17,9 @@ data-only packs. Decisions D1-D90 (FINAL LOCK at D90) are in `docs/DECISIONS.md`
   India pack full, US/UK packs data-only, login-less start, English + Telugu.
 - **Also Tier 1 (added 7 Nov):** Complaint Packet, Your Situation rules engine, Incident Narrator, AI grounding check + eval suite (D45, D46, D48, D49).
 - **Tier 1.5:** before-you-pay check, share-to-check, Spirit Pages + A6 card, Drill mode, follow-through (.ics + letters), Reply Decoder, Tactic Highlighter (D42, D47, D50, D51).
-- **Tier 2:** lean WhatsApp bot (flag), Hindi, Kiro Crew Pack Watcher as its own app for the Crew bonus (D84), state packs (official sources only), Ask About My Case (D52).
-- **Tier 3:** Pack Watcher, Pass the Flame level 3 (labelled sample data).
-- **Kiro tooling (added 8 Nov, D53-D59, no user-facing features):** pack-builder Power, MCP server (1.5), Workflows recipes, custom agents safety-reviewer and pack-researcher, property tests, keyless judge demo; Kiro Crew Pack Watcher only in Tier 3.
+- **Tier 2:** lean WhatsApp bot (flag), Hindi, Kiro Crew Pack Watcher as its own app in a separate repo for the Crew bonus (D84), state packs (official sources only), Ask About My Case (D52).
+- **Tier 3:** none (the Pack Watcher moved to Tier 2, D84).
+- **Kiro tooling (added 8 Nov, D53-D59, no user-facing features):** pack-builder Power, MCP server (1.5), Workflows recipes, custom agents safety-reviewer and pack-researcher, property tests, keyless judge demo; Kiro Crew Pack Watcher is Tier 2 (D84).
 - **Judging readiness (added 8 Nov, D60-D70):** Franken-Stack with named technologies, proof table, KIRO_USAGE.md, testable hook scripts, commit/PR hygiene, submission QA, error handling with an offline-safe helpline and a Failure Drill switch, reliability tests, deployment readiness (CI gates, previews, health endpoint, kill switch, runbook). Seal tamper demo is Tier 1.5.
 - **Final additions (8 Nov, D71-D74):** judge-demo command, Judge Lab "Try to break it" with a canary, five-person drill, pitch fixes. **Scope frozen at D75:** hero flow first; no new decisions unless Ram reopens scope.
 - **D76 (scope reopened once):** Stitch View is Tier 1 (one case shown five ways incl. MCP JSON); Seams provenance trail is Tier 1.5; Spirit Pages keep real Teletext limits. Scope frozen again.

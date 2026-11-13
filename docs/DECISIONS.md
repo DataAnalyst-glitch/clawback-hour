@@ -213,3 +213,5 @@ Budget: about 6-8 hours spread over the weeks; most of it is configuration Kiro 
 FINAL LOCK remains at D90.
 
 Note on D84 (13 Nov 2026, owner asked; refinement, not new scope): if the Crew Pack Watcher is built, its own dashboard is a "Haunted Office": each Crew agent is a small original ghost at a desk on a Halloween night background, showing its real state (idle, working, waiting for review, blocked) read from the Crew run log; clicking a ghost shows its last action and the PR it opened. States come only from real logs, never animated fakes. Developer-facing only; victim screens stay calm (D74). Original art only, no known characters. Budget: about 3 hours inside the D84 estimate; dropped first if time is short.
+
+Note (13 Nov 2026, from the Kiro steering review S-006): mentions of Supabase in D15 and D70 (sync, keep-alive) are superseded by D81c and D82b. Nothing about a case is stored on any server; Family mode carries a redacted, encrypted snapshot in the URL fragment.

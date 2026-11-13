@@ -13,6 +13,7 @@ Each line names its decision so the reason is one click away in `docs/DECISIONS.
 - [ ] Note the checkpoint before risky tasks; if output is bad, Restore instead of hand-fixing (webinar notes).
 - [ ] The agent that wrote a change never approves it (D90a).
 - [ ] Scope is locked (D86-D90); new ideas go to `docs/AFTER_HACKATHON.md`.
+- [ ] Follow `.kiro/steering/credits-budget.md`; log credits after every task.
 
 ## 2. Safety (always on; steering enforces it)
 - [ ] The five hard rules in `AGENTS.md`; `safety.md` and `no-spec-gaming.md` steering.
@@ -26,7 +27,7 @@ Each line names its decision so the reason is one click away in `docs/DECISIONS.
 - [ ] Error codes and calm messages from the first screen; core takes `now` as an input (D68, reliability steering).
 - [ ] The 1930 button works offline from the first build (D68).
 - [ ] Idempotent actions; delete-my-case possible by design (D79, D82).
-- [ ] English and Telugu strings from the first screen, with a locale parity check (D9).
+- [ ] English and Telugu strings from the first screen, with a locale parity check (D8).
 - [ ] Strict CSP, Trusted Types, Permissions-Policy; axe accessibility checks in CI (D89e, D83).
 - [ ] Mobile-first budgets: 360 px, initial JS under 200 KB gzipped, helpline within 2 taps (D88).
 - [ ] Pack schema has fields for source URL, asOf date and a signature (D30, D89c).

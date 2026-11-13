@@ -5,7 +5,7 @@ inclusion: always
 # Tone and copy rules
 
 Every user-facing string (UI, teleprompter, WhatsApp replies, AI explanations) follows
-these rules, in all three languages.
+these rules, in English and Telugu now. Hindi is Tier 2 (D8).
 
 ## Voice
 - Calm, warm, steady. Like a trusted neighbour who knows exactly what to do.
