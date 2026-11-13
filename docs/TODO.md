@@ -1,6 +1,6 @@
 # Clawback Hour to-do list
 
-Every item has an ID. Say "T-0xx done" to close one. Scope is locked at D98; new ideas go to `AFTER_HACKATHON.md`.
+Every item has an ID. Say "T-0xx done" to close one. Scope is locked at D99; new ideas go to `AFTER_HACKATHON.md`.
 Status: Open, Doing, Done. Last updated 13 Nov 2026.
 
 ## Week 1 (14-20 Nov): foundation and Kiro setup
@@ -90,4 +90,6 @@ Status: Open, Doing, Done. Last updated 13 Nov 2026.
 | T-062 | Video cold-open title card (5 s, dark): "The first hour is the golden hour", then calm screens | D97h | Open |
 | T-063 | D98: extend aftercare and Your Situation specs with the Money Restoration track (Kiro refines spec first, then builds; Tier 1.5) | D98 | Open |
 | T-064 | D98: verify MRM/GRM portal URLs, the Rs 50,000 rule and the 90-day lien rule from PIB/MHA/I4C pages and record them in docs/facts.json (Ram or Claude pastes official pages; unverified lines are not shown) | D98b | Open |
+| T-065 | D99: find the official CFPB/FTC page for the 60-day notice window and the CFPB complaint step; record as facts F19/F20 | D99d | Open |
+| T-066 | D99: pack `followUp` milestones for in/gb/us as data via the pack-builder Power (Kiro), only from facts marked verified-official; spec update with D98 (T-063) | D99a | Open |
 

@@ -296,3 +296,13 @@ Why: the story today ends at "freeze the money in the first hour". India's 2026 
 Not added (kept in AFTER_HACKATHON): GRM persona for people whose own accounts were frozen (a different user), bank-side integrations beyond D86.
 FINAL LOCK returns at D98; no further reopening without a verified-fact reason.
 
+## D99 Follow-up tracker for every country (Ram, 14 Nov 2026; Tier 1.5, builds on D98, about 3-4 hours more)
+Why: India is not the only place where the story continues after the first report. D98's "restoration track" becomes a pack-driven Follow-up lane, so the same case card tracks the next process for India, the UK and the US. US and UK stay data-only packs (D9): the new part is pack data and rules, not new screens.
+(a) Each pack gets effective-dated `followUp` milestones: who acts, what to prepare, the date or window, and the official page. The Case Board's third lane (D32) renders them as one tracking card, with calculated dates (D92) and .ics reminders (D47).
+(b) India (D98): restoration application and the lien review window, once the facts F17 and F18 are verified (T-064); unverified lines are not shown.
+(c) UK (verified, F15): the bank claim within 13 months; the 5-business-day reimbursement expectation and the 35-business-day outer decision date counted from the claim date; the Financial Ombudsman step if the bank says no; report to Report Fraud. Wording: "you may be eligible"; the app never decides eligibility or promises money.
+(d) US (verified, F16): written or oral notice of error to the bank as soon as possible (60-day rule from the statement date needs its own verified fact, T-065); the bank's 10-business-day decision point and the 45-day outer limit with provisional credit; CFPB complaint if the bank does not resolve it. A payment the person authorised may not be covered by Regulation E, so the card says "ask your bank" and links the official page; no legal advice.
+(e) Two safeguards: dates run from the date the person confirms; the tracker never says a deadline has been met or missed by itself, it shows "check with your bank or the official page" beside every calculated date.
+(f) Cut order: unchanged except that D99 ships with D98 or not at all; both go before Tactic Highlighter (D51).
+FINAL LOCK returns at D99.
+
