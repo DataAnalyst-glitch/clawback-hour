@@ -204,3 +204,11 @@ Add a screenshot to `docs/screenshots/` whenever something notable happens.
 - Reviewers (night-watch, count-architect, grim-judge) had no shell and ran nothing. night-watch: FAIL. count-architect: PASS. grim-judge: FIX FIRST (duplicate ids pass verifyChain, parseLog totality not shown, no array guard). See docs/evidence/reviews/wave-7-review-2026-11-14.md.
 - Kiro got it wrong: the builder called a test wrong; this was only accepted after an independent ruling.
 - credits: to be filled from the account panel
+
+## 2026-11-14 Wave 7 review fixes
+
+- Fixed the five wave 7 review items: duplicate ids (E-EVENT-INVALID at the second index), applyAction order, verifyChain non-array guard, single payload read in validate-draft, Object.hasOwn in decide.
+- Tests were written first by web-weaver in the same run. The red state was NOT observed independently this time, because the sandbox cannot run vitest.
+- Reviewers (night-watch, count-architect, grim-judge) had no shell. Both reviews ended in PASS. Nothing was executed. The human still needs to run `npm run check`.
+- Open: parseLog totality (T-070a), design.md update (T-070e). Deferred items are in docs/TODO.md under T-070.
+- credits: to be filled from the account panel

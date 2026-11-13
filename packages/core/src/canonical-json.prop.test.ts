@@ -186,7 +186,10 @@ function deepMixed(depth: number): unknown {
 }
 
 /** Calls canonicalJson and reports a thrown error by name instead of failing inside fast-check. */
-function attempt(v: unknown): { threw: string | null; result: ReturnType<typeof canonicalJson> | null } {
+function attempt(v: unknown): {
+  threw: string | null;
+  result: ReturnType<typeof canonicalJson> | null;
+} {
   try {
     return { threw: null, result: canonicalJson(v) };
   } catch (e) {

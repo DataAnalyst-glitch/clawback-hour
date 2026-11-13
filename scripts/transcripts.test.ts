@@ -206,7 +206,8 @@ describe('transcripts redaction of personal identifiers (F3)', () => {
   });
 
   test('D93b: several identifiers in one line are all removed', () => {
-    const line = 'Phone +91 90000 12345, UPI demo.user@demobank, card 0000 1111 2222 3333, UTR 000011112222.';
+    const line =
+      'Phone +91 90000 12345, UPI demo.user@demobank, card 0000 1111 2222 3333, UTR 000011112222.';
     const { out, count } = run(line);
     expect(out).not.toMatch(/90000 ?12345|demobank|1111 2222|000011112222/);
     expect(count).toBeGreaterThanOrEqual(4);
@@ -253,7 +254,7 @@ describe('transcripts error code never comes from the message', () => {
       'not an Error',
     ];
     for (const input of inputs) {
-      const code = errorCode(input) as string;
+      const code = errorCode(input);
       expect(code).toMatch(/^E-[A-Z0-9-]+$/);
       expect(code).not.toContain('9000012345');
       expect(code).not.toContain('secret');
@@ -264,7 +265,9 @@ describe('transcripts error code never comes from the message', () => {
 
   test('D93b re-review: an Error whose message holds a marker maps to E-TRANSCRIPT-PARSE', () => {
     expect(errorCode(new Error(`${MARKER} broke`))).toBe('E-TRANSCRIPT-PARSE');
-    expect(errorCode(new SyntaxError(`Unexpected token in "${MARKER}"`))).toBe('E-TRANSCRIPT-PARSE');
+    expect(errorCode(new SyntaxError(`Unexpected token in "${MARKER}"`))).toBe(
+      'E-TRANSCRIPT-PARSE',
+    );
   });
 
   test('D93b re-review: invalid JSON line throws and its code carries no marker', () => {
@@ -279,7 +282,7 @@ describe('transcripts error code never comes from the message', () => {
       thrown = e;
     }
     expect(thrown).toBeDefined();
-    const code = errorCode(thrown) as string;
+    const code = errorCode(thrown);
     expect(code).toBe('E-TRANSCRIPT-PARSE');
     expect(code).not.toContain(MARKER);
   });

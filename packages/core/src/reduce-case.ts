@@ -23,7 +23,10 @@ function step(state: CaseState, e: CaseEvent, phase: CaseState['phase']): CaseSt
     case 'FACT_CONFIRMED':
       return { ...base, facts: { ...state.facts, [e.payload.key]: e.payload.value } };
     case 'DEADLINE_SET':
-      return { ...base, deadlines: { ...state.deadlines, [e.payload.deadlineId]: e.payload.dueAt } };
+      return {
+        ...base,
+        deadlines: { ...state.deadlines, [e.payload.deadlineId]: e.payload.dueAt },
+      };
     case 'TRACKING_STARTED':
       return base;
     case 'CASE_CLOSED':

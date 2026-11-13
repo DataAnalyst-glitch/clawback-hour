@@ -97,3 +97,8 @@ Status: Open, Doing, Done. Last updated 13 Nov 2026.
 | T-069 | Pre-flight check by Claude at the start of every session (see docs/REPO_CLEANUP.md); Ram can say "pre-flight" any time to trigger it | REPO_CLEANUP | Doing |
 
 | T-070 | Deferred re-review items: (1) name redaction in transcripts; (2) document depth cap 128 in requirements/design (R7.5, P3) plus a boundary test at 128/129; (3) ESLint no-console check for main.tsx; (4) test title format `<spec-slug> R<x.y>` in transcripts.test.ts; (5) register-worker null-policy handling and a register-worker test for E-SW-REGISTER (see T-049); (6) over-redaction of password-line and pkg@latest | waves 1-6 re-review | Open |
+| T-070a | (under T-070, from wave-7 review 2026-11-14) parseLog totality for in-process objects (Proxy, getters, sparse arrays): no throw, bounded work (read-event.ts, parse-log.ts) | foundation | Open |
+| T-070b | (under T-070) Config changes may strand saved logs with E-TRANSITION-DENIED (unverified): add a test and decide how the user is told | foundation | Open |
+| T-070c | (under T-070) Privacy of free-string FACT_CONFIRMED.value: confirm masking upstream (maskSensitive) before it reaches core (unverified) | foundation | Open |
+| T-070d | (under T-070) Unkeyed chain cannot detect tail truncation or a full recompute: the seal must cover headHash and `at` order | foundation | Open |
+| T-070e | (under T-070) design.md L205-211 and error table: update applyAction order (validate, verifyChain, duplicate check, reduce, decide, append); E-EVENT-INVALID also raised by verifyChain for repeated ids; E-CHAIN-BROKEN also for non-array input | foundation | Done |

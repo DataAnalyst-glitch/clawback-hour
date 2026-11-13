@@ -29,8 +29,11 @@ export function decide(
     case 'FACT_CONFIRMED':
       return ok(state.phase);
     case 'DEADLINE_SET': {
-      const current = state.deadlines[draft.payload.deadlineId];
-      if (current !== undefined && draft.payload.dueAt < current) return denied();
+      const { deadlineId, dueAt } = draft.payload;
+      const current = Object.hasOwn(state.deadlines, deadlineId)
+        ? state.deadlines[deadlineId]
+        : undefined;
+      if (current !== undefined && dueAt < current) return denied();
       return ok(state.phase);
     }
     case 'TRACKING_STARTED':

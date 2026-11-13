@@ -204,10 +204,14 @@ helpline (R10.6).
 
 ### Action flow (`applyAction`)
 
-1. Reduce the log with `reduceCase` (this verifies the chain and replays the guards).
-2. Duplicate check by `id` (same content: return the log; different content: `E-EVENT-CONFLICT`). This runs first, so a double tap on "step done" is a no-op and not a denial (R10.2).
-3. `decide(state, draft, config)`; on denial return `E-TRANSITION-DENIED`, log unchanged (R10.9).
-4. `appendEvent`.
+1. `validateDraft(draft)`; an invalid draft returns `E-EVENT-INVALID`.
+2. `verifyChain(log)`; a tampered log or non-array input returns `E-CHAIN-BROKEN`, and a repeated event id returns `E-EVENT-INVALID`. The chain is checked before anything is trusted.
+3. Duplicate check by `id` (same content: return the log; different content: `E-EVENT-CONFLICT`). A double tap on "step done" is a no-op and not a denial (R10.2).
+4. `reduceCase(log, config)` replays the guards to get the state.
+5. `decide(state, draft, config)`; on denial return `E-TRANSITION-DENIED`, log unchanged (R10.9).
+6. `appendEvent`.
+
+`appendEvent` alone does not verify the chain. Callers must not use it on an untrusted log; use `applyAction`.
 
 ### Reducer (`reduceCase`)
 
@@ -329,9 +333,9 @@ review). Gate codes are developer-facing only.
 
 | Code | When | Raised by | User sees (gist) | System does | Covering test |
 | --- | --- | --- | --- | --- | --- |
-| E-EVENT-INVALID | Draft or imported event fails schema, bad `id`, unknown key, non-canonical value | `validateDraft`, `canonicalJson`, `parseLog` | "This entry looks wrong. Please check it and try again." (UI later) | Reject; log unchanged; no payload in error | `foundation R8.7`, `foundation R7.5`, `foundation R14.3` |
+| E-EVENT-INVALID | Draft or imported event fails schema, bad `id`, unknown key, non-canonical value | `validateDraft`, `canonicalJson`, `parseLog`, `verifyChain` and `reduceCase` (repeated event id) | "This entry looks wrong. Please check it and try again." (UI later) | Reject; log unchanged; no payload in error | `foundation R8.7`, `foundation R7.5`, `foundation R14.3` |
 | E-EVENT-CONFLICT | Same `id`, different content | `appendEvent` | "That was already saved differently. Reload your case." | Reject; log unchanged | `foundation R8.6` |
-| E-CHAIN-BROKEN | Hash, link or sequence mismatch in a log | `verifyChain`, `parseLog`, `reduceCase` | "This case file does not match its seal. Import your last good export." | Refuse to use the log; keep the last good one | `foundation R8.8`, `foundation R11.3` |
+| E-CHAIN-BROKEN | Hash, link or sequence mismatch in a log, or non-array input | `verifyChain`, `parseLog`, `reduceCase` | "This case file does not match its seal. Import your last good export." | Refuse to use the log; keep the last good one | `foundation R8.8`, `foundation R11.3` |
 | E-TRANSITION-DENIED | Action illegal in this phase or order | `decide`, `applyAction`, `reduceCase` | "That step is not ready yet. Here is the next one." | Reject; log unchanged; next legal step stays available | `foundation R10.3` ... `R10.9` |
 | E-CONFIG-INVALID | Machine config fails validation | `validateMachineConfig` | "Country data could not be used. Using saved data." (UI later) | Caller falls back to bundled last-good pack | `foundation R10.11` |
 | E-OFFLINE | No network after first visit | Service worker | "You're offline. Your steps are saved." (full text with the ritual spec) | Serve the shell from cache | `foundation R13.8` |

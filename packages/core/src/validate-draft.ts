@@ -69,8 +69,10 @@ export function validateDraft(input: unknown): Result<EventDraft, CoreError> {
   for (const key of Object.keys(payload)) if (!Object.hasOwn(rules, key)) return invalid('payload');
   const copy: Record<string, unknown> = {};
   for (const [key, rule] of Object.entries(rules)) {
-    if (!Object.hasOwn(payload, key) || !rule(payload[key])) return invalid(`payload.${key}`);
-    copy[key] = payload[key];
+    if (!Object.hasOwn(payload, key)) return invalid(`payload.${key}`);
+    const value = payload[key];
+    if (!rule(value)) return invalid(`payload.${key}`);
+    copy[key] = value;
   }
   // The rules above check every field of PayloadByType[type], so this shape is an EventDraft.
   return ok({ id, type, payload: copy } as unknown as EventDraft);

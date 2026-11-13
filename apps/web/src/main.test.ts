@@ -19,6 +19,7 @@ vi.mock('react-dom/client', () => ({
 }));
 
 type Sink = 'error' | 'warn' | 'log' | 'info';
+type Spy = { mock: { calls: unknown[][] } };
 const SINKS: Sink[] = ['error', 'warn', 'log', 'info'];
 
 function stubBrowser(trustedTypes: unknown): void {
@@ -30,14 +31,14 @@ function stubBrowser(trustedTypes: unknown): void {
   vi.stubGlobal('navigator', {}); // no serviceWorker: registerWorker reports 'unsupported'
 }
 
-function loggedText(spies: Record<Sink, ReturnType<typeof vi.spyOn>>): string {
-  return SINKS.flatMap((s) => spies[s].mock.calls.map((c: unknown[]) => c.map(String).join(' '))).join(
-    '\n',
-  );
+function loggedText(spies: Record<Sink, Spy>): string {
+  return SINKS.flatMap((s) =>
+    spies[s].mock.calls.map((c: unknown[]) => c.map(String).join(' ')),
+  ).join('\n');
 }
 
 describe('web entry: Trusted Types failure (F6)', () => {
-  let spies: Record<Sink, ReturnType<typeof vi.spyOn>>;
+  let spies: Record<Sink, Spy>;
 
   beforeEach(() => {
     rendered = [];
