@@ -282,5 +282,5 @@ FINAL LOCK remains at D96.
 (e) Demo video uses footage of real runs captured as they happen, saved in `docs/evidence/video/`, never staged re-enactments (T-057, T-035).
 (f) Safety-review rules packaged as a skill/Power (T-058, D85).
 (g) Correction: Kiro Crew is NOT dropped. D84 stands (Pack Watcher on Kiro Crew for the Best Kiro Crew App bonus); WSL setup is a one-time cost.
+(h) Memorable theme, zero new features: The Coven costume sheet (T-060), judge-demo "treat/trick" scorecard wording (T-061), video cold-open (T-062). Limits: panic screens, helpline and instructions stay calm and plain (D74); no graveyard imagery; no third-party characters or brands; animations respect reduced-motion; contrast tests unchanged; test logic unchanged.
 FINAL LOCK remains at D96; D97 adds no product features.
-
