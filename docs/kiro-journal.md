@@ -128,5 +128,5 @@ Add a screenshot to `docs/screenshots/` whenever something notable happens.
   - Supabase: tech.md still listed Supabase sync, against D81c and D82b (nothing on a server); it also lingered in the RUNBOOK and ENGINEERING_COVERAGE.
   - Glob: ai-boundaries.md matched `functions/**`, so it likely never loaded for `netlify/functions` (not tested).
   - Requirement IDs: three formats (FR-n, M1.4, spec numbers); now one, `<spec-slug> R<x.y>`.
-- Credits: 2.97 (steering review) + <fill from the Est. Credits Used line of this follow-up>
+- Credits: 2.97 (steering review) + 1 (follow-up) = 3.97 | Model: Auto
 - Provenance (honest record): these steering files are now edited inside Kiro.
