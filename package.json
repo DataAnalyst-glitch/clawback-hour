@@ -30,6 +30,7 @@
     "size": "echo \"stub: size (task 7.4)\"",
     "check": "node scripts/check.mjs check",
     "hygiene": "node scripts/hygiene.mjs",
+    "transcripts": "node scripts/transcripts.mjs",
     "check:ci": "echo \"stub: check:ci (task 3.3)\"",
     "dev": "echo \"stub: dev (task 9.4)\"",
     "preview": "echo \"stub: preview (task 9.4)\"",
