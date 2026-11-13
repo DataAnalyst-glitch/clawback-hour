@@ -23,6 +23,12 @@ Status: Open, Doing, Done. Last updated 13 Nov 2026.
 | T-045 | README "Five engineering rules" table (AI is not final authority; evidence first; least privilege; fail secure; human approval), each row linked to the decision, steering file or test that enforces it (D48/D92a, D90g, D90a + permissions, D92b, AGENTS rule 1/D94) | Nov 13 review | Open |
 | T-046 | Output guard `guardOutput` in core (8 checks, fail closed) as requirements and property tests in evidence-extractor, aftercare and recovery-shield specs; add rules 9-11 to ai-boundaries.md | D95a, D95d | Open |
 | T-047 | Guard drills: 60+ hostile cases in the classes of D95b, CI gates, weekly dated log in docs/evidence/guard-drills/, feed AI_EVAL_REPORT | D95b, D95c | Open |
+| T-048 | Storage durability: persist() request, backup nudge, missing/corrupt storage message with import path, iOS clearing note; tests with cleared and corrupted storage | D96a | Open |
+| T-049 | Browser matrix: feature-detect Trusted Types in apps/web/src/trusted-types.ts (check right after foundation wave 7), Playwright WebKit and Firefox smoke tests in check:ci, README support matrix | D96b | Open |
+| T-050 | Telugu font subset WOFF2, loaded for te only, precached, font budget in size gate, one real low-end phone check with screenshot | D96c | Open |
+| T-051 | Data-protection: PRIVACY.md mapping to DPDP/GDPR principles, plain-language notice before first AI use with manual-mode skip, provider no-retention setting recorded, privacy contact in README | D96d | Open |
+| T-052 | Pack freshness: last-verified date shown, banner when older than 90 days, CI check for verified date and official URL on Tier 1 facts | D96e | Open |
+| T-053 | Optional expert read-through of India steps and Telugu text, recorded in docs/evidence/expert-review.md | D96f | Open |
 | T-010 | Daily: read credits panel, send the number; Claude logs it in the journal | credits-budget | Doing |
 
 ## Week 2 (21-27 Nov): Tier 1 content and live
