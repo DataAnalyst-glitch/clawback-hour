@@ -211,3 +211,5 @@ D90 makes Kiro the engineering system, organised the way a large senior team run
 (g) Evidence rule: every Kiro feature claimed in KIRO_USAGE.md links to a file, PR, screenshot or CI run; anything not done is marked Planned.
 Budget: about 6-8 hours spread over the weeks; most of it is configuration Kiro creates. Cut order: (f) then (c), then (e); (a), (b), (d) stay.
 FINAL LOCK remains at D90.
+
+Note on D84 (13 Nov 2026, owner asked; refinement, not new scope): if the Crew Pack Watcher is built, its own dashboard is a "Haunted Office": each Crew agent is a small original ghost at a desk on a Halloween night background, showing its real state (idle, working, waiting for review, blocked) read from the Crew run log; clicking a ghost shows its last action and the PR it opened. States come only from real logs, never animated fakes. Developer-facing only; victim screens stay calm (D74). Original art only, no known characters. Budget: about 3 hours inside the D84 estimate; dropped first if time is short.
