@@ -1,0 +1,5 @@
+# Security headers are not set here. They come from apps/web/security-headers.mjs
+# and are written to dist/_headers at build time.
+[build]
+  publish = "apps/web/dist"
+  functions = "netlify/functions"

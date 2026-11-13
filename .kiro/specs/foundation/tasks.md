@@ -91,12 +91,12 @@ flowchart TD
 ## Tasks
 
 - [ ] 1. Workspace scaffold
-  - [ ] 1.1 Root files (wave 1)
+  - [x] 1.1 Root files (wave 1)
     - Create root `package.json` (private, workspaces per R1.1, engines Node 24 / npm 11, scripts stubs), `.npmrc` (`save-exact=true`), `.nvmrc`, `tsconfig.base.json` (R1.3), `.prettierrc.json`, `.prettierignore`, `.editorconfig`, `netlify.toml` (publish `apps/web/dist`, functions `netlify/functions`; no headers in it).
     - Keep existing `.gitignore`; confirm `.kiro/` is not ignored and `.env*` is (except `.env.example`).
     - Verify: `npm install` runs; show output. Install adds exact versions only.
     - _Requirements: 1.1, 1.3, 1.4, 1.5, 1.6_
-  - [ ] 1.2 Workspace packages (wave 2)
+  - [x] 1.2 Workspace packages (wave 2)
     - Create `package.json` + `tsconfig.json` (+ empty `src/index.ts`) for `packages/core`, `packages/packs`, `packages/ui-kit`, `apps/web`, `netlify/functions`. Do not touch `packages/packs/*.json`.
     - Verify: `npm ls --workspaces` lists the five names; `npm run typecheck` runs (stub script) and passes.
     - _Requirements: 1.2, 1.6, 1.7_
@@ -220,7 +220,7 @@ flowchart TD
     - Write `docs/ARCHITECTURE.md` with Mermaid `C4Context`, `C4Container`, `C4Component` (core) and the three `flowchart` data flows from the design, trust boundaries marked, unbuilt boxes marked "planned". Embed the context diagram, the container diagram and flow A in the README, link the file, and mark anything unproven "Planned" (R16.7). Add the diagram check to `hygiene` (test first: a fixture missing a block must fail).
     - Look at the rendered page on GitHub once and note it in the PR; no tool in this spec parses Mermaid.
     - _Requirements: 16.1, 16.2, 16.3, 16.4, 16.5, 16.6, 16.7_
-  - [ ] 9.2 `SECURITY.md` and CODEOWNERS (wave 2)
+  - [x] 9.2 `SECURITY.md` and CODEOWNERS (wave 2)
     - Root `SECURITY.md` per design (private reporting, scope, no victim data or secrets in reports, link to `docs/SECURITY.md`, no response-time promise; tone per `tone.md`). `.github/CODEOWNERS` with the paths in R18.2. The owner handle must be confirmed by the owner before commit (assumed `@DataAnalyst-glitch`, seen in the git remote prompt).
     - Owner step (manual): turn on private vulnerability reporting and "require review from Code Owners" in branch protection.
     - _Requirements: 18.1, 18.2_
