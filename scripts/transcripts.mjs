@@ -9,7 +9,10 @@ import { inflateRawSync } from 'node:zlib';
 
 // ---------- redaction ----------
 
-/** Ordered rules. Each replaces the match (or the part after a keyword) and counts hits. */
+/**
+ * Ordered rules. Each replaces the match (or the part after a keyword) and counts hits.
+ * @type {{re: RegExp, to: (...groups: any[]) => string}[]}
+ */
 const RULES = [
   // Windows user paths: C:\Users\<name> -> C:\Users\USER (also with forward or doubled slashes)
   {
@@ -90,11 +93,20 @@ export function readZip(buf) {
 
 // ---------- formatting ----------
 
+/**
+ * @param {unknown} s
+ * @param {number} [max]
+ * @returns {string}
+ */
 const oneLine = (s, max = 160) => {
   const flat = String(s).replace(/\s+/g, ' ').trim();
   return flat.length > max ? `${flat.slice(0, max)}…` : flat;
 };
 
+/**
+ * @param {any} v exported chat value of unknown shape
+ * @returns {string}
+ */
 const toText = (v) => {
   if (v == null) return '';
   if (typeof v === 'string') return v;
@@ -107,12 +119,22 @@ const toText = (v) => {
   return String(v);
 };
 
+/**
+ * @param {any} obj
+ * @param {string[]} keys
+ * @returns {any}
+ */
 const pick = (obj, keys) => {
   for (const k of keys) if (obj && obj[k] != null && obj[k] !== '') return obj[k];
   return undefined;
 };
 
-/** Renders one message into Markdown lines (unredacted; caller redacts). */
+/**
+ * Renders one message into Markdown lines (unredacted; caller redacts).
+ * @param {any} msg
+ * @param {number} index
+ * @returns {string}
+ */
 export function renderMessage(msg, index) {
   const role = String(pick(msg, ['role', 'type', 'sender']) ?? 'unknown');
   const lines = [`### ${String(index + 1)}. ${role}`];
@@ -164,6 +186,7 @@ export function renderMessage(msg, index) {
   return lines.join('\n');
 }
 
+/** @param {unknown} s */
 const slugify = (s) =>
   String(s)
     .toLowerCase()
@@ -182,9 +205,11 @@ export function buildTranscript(zipBuf, fallbackName) {
   const sessionKey = [...files.keys()].find((k) => /(^|\/)session\.json$/.test(k));
   const messagesKey = [...files.keys()].find((k) => /(^|\/)messages\.jsonl$/.test(k));
   if (!sessionKey || !messagesKey) throw new Error('E-ZIP-MISSING: session.json or messages.jsonl');
-  const session = JSON.parse(files.get(sessionKey).toString('utf8'));
-  const messages = files
-    .get(messagesKey)
+  const sessionBuf = files.get(sessionKey);
+  const messagesBuf = files.get(messagesKey);
+  if (!sessionBuf || !messagesBuf) throw new Error('E-ZIP-MISSING: session.json or messages.jsonl');
+  const session = JSON.parse(sessionBuf.toString('utf8'));
+  const messages = messagesBuf
     .toString('utf8')
     .split(/\r?\n/)
     .filter((l) => l.trim())
