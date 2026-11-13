@@ -141,3 +141,17 @@ Add a screenshot to `docs/screenshots/` whenever something notable happens.
 - Credits: about 2.8 for the permissions session (replies of 0.85, 1.01, 0.9) | Model: Auto
 - Running total, kiroween-2026 bonus: 11.64 / 4,000 used (account panel, 13 Nov 2026 20:14 IST).
 - Provenance (honest record): rules written inside Kiro from the official permissions docs; global file installed by the human; live-tested in Kiro.
+
+### 2026-11-13 (foundation waves 3-5)
+
+- Kiro feature: spec task execution (foundation tasks 2.1, 2.2, 3.1, 3.2, 4.1 to 4.4, 5.1, 7.1, 9.3; 7.2 partly)
+- Model: Auto
+- What happened: tooling (ESLint flat config, Prettier, Vitest projects, fast-check helper, network guard), Gate Runner + hygiene + env guard, Result/CoreError, sha256Hex on @noble/hashes 2.4.0, draft validation, security headers, commit check, web shell source. `npm run check` runs end to end in the sandbox; `unit` stays red on purpose (canonicalJson red run, task 4.4; implementation is task 4.5 in wave 6).
+- Dependency pin: TypeScript moved from 7.0.2 to **6.0.3** (exact). typescript-eslint 8.72.2 (latest) declares `typescript >=4.8.4 <6.1.0`, so TS 7 is unsupported; 6.0.3 is the newest version inside that range (checked on npm, 13 Nov 2026).
+- Kiro got it wrong / caught:
+  - The first core import allowlist used gitignore negation (`!@noble/hashes/sha2.js`), which cannot re-include a file under an excluded parent, so the allowed noble imports and sibling files were banned. Caught by the temporary lint fixture; switched to a `regex` pattern.
+  - The first Trusted Types `createScriptURL` accepted same-origin `blob:` URLs (they inherit the page origin). Caught by the policy unit test; code fixed, test unchanged.
+  - Guessed that terser hung the PWA build and turned off service worker minification; a probe showed the real cause (below). Change reverted.
+- Sandbox friction: Node `child_process` with piped stdio hangs (Vitest `forks` pool, `spawnSync` with pipes), so Vitest uses `pool: 'threads'` and git output goes through a temp file descriptor (`scripts/git-output.mjs`). Loading `rollup` (native addon) hangs, so `workbox-build` cannot generate `sw.js` here; `npm run build -w @clawback/web` must be verified outside the sandbox (task 7.2 left open). Prettier cannot scan `.kiro/settings`, so the format scripts list folders explicitly.
+- Credits: not visible to agent | Task: foundation waves 3-5 | Model: Auto
+- Provenance (honest record): written inside Kiro.

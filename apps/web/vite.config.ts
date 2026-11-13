@@ -1,0 +1,65 @@
+// Vite config for the Web Shell (foundation R12.7, R13.7, R13.9).
+// Security headers come from security-headers.mjs only: written to dist/_headers for Netlify and
+// applied to every `vite preview` response. The dev server runs without CSP (HMR needs inline code);
+// that relaxation never ships.
+import { defineConfig, type Plugin } from 'vite';
+import { VitePWA } from 'vite-plugin-pwa';
+import { securityHeaders, toNetlifyHeaders } from './security-headers.mjs';
+
+const INK = '#0E1021';
+
+function securityHeadersPlugin(): Plugin {
+  return {
+    name: 'clawback-security-headers',
+    configurePreviewServer(server) {
+      server.middlewares.use((_req, res, next) => {
+        for (const [name, value] of Object.entries(securityHeaders)) res.setHeader(name, value);
+        next();
+      });
+    },
+    generateBundle() {
+      this.emitFile({ type: 'asset', fileName: '_headers', source: toNetlifyHeaders() });
+    },
+  };
+}
+
+export default defineConfig({
+  build: { target: 'es2022' },
+  preview: { port: 4173, strictPort: true },
+  plugins: [
+    securityHeadersPlugin(),
+    VitePWA({
+      registerType: 'prompt',
+      injectRegister: false,
+      strategies: 'generateSW',
+      filename: 'sw.js',
+      includeAssets: ['icons/*.png'],
+      manifest: {
+        name: 'Clawback Hour',
+        short_name: 'Clawback',
+        lang: 'en',
+        start_url: '/',
+        scope: '/',
+        display: 'standalone',
+        theme_color: INK,
+        background_color: INK,
+        icons: [
+          { src: '/icons/icon-192.png', sizes: '192x192', type: 'image/png' },
+          { src: '/icons/icon-512.png', sizes: '512x512', type: 'image/png' },
+          {
+            src: '/icons/icon-512-maskable.png',
+            sizes: '512x512',
+            type: 'image/png',
+            purpose: 'maskable',
+          },
+        ],
+      },
+      workbox: {
+        clientsClaim: false,
+        skipWaiting: false,
+        navigateFallback: '/index.html',
+        globPatterns: ['**/*.{js,css,html,png,webmanifest}'],
+      },
+    }),
+  ],
+});
