@@ -165,3 +165,13 @@ Add a screenshot to `docs/screenshots/` whenever something notable happens.
 - Sandbox friction: Node `child_process` with piped stdio hangs (Vitest `forks` pool, `spawnSync` with pipes), so Vitest uses `pool: 'threads'` and git output goes through a temp file descriptor (`scripts/git-output.mjs`). Loading `rollup` (native addon) hangs, so `workbox-build` cannot generate `sw.js` here; `npm run build -w @clawback/web` must be verified outside the sandbox (task 7.2 left open). Prettier cannot scan `.kiro/settings`, so the format scripts list folders explicitly.
 - Credits: not visible to agent | Task: foundation waves 3-5 | Model: Auto
 - Provenance (honest record): written inside Kiro.
+
+### 2026-11-13 (foundation wave 6 and typecheck fix)
+
+- Kiro feature: spec task execution (foundation tasks 4.5, 6.1, 5.2 and 5.4 red runs, 7.2 ticked, 7.4; 7.3 and 7.6 written, not run), plus a small bug fix session
+- Model: Auto
+- What happened: canonicalJson turned green (9 tests); machine config and helpline selection tested first and then built; size gate proven by lowering the limit to 1 KB (it failed with GATE-BUDGET, then reverted); 41 hash-chain and reducer tests are red on purpose until tasks 5.3 and 5.5. Playwright and Lighthouse configs written; they must run outside the sandbox (F-012). A second session fixed the root typecheck failing on `scripts/transcripts.mjs` with JSDoc types, without weakening strict mode.
+- Kiro got it wrong / caught: a canonicalJson test helper dropped an own `__proto__` key (fixed with defineProperty, no assertion changed); the transcript tool had 14 strict-typing errors that the root gate caught.
+- Credits: est. 23.87 for wave 6 (27m 53s); typecheck fix session figure not yet read | Model: Auto
+- Running total, kiroween-2026 bonus: to be confirmed from the account panel.
+- Provenance (honest record): written inside Kiro; review and next-step prompts drafted outside Kiro.
