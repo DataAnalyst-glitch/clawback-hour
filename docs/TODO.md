@@ -20,6 +20,7 @@ Status: Open, Doing, Done. Last updated 13 Nov 2026.
 | T-042 | SYNTHETIC DEMO mark on all demo screens/data/video frames plus a test that fails without it (Kiro adds in the demo/judge-mode work) | D93a | Open |
 | T-043 | Surface parity test: the same fixtures through app, share-to-check, before-you-pay, Stitch View, MCP and demo give the same verdict class; one verdict function in core | D94a | Open |
 | T-044 | README "Known limitations" section written from the D94(b) list, each limit linked to its decision or test; tick it in SUBMISSION_QA | D94b | Open |
+| T-045 | README "Five engineering rules" table (AI is not final authority; evidence first; least privilege; fail secure; human approval), each row linked to the decision, steering file or test that enforces it (D48/D92a, D90g, D90a + permissions, D92b, AGENTS rule 1/D94) | Nov 13 review | Open |
 | T-010 | Daily: read credits panel, send the number; Claude logs it in the journal | credits-budget | Doing |
 
 ## Week 2 (21-27 Nov): Tier 1 content and live
