@@ -1,6 +1,6 @@
 import { deflateRawSync } from 'node:zlib';
 import { describe, expect, test } from 'vitest';
-import { buildTranscript, redact } from './transcripts.mjs';
+import { buildTranscript, errorCode, redact } from './transcripts.mjs';
 
 // Fake secrets are assembled from parts so secret scanners do not flag this file.
 const fake = {
@@ -224,6 +224,141 @@ describe('transcripts redaction of personal identifiers (F3)', () => {
     ['ordinary file name', 'See canonical-json.prop.test.ts for details.'],
     ['time of day', 'Meet at 10:30 on 14 Nov.'],
   ])('D93b: ordinary text (%s) is not over-redacted', (_label, text) => {
+    const { out, count } = run(text);
+    expect(out).toBe(text);
+    expect(count).toBe(0);
+  });
+});
+
+// ---------- Re-review additions (D93b) ----------
+
+const zipWith = (messages: unknown[], session: Record<string, unknown> = {}): Buffer =>
+  makeZip({
+    'abc/session.json': JSON.stringify({
+      name: 'Review Task',
+      model: 'auto',
+      createdAt: '2026-11-13T10:00:00Z',
+      ...session,
+    }),
+    'abc/messages.jsonl': messages.map((m) => JSON.stringify(m)).join('\n'),
+  });
+
+describe('transcripts error code never comes from the message', () => {
+  const MARKER = 'FAKEMARKER-7781';
+
+  test('D93b re-review: errorCode returns a fixed code and leaks no input text', () => {
+    const inputs: unknown[] = [
+      new Error('E-ZIP-INVALID: secret text 9000012345'),
+      new SyntaxError('Unexpected token } in JSON at "demo.user@demobank"'),
+      'not an Error',
+    ];
+    for (const input of inputs) {
+      const code = errorCode(input) as string;
+      expect(code).toMatch(/^E-[A-Z0-9-]+$/);
+      expect(code).not.toContain('9000012345');
+      expect(code).not.toContain('secret');
+      expect(code).not.toContain('demobank');
+      expect(code).not.toContain('not an Error');
+    }
+  });
+
+  test('D93b re-review: an Error whose message holds a marker maps to E-TRANSCRIPT-PARSE', () => {
+    expect(errorCode(new Error(`${MARKER} broke`))).toBe('E-TRANSCRIPT-PARSE');
+    expect(errorCode(new SyntaxError(`Unexpected token in "${MARKER}"`))).toBe('E-TRANSCRIPT-PARSE');
+  });
+
+  test('D93b re-review: invalid JSON line throws and its code carries no marker', () => {
+    const zip = makeZip({
+      'abc/session.json': JSON.stringify({ name: 'Bad', createdAt: '2026-11-13T10:00:00Z' }),
+      'abc/messages.jsonl': `{"role":"user", ${MARKER} }`,
+    });
+    let thrown: unknown;
+    try {
+      buildTranscript(zip, 'fallback');
+    } catch (e) {
+      thrown = e;
+    }
+    expect(thrown).toBeDefined();
+    const code = errorCode(thrown) as string;
+    expect(code).toBe('E-TRANSCRIPT-PARSE');
+    expect(code).not.toContain(MARKER);
+  });
+});
+
+describe('transcripts redact before truncate', () => {
+  test('D93b re-review: a number straddling the 160-char Result cut does not leak its head', () => {
+    // 154 filler chars + 12 digits: a cut before redaction would leave '000011' behind.
+    const text = 'x'.repeat(154) + '000011112222';
+    const r = buildTranscript(
+      zipWith([
+        {
+          role: 'assistant',
+          content: [{ type: 'tool_result', content: text }],
+        },
+      ]),
+      'fallback',
+    );
+    expect(r.markdown).not.toContain('000011');
+    expect(r.markdown).not.toContain('112222');
+    // The marker itself may be cut by the 160 limit, so the count proves the number was redacted.
+    expect(r.redactions).toBeGreaterThanOrEqual(1);
+  });
+
+  test('D93b re-review: a UPI id straddling the 120-char tool input cut does not leak its head', () => {
+    // JSON.stringify gives {"path":"<pad>demo.user@demobank"}; the prefix is 9 chars, so the id
+    // starts at offset 108 and a raw cut at 120 would leave 'demo.user@de'.
+    const input = { path: 'x'.repeat(99) + 'demo.user@demobank' };
+    expect(JSON.stringify(input).indexOf('demo.user@demobank')).toBe(108);
+    const r = buildTranscript(
+      zipWith([
+        {
+          role: 'assistant',
+          content: [{ type: 'tool_use', name: 'read_file', input }],
+        },
+      ]),
+      'fallback',
+    );
+    expect(r.markdown).not.toContain('demobank');
+    expect(r.markdown).not.toContain('demo.user');
+    expect(r.redactions).toBeGreaterThanOrEqual(1);
+  });
+});
+
+describe('transcripts file name, PAN and IFSC', () => {
+  test('D93b re-review: file name is built from the redacted session name', () => {
+    const r = buildTranscript(
+      zipWith([{ role: 'user', content: 'hello' }], {
+        name: 'Case 9000012345 demo.user@demobank',
+        createdAt: '2026-11-13T10:00:00Z',
+      }),
+      'fallback',
+    );
+    expect(r.fileName).toMatch(/^2026-11-13-[a-z0-9-]+\.md$/);
+    expect(r.fileName).not.toContain('9000012345');
+    expect(r.fileName).not.toContain('demobank');
+    expect(r.fileName).not.toContain('demo-user');
+    expect(r.fileName).not.toContain('demo.user');
+  });
+
+  test.each([
+    ['PAN upper case', 'PAN ABCDE1234F noted', 'ABCDE1234F'],
+    ['PAN lower case', 'PAN abcde1234f noted', 'abcde1234f'],
+    ['IFSC upper case', 'IFSC DEMO0ABC123 used', 'DEMO0ABC123'],
+    ['IFSC lower case', 'IFSC demo0abc123 used', 'demo0abc123'],
+  ])('D93b re-review: %s is redacted and counted', (_label, text, value) => {
+    const { out, count } = run(text);
+    expect(out.toLowerCase()).not.toContain(value.toLowerCase());
+    expect(out).toContain('[REDACTED');
+    expect(out.endsWith(text.endsWith('noted') ? ' noted' : ' used')).toBe(true);
+    expect(count).toBeGreaterThanOrEqual(1);
+  });
+
+  test.each([
+    ['PAN-like near misses', 'See ABCDE-1234 and TASK1234F'],
+    ['IFSC-like near misses', 'Version DEMO0 and ABCD0AB are short'],
+    ['IFSC shape inside a long word', 'The word FOUNDATION0ABCDEF is ordinary.'],
+    ['PAN shape inside a long word', 'The id ABCDEFGHIJ1234K is ordinary.'],
+  ])('D93b re-review: ordinary text (%s) is not over-redacted', (_label, text) => {
     const { out, count } = run(text);
     expect(out).toBe(text);
     expect(count).toBe(0);

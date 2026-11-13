@@ -184,3 +184,13 @@ Add a screenshot to `docs/screenshots/` whenever something notable happens.
 - Kiro got it wrong / caught: the 8 Nov drafts used the old `allowedTools` format, which new Kiro skips; the new files use `permissions`. `docs/COVEN.md`, `docs/brand/coven/` and D97 were named in the task but are not in the repo.
 - Credits: not visible to agent | Task: agent team | Model: Auto
 - Provenance (honest record): `.kiro/agents/safety-reviewer.json`, `.kiro/agents/pack-researcher.json`, `docs/COVEN.md` and the SVGs in `docs/brand/coven/` were drafted outside Kiro by Claude chat. The first two were adapted here into night-watch and crystal-ball. The new agent files and steering were written inside Kiro.
+
+### 2026-11-14 (independent review of waves 1-6 and re-review)
+
+- Kiro feature: custom agents (the Coven), two-key review, test-first fixes
+- Model: Auto
+- What happened: three Coven agents (night-watch, count-architect, grim-judge) reviewed waves 1-6 independently, in clean contexts. Verdict FAIL with 4 findings (F1, F2, F3, F6; report in `docs/evidence/reviews/waves-1-6-review-2026-11-14.md`). Fixed test-first: web-weaver wrote the tests, pumpkin-smith wrote the fixes, no test was edited to make code pass (commit 819f180). The sandbox blocks vitest (EPERM), so the human ran the tests outside Kiro: 165 passed, 41 failed. All 41 failures are the four wave 7 files (append-event, parse-log, reduce-case, verify-chain) with "not implemented", the intended red state. The F1, F3 and F6 tests pass. Re-review by the same three agents (`docs/evidence/reviews/waves-1-6-rereview-2026-11-14.md`): F1 FIXED, F6 FIXED, F3 partly fixed (names, PAN, IFSC and landlines still not redacted), F2 unverified because no agent has git access and ignoring `.lighthouseci/` does not untrack it. Overall verdict still FAIL, with 12 new findings (2 MED, 8 LOW, 2 INFO).
+- Kiro got it wrong / caught: the fixes introduced new problems the re-review caught. The `.gitignore` change for transcripts also hides the redacted transcripts that D93b expects to be committed (MED). The transcript tool's error output can still print file content (MED). Neither reviewer could run tests or git, so test results and the F2 git state rest on the human.
+- Open for the human: run `git ls-files .lighthouseci` (and `git rm --cached -r .lighthouseci` if tracked); decide the transcripts ignore rule; add RELIABILITY.md rows for E-TRUSTED-TYPES and E-SW-REGISTER.
+- Credits: to be filled from the account panel | Task: review of waves 1-6 and re-review | Model: Auto
+- Provenance (honest record): reviews, tests and fixes were written inside Kiro by the named agents. The journal entry was written by the lead agent.

@@ -53,7 +53,19 @@ const RULES = [
     re: /(?<!\d)(?:\d{9,}|\d{4}(?:[ -]\d{4}){2,}(?:[ -]\d{1,4})?)(?!\d)/g,
     to: () => '[REDACTED-NUMBER]',
   },
+  // PAN (5 letters, 4 digits, 1 letter) and IFSC (4 letters, 0, 6 characters); word boundaries
+  { re: /\b[A-Za-z]{5}\d{4}[A-Za-z]\b/g, to: () => '[REDACTED-PAN]' },
+  { re: /\b[A-Za-z]{4}0[A-Za-z0-9]{6}\b/g, to: () => '[REDACTED-IFSC]' },
 ];
+
+/**
+ * Fixed error code for the CLI. Never derived from the error or any input text.
+ * @param {unknown} _e
+ * @returns {string}
+ */
+export function errorCode(_e) {
+  return 'E-TRANSCRIPT-PARSE';
+}
 
 /**
  * @param {string} text
@@ -153,9 +165,10 @@ const pick = (obj, keys) => {
  * Renders one message into Markdown lines (unredacted; caller redacts).
  * @param {any} msg
  * @param {number} index
+ * @param {{count: number}} [counter]
  * @returns {string}
  */
-export function renderMessage(msg, index) {
+export function renderMessage(msg, index, counter = { count: 0 }) {
   const role = String(pick(msg, ['role', 'type', 'sender']) ?? 'unknown');
   const lines = [`### ${String(index + 1)}. ${role}`];
   const ts = pick(msg, ['timestamp', 'createdAt', 'time']);
@@ -172,14 +185,16 @@ export function renderMessage(msg, index) {
         const input = t.input ?? t.arguments;
         toolLines.push(
           `- Tool: \`${String(t.name ?? t.toolName ?? 'unknown')}\`${
-            input ? ` — ${oneLine(JSON.stringify(input), 120)}` : ''
+            input ? ` — ${oneLine(redact(JSON.stringify(input), counter), 120)}` : ''
           }`,
         );
         continue;
       }
       if (kind === 'tool_result' || kind === 'toolResult' || b.toolResult) {
         const t = b.toolResult ?? b;
-        toolLines.push(`- Result: ${oneLine(toText(t.content ?? t.output ?? t.result), 160)}`);
+        toolLines.push(
+          `- Result: ${oneLine(redact(toText(t.content ?? t.output ?? t.result), counter), 160)}`,
+        );
         continue;
       }
     }
@@ -199,7 +214,7 @@ export function renderMessage(msg, index) {
   }
   const output = pick(msg, ['toolResult', 'result', 'output']);
   if (output !== undefined && !toolLines.some((l) => l.startsWith('- Result'))) {
-    toolLines.push(`- Result: ${oneLine(toText(output), 160)}`);
+    toolLines.push(`- Result: ${oneLine(redact(toText(output), counter), 160)}`);
   }
   if (textParts.length) lines.push('', textParts.join('\n\n'));
   if (toolLines.length) lines.push('', ...toolLines);
@@ -244,8 +259,9 @@ export function buildTranscript(zipBuf, fallbackName) {
   const date =
     parsed && !Number.isNaN(parsed.getTime()) ? parsed.toISOString().slice(0, 10) : 'undated';
 
+  const safeName = redact(name, counter);
   const head = [
-    `# Session: ${redact(name, counter)}`,
+    `# Session: ${safeName}`,
     '',
     `- Model: ${redact(model, counter)}`,
     `- Created: ${created !== undefined ? redact(String(created), counter) : 'unknown'}`,
@@ -256,9 +272,9 @@ export function buildTranscript(zipBuf, fallbackName) {
     '---',
     '',
   ];
-  const body = messages.map((m, i) => redact(renderMessage(m, i), counter));
+  const body = messages.map((m, i) => redact(renderMessage(m, i, counter), counter));
   return {
-    fileName: `${date}-${slugify(name)}.md`,
+    fileName: `${date}-${slugify(safeName)}.md`,
     markdown: `${head.join('\n')}${body.join('\n\n')}\n`,
     redactions: counter.count,
     messages: messages.length,
@@ -290,9 +306,8 @@ function main() {
         `${r.fileName}: written, ${String(r.redactions)} redactions, ${String(r.messages)} messages`,
       );
     } catch (e) {
-      // Report the error code only; never print file content.
-      const code = e instanceof Error ? e.message.split(':')[0] : 'E-UNKNOWN';
-      console.error(`${zip}: failed, ${code}`);
+      // Report a fixed error code only; never print file content or the zip name.
+      console.error(`transcript failed, ${errorCode(e)}`);
       process.exitCode = 1;
     }
   }

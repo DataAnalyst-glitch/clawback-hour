@@ -84,7 +84,7 @@ describe('web entry: Trusted Types failure (F6)', () => {
     });
     await import('./main').catch(() => undefined);
     const text = loggedText(spies);
-    expect(text).toMatch(/E-[A-Z0-9]+(?:-[A-Z0-9]+)*/);
+    expect(text).toContain('E-TRUSTED-TYPES');
     expect(text).not.toContain(RAW_MESSAGE);
   });
 });

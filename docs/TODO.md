@@ -96,3 +96,4 @@ Status: Open, Doing, Done. Last updated 13 Nov 2026.
 | T-068 | Pre-submission repo clean-up per docs/REPO_CLEANUP.md: archive branch, remove scaffolding, wording scrub (names, emails, paths), final checks, then make public | REPO_CLEANUP | Open |
 | T-069 | Pre-flight check by Claude at the start of every session (see docs/REPO_CLEANUP.md); Ram can say "pre-flight" any time to trigger it | REPO_CLEANUP | Doing |
 
+| T-070 | Deferred re-review items: (1) name redaction in transcripts; (2) document depth cap 128 in requirements/design (R7.5, P3) plus a boundary test at 128/129; (3) ESLint no-console check for main.tsx; (4) test title format `<spec-slug> R<x.y>` in transcripts.test.ts; (5) register-worker null-policy handling and a register-worker test for E-SW-REGISTER (see T-049); (6) over-redaction of password-line and pkg@latest | waves 1-6 re-review | Open |

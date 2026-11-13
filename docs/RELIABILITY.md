@@ -18,3 +18,5 @@ Each row: what fails, what the user sees, what the system does, and the test tha
 | Site down during judging | Uptime alert to owner | Rollback per `RUNBOOK.md` | manual drill | Planned |
 | Script tags or fake links in a paste | Plain text, links inert | Escape and sanitise; never render pasted HTML | e2e: hostile-input | Planned |
 | Canary account number in demo data | Never shown in outputs | Redaction on every share path and log | property: canary never leaks | Planned |
+| Trusted Types policy setup fails (E-TRUSTED-TYPES) | App and 1930 helpline still render | `safeInstall` catches, logs the code only, continues without a policy | unit: apps/web/src/main.test.ts | Planned |
+| Service worker registration fails (E-SW-REGISTER) | App works online; offline cache may be missing | Registration result is reported as a code; app keeps running | unit: register-worker (test not written yet, see T-070) | Planned |
