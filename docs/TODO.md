@@ -1,6 +1,6 @@
 # Clawback Hour to-do list
 
-Every item has an ID. Say "T-0xx done" to close one. Scope is locked at D99; new ideas go to `AFTER_HACKATHON.md`.
+Every item has an ID. Say "T-0xx done" to close one. This file and docs/REPO_CLEANUP.md are scaffolding: they are archived and removed from main before the repo goes public (T-068). Scope is locked at D99; new ideas go to `AFTER_HACKATHON.md`.
 Status: Open, Doing, Done. Last updated 13 Nov 2026.
 
 ## Week 1 (14-20 Nov): foundation and Kiro setup
@@ -88,8 +88,11 @@ Status: Open, Doing, Done. Last updated 13 Nov 2026.
 | T-060 | The Coven costume sheet (docs/COVEN.md + SVGs) used in README, Devpost and the AI-team video shot; add journal line that SVGs were drafted outside Kiro | D97h | Drafted, journal line open |
 | T-061 | judge-demo scorecard prints pass as "treat" and fail as "trick" (text only; checks themselves unchanged); Kiro does it | D97h | Open |
 | T-062 | Video cold-open title card (5 s, dark): "The first hour is the golden hour", then calm screens | D97h | Open |
-| T-063 | D98: extend aftercare and Your Situation specs with the Money Restoration track (Kiro refines spec first, then builds; Tier 1.5) | D98 | Open |
+| T-063 | (part of T-067) D98: extend aftercare and Your Situation specs with the Money Restoration track (Kiro refines spec first, then builds; Tier 1.5) | D98 | Open |
 | T-064 | D98: verify MRM/GRM portal URLs, the Rs 50,000 rule and the 90-day lien rule from PIB/MHA/I4C pages and record them in docs/facts.json (Ram or Claude pastes official pages; unverified lines are not shown) | D98b | Open |
 | T-065 | D99: find the official CFPB/FTC page for the 60-day notice window and the CFPB complaint step; record as facts F19/F20 | D99d | Open |
-| T-066 | D99: pack `followUp` milestones for in/gb/us as data via the pack-builder Power (Kiro), only from facts marked verified-official; spec update with D98 (T-063) | D99a | Open |
+| T-066 | (part of T-067) D99: pack `followUp` milestones for in/gb/us as data via the pack-builder Power (Kiro), only from facts marked verified-official; spec update with D98 (T-063) | D99a | Open |
+| T-067 | Build D98 (Money Restoration) and D99 (follow-up tracker) together: one spec `follow-up-tracker`, one PR; covers T-063 and T-066; starts only after Tier 1 is live; verified-official facts only | D98, D99 | Open |
+| T-068 | Pre-submission repo clean-up per docs/REPO_CLEANUP.md: archive branch, remove scaffolding, wording scrub (names, emails, paths), final checks, then make public | REPO_CLEANUP | Open |
+| T-069 | Pre-flight check by Claude at the start of every session (see docs/REPO_CLEANUP.md); Ram can say "pre-flight" any time to trigger it | REPO_CLEANUP | Doing |
 
