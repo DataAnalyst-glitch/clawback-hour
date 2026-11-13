@@ -141,3 +141,13 @@ Add a screenshot to `docs/screenshots/` whenever something notable happens.
 - Credits: about 2.8 for the permissions session (replies of 0.85, 1.01, 0.9) | Model: Auto
 - Running total, kiroween-2026 bonus: 11.64 / 4,000 used (account panel, 13 Nov 2026 20:14 IST).
 - Provenance (honest record): rules written inside Kiro from the official permissions docs; global file installed by the human; live-tested in Kiro.
+
+### 2026-11-13 (foundation spec and waves 1-2)
+
+- Kiro feature: specs (requirements -> design -> tasks), spec task runs
+- Model: Auto
+- What happened: `foundation` spec written, then revised twice after review (hand-written SHA-256 replaced by audited `@noble/hashes`; D91(a) added). Now 19 requirements, 133 acceptance criteria, 36 tasks in 12 waves, 27 properties. Waves 1-2 run: tasks 1.1, 1.2, 9.2 done (workspace scaffold, typecheck, SECURITY.md, CODEOWNERS). Changes left uncommitted for human review.
+- Kiro got it wrong / caught: first spec skimmed DECISIONS.md and had no D91 text; caught in review and fixed. Kiro pinned TypeScript 7.0.2 (new major); compatibility with typescript-eslint to be checked before the lint task.
+- Credits: est. 7 for waves 1-2 (5m49) | Model: Auto
+- Running total, kiroween-2026 bonus: to be confirmed from the account panel.
+- Provenance (honest record): all spec files and code written by Kiro; D91 text and review comments drafted outside Kiro and applied by Kiro.
