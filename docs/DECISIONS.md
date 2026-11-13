@@ -215,3 +215,13 @@ FINAL LOCK remains at D90.
 Note on D84 (13 Nov 2026, owner asked; refinement, not new scope): if the Crew Pack Watcher is built, its own dashboard is a "Haunted Office": each Crew agent is a small original ghost at a desk on a Halloween night background, showing its real state (idle, working, waiting for review, blocked) read from the Crew run log; clicking a ghost shows its last action and the PR it opened. States come only from real logs, never animated fakes. Developer-facing only; victim screens stay calm (D74). Original art only, no known characters. Budget: about 3 hours inside the D84 estimate; dropped first if time is short.
 
 Note (13 Nov 2026, from the Kiro steering review S-006): mentions of Supabase in D15 and D70 (sync, keep-alive) are superseded by D81c and D82b. Nothing about a case is stored on any server; Family mode carries a redacted, encrypted snapshot in the URL fragment.
+
+## Added 13 Nov 2026: D91 Quality proofs at senior-team depth (owner approved; no new user features)
+
+D91 adds engineering evidence that big product teams keep and judges can verify. It is process and CI work, not product scope. Kiro writes every file and script.
+(a) Foundation (with the `foundation` spec): C4 context/container diagrams and a data-flow diagram in Mermaid in the README and `docs/ARCHITECTURE.md`; bundle-size gate (size-limit) in CI enforcing the 200 KB gzipped budget; `SECURITY.md` (private vulnerability reporting), `CODEOWNERS`, Conventional Commits check; one-command `npm run setup` plus demo seed data so a judge can run the app in minutes.
+(b) Week 3 hardening: mutation testing (Stryker) on `packages/core` only, with the score recorded in `docs/evidence/`; supply-chain gates in CI (gitleaks secret scan, licence check, `npm audit`, OpenSSF Scorecard); AI eval report in `docs/AI_EVAL_REPORT.md` (suite results, failures, hallucination rate, honest limits); game-day drill (AI down, offline, bad pack) with a blameless write-up in `docs/evidence/gameday/`.
+Not doing (-> `docs/AFTER_HACKATHON.md`): visual regression, k6 load tests, chaos tooling, full SLO dashboards.
+Evidence rule: nothing is claimed in the README until a file, CI run or screenshot exists; otherwise it is marked Planned.
+Budget: about 5-7 hours, mostly configuration Kiro creates. Cut order: game-day, then Scorecard, then mutation testing; (a) stays.
+FINAL LOCK remains at D91.

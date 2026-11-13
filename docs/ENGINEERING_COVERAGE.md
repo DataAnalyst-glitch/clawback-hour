@@ -38,3 +38,5 @@ Build depth (D89): event-sourced, hash-chained case log; state machine with mode
 
 Project-specific extras: AI hallucination and injection (cite-or-drop D48, eval suite), agentic tool
 permissions (sandbox, permissions.yaml, read-only critic-judge), mobile offline support (PWA cache).
+
+Quality proofs (D91): C4 + data-flow diagrams, bundle-size gate, SECURITY.md, CODEOWNERS, Conventional Commits, one-command setup and demo seed (foundation); mutation testing on core, gitleaks + licence check + npm audit + OpenSSF Scorecard, AI eval report, game-day drill (Week 3). Status: Planned.
