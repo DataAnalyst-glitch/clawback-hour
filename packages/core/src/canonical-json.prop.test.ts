@@ -161,3 +161,85 @@ describe('canonicalJson: rejected values (P3)', () => {
     );
   });
 });
+
+// ---------- Depth safety (review finding F1) ----------
+// Untrusted imports reach canonicalJson (foundation R8.10), so hostile nesting must become a
+// Result error, never a thrown RangeError (foundation R14.1). Values are built iteratively so
+// the test itself cannot overflow the stack.
+
+function deepArray(depth: number): unknown {
+  let v: unknown = [];
+  for (let i = 1; i < depth; i += 1) v = [v];
+  return v;
+}
+
+function deepObject(depth: number): unknown {
+  let v: unknown = {};
+  for (let i = 1; i < depth; i += 1) v = { k: v };
+  return v;
+}
+
+function deepMixed(depth: number): unknown {
+  let v: unknown = null;
+  for (let i = 0; i < depth; i += 1) v = i % 2 === 0 ? [v] : { k: v };
+  return v;
+}
+
+/** Calls canonicalJson and reports a thrown error by name instead of failing inside fast-check. */
+function attempt(v: unknown): { threw: string | null; result: ReturnType<typeof canonicalJson> | null } {
+  try {
+    return { threw: null, result: canonicalJson(v) };
+  } catch (e) {
+    return { threw: e instanceof Error ? e.name : 'non-error', result: null };
+  }
+}
+
+describe('canonicalJson: nesting depth (F1)', () => {
+  test('foundation R14.1: depth 100000 arrays give E-EVENT-INVALID, never a thrown RangeError', () => {
+    const { threw, result } = attempt(deepArray(100_000));
+    expect(threw).toBeNull();
+    expect(result).toEqual({ ok: false, error: { code: 'E-EVENT-INVALID' } });
+  });
+
+  test('foundation R14.1: depth 100000 objects give E-EVENT-INVALID, never a thrown RangeError', () => {
+    const { threw, result } = attempt(deepObject(100_000));
+    expect(threw).toBeNull();
+    expect(result).toEqual({ ok: false, error: { code: 'E-EVENT-INVALID' } });
+  });
+
+  test('foundation R14.1 R7.5: any very deep array, object or mix is a Result error, never a throw', () => {
+    fc.assert(
+      fc.property(
+        fc.constantFrom(deepArray, deepObject, deepMixed),
+        fc.integer({ min: 20_000, max: 150_000 }),
+        (build, depth) => {
+          const { threw, result } = attempt(build(depth));
+          expect(threw).toBeNull();
+          expect(result).toEqual({ ok: false, error: { code: 'E-EVENT-INVALID' } });
+        },
+      ),
+      fcConfig(),
+    );
+  });
+
+  test('foundation R7.5: shallow nesting still succeeds and matches JSON', () => {
+    fc.assert(
+      fc.property(
+        fc.constantFrom(deepArray, deepObject, deepMixed),
+        fc.integer({ min: 1, max: 16 }),
+        (build, depth) => {
+          const v = build(depth);
+          const r = canonicalJson(v);
+          expect(r.ok).toBe(true);
+          if (r.ok) expect(JSON.parse(r.value)).toEqual(JSON.parse(JSON.stringify(v)));
+        },
+      ),
+      fcConfig(),
+    );
+  });
+
+  test('foundation R7.5: the exact output for a small nested value is unchanged', () => {
+    expect(valueOf(canonicalJson(deepArray(3)))).toBe('[[[]]]');
+    expect(valueOf(canonicalJson(deepObject(3)))).toBe('{"k":{"k":{}}}');
+  });
+});

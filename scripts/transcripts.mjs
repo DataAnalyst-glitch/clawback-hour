@@ -33,6 +33,26 @@ const RULES = [
   { re: /[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g, to: () => '[REDACTED-EMAIL]' },
   // Long hex strings (32+ chars), e.g. keys and SHA-256 digests
   { re: /\b[0-9a-fA-F]{32,}\b/g, to: () => '[REDACTED-HEX]' },
+  // UTR / transaction reference: keyword, then a 12-22 character code (safety.md rule 1)
+  {
+    re: /(\b(?:utr|transaction\s+reference|txn\s+ref(?:erence)?)\b(?:\s+(?:number|no\.?))?\s*[:#-]?\s*)[A-Z0-9]{12,22}\b/gi,
+    to: (_m, head) => `${head}[REDACTED-UTR]`,
+  },
+  // UPI ids: handle@provider (the email rule above already took handle@domain.tld)
+  { re: /\b[A-Za-z0-9][A-Za-z0-9._-]*@[A-Za-z][A-Za-z0-9]{2,}\b/g, to: () => '[REDACTED-UPI]' },
+  // Phone numbers: India (+91 / 0 / bare 10 digits), US (+1, parentheses, dashes), UK (+44 / 0)
+  { re: /(?<!\d)(?:\+91[\s-]?|0)?[6-9]\d{4}[\s-]?\d{5}(?!\d)/g, to: () => '[REDACTED-PHONE]' },
+  {
+    re: /(?<![\d(])(?:\+1[\s.-]?)?\(?\d{3}\)?[\s.-]\d{3}[\s.-]\d{4}(?!\d)/g,
+    to: () => '[REDACTED-PHONE]',
+  },
+  { re: /\+44[\s-]?\(?0?\)?\d{3,4}[\s-]?\d{3}[\s-]?\d{3,4}(?!\d)/g, to: () => '[REDACTED-PHONE]' },
+  { re: /(?<!\d)0\d{4}[\s-]?\d{6}(?!\d)/g, to: () => '[REDACTED-PHONE]' },
+  // Account or card-like numbers: 9+ digits in a row, or groups of four
+  {
+    re: /(?<!\d)(?:\d{9,}|\d{4}(?:[ -]\d{4}){2,}(?:[ -]\d{1,4})?)(?!\d)/g,
+    to: () => '[REDACTED-NUMBER]',
+  },
 ];
 
 /**

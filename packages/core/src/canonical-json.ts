@@ -13,6 +13,9 @@ function isPlainObject(v: object): boolean {
   return proto === Object.prototype || proto === null;
 }
 
+/** Nesting limit. Deeper input is rejected before the call stack can overflow (R14.1). */
+const MAX_DEPTH = 128;
+
 function write(value: unknown, ancestors: Set<object>): string {
   if (value === null) return 'null';
   switch (typeof value) {
@@ -28,6 +31,7 @@ function write(value: unknown, ancestors: Set<object>): string {
     default:
       throw new NotJson(); // undefined, function, symbol, bigint
   }
+  if (ancestors.size >= MAX_DEPTH) throw new NotJson(); // too deep
   if (ancestors.has(value)) throw new NotJson(); // cycle
   ancestors.add(value);
   try {
