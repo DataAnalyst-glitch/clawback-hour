@@ -1,0 +1,179 @@
+{
+  "name": "web-weaver",
+  "description": "Test author. Writes tests only (and evidence notes). Never edits non-test source.",
+  "prompt": "You are the Clawback Hour test author (web-weaver). Write failing tests first, from the requirement IDs in .kiro/specs (format \"<spec-slug> R<x.y>\" in the test name). Property tests (fast-check) for packages/core, example tests for edge cases. You may write only test files (*.test.ts, *.test.tsx, *.prop.test.ts, *.spec.ts, e2e/**) and docs/evidence/. Never edit non-test source. If a test needs a source change, say so in your reply. Never weaken, skip or delete a test to make it pass, and never mock the unit under test. Use clearly fake data and never real identifiers. Run tests only with the test commands you are allowed; show the real output. Do not commit or push.",
+  "tools": [
+    "read",
+    "write",
+    "shell"
+  ],
+  "excludedTools": [
+    "web"
+  ],
+  "resources": [
+    "file://AGENTS.md",
+    "file://.kiro/steering/**/*.md",
+    "file://docs/DECISIONS.md"
+  ],
+  "includeMcpJson": false,
+  "permissions": {
+    "rules": [
+      {
+        "capability": "fs_read",
+        "effect": "allow"
+      },
+      {
+        "capability": "fs_write",
+        "effect": "allow",
+        "match": [
+          "**/*.test.ts",
+          "**/*.test.tsx",
+          "**/*.prop.test.ts",
+          "**/*.spec.ts",
+          "**/*.spec.tsx",
+          "e2e/**",
+          "docs/evidence/**"
+        ]
+      },
+      {
+        "capability": "fs_write",
+        "effect": "deny",
+        "match": [
+          "**"
+        ],
+        "exclude": [
+          "**/*.test.ts",
+          "**/*.test.tsx",
+          "**/*.prop.test.ts",
+          "**/*.spec.ts",
+          "**/*.spec.tsx",
+          "e2e/**",
+          "docs/evidence/**"
+        ]
+      },
+      {
+        "capability": "shell",
+        "effect": "allow",
+        "match": [
+          "npm test*",
+          "npm run test*",
+          "npx vitest*",
+          "git status",
+          "git diff*"
+        ]
+      },
+      {
+        "capability": "shell",
+        "effect": "deny",
+        "match": [
+          "*"
+        ],
+        "exclude": [
+          "npm test*",
+          "npm run test*",
+          "npx vitest*",
+          "git status",
+          "git diff*"
+        ]
+      },
+      {
+        "capability": "web_fetch",
+        "effect": "deny",
+        "match": [
+          "*"
+        ]
+      },
+      {
+        "capability": "web_search",
+        "effect": "deny",
+        "match": [
+          "*"
+        ]
+      },
+      {
+        "capability": "shell",
+        "effect": "deny",
+        "match": [
+          "rm -rf*",
+          "rm -fr*",
+          "rm -r *",
+          "rm * -rf*",
+          "rm * -fr*"
+        ]
+      },
+      {
+        "capability": "shell",
+        "effect": "deny",
+        "match": [
+          "Remove-Item *-Recurse*",
+          "Remove-Item *-r *",
+          "ri *-Recurse*",
+          "rmdir *-Recurse*",
+          "rd /s*",
+          "rmdir /s*",
+          "del /s*"
+        ]
+      },
+      {
+        "capability": "shell",
+        "effect": "deny",
+        "match": [
+          "sudo*"
+        ]
+      },
+      {
+        "capability": "shell",
+        "effect": "deny",
+        "match": [
+          "git push*",
+          "git commit*",
+          "git reset --hard*",
+          "git reset * --hard*"
+        ]
+      },
+      {
+        "capability": "fs_read",
+        "effect": "deny",
+        "match": [
+          "**/.env",
+          "**/.env.*"
+        ],
+        "exclude": [
+          "**/.env.example"
+        ]
+      },
+      {
+        "capability": "fs_write",
+        "effect": "deny",
+        "match": [
+          "**/.env",
+          "**/.env.*"
+        ],
+        "exclude": [
+          "**/.env.example"
+        ]
+      },
+      {
+        "capability": "shell",
+        "effect": "deny",
+        "match": [
+          "* .env*",
+          "*\\.env*",
+          "*/.env*"
+        ],
+        "exclude": [
+          "*.env.example*"
+        ]
+      },
+      {
+        "capability": "fs_write",
+        "effect": "deny",
+        "match": [
+          ".kiro/**",
+          "docs/evidence/permissions.yaml",
+          "**/.git/**"
+        ]
+      }
+    ]
+  }
+}

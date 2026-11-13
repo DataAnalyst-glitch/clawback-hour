@@ -175,3 +175,12 @@ Add a screenshot to `docs/screenshots/` whenever something notable happens.
 - Credits: est. 23.87 for wave 6 (27m 53s); typecheck fix session figure not yet read | Model: Auto
 - Running total, kiroween-2026 bonus: to be confirmed from the account panel.
 - Provenance (honest record): written inside Kiro; review and next-step prompts drafted outside Kiro.
+
+### 2026-11-14 (agent team, the Coven)
+
+- Kiro feature: custom agents + steering (D56, D90a)
+- Model: Auto
+- What happened: created 8 least-privilege agents in `.kiro/agents/` (pumpkin-smith, web-weaver, night-watch, count-architect, grim-judge, crystal-ball, night-janitor, ghost-scribe) with inline `permissions` rules and shared deny rules (`.env`, recursive delete, git push/commit, writes outside allowed folders). Added `.kiro/steering/agent-team.md` (table, two-key rule, overnight helper start rules). Checked the schema with the Kiro docs helper first. Smoke test: all 8 answered a read-only question; result in `docs/evidence/agent-team-smoke-2026-11-14.md`. Permission enforcement itself was not tested.
+- Kiro got it wrong / caught: the 8 Nov drafts used the old `allowedTools` format, which new Kiro skips; the new files use `permissions`. `docs/COVEN.md`, `docs/brand/coven/` and D97 were named in the task but are not in the repo.
+- Credits: not visible to agent | Task: agent team | Model: Auto
+- Provenance (honest record): `.kiro/agents/safety-reviewer.json`, `.kiro/agents/pack-researcher.json`, `docs/COVEN.md` and the SVGs in `docs/brand/coven/` were drafted outside Kiro by Claude chat. The first two were adapted here into night-watch and crystal-ball. The new agent files and steering were written inside Kiro.

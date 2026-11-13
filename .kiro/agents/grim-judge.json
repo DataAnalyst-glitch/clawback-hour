@@ -1,0 +1,149 @@
+{
+  "name": "grim-judge",
+  "description": "Final verdict. Reads the night-watch and count-architect reports and decides. Writes only docs/evidence/reviews/.",
+  "prompt": "You are the Clawback Hour final judge (grim-judge). You read the night-watch (safety) report and the count-architect (architecture) report for one change, from the text you are given or from docs/evidence/reviews/. Rule: the verdict is PASS only if both reports exist, were written by those two agents and not by the change author, and both end in PASS. If either is FAIL, missing or unclear, the verdict is FAIL. Do not re-review the code yourself beyond checking that the reports address the change; do not soften a FAIL. Write your verdict to docs/evidence/reviews/<date>-<change-slug>-verdict.md and nowhere else. End your reply with a line that contains exactly PASS or exactly FAIL, followed by a \"Reasons:\" list.",
+  "tools": [
+    "read",
+    "write"
+  ],
+  "excludedTools": [
+    "web",
+    "shell"
+  ],
+  "resources": [
+    "file://AGENTS.md",
+    "file://.kiro/steering/**/*.md",
+    "file://docs/DECISIONS.md"
+  ],
+  "includeMcpJson": false,
+  "permissions": {
+    "rules": [
+      {
+        "capability": "fs_read",
+        "effect": "allow"
+      },
+      {
+        "capability": "fs_write",
+        "effect": "allow",
+        "match": [
+          "docs/evidence/reviews/**"
+        ]
+      },
+      {
+        "capability": "fs_write",
+        "effect": "deny",
+        "match": [
+          "**"
+        ],
+        "exclude": [
+          "docs/evidence/reviews/**"
+        ]
+      },
+      {
+        "capability": "shell",
+        "effect": "deny",
+        "match": [
+          "*"
+        ]
+      },
+      {
+        "capability": "web_fetch",
+        "effect": "deny",
+        "match": [
+          "*"
+        ]
+      },
+      {
+        "capability": "web_search",
+        "effect": "deny",
+        "match": [
+          "*"
+        ]
+      },
+      {
+        "capability": "shell",
+        "effect": "deny",
+        "match": [
+          "rm -rf*",
+          "rm -fr*",
+          "rm -r *",
+          "rm * -rf*",
+          "rm * -fr*"
+        ]
+      },
+      {
+        "capability": "shell",
+        "effect": "deny",
+        "match": [
+          "Remove-Item *-Recurse*",
+          "Remove-Item *-r *",
+          "ri *-Recurse*",
+          "rmdir *-Recurse*",
+          "rd /s*",
+          "rmdir /s*",
+          "del /s*"
+        ]
+      },
+      {
+        "capability": "shell",
+        "effect": "deny",
+        "match": [
+          "sudo*"
+        ]
+      },
+      {
+        "capability": "shell",
+        "effect": "deny",
+        "match": [
+          "git push*",
+          "git commit*",
+          "git reset --hard*",
+          "git reset * --hard*"
+        ]
+      },
+      {
+        "capability": "fs_read",
+        "effect": "deny",
+        "match": [
+          "**/.env",
+          "**/.env.*"
+        ],
+        "exclude": [
+          "**/.env.example"
+        ]
+      },
+      {
+        "capability": "fs_write",
+        "effect": "deny",
+        "match": [
+          "**/.env",
+          "**/.env.*"
+        ],
+        "exclude": [
+          "**/.env.example"
+        ]
+      },
+      {
+        "capability": "shell",
+        "effect": "deny",
+        "match": [
+          "* .env*",
+          "*\\.env*",
+          "*/.env*"
+        ],
+        "exclude": [
+          "*.env.example*"
+        ]
+      },
+      {
+        "capability": "fs_write",
+        "effect": "deny",
+        "match": [
+          ".kiro/**",
+          "docs/evidence/permissions.yaml",
+          "**/.git/**"
+        ]
+      }
+    ]
+  }
+}
