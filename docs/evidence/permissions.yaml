@@ -1,0 +1,93 @@
+# Clawback Hour: Kiro permission deny rules (security engineer, Nov 2026).
+# Format: https://kiro.dev/docs/permissions/ (capability / match / effect / exclude).
+# Deny always wins over ask and allow, in every scope.
+# Global copy: ~/.kiro/settings/permissions.yaml (human installs it; agents cannot write there).
+# Record copy: docs/evidence/permissions.yaml.
+# Shell patterns support only "*". Matching is a guard, not a full shield. The sandbox is the second layer.
+
+rules:
+  # Recursive delete (bash). Blocks mass deletion that cannot be undone.
+  - capability: shell
+    effect: deny
+    match:
+      - "rm -rf*"
+      - "rm -fr*"
+      - "rm -r *"
+      - "rm * -rf*"
+      - "rm * -fr*"
+
+  # Recursive delete (PowerShell and its aliases rm, ri, rmdir, rd, del, in any flag order).
+  # Abbreviated flags such as -r are matched too, because the pattern is just "-r*" after the command name.
+  - capability: shell
+    effect: deny
+    match:
+      - "Remove-Item *-Recurse*"
+      - "Remove-Item *-r *"
+      - "ri *-Recurse*"
+      - "rmdir *-Recurse*"
+      - "rd /s*"
+      - "rmdir /s*"
+      - "del /s*"
+
+  # Privilege escalation. The agent never needs root.
+  - capability: shell
+    effect: deny
+    match:
+      - "sudo*"
+
+  # Force push rewrites shared history and cannot be undone. Blocks --force, -f, --force-with-lease and "+ref" pushes.
+  - capability: shell
+    effect: deny
+    match:
+      - "git push --force*"
+      - "git push -f*"
+      - "git push * --force*"
+      - "git push * -f*"
+      - "git push * +*"
+
+  # Never push to main. Work goes through a branch and a pull request (AGENTS.md, commit-pr-hygiene).
+  # Limit: a bare "git push" while main is checked out cannot be matched. Branch discipline covers that case.
+  - capability: shell
+    effect: deny
+    match:
+      - "git push * main*"
+      - "git push * master*"
+      - "git push * HEAD:main*"
+      - "git push * HEAD:master*"
+      - "git push * *:main*"
+      - "git push * *:master*"
+
+  # Hard reset throws away uncommitted work.
+  - capability: shell
+    effect: deny
+    match:
+      - "git reset --hard*"
+      - "git reset * --hard*"
+
+  # .env files: no agent read or write through file tools (security.md, AGENTS.md rule 5).
+  # .env.example is excluded: it holds placeholders only and the foundation spec must create it.
+  - capability: fs_read
+    effect: deny
+    match:
+      - "**/.env"
+      - "**/.env.*"
+    exclude:
+      - "**/.env.example"
+  - capability: fs_write
+    effect: deny
+    match:
+      - "**/.env"
+      - "**/.env.*"
+    exclude:
+      - "**/.env.example"
+
+  # .env via shell (cat, Get-Content, type, copy and so on). Broad on purpose; a false positive only costs a manual run.
+  # .env.example is excluded here too.
+  - capability: shell
+    effect: deny
+    match:
+      - "* .env*"
+      - "*\\.env*"
+      - "*/.env*"
+    exclude:
+      - "*.env.example*"

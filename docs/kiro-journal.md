@@ -130,3 +130,14 @@ Add a screenshot to `docs/screenshots/` whenever something notable happens.
   - Requirement IDs: three formats (FR-n, M1.4, spec numbers); now one, `<spec-slug> R<x.y>`.
 - Credits: 2.97 (steering review) + 1 (follow-up) = 3.97 | Model: Auto
 - Provenance (honest record): these steering files are now edited inside Kiro.
+
+### 2026-11-13 (permissions)
+
+- Kiro feature: permissions (deny rules)
+- Model: Auto
+- What happened: checked the Kiro docs; workspace permissions live outside the repo (`~/.kiro/workspace-roots/<hash>/`) and agents cannot write `~/.kiro/settings`, so the human installs the global file; record copy saved at `docs/evidence/permissions.yaml`.
+- Kiro got it wrong / caught: the first `.env` rule would have blocked `.env.example`, which the foundation spec must create; added `exclude` entries.
+- Live test (installed global file): 4/4 pass - `sudo` denied, `git push -f --dry-run` denied, read `.env` denied, read `.env.example` not denied by permissions. Evidence: `docs/evidence/permissions-test-2026-11-13.md`.
+- Credits: about 2.8 for the permissions session (replies of 0.85, 1.01, 0.9) | Model: Auto
+- Running total, kiroween-2026 bonus: 11.64 / 4,000 used (account panel, 13 Nov 2026 20:14 IST).
+- Provenance (honest record): rules written inside Kiro from the official permissions docs; global file installed by the human; live-tested in Kiro.
