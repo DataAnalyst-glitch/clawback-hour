@@ -225,3 +225,13 @@ Not doing (-> `docs/AFTER_HACKATHON.md`): visual regression, k6 load tests, chao
 Evidence rule: nothing is claimed in the README until a file, CI run or screenshot exists; otherwise it is marked Planned.
 Budget: about 5-7 hours, mostly configuration Kiro creates. Cut order: game-day, then Scorecard, then mutation testing; (a) stays.
 FINAL LOCK remains at D91.
+
+## Added 13 Nov 2026: D92 Numbers, unknowns and resume rules (owner approved; rules only, no new user features)
+
+Lessons from a winning-style write-up, mapped to our design. They are engineering rules that Kiro adds to steering and to the specs that touch them.
+(a) AI never does money or date maths: amounts, totals, deadlines (for example the RBI 3-working-day window) and "time since the scam" are computed only by pure code in `packages/core` and checked by property tests. Any number or date in AI output is treated as a claim: shown only if the pure core recomputes the same value from confirmed facts, otherwise dropped (extends D48 cite-or-drop).
+(b) Unknown is not zero: a missing amount, time or fact is an explicit `unknown` value that the UI shows as "not known yet" and that blocks any step needing it, with an error code from the error table. Code never defaults a missing value to 0, "today" or an empty string. Property test: reducer and deadline functions never turn unknown into a number.
+(c) Resume after interruption: each AI stage (extract, decode, narrate) saves its result as an event when it finishes; if the AI quota runs out or the network drops midway, finished stages stay in the case log and the user continues manually or retries only the missing stage. Builds on D79 (kill switch, idempotency) and D89a (event log).
+(d) Live AI in the demo stays as in D58: judge link defaults to the keyless demo; a "live AI" toggle is optional and a failing key falls back to the demo without breaking the page.
+Budget: about 1-2 hours, mostly requirements and property tests Kiro writes in the existing specs. Tracked as T-040.
+FINAL LOCK remains at D92.
