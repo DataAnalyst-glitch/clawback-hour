@@ -9,6 +9,7 @@ Model: keep **Auto** unless a step says otherwise. Never use a 6x model for rout
 ---
 
 ## 0. Start
+Read `docs/DAY_ONE_RULES.md` once; those rules apply from this first session.
 Open the repo folder in Kiro IDE, then in the terminal: `git pull`.
 Check that the Kiro panel lists the specs and steering files.
 

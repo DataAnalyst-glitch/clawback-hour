@@ -42,3 +42,5 @@ Every AI claim must quote text present in the input (cite or drop); drafted text
 ## Hackathon context
 Kiroween 2026, Frankenstein category (Costume-grade UI). Deadline 4 Dec 2026, 2:00 PM PT.
 The Halloween theme decorates function only (see design-system.md).
+
+Day-one rules checklist: `docs/DAY_ONE_RULES.md` (follow from the first session).
