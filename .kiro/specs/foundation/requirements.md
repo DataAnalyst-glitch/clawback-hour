@@ -86,7 +86,7 @@ so that nothing broken reaches a pull request.
 3. WHEN a developer runs `npm run check:ci`, THE Gate Runner SHALL run `check` first and, only if it passes, `build`, `budgets`, `e2e` (which includes the axe scans) and `lhci` in that order.
 4. THE Gate Runner SHALL read its stages from one ordered registry in `scripts/check-stages.mjs`, so that later specs add stages (secret scan, dependency audit, locale parity, copy lint, trace) without editing the runner.
 5. THE Gate Runner SHALL print one line per stage as `PASS <id> <ms>` or `FAIL <id> <ms>` and SHALL exit with a non-zero code if and only if a stage failed.
-6. THE Repository SHALL provide the scripts `format`, `format:check`, `lint`, `typecheck`, `test`, `test:prop`, `build`, `budgets`, `e2e`, `lhci`, `check` and `check:ci` in the root `package.json`, plus `size`, `commit-check`, `setup` and `seed:demo` (see Requirements 17 to 19).
+6. THE Repository SHALL provide the scripts `format`, `format:check`, `lint`, `typecheck`, `test`, `test:prop`, `build`, `budgets`, `e2e`, `lhci`, `check` and `check:ci` in the root `package.json`, plus `dev` and `preview` (the Web Shell), `size`, `commit-check`, `setup` and `seed:demo` (see Requirements 17 to 19).
 7. THE Gate Runner SHALL have unit tests for stage ordering, stop-on-failure and exit code.
 
 ### Requirement 5: Pull request CI
@@ -267,9 +267,10 @@ so that I can check the privacy claims (device-only case, no server database) wi
 1. THE Repository SHALL provide `docs/ARCHITECTURE.md` with Mermaid diagrams for C4 level 1 (system context), C4 level 2 (containers) and C4 level 3 (components of `@clawback/core`).
 2. THE `docs/ARCHITECTURE.md` SHALL include Mermaid data-flow diagrams for: the case on the device (event log, reducer, storage, export and import); the AI path (paste, `maskSensitive`, server function, schema check, user confirmation); and the Family-mode link (redacted, encrypted snapshot in the URL fragment).
 3. THE data-flow diagrams SHALL mark trust boundaries and SHALL show that no case data is stored on any server.
-4. THE README SHALL embed the C4 container diagram and the case data-flow diagram, and link to `docs/ARCHITECTURE.md`.
+4. THE README SHALL embed the C4 context diagram, the C4 container diagram and the case data-flow diagram, and link to `docs/ARCHITECTURE.md`.
 5. EVERY box in a diagram SHALL map to a path in `structure.md` or to a named external system, and a box for something not yet built SHALL be marked "planned".
-6. WHEN the `hygiene` stage runs, THE Repository SHALL fail if `docs/ARCHITECTURE.md` lacks a Mermaid block for each of C4 context, C4 container, C4 component and data flow, or if the README lacks the two embedded diagrams.
+6. WHEN the `hygiene` stage runs, THE Repository SHALL fail if `docs/ARCHITECTURE.md` lacks a Mermaid block for each of C4 context, C4 container, C4 component and data flow, or if the README lacks the three embedded diagrams.
+7. THE README text added by this spec (diagrams, size gate, setup, security policy) SHALL describe an item as built only when a file, CI run or screenshot proving it exists, and SHALL otherwise mark it "Planned" (D91 evidence rule).
 
 ### Requirement 17: Bundle-size gate (D91a)
 
@@ -306,9 +307,10 @@ case, so that I can see the app work in minutes without any key.
 
 #### Acceptance Criteria
 
-1. WHEN a developer runs `npm run setup`, THE setup script SHALL check that Node and npm match `engines`, run `npm ci`, install Playwright Chromium, and run `npm run seed:demo`, printing one `PASS|FAIL <step> <ms>` line per step and ending with the line `Next: npm run check`.
+1. WHEN a developer runs `npm run setup`, THE setup script SHALL check that Node and npm match `engines`, run `npm ci`, and run `npm run seed:demo`, and, only when called with `--e2e`, install Playwright Chromium, printing one `PASS|FAIL <step> <ms>` line per step and ending with the lines `Run the app: npm run dev` and `Check the code: npm run check`, so that a judge can run the app within minutes.
 2. THE setup script SHALL stop at the first failing step with a plain next action, and running it twice SHALL give the same result and SHALL NOT overwrite local changes outside `demo/cases/`.
 3. THE setup script SHALL NOT create, read, print or copy any `.env` file, and SHALL tell the developer that demo mode needs no keys.
 4. WHEN `npm run seed:demo` runs, THE seed script SHALL write fictional demo cases to `demo/cases/*.json`, each containing a name, a `fictional: true` flag, the machine config used, and a case log built only with `appendEvent` from `@clawback/core`, using fixed ids and fixed times.
 5. THE seed output SHALL be deterministic (two runs give identical bytes), every demo log SHALL pass `parseLog` and `reduceCase` with its config, and the set SHALL include a case that reached `BOUND` and a case still in `GOLDEN_HOUR`.
 6. THE demo data SHALL contain no real names, phone numbers, account numbers, UPI IDs, bank or brand names, and every fact value SHALL start with `DEMO-`.
+7. THE seed files SHALL live in `demo/cases/*.json` (D58), so that the later demo adapter can load them without a format change.

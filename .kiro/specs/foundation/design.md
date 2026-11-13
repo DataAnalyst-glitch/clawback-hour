@@ -290,9 +290,9 @@ trust boundaries: Device, Netlify Functions, AI provider, Official channel. Flow
 to log to storage, export and import. Flow B: pasted text to `maskSensitive` (planned) to function to schema
 check to "Proposed" to user confirms to event. Flow C: redacted snapshot to encrypted fragment in the family
 link (planned); an explicit note that the fragment never reaches the server. Each box carries a path or the word
-"planned". The README embeds the container diagram and flow A and links the file. The `hygiene` check looks for
+"planned". The README embeds the context diagram, the container diagram and flow A and links the file; any README claim is labelled Planned until a file, CI run or screenshot proves it (R16.7). The `hygiene` check looks for
 the keywords `C4Context`, `C4Container`, `C4Component` and a `flowchart` block with the text "Device" in
-`docs/ARCHITECTURE.md`, and for two mermaid blocks plus the link in the README (R16.6). Later specs update the
+`docs/ARCHITECTURE.md`, and for three mermaid blocks plus the link in the README (R16.6). Later specs update the
 diagrams when they build a planned box.
 
 ### Governance and commit rules (D91a, R18)
@@ -311,8 +311,9 @@ diagrams when they build a planned box.
 ### Setup and demo seed (D91a, R19)
 
 - `scripts/setup.mjs` reuses `runStages` from the Gate Runner with steps `node-version`, `install` (`npm ci`),
-  `browser` (`npx playwright install chromium`), `seed` (`npm run seed:demo`). It never touches `.env` and prints
-  `Next: npm run check` last.
+  `seed` (`npm run seed:demo`) and, only with `--e2e`, `browser` (`npx playwright install chromium`). A judge
+  needs no browser download to run the app. It never touches `.env` and prints `Run the app: npm run dev` and
+  `Check the code: npm run check` last. The root scripts `dev` and `preview` call Vite in `apps/web`.
 - `scripts/seed-demo.mjs` imports the built or source `@clawback/core` and writes `demo/cases/hero-golden-hour.json`
   (reaches `BOUND`) and `demo/cases/just-opened.json` (stays in `GOLDEN_HOUR`). The fictional config is defined in
   the script with `fictional: true`, a clearly fake helpline (`label: "Demo helpline"`, `number: "0000"`,
@@ -446,6 +447,5 @@ Example tests (not property tests) cover the fixed rules: the CSP string has eve
 - Trusted Types plus service worker registration depends on Chromium behaviour; the e2e test is the judge (R12.8).
 - `@noble/hashes` is a supply-chain dependency of core. Mitigations: exact pin, lockfile, Dependabot and CodeQL already on, import of two entry points only, and NIST plus `node:crypto` cross-checks. Kiro has not re-read the published audit reports; the owner may want to confirm them. The package is ESM-only and needs `.js` subpath imports; if a tool chokes on that, fix the tool config, never fall back to our own hash.
 - Mermaid C4 syntax is marked experimental by Mermaid and renders on GitHub, but no tool in this spec parses it. The `hygiene` check only confirms that the required blocks exist; a human must look at the rendered page once.
-- The text of decision D91 was not available on this machine (see tasks notes); D91a requirements follow the owner's written list.
 - Lighthouse scores vary by runner; three runs and the median reduce flake. If still flaky, lower only the Lighthouse score thresholds in `budgets.json` with a note in `docs/FRICTION_LOG.md`, never the size or time budgets.
 - Telugu text for `errors.<code>` needs native review (`i18n.md` rule 8).

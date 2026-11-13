@@ -8,7 +8,6 @@
 - No task is marked done until its command was run and the output was seen. Record real output in the task notes.
 - Commit messages carry the spec and task id and requirement IDs, for example `feat(core): hash chain (spec foundation, task 5.3, foundation R8.4)`.
 - Drafted outside Kiro? Say so in the commit and in `docs/kiro-journal.md`.
-- Revision 2 note: `git fetch origin` failed on this machine (no stored credentials), and `origin/main` as known locally has no D91 text. D91a items follow the owner's written list. Before starting wave 1, the owner should run `git fetch origin` and merge or rebase `main`, then re-check the D91 wording against requirements 16 to 19.
 
 ## Dependency graph (waves)
 
@@ -218,9 +217,9 @@ flowchart TD
 
 - [ ] 9. D91a additions and decision checks (added in revision 2; IDs of groups 1 to 8 are unchanged)
   - [ ] 9.1 C4 and data-flow diagrams (wave 10)
-    - Write `docs/ARCHITECTURE.md` with Mermaid `C4Context`, `C4Container`, `C4Component` (core) and the three `flowchart` data flows from the design, trust boundaries marked, unbuilt boxes marked "planned". Embed the container diagram and flow A in the README and link the file. Add the diagram check to `hygiene` (test first: a fixture missing a block must fail).
+    - Write `docs/ARCHITECTURE.md` with Mermaid `C4Context`, `C4Container`, `C4Component` (core) and the three `flowchart` data flows from the design, trust boundaries marked, unbuilt boxes marked "planned". Embed the context diagram, the container diagram and flow A in the README, link the file, and mark anything unproven "Planned" (R16.7). Add the diagram check to `hygiene` (test first: a fixture missing a block must fail).
     - Look at the rendered page on GitHub once and note it in the PR; no tool in this spec parses Mermaid.
-    - _Requirements: 16.1, 16.2, 16.3, 16.4, 16.5, 16.6_
+    - _Requirements: 16.1, 16.2, 16.3, 16.4, 16.5, 16.6, 16.7_
   - [ ] 9.2 `SECURITY.md` and CODEOWNERS (wave 2)
     - Root `SECURITY.md` per design (private reporting, scope, no victim data or secrets in reports, link to `docs/SECURITY.md`, no response-time promise; tone per `tone.md`). `.github/CODEOWNERS` with the paths in R18.2. The owner handle must be confirmed by the owner before commit (assumed `@DataAnalyst-glitch`, seen in the git remote prompt).
     - Owner step (manual): turn on private vulnerability reporting and "require review from Code Owners" in branch protection.
@@ -229,9 +228,9 @@ flowchart TD
     - Test first: P26 property test and example tests (valid and invalid headers, 72-character limit, requirement ID rule, GitHub merge commit ignored, fix hint printed). Implement `scripts/hooks/check-commit-message.mjs` (`checkCommitMessage` plus CLI with `--file`, `--range`, `--title`) and `npm run commit-check` (`origin/main..HEAD`). Do not install any git hook and do not change git config.
     - _Requirements: 18.3, 18.4, 18.5, 18.7_
   - [ ] 9.4 `npm run setup` and demo seed data (wave 10)
-    - Test first: P27 (deterministic bytes, logs pass `parseLog` and `reduceCase`, `BOUND` and `GOLDEN_HOUR` cases, `DEMO-` values, no identifier shapes) and a runner-based test of setup step order with a fake spawn. Implement `scripts/seed-demo.mjs`, `demo/cases/*.json` and `scripts/setup.mjs` per design. Setup never touches `.env`.
-    - Verify: run `npm run seed:demo` twice and show identical output; run `npm run setup` once on a clean checkout only if the owner agrees (it installs packages and downloads a browser).
-    - _Requirements: 19.1, 19.2, 19.3, 19.4, 19.5, 19.6, 4.6_
+    - Test first: P27 (deterministic bytes, logs pass `parseLog` and `reduceCase`, `BOUND` and `GOLDEN_HOUR` cases, `DEMO-` values, no identifier shapes) and a runner-based test of setup step order with a fake spawn. Implement `scripts/seed-demo.mjs`, `demo/cases/*.json` and `scripts/setup.mjs` per design. Setup never touches `.env`, downloads the browser only with `--e2e`, and ends with the `Run the app` and `Check the code` lines. Add the root scripts `dev` and `preview` (Vite in `apps/web`).
+    - Verify: run `npm run seed:demo` twice and show identical output; run `npm run setup` once on a clean checkout only if the owner agrees (it installs packages).
+    - _Requirements: 19.1, 19.2, 19.3, 19.4, 19.5, 19.6, 19.7, 4.6_
   - [ ] 9.5 Test-title traceability check (wave 10)
     - Add the R15.2 rule to `hygiene` (test first with fixture files, one with a `foundation R<x.y>:` title and one without). Fix any spec-owned test whose title lacks an ID.
     - _Requirements: 15.2_
