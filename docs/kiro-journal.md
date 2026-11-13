@@ -137,5 +137,7 @@ Add a screenshot to `docs/screenshots/` whenever something notable happens.
 - Model: Auto
 - What happened: checked the Kiro docs; workspace permissions live outside the repo (`~/.kiro/workspace-roots/<hash>/`) and agents cannot write `~/.kiro/settings`, so the human installs the global file; record copy saved at `docs/evidence/permissions.yaml`.
 - Kiro got it wrong / caught: the first `.env` rule would have blocked `.env.example`, which the foundation spec must create; added `exclude` entries.
-- Credits: <fill from Est. Credits Used> | Model: Auto
-- Provenance (honest record): rules written inside Kiro from the official permissions docs; not yet tested against a live Kiro.
+- Live test (installed global file): 4/4 pass - `sudo` denied, `git push -f --dry-run` denied, read `.env` denied, read `.env.example` not denied by permissions. Evidence: `docs/evidence/permissions-test-2026-11-13.md`.
+- Credits: about 2.8 for the permissions session (replies of 0.85, 1.01, 0.9) | Model: Auto
+- Running total, kiroween-2026 bonus: 11.64 / 4,000 used (account panel, 13 Nov 2026 20:14 IST).
+- Provenance (honest record): rules written inside Kiro from the official permissions docs; global file installed by the human; live-tested in Kiro.
