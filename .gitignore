@@ -22,3 +22,6 @@ apps/web/public/icons/
 # Raw Kiro chat exports (D93b): never commit. Keep the folder via .gitkeep.
 docs/evidence/transcripts/raw/*
 !docs/evidence/transcripts/raw/.gitkeep
+
+# Lighthouse raw reports stay local; numbers live in docs/evidence
+.lighthouseci/

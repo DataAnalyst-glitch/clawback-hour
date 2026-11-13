@@ -1,4 +1,4 @@
-/* eslint-disable @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-member-access, @typescript-eslint/no-unsafe-return, @typescript-eslint/no-unsafe-argument, @typescript-eslint/restrict-template-expressions, @typescript-eslint/restrict-plus-operands, @typescript-eslint/no-unnecessary-type-conversion --
+/* eslint-disable @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-member-access, @typescript-eslint/no-unsafe-return, @typescript-eslint/no-unsafe-argument, @typescript-eslint/restrict-template-expressions, @typescript-eslint/no-unnecessary-type-conversion --
    This tool reads exported chat JSON whose shape is not fixed; fields are probed defensively. */
 // Turns Kiro "Export Chat" zips into redacted Markdown transcripts (D93b).
 // Plain ESM, no dependencies. Raw zips stay in docs/evidence/transcripts/raw/ (git-ignored).

@@ -192,7 +192,8 @@ flowchart TD
     - Notes (13 Nov): source, policy tests (6/6 pass) and the client bundle are done (Vite built `index.html`, CSS, JS 68.92 kB gzipped, `manifest.webmanifest`, `_headers`, icons). NOT done: `sw.js` was not generated because loading `rollup` (native addon, used by `workbox-build`) hangs in the Kiro sandbox. Run `npm run build` outside the sandbox and confirm `dist/sw.js` exists before ticking this task.
     - Note (13 Nov, later): service worker built and checked outside the sandbox (`dist/sw.js` exists).
     - _Requirements: 12.4, 12.7, 13.1, 13.7, 13.9_
-  - [ ] 7.3 Playwright, axe, end-to-end tests (wave 6)
+  - [x] 7.3 Playwright, axe, end-to-end tests (wave 6)
+    - Note (14 Nov): verified outside the sandbox by the human, 14 Nov 2026. Result: e2e 7/7 passed (incl. R13.8 offline reload; axe no violations). See `docs/evidence/foundation-checks-2026-11-14.md`.
     - `playwright.config.ts` (R2.5), axe fixture (R2.6), specs: headers present on `/`, `/sw.js`, manifest; no `securitypolicyviolation`; `innerHTML = 'x'` throws; no horizontal scroll at 360 px; reload offline renders the `h1`; all requests same-origin; axe passes.
     - Note (13 Nov): written (`playwright.config.ts`, `e2e/fixtures.ts`, `e2e/shell.spec.ts`; typecheck and lint clean). NOT run: the sandbox blocks it (F-012). Left open. Run `npm run e2e` outside the sandbox (set `PW_CHROME_CHANNEL=chrome` to use installed Chrome).
     - _Requirements: 2.5, 2.6, 12.7, 12.8, 13.2, 13.8, 13.10_
@@ -204,7 +205,8 @@ flowchart TD
   - [ ] 7.5 Slow 3G end-to-end test (wave 7)
     - Playwright spec with CDP throttling per R13.5; asserts LCP at most 5,000 ms. Run it and show the measured number.
     - _Requirements: 13.5_
-  - [ ] 7.6 Lighthouse CI config (wave 6)
+  - [x] 7.6 Lighthouse CI config (wave 6)
+    - Note (14 Nov): verified outside the sandbox by the human, 14 Nov 2026. Result: lhci all assertions passed (3 runs, median performance 0.98, accessibility 1). See `docs/evidence/foundation-checks-2026-11-14.md`.
     - `lighthouserc.json` per design; `lhci` script. Run once locally if Chrome is available and show the scores; if not available, say so in the task notes and do not claim a pass.
     - Note (13 Nov): `lighthouserc.json` and `lhci` script written. NOT run (F-012); no score claimed. Left open. Chrome is installed on this machine, so run `npm run lhci` outside the sandbox.
     - _Requirements: 13.6_
