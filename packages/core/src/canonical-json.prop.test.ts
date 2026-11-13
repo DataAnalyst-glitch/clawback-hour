@@ -15,7 +15,15 @@ function permuteKeys(v: Json, shift: number): Json {
     const n = keys.length;
     const order = keys.map((_, i) => keys[(i + shift) % n] ?? '').reverse();
     const out: { [k: string]: Json } = {};
-    for (const k of order) out[k] = permuteKeys(v[k] ?? null, shift);
+    // defineProperty keeps an own "__proto__" key; plain assignment would set the prototype and drop it.
+    for (const k of order) {
+      Object.defineProperty(out, k, {
+        value: permuteKeys(v[k] ?? null, shift),
+        enumerable: true,
+        writable: true,
+        configurable: true,
+      });
+    }
     return out;
   }
   return v;

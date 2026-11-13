@@ -24,7 +24,7 @@ function securityHeadersPlugin(): Plugin {
 }
 
 export default defineConfig({
-  build: { target: 'es2022' },
+  build: { target: 'es2022', manifest: true },
   preview: { port: 4173, strictPort: true },
   plugins: [
     securityHeadersPlugin(),

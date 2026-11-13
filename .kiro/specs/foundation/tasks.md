@@ -140,8 +140,9 @@ flowchart TD
   - [x] 4.4 **REQUIRED PROPERTY TESTS** `canonicalJson` (wave 5)
     - Write `canonical-json.prop.test.ts` (P2, P3): key-order invariance, round trip, rejection of non-JSON values. Show the red run.
     - _Requirements: 7.5, 14.1_
-  - [ ] 4.5 Implement `canonicalJson` (wave 6)
+  - [x] 4.5 Implement `canonicalJson` (wave 6)
     - Sorted keys by UTF-16 code unit order, no whitespace, `E-EVENT-INVALID` for the rejected kinds. Make P2 and P3 green.
+    - Note (13 Nov): 9/9 canonicalJson tests green. One fixture bug fixed in the test helper `permuteKeys` (plain assignment dropped an own `__proto__` key; now uses `defineProperty`). No assertion was changed.
     - _Requirements: 7.5_
 
 - [ ] 5. Core event log, hash chain, reducer
@@ -149,13 +150,15 @@ flowchart TD
     - Add `case-event.ts` (types, `GENESIS_HASH`), `validate-draft.ts` (strict payloads, R8.1, R8.7, fact value rule R9.3), `case-state.ts`, `machine-config.ts` types. Add stubs (throwing `not implemented`) for `appendEvent`, `verifyChain`, `headHash`, `parseLog`, `reduceCase` so the next tests compile.
     - Test first: example tests for each payload rule; P10 property test for `validateDraft` (closed shape).
     - _Requirements: 8.1, 8.2, 8.7, 9.3_
-  - [ ] 5.2 **REQUIRED PROPERTY TESTS** hash chain (wave 6)
+  - [x] 5.2 **REQUIRED PROPERTY TESTS** hash chain (wave 6)
+    - Note (13 Nov): 33 tests in 3 files written; red run shown (33 fail with `not implemented`). Fixtures in `test/log-fixtures.ts` re-hash per R8.3. They turn green in 5.3.
     - Write `append-event.prop.test.ts`, `verify-chain.prop.test.ts`, `parse-log.prop.test.ts` for P4, P5, P6, P7, P8, P9, P20. Expectations come from the rules (edit one field, expect failure at or before that index), not from calling `verifyChain` to compute the expected value. Show the red run.
     - _Requirements: 8.3, 8.4, 8.5, 8.6, 8.8, 8.9, 8.10, 8.11, 11.3, 11.8, 14.3_
   - [ ] 5.3 Implement `hashEvent`, `appendEvent`, `verifyChain`, `headHash`, `parseLog` (wave 7)
     - Hash input per design. No mutation; idempotent by `id`. Make 5.2 green; show output. If a test fails, fix the code; never weaken the test.
     - _Requirements: 8.2, 8.3, 8.4, 8.5, 8.6, 8.8, 8.9, 8.10, 8.11_
-  - [ ] 5.4 **REQUIRED PROPERTY TESTS** reducer (wave 6)
+  - [x] 5.4 **REQUIRED PROPERTY TESTS** reducer (wave 6)
+    - Note (13 Nov): 8 tests written (P11, P12, P13, P25, idempotent applyAction); red run shown (8 fail with `not implemented`). Reference model and legal-sequence generator are in `test/log-fixtures.ts`. They turn green in 5.5.
     - Write `reduce-case.prop.test.ts` for P11, P12, P13 (build forged logs by re-hashing), plus P25 (undo by replay: `reduceCase` of every prefix equals the state recorded while building the log, prefix hashes unchanged), and a fixture generator of legal action sequences from a generated `MachineConfig`. Show the red run.
     - _Requirements: 9.1, 9.2, 9.4, 9.5, 9.6, 11.2, 15.1_
   - [ ] 5.5 Implement `reduceCase` and `applyAction` (wave 9)
@@ -163,7 +166,8 @@ flowchart TD
     - _Requirements: 9.1, 9.2, 9.3, 9.4, 9.5, 9.6, 10.2, 10.9_
 
 - [ ] 6. Core state machine
-  - [ ] 6.1 Machine config, transitions table, helpline (wave 6)
+  - [x] 6.1 Machine config, transitions table, helpline (wave 6)
+    - Note (13 Nov): red run shown (7 fail, `validateMachineConfig is not a function`), then 11/11 green.
     - Test first: P21 (`validateMachineConfig` exact) and P16 (`selectHelpline`). Implement `machine-config.ts` validation, `case-transitions.ts` (`CASE_TRANSITIONS`, `Phase`, `phaseRank`), `select-helpline.ts`. Add stub signatures for `decide` and `applyAction`.
     - _Requirements: 10.1, 10.6, 10.10, 10.11_
   - [ ] 6.2 **REQUIRED PROPERTY TESTS** state machine and model-based test (wave 7)
@@ -182,15 +186,18 @@ flowchart TD
     - Test first: example tests that the CSP has every required directive and none of `'unsafe-inline'`, `'unsafe-eval'`, `*`, `http:` or a host (R12.2, R12.3, R12.5, R12.6) and sends no `Access-Control-Allow-Origin`.
     - Implement `apps/web/security-headers.mjs` (`securityHeaders`, `toNetlifyHeaders`).
     - _Requirements: 12.1, 12.2, 12.3, 12.5, 12.6_
-  - [ ] 7.2 Web shell, PWA, Trusted Types policy (wave 5)
+  - [x] 7.2 Web shell, PWA, Trusted Types policy (wave 5)
     - Vite + React shell per R13.1; `clawback` Trusted Types policy created before render (R12.4); worker registration through the policy; `vite-plugin-pwa` prompt mode with `clientsClaim` off (R13.9); manifest and placeholder icons via `scripts/make-icons.mjs` (R13.7); Vite plugin writes `dist/_headers` and applies headers to `vite preview` (R12.7). Test first: unit tests for the policy (refuses `createHTML` and `createScript`, allows same-origin script URL only).
     - Verify: `npm run build -w @clawback/web` succeeds; show output.
     - Notes (13 Nov): source, policy tests (6/6 pass) and the client bundle are done (Vite built `index.html`, CSS, JS 68.92 kB gzipped, `manifest.webmanifest`, `_headers`, icons). NOT done: `sw.js` was not generated because loading `rollup` (native addon, used by `workbox-build`) hangs in the Kiro sandbox. Run `npm run build` outside the sandbox and confirm `dist/sw.js` exists before ticking this task.
+    - Note (13 Nov, later): service worker built and checked outside the sandbox (`dist/sw.js` exists).
     - _Requirements: 12.4, 12.7, 13.1, 13.7, 13.9_
   - [ ] 7.3 Playwright, axe, end-to-end tests (wave 6)
     - `playwright.config.ts` (R2.5), axe fixture (R2.6), specs: headers present on `/`, `/sw.js`, manifest; no `securitypolicyviolation`; `innerHTML = 'x'` throws; no horizontal scroll at 360 px; reload offline renders the `h1`; all requests same-origin; axe passes.
+    - Note (13 Nov): written (`playwright.config.ts`, `e2e/fixtures.ts`, `e2e/shell.spec.ts`; typecheck and lint clean). NOT run: the sandbox blocks it (F-012). Left open. Run `npm run e2e` outside the sandbox (set `PW_CHROME_CHANNEL=chrome` to use installed Chrome).
     - _Requirements: 2.5, 2.6, 12.7, 12.8, 13.2, 13.8, 13.10_
-  - [ ] 7.4 Bundle-size gate with size-limit (wave 6)
+  - [x] 7.4 Bundle-size gate with size-limit (wave 6)
+    - Note (13 Nov): `npm run size` on the existing build: 68.03 kB gzipped, limit 200 kB, pass. With the limit lowered to 1000 B: `GATE-BUDGET`, 68.03 kB vs 1 kB, exit 1; reverted. `bundle-scan`: clean. Honest gap: the P24 test was written before the code but I did not run a separate red run. The build itself could not be re-run in the sandbox (F-010), so `manifest: true` is set in the Vite config but the measured manifest comes from the earlier build outside the sandbox.
     - `budgets.json`; test first P24 with generated manifests for `scripts/initial-js.mjs` (`listInitialJs`). Install `size-limit` and `@size-limit/file` at the same exact version (planned 14.3.0; confirm on npm). Write `.size-limit.mjs` (limit from `budgets.json`, `gzip: true`, throws on missing manifest or empty list) and set Vite `build.manifest: true`. Add `scripts/bundle-scan.mjs` (server-only names in `dist`, R6.6). Add scripts `size` and `budgets` (`size` then `bundle-scan`).
     - Prove the gate once: run `npm run size` on the real build and show used and limit; then run it with a temporary oversize fixture or a lowered limit, show `GATE-BUDGET`, and revert the change.
     - _Requirements: 13.3, 13.4, 6.6, 17.1, 17.2, 17.3, 17.4, 17.5_
@@ -199,6 +206,7 @@ flowchart TD
     - _Requirements: 13.5_
   - [ ] 7.6 Lighthouse CI config (wave 6)
     - `lighthouserc.json` per design; `lhci` script. Run once locally if Chrome is available and show the scores; if not available, say so in the task notes and do not claim a pass.
+    - Note (13 Nov): `lighthouserc.json` and `lhci` script written. NOT run (F-012); no score claimed. Left open. Chrome is installed on this machine, so run `npm run lhci` outside the sandbox.
     - _Requirements: 13.6_
 
 - [ ] 8. CI, docs, review, final run

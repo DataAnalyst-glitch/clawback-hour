@@ -17,8 +17,12 @@ export type {
   FactKey,
   PayloadByType,
 } from './case-event';
-export { PHASES } from './case-transitions';
+export { PHASES, CASE_TRANSITIONS, phaseRank } from './case-transitions';
 export type { Phase } from './case-transitions';
+export { validateMachineConfig } from './machine-config';
+export { selectHelpline } from './select-helpline';
+export { decide } from './decide';
+export { applyAction } from './apply-action';
 export { initialState } from './case-state';
 export type { CaseState } from './case-state';
 export type { Helpline, MachineConfig, StepDef } from './machine-config';

@@ -5,5 +5,5 @@
     "checkJs": true,
     "types": ["node"]
   },
-  "include": ["*.ts", "*.mjs", "test", "scripts", "e2e"]
+  "include": ["*.ts", "*.mjs", ".size-limit.mjs", "test", "scripts", "e2e"]
 }

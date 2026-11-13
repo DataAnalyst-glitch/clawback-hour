@@ -1,0 +1,15 @@
+{
+  "initialJsGzipBytes": 200000,
+  "firstScreenMs": 5000,
+  "lighthouse": {
+    "performance": 0.9,
+    "accessibility": 0.9,
+    "interactiveMs": 5000
+  },
+  "slow3g": {
+    "downKbps": 500,
+    "upKbps": 500,
+    "rttMs": 400,
+    "cpuSlowdown": 4
+  }
+}
