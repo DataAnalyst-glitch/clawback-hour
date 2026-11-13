@@ -54,7 +54,7 @@ Status: Open, Doing, Done. Last updated 13 Nov 2026.
 | T-024 | Game-day drill (AI down, offline, bad pack) with blameless write-up | D91b | Open |
 | T-025 | OpenAPI docs for the Netlify Functions (after code exists) | Nov 13 to-do | Open |
 | T-026 | Storybook component catalogue (only if Tier 1 is done) | Nov 13 to-do | Open |
-| T-027 | D84 Crew Pack Watcher: paste official bonus rules from the Devpost rules page first; Windows needs WSL | D84 | Open |
+| T-027 | D84 Crew Pack Watcher (Best Kiro Crew App bonus, stays in plan): paste official bonus rules from the Devpost rules page first; Windows needs WSL (one-time setup) | D84, D97g | Open |
 | T-028 | npm account for D85 | D85 | Open |
 | T-029 | Tier 1.5 in cut order; feature freeze 1 Dec | plan | Open |
 
@@ -75,3 +75,14 @@ Status: Open, Doing, Done. Last updated 13 Nov 2026.
 | ID | Item | Source | Status |
 | --- | --- | --- | --- |
 | T-039 | Oyez side entry, only in spare time | plan | Open |
+
+## Added 14 Nov (tooling and process, D97)
+| ID | Item | Source | Status |
+| --- | --- | --- | --- |
+| T-054 | Workflow recipes in .kiro/workflows/ (feature-pipeline style: implementer, test-author, two independent reviewers) used from wave 7 on | D97b | Open |
+| T-055 | Pre/Post Compaction hook that saves a copy of the conversation (feeds T-041 transcripts) | D97c | Open |
+| T-056 | Run Analyze Requirements on the 19 foundation requirements, log findings | D97d | Open |
+| T-057 | Record real runs as they happen (agent team, workflows, reviews) into docs/evidence/video/; no staged re-enactments | D97e | Open |
+| T-058 | Safety-review rules packaged as a skill/Power (ties to D85) | D97f | Open |
+| T-059 | Overnight helpers night-janitor and ghost-scribe: reports only in docs/evidence/overnight/ | D97a | Open |
+

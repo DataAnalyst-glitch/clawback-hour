@@ -273,3 +273,14 @@ A gap review against what a victim-facing PWA meets in the real world in India (
 (f) Expert read-through (optional, Week 3): a person who knows the field (cyber-cell volunteer, bank officer or lawyer) reads the India steps and the Telugu text; their remarks and any corrections are recorded in `docs/evidence/expert-review.md` with their consent, or "not done" if no one is found. No names without consent.
 Budget: about 6-8 hours across weeks, mostly tests and config Kiro writes. Tracked as T-048 to T-053. Cut order: (f), then (c) manual check, then the Firefox part of (b); (a), (d), (e) and the Trusted Types feature-detect stay.
 FINAL LOCK remains at D96.
+
+## D97 Kiro tooling and process (rules only, no new product scope)
+(a) Agent team uses a Halloween theme in names and descriptions only: pumpkin-smith (implementer), web-weaver (test-author), night-watch (safety review), count-architect (architecture review), grim-judge (final verdict), crystal-ball (research), plus overnight helpers night-janitor and ghost-scribe that write reports only into `docs/evidence/overnight/` (no code, no commits, no network). They run only while a Kiro session or workflow is running; fully unattended runs need Kiro Web automations on a paid plan. No themed text in product code or UI.
+(b) From wave 7, work goes through Kiro Workflows: author and reviewers are different agents in separate sessions; tests are never edited to pass (T-054).
+(c) Compaction hook saves conversation copies for transcripts (T-055).
+(d) Analyze Requirements runs on the foundation spec (T-056).
+(e) Demo video uses footage of real runs captured as they happen, saved in `docs/evidence/video/`, never staged re-enactments (T-057, T-035).
+(f) Safety-review rules packaged as a skill/Power (T-058, D85).
+(g) Correction: Kiro Crew is NOT dropped. D84 stands (Pack Watcher on Kiro Crew for the Best Kiro Crew App bonus); WSL setup is a one-time cost.
+FINAL LOCK remains at D96; D97 adds no product features.
+
