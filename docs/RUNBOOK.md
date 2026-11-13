@@ -16,10 +16,6 @@ Short, do-this-now steps for the owner. Keep it current; test each drill once be
 1. The kill switch moves the app to demo/manual mode automatically.
 2. Decide: raise the cap slightly, or stay in demo mode until the next billing day.
 
-## Supabase paused or unreachable
-1. Local-first mode keeps working; only opt-in sync is affected.
-2. Resume the project in the Supabase dashboard; confirm the keep-alive job runs.
-
 ## Before submission (drills)
 - [ ] Rollback drill done once
 - [ ] Kill-switch drill done once (remove the key in a preview deploy)
