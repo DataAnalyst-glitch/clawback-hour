@@ -149,8 +149,11 @@ describe('scanForDigitRuns (PACK-PII-1)', () => {
           expectShape(issues, 'PACK-PII-1');
           expect(issues.length).toBeGreaterThan(0);
           expect(issues.some((i) => i.path.includes(place.key))).toBe(true);
-          const text = JSON.stringify(issues);
-          expect(text).not.toContain(run.replace(/[ -]/g, '').slice(0, 6));
+          // Reference, not a substring search (D105): the same place holding a fixed 13-digit run must give
+          // the very same issues, so no part of the generated digits can have reached an issue.
+          const reference = fresh();
+          place.set(reference, `${pre}${'7'.repeat(13)}${post}`);
+          expect(issues).toEqual(scanForDigitRuns(reference));
         },
       ),
       fcConfig(),
@@ -379,5 +382,320 @@ describe('validatePacketFields (PACK-PKT-1)', () => {
       }),
       fcConfig(),
     );
+  });
+});
+
+// ---------- Edge values (D105, factory-line gate 2) ----------
+// Fixed examples. Expected issue lists are read from validate-text.ts: a value that fails a check gives
+// exactly the issue at that path. No test searches issue text for a value.
+describe('country-packs edge values: text checks (fixed examples)', () => {
+  type Issue = { code: string; rule: string; path: string };
+  const LONG = 'Lng\u{1F383}'.repeat(25_000);
+  const EMOJI = '\u{1F383}\u{1F987}';
+  const NUMBERS: readonly number[] = [
+    -0,
+    Number.NaN,
+    Number.POSITIVE_INFINITY,
+    Number.NEGATIVE_INFINITY,
+  ];
+  const HOSTILE_KEYS = ['__proto__', 'constructor', 'toString', 'hasOwnProperty', ''] as const;
+  const RUN = '1234567890123';
+
+  const nested = (depth: number): unknown => {
+    let v: unknown = [];
+    for (let i = 0; i < depth; i++) v = [v];
+    return v;
+  };
+  const setOwn = (o: object, k: string, v: unknown): void => {
+    Object.defineProperty(o, k, { value: v, enumerable: true, writable: true, configurable: true });
+  };
+  const exact = (rule: string, path: string): Issue => ({ code: 'GATE-PACK', rule, path });
+  const show = (v: unknown): string => {
+    if (typeof v === 'string') return JSON.stringify(v.slice(0, 12));
+    if (typeof v === 'number') return Object.is(v, -0) ? '-0' : String(v);
+    return Array.isArray(v) ? 'array' : typeof v;
+  };
+  /** The contract: no throw, input unchanged, same result twice, exact issue shape. */
+  function contract(run: (input: unknown) => readonly Issue[], input: unknown): readonly Issue[] {
+    const copy = structuredClone(input);
+    const a = run(input);
+    const b = run(input);
+    expect(input).toEqual(copy);
+    expect(a).toEqual(b);
+    for (const i of a) {
+      expect(Object.keys(i).sort()).toEqual(['code', 'path', 'rule']);
+      expect(i.code).toBe('GATE-PACK');
+    }
+    return a;
+  }
+  const scan = (input: unknown): readonly Issue[] => contract(scanForDigitRuns, input);
+  const scam = (input: unknown): readonly Issue[] => contract(validateScamScripts, input);
+  const packet = (input: unknown): readonly Issue[] => contract(validatePacketFields, input);
+
+  /** A fresh fixture with one change made by `mutate`. */
+  function changed(mutate: (p: Loose) => void): Loose {
+    const p = fresh();
+    mutate(p);
+    return p;
+  }
+
+  // ---- PACK-PII-1 ----
+  test('country-packs R7.1: values with no 13-digit run (numbers, empty, emoji, long, non-ASCII digits, lists, null) give no issue', () => {
+    const inputs: readonly unknown[] = [
+      ...NUMBERS,
+      '',
+      EMOJI,
+      LONG,
+      [],
+      {},
+      nested(200),
+      null,
+      undefined,
+      true,
+      '\u0661'.repeat(13), // Arabic-Indic digits
+      '\uFF11'.repeat(13), // full-width digits
+      `${'1'.repeat(12)}${EMOJI}${'1'.repeat(12)}`,
+    ];
+    for (const v of inputs) expect(scan(v), show(v)).toEqual([]);
+  });
+
+  test('country-packs R7.1: a 13-digit run after a very long emoji string, or split by spaces and hyphens, is PACK-PII-1 at the root', () => {
+    for (const v of [`${LONG}${RUN}`, `${EMOJI}${RUN}${EMOJI}`, '1234 5678-9012 3']) {
+      expect(scan(v), show(v)).toEqual([exact('PACK-PII-1', '')]);
+    }
+  });
+
+  test('country-packs R7.1: a run under an own __proto__, constructor, toString, hasOwnProperty or empty key is reported at that key', () => {
+    for (const key of HOSTILE_KEYS) {
+      const root = {};
+      setOwn(root, key, RUN);
+      expect(scan(root), key).toEqual([exact('PACK-PII-1', key)]);
+    }
+    const inner = {};
+    setOwn(inner, '__proto__', RUN);
+    expect(scan({ a: inner })).toEqual([exact('PACK-PII-1', 'a.__proto__')]);
+  });
+
+  test('country-packs R7.1: a run inside a list is reported at its index, and a cyclic value is read once', () => {
+    expect(scan([RUN])).toEqual([exact('PACK-PII-1', '[0]')]);
+    expect(scan([[RUN]])).toEqual([exact('PACK-PII-1', '[0][0]')]);
+    const cyclic: Record<string, unknown> = { s: RUN };
+    cyclic['self'] = cyclic;
+    expect(scan(cyclic)).toEqual([exact('PACK-PII-1', 's')]);
+  });
+
+  // ---- PACK-SCAM-1 ----
+  test('country-packs R5.1: a pack that is not a record, or has no list of scripts, is PACK-SCAM-1 at scamScripts', () => {
+    for (const v of [...NUMBERS, '', EMOJI, LONG, [], nested(200), null, undefined]) {
+      expect(scam(v), show(v)).toEqual([exact('PACK-SCAM-1', 'scamScripts')]);
+    }
+    for (const v of [...NUMBERS, '', EMOJI, LONG, {}]) {
+      const p = changed((q) => {
+        Reflect.set(q, 'scamScripts', v);
+      });
+      expect(scam(p), show(v)).toEqual([exact('PACK-SCAM-1', 'scamScripts')]);
+    }
+    const missing = changed((q) => {
+      Reflect.deleteProperty(q, 'scamScripts');
+    });
+    expect(scam(missing)).toEqual([exact('PACK-SCAM-1', 'scamScripts')]);
+  });
+
+  test('country-packs R5.1: no scripts is fine; a script that is not a record is PACK-SCAM-1 at the script', () => {
+    expect(
+      scam(
+        changed((q) => {
+          q.scamScripts = [];
+        }),
+      ),
+    ).toEqual([]);
+    for (const v of [...NUMBERS, '', LONG, null, undefined, [], nested(200)]) {
+      const p = changed((q) => {
+        Reflect.set(q, 'scamScripts', [v]);
+      });
+      expect(scam(p), show(v)).toEqual([exact('PACK-SCAM-1', 'scamScripts[0]')]);
+    }
+  });
+
+  test('country-packs R5.1: a script id that is empty, emoji, long, __proto__ or a number is PACK-SCAM-1 at the id; "constructor" is a valid slug', () => {
+    for (const v of ['', EMOJI, LONG, '__proto__', ...NUMBERS]) {
+      const p = changed((q) => {
+        Reflect.set(script0(q), 'id', v);
+      });
+      expect(scam(p), show(v)).toEqual([exact('PACK-SCAM-1', 'scamScripts[0].id')]);
+    }
+    const ok = changed((q) => {
+      script0(q).id = 'constructor';
+    });
+    expect(scam(ok)).toEqual([]);
+  });
+
+  test('country-packs R5.1: hostile keys on a script, its red flags or its source are unknown keys', () => {
+    for (const key of HOSTILE_KEYS) {
+      const onScript = changed((q) => {
+        setOwn(script0(q), key, 'x');
+      });
+      expect(scam(onScript), `script ${key}`).toEqual([exact('PACK-SCAM-1', 'scamScripts[0]')]);
+      const onFlags = changed((q) => {
+        setOwn(script0(q).redFlags, key, ['x']);
+      });
+      expect(scam(onFlags), `redFlags ${key}`).toEqual([
+        exact('PACK-SCAM-1', 'scamScripts[0].redFlags'),
+      ]);
+      const onSource = changed((q) => {
+        const src = { url: 'https://www.pib.gov.in/', asOf: '2026-11-13' };
+        setOwn(src, key, 'x');
+        script0(q).source = src;
+      });
+      expect(scam(onSource), `source ${key}`).toEqual([
+        exact('PACK-SCAM-1', 'scamScripts[0].source'),
+      ]);
+    }
+  });
+
+  test('country-packs R5.1: red flags that are not a record, or a locale list that is bad, are PACK-SCAM-1 at that place', () => {
+    for (const v of [...NUMBERS, '', LONG, [], null]) {
+      const p = changed((q) => {
+        Reflect.set(script0(q), 'redFlags', v);
+      });
+      expect(scam(p), show(v)).toEqual([exact('PACK-SCAM-1', 'scamScripts[0].redFlags')]);
+    }
+    for (const v of [...NUMBERS, '', {}]) {
+      const p = changed((q) => {
+        Reflect.set(script0(q).redFlags, 'en', v);
+      });
+      expect(scam(p), `list ${show(v)}`).toEqual([
+        exact('PACK-SCAM-1', 'scamScripts[0].redFlags.en'),
+      ]);
+    }
+    for (const v of ['', ...NUMBERS, null, nested(200)]) {
+      const p = changed((q) => {
+        Reflect.set(script0(q).redFlags, 'en', [v]);
+      });
+      expect(scam(p), `entry ${show(v)}`).toEqual([
+        exact('PACK-SCAM-1', 'scamScripts[0].redFlags.en'),
+      ]);
+    }
+    for (const ok of [EMOJI, LONG]) {
+      const p = changed((q) => {
+        Reflect.set(script0(q).redFlags, 'en', [ok]);
+      });
+      expect(scam(p), show(ok)).toEqual([]);
+    }
+  });
+
+  test('country-packs R5.1: a factCardKey that is empty or a number is one issue; a key that no catalog owns is one issue per required locale', () => {
+    for (const v of ['', ...NUMBERS]) {
+      const p = changed((q) => {
+        Reflect.set(script0(q), 'factCardKey', v);
+      });
+      expect(scam(p), show(v)).toEqual([exact('PACK-SCAM-1', 'scamScripts[0].factCardKey')]);
+    }
+    for (const v of ['__proto__', 'constructor', 'toString', EMOJI, LONG]) {
+      const p = changed((q) => {
+        script0(q).factCardKey = v;
+      });
+      expect(scam(p), show(v)).toEqual([
+        exact('PACK-SCAM-1', 'scamScripts[0].factCardKey'),
+        exact('PACK-SCAM-1', 'scamScripts[0].factCardKey'),
+      ]);
+    }
+    const owned = changed((q) => {
+      script0(q).factCardKey = '__proto__';
+      for (const locale of ['en', 'te']) setOwn(must(q.messages[locale]), '__proto__', 'Plain.');
+    });
+    expect(scam(owned)).toEqual([]);
+  });
+
+  test('country-packs R5.1: a script source that is not a record is PACK-SCAM-1 at the source', () => {
+    for (const v of [...NUMBERS, '', LONG, [], nested(200), null]) {
+      const p = changed((q) => {
+        Reflect.set(script0(q), 'source', v);
+      });
+      expect(scam(p), show(v)).toEqual([exact('PACK-SCAM-1', 'scamScripts[0].source')]);
+    }
+  });
+
+  // ---- PACK-PKT-1 ----
+  test('country-packs R5.1: packet fields on a pack that is not a record, or that are not a list, are PACK-PKT-1 at packetFields', () => {
+    for (const v of [...NUMBERS, '', EMOJI, LONG, [], nested(200), null, undefined]) {
+      expect(packet(v), show(v)).toEqual([exact('PACK-PKT-1', 'packetFields')]);
+    }
+    for (const v of [...NUMBERS, '', EMOJI, LONG, {}]) {
+      const p = changed((q) => {
+        Reflect.set(q, 'packetFields', v);
+      });
+      expect(packet(p), show(v)).toEqual([exact('PACK-PKT-1', 'packetFields')]);
+    }
+  });
+
+  test('country-packs R5.1: no packet fields is fine; a field that is not a record is PACK-PKT-1 at the field', () => {
+    expect(
+      packet(
+        changed((q) => {
+          q.packetFields = [];
+        }),
+      ),
+    ).toEqual([]);
+    for (const v of [...NUMBERS, '', LONG, null, undefined, [], nested(200)]) {
+      const p = changed((q) => {
+        Reflect.set(q, 'packetFields', [v]);
+      });
+      expect(packet(p), show(v)).toEqual([exact('PACK-PKT-1', 'packetFields[0]')]);
+    }
+  });
+
+  test('country-packs R5.1: a portalField or caseField that is empty or a number is PACK-PKT-1 at that field; emoji and very long text are accepted', () => {
+    for (const field of ['portalField', 'caseField']) {
+      for (const v of ['', ...NUMBERS]) {
+        const p = changed((q) => {
+          Reflect.set(must(q.packetFields[0]), field, v);
+        });
+        expect(packet(p), `${field} ${show(v)}`).toEqual([
+          exact('PACK-PKT-1', `packetFields[0].${field}`),
+        ]);
+      }
+      for (const ok of [EMOJI, LONG, '__proto__', 'constructor']) {
+        const p = changed((q) => {
+          Reflect.set(must(q.packetFields[0]), field, ok);
+        });
+        expect(packet(p), `${field} ${show(ok)}`).toEqual([]);
+      }
+    }
+  });
+
+  test('country-packs R5.1: a repeated caseField is PACK-PKT-1 at the second field, even when it is __proto__; hostile keys on a field are unknown keys', () => {
+    for (const dup of ['__proto__', 'constructor', EMOJI]) {
+      const p = changed((q) => {
+        for (const f of q.packetFields) f.caseField = dup;
+      });
+      expect(packet(p), show(dup)).toEqual([exact('PACK-PKT-1', 'packetFields[1].caseField')]);
+    }
+    for (const key of HOSTILE_KEYS) {
+      const p = changed((q) => {
+        setOwn(must(q.packetFields[0]), key, 'x');
+      });
+      expect(packet(p), key).toEqual([exact('PACK-PKT-1', 'packetFields[0]')]);
+    }
+  });
+
+  test('country-packs R5.1: a packetFieldsSource that is missing or not a record is PACK-PKT-1 at the source; an empty record lacks asOf and url', () => {
+    for (const v of [...NUMBERS, '', LONG, [], nested(200), null]) {
+      const p = changed((q) => {
+        q.packetFieldsSource = v;
+      });
+      expect(packet(p), show(v)).toEqual([exact('PACK-PKT-1', 'packetFieldsSource')]);
+    }
+    const missing = changed((q) => {
+      Reflect.deleteProperty(q, 'packetFieldsSource');
+    });
+    expect(packet(missing)).toEqual([exact('PACK-PKT-1', 'packetFieldsSource')]);
+    const empty = changed((q) => {
+      q.packetFieldsSource = {};
+    });
+    expect(packet(empty)).toEqual([
+      exact('PACK-PKT-1', 'packetFieldsSource.asOf'),
+      exact('PACK-PKT-1', 'packetFieldsSource.url'),
+    ]);
   });
 });

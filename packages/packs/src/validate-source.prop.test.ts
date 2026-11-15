@@ -472,3 +472,200 @@ describe('country-packs R9.3: issues never hold a pack value', () => {
     );
   });
 });
+
+// ---------- Edge values (D105, factory-line gate 2) ----------
+// Fixed examples. Expected issue lists are read from validate-source.ts: a value that fails a check gives
+// exactly the issue at that path. No test searches issue text for a value.
+describe('country-packs edge values: sources (fixed examples)', () => {
+  const LONG = 'Lng\u{1F383}'.repeat(25_000);
+  const EMOJI = '\u{1F383}\u{1F987}';
+  const NUMBERS: readonly number[] = [
+    -0,
+    Number.NaN,
+    Number.POSITIVE_INFINITY,
+    Number.NEGATIVE_INFINITY,
+  ];
+  /** Values that are not a usable date, a status word or a URL. */
+  const BAD_VALUES: readonly unknown[] = ['', EMOJI, LONG, '__proto__', 'constructor', ...NUMBERS];
+  const HOSTILE_KEYS = ['__proto__', 'constructor', 'toString', 'hasOwnProperty', ''] as const;
+  const MODES = ['build', 'release'] as const;
+
+  const nested = (depth: number): unknown => {
+    let v: unknown = [];
+    for (let i = 0; i < depth; i++) v = [v];
+    return v;
+  };
+  const setOwn = (o: object, k: string, v: unknown): void => {
+    Object.defineProperty(o, k, { value: v, enumerable: true, writable: true, configurable: true });
+  };
+  const exact = (rule: string, path: string): PackIssue => ({ code: 'GATE-PACK', rule, path });
+  const show = (v: unknown): string => {
+    if (typeof v === 'string') return JSON.stringify(v.slice(0, 12));
+    if (typeof v === 'number') return Object.is(v, -0) ? '-0' : String(v);
+    return Array.isArray(v) ? 'array' : typeof v;
+  };
+  const validSource = (): Json => ({ url: 'https://www.pib.gov.in/x', asOf: asOfOk });
+  const industryEntry = (): Json => ({
+    url: `https://${INDUSTRY_HOST}/x`,
+    asOf: asOfOk,
+    label: 'industry-body',
+  });
+
+  function sourceContract(input: unknown, mode: 'build' | 'release'): readonly PackIssue[] {
+    const copy = structuredClone(input);
+    const a = validateSource(input, 's', { mode });
+    const b = validateSource(input, 's', { mode });
+    expect(input).toEqual(copy);
+    expect(a).toEqual(b);
+    const issues = issuesOf(a);
+    expectShape(issues);
+    return issues;
+  }
+  function secondaryContract(input: unknown): readonly PackIssue[] {
+    const copy = structuredClone(input);
+    const a = validateSecondary(input, 'x');
+    const b = validateSecondary(input, 'x');
+    expect(input).toEqual(copy);
+    expect(a).toEqual(b);
+    expectShape(a);
+    return a;
+  }
+  function itemContract(item: { source: unknown; secondary?: unknown }): readonly PackIssue[] {
+    const copy = structuredClone(item);
+    const a = validateItemSources(item, 'steps[0]', { mode: 'build' });
+    const b = validateItemSources(item, 'steps[0]', { mode: 'build' });
+    expect(item).toEqual(copy);
+    expect(a).toEqual(b);
+    expectShape(a);
+    return a;
+  }
+
+  test('country-packs R1.1: a source that is not a record (number, text, list, null, undefined) is PACK-SRC-1 at the source', () => {
+    const inputs: readonly unknown[] = [
+      ...NUMBERS,
+      '',
+      EMOJI,
+      LONG,
+      [],
+      nested(200),
+      null,
+      undefined,
+    ];
+    for (const mode of MODES) {
+      for (const v of inputs) {
+        expect(sourceContract(v, mode), `${mode} ${show(v)}`).toEqual([exact('PACK-SRC-1', 's')]);
+      }
+    }
+  });
+
+  test('country-packs R1.1: an empty source record lacks asOf and url, and an empty key is an unknown key', () => {
+    for (const mode of MODES) {
+      expect(sourceContract({}, mode)).toEqual([
+        exact('PACK-SRC-1', 's.asOf'),
+        exact('PACK-SRC-1', 's.url'),
+      ]);
+      const emptyKey = {};
+      setOwn(emptyKey, '', 1);
+      expect(sourceContract(emptyKey, mode)).toEqual([
+        exact('PACK-SRC-1', 's'),
+        exact('PACK-SRC-1', 's.asOf'),
+        exact('PACK-SRC-1', 's.url'),
+      ]);
+    }
+  });
+
+  test('country-packs R1.1: __proto__, constructor and other hostile keys on an otherwise valid source are unknown keys', () => {
+    for (const mode of MODES) {
+      for (const key of HOSTILE_KEYS) {
+        const src = validSource();
+        setOwn(src, key, 'x');
+        expect(sourceContract(src, mode), `${mode} ${key}`).toEqual([exact('PACK-SRC-1', 's')]);
+      }
+    }
+  });
+
+  test('country-packs R1.1: asOf that is empty, emoji, long, hostile or a number is PACK-SRC-1 at asOf, in both modes', () => {
+    for (const mode of MODES) {
+      for (const v of BAD_VALUES) {
+        const src = validSource();
+        src['asOf'] = v;
+        expect(sourceContract(src, mode), `${mode} ${show(v)}`).toEqual([
+          exact('PACK-SRC-1', 's.asOf'),
+        ]);
+      }
+    }
+  });
+
+  test('country-packs R1.1: a url that is empty, emoji, long, hostile or a number is PACK-SRC-1 at the url, in both modes', () => {
+    for (const mode of MODES) {
+      for (const v of BAD_VALUES) {
+        const src = validSource();
+        src['url'] = v;
+        expect(sourceContract(src, mode), `${mode} ${show(v)}`).toEqual([
+          exact('PACK-SRC-1', 's.url'),
+        ]);
+      }
+    }
+  });
+
+  test('country-packs R10.1: a status that is not exactly needs-official-url is PACK-SRC-1 at the status', () => {
+    for (const v of [...BAD_VALUES, 'needs-official-url ', 'NEEDS-OFFICIAL-URL']) {
+      const src = validSource();
+      src['status'] = v;
+      expect(sourceContract(src, 'build'), show(v)).toEqual([exact('PACK-SRC-1', 's.status')]);
+    }
+  });
+
+  test('country-packs R10.5: a secondary that is not a list (number, text, record, null) is PACK-SRC-4; an empty list is fine', () => {
+    for (const v of [...NUMBERS, '', EMOJI, LONG, '__proto__', {}, null]) {
+      expect(secondaryContract(v), show(v)).toEqual([exact('PACK-SRC-4', 'x')]);
+    }
+    expect(secondaryContract([])).toEqual([]);
+    expect(secondaryContract(undefined)).toEqual([]);
+  });
+
+  test('country-packs R10.5: a secondary entry that is not a record is PACK-SRC-4 at the entry', () => {
+    for (const v of [...NUMBERS, '', EMOJI, LONG, [], nested(200), null, undefined]) {
+      expect(secondaryContract([v]), show(v)).toEqual([exact('PACK-SRC-4', 'x[0]')]);
+    }
+  });
+
+  test('country-packs R10.5: an empty secondary record lacks label, asOf and url, and hostile keys are unknown keys', () => {
+    expect(secondaryContract([{}])).toEqual([
+      exact('PACK-SRC-4', 'x[0].label'),
+      exact('PACK-SRC-4', 'x[0].asOf'),
+      exact('PACK-SRC-4', 'x[0].url'),
+    ]);
+    expect(secondaryContract([industryEntry()])).toEqual([]);
+    for (const key of HOSTILE_KEYS) {
+      const entry = industryEntry();
+      setOwn(entry, key, 'x');
+      expect(secondaryContract([entry]), key).toEqual([exact('PACK-SRC-4', 'x[0]')]);
+    }
+  });
+
+  test('country-packs R10.5: a secondary label, asOf or url that is empty, emoji, long, hostile or a number is PACK-SRC-4 at that field', () => {
+    for (const field of ['label', 'asOf', 'url']) {
+      for (const v of BAD_VALUES) {
+        const entry = industryEntry();
+        entry[field] = v;
+        expect(secondaryContract([entry]), `${field} ${show(v)}`).toEqual([
+          exact('PACK-SRC-4', `x[0].${field}`),
+        ]);
+      }
+    }
+  });
+
+  test('country-packs R1.1 R10.5: an item with a valid source and a bad secondary, or a bad source, reports each at its own path', () => {
+    for (const v of [...BAD_VALUES, {}, null]) {
+      expect(itemContract({ source: validSource(), secondary: v }), show(v)).toEqual([
+        exact('PACK-SRC-4', 'steps[0].secondary'),
+      ]);
+    }
+    for (const v of [...NUMBERS, '', LONG, [], nested(200), null, undefined]) {
+      expect(itemContract({ source: v }), show(v)).toEqual([
+        exact('PACK-SRC-1', 'steps[0].source'),
+      ]);
+    }
+  });
+});
