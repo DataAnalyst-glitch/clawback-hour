@@ -222,10 +222,10 @@ test('country-packs R12.1: a missing deadline message key returns PACK-MSG-1', (
 
 test('country-packs R12.1: views never mutate the pack', () => {
   const pack = validPack();
-  const before = JSON.stringify(pack);
+  const before = structuredClone(pack); // exact copy (D105): a JSON string would hide -0, NaN and undefined
   contactViews(pack, 'en');
   deadlineViews(pack, 'te');
-  expect(JSON.stringify(pack)).toBe(before);
+  expect(pack).toStrictEqual(before);
 });
 
 // ---------- registered packs (RED until task 6.1) ----------

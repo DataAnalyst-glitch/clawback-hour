@@ -126,8 +126,8 @@ describe('country-packs R1.2: PACK-META-3 real calendar date', () => {
   });
 });
 
-describe('country-packs R6.3: PACK-META-1, 2 and 6', () => {
-  test('country-packs R6.3 META-1: country must be IN, US or GB', () => {
+describe('country-packs R6.1: PACK-META-1, 2 and 6 (META-2 and META-6 are design rules)', () => {
+  test('country-packs R6.1 META-1: country must be IN, US or GB (the core country list)', () => {
     fc.assert(
       fc.property(
         fc.oneof(
@@ -147,7 +147,7 @@ describe('country-packs R6.3: PACK-META-1, 2 and 6', () => {
     }
   });
 
-  test('country-packs R6.3 META-2: version length 1 to 32', () => {
+  test('country-packs R1.2 META-2: version length 1 to 32 (design rule for a well-formed meta)', () => {
     fc.assert(
       fc.property(fc.integer({ min: 0, max: 45 }), (n) => {
         const { pack, meta } = withMeta({ version: 'v'.repeat(n) });
@@ -161,7 +161,7 @@ describe('country-packs R6.3: PACK-META-1, 2 and 6', () => {
     }
   });
 
-  test('country-packs R6.3 META-6: utcOffsetMinutes is an integer from -720 to 840', () => {
+  test('country-packs R9.2 META-6: utcOffsetMinutes is an integer from -720 to 840 (an invalid offset is rejected)', () => {
     fc.assert(
       fc.property(fc.integer({ min: -1000, max: 1100 }), (n) => {
         const { pack, meta } = withMeta({ utcOffsetMinutes: n });
@@ -281,8 +281,8 @@ describe('country-packs R10.3: the helpline is a phone number with a source, unl
   });
 });
 
-describe('country-packs R10.1: isPackStale', () => {
-  test('country-packs R10.1: stale exactly when more than 90 days old (90 not stale, 91 stale)', () => {
+describe('country-packs R10.4: isPackStale', () => {
+  test('country-packs R10.4: stale exactly when more than 90 days old (90 not stale, 91 stale)', () => {
     expect(isPackStale(dayOffset(RELEASE_NOW, 90), RELEASE_NOW)).toBe(false);
     expect(isPackStale(dayOffset(RELEASE_NOW, 91), RELEASE_NOW)).toBe(true);
     fc.assert(
@@ -293,7 +293,7 @@ describe('country-packs R10.1: isPackStale', () => {
     );
   });
 
-  test('country-packs R10.1: a custom maxDays moves the boundary', () => {
+  test('country-packs R10.4: a custom maxDays moves the boundary', () => {
     fc.assert(
       fc.property(fc.integer({ min: 1, max: 365 }), fc.integer({ min: 0, max: 400 }), (max, n) => {
         expect(isPackStale(dayOffset(RELEASE_NOW, n), RELEASE_NOW, max)).toBe(n > max);
@@ -302,7 +302,7 @@ describe('country-packs R10.1: isPackStale', () => {
     );
   });
 
-  test('country-packs R10.1: a future date is not stale', () => {
+  test('country-packs R10.4: a future date is not stale', () => {
     fc.assert(
       fc.property(fc.integer({ min: 1, max: 800 }), (n) => {
         expect(isPackStale(dayOffset(RELEASE_NOW, -n), RELEASE_NOW)).toBe(false);
@@ -311,14 +311,14 @@ describe('country-packs R10.1: isPackStale', () => {
     );
   });
 
-  test('country-packs R10.1: an invalid date is stale', () => {
+  test('country-packs R10.4: an invalid date is stale', () => {
     for (const bad of ['', 'abc', '2026-02-30', '2025-02-29', '2026-13-01', '2026-1-5']) {
       expect(isPackStale(bad, RELEASE_NOW)).toBe(true);
     }
   });
 });
 
-describe('country-packs R10.1: release rules PACK-META-7 and PACK-META-8', () => {
+describe('country-packs R10.4: release rules PACK-META-7 and PACK-META-8', () => {
   const rel = (meta: unknown, now?: number): readonly PackIssue[] => {
     const pack = releaseReadyPack();
     return validateMeta(
@@ -332,7 +332,7 @@ describe('country-packs R10.1: release rules PACK-META-7 and PACK-META-8', () =>
     ...over,
   });
 
-  test('country-packs R10.1 META-7: release rejects status draft and versions ending -draft; build accepts', () => {
+  test('country-packs R6.3 META-7: release rejects status draft and versions ending -draft; build accepts', () => {
     fc.assert(
       fc.property(fc.stringMatching(/^[a-z0-9.]{1,12}$/), (stem) => {
         const m1 = relMeta({ status: 'draft' });
@@ -349,7 +349,7 @@ describe('country-packs R10.1: release rules PACK-META-7 and PACK-META-8', () =>
     );
   });
 
-  test('country-packs R10.1 META-8: release rejects lastVerified older than 90 days, accepts 90 and newer', () => {
+  test('country-packs R10.4 META-8: release rejects lastVerified older than 90 days, accepts 90 and newer', () => {
     fc.assert(
       fc.property(fc.integer({ min: 0, max: 400 }), (n) => {
         const meta = relMeta({ lastVerified: dayOffset(RELEASE_NOW, n) });
@@ -365,7 +365,7 @@ describe('country-packs R10.1: release rules PACK-META-7 and PACK-META-8', () =>
     );
   });
 
-  test('country-packs R10.1 META-8: release without now gives PACK-META-8; build without now does not', () => {
+  test('country-packs R10.4 META-8: release without now gives PACK-META-8; build without now does not', () => {
     const meta = relMeta({});
     expect(has(rel(meta), 'PACK-META-8')).toBe(true);
     expect(has(validateMeta(meta, releaseReadyPack(), { mode: 'build' }), 'PACK-META-8')).toBe(
@@ -398,7 +398,7 @@ describe('country-packs R10.1: release rules PACK-META-7 and PACK-META-8', () =>
     );
   });
 
-  test('country-packs R10.1 P16: one stale date (91 days) fails release with META-8 while build still passes', () => {
+  test('country-packs R10.4 P16: one stale date (91 days) fails release with META-8 while build still passes', () => {
     const pack = cloneJson(releaseReadyPack());
     const meta = { ...(pack.meta as unknown as Json), lastVerified: dayOffset(RELEASE_NOW, 91) };
     const relIssues = validateMeta(meta, pack, { mode: 'release', now: RELEASE_NOW });

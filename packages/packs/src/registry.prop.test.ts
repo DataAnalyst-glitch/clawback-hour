@@ -45,7 +45,7 @@ test('country-packs R6.1: every registered code returns a pack that passes valid
         `getPack(${code}) failed: ${r.error.map((i) => `${i.rule}@${i.path}`).join(',')}`,
       );
     expect(r.value.meta.country).toBe(code); // the file code equals meta.country
-    const v = validatePack(JSON.parse(JSON.stringify(r.value)) as unknown, { mode: 'build' });
+    const v = validatePack(structuredClone(r.value), { mode: 'build' });
     if (!v.ok)
       throw new Error(
         `validatePack(${code}) failed: ${v.error.map((i) => `${i.rule}@${i.path}`).join(',')}`,

@@ -553,7 +553,7 @@ describe('country-packs R5.1: each mutation class maps to its rule at pack level
     expect(ruleSet(issuesOf(p))).toContain('PACK-HOL-1');
   });
 
-  test('country-packs R6.3: helplineContact removed with status ready gives PACK-META-5; with status draft the pack is ok', () => {
+  test('country-packs R10.3: helplineContact removed with status ready gives PACK-META-5; with status draft the pack is ok', () => {
     const ready = fresh();
     delete (ready['meta'] as Json)['helplineContact'];
     expect(
@@ -566,7 +566,7 @@ describe('country-packs R5.1: each mutation class maps to its rule at pack level
     expect(run(draft)).toBe('ok');
   });
 
-  test('country-packs R10.3: a draft pack fails release mode with PACK-META-7', () => {
+  test('country-packs R6.3: a draft pack fails release mode with PACK-META-7', () => {
     const p = cloneJson(releaseReadyPack()) as unknown as Json;
     (p['meta'] as Json)['status'] = 'draft';
     expect(ruleSet(issuesOf(p, { mode: 'release', now: RELEASE_NOW }))).toContain('PACK-META-7');
@@ -627,5 +627,106 @@ describe('country-packs R10.1: mode and now do not leak', () => {
       }),
       fcConfig(),
     );
+  });
+});
+
+// ---------------- (7) edge values (D105, factory-line gate 2) ----------------
+describe('country-packs R1.1: validatePack edge values (fixed examples)', () => {
+  const CANARY = 'ZQCANARYPACK';
+  const LONG = `${'Lng\u{1F383}'.repeat(25_000)}${CANARY}`;
+  const nested = (depth: number): unknown => {
+    let v: unknown = [];
+    for (let i = 0; i < depth; i++) v = [v];
+    return v;
+  };
+  const setOwn = (o: object, k: string, v: unknown): void => {
+    Object.defineProperty(o, k, { value: v, enumerable: true, writable: true, configurable: true });
+  };
+  const NUMBERS: readonly number[] = [
+    -0,
+    Number.NaN,
+    Number.POSITIVE_INFINITY,
+    Number.NEGATIVE_INFINITY,
+  ];
+
+  /** The contract: no throw, no mutation, same result twice, at most 200 issues of the exact shape, no echo. */
+  function expectContract(
+    input: unknown,
+    mode: 'build' | 'release',
+  ): ReturnType<typeof validatePack> {
+    const copy = structuredClone(input);
+    const a = validatePack(input, { mode, now: RELEASE_NOW });
+    const b = validatePack(input, { mode, now: RELEASE_NOW });
+    expect(input).toEqual(copy);
+    expect(a).toEqual(b);
+    if (a.ok) {
+      expect(a.value).toEqual(copy);
+    } else {
+      expect(a.error.length).toBeGreaterThan(0);
+      expect(a.error.length).toBeLessThanOrEqual(200);
+      for (const i of a.error) {
+        expect(Object.keys(i).sort()).toEqual(['code', 'path', 'rule']);
+        expect(i.code).toBe('GATE-PACK');
+      }
+      expect(JSON.stringify(a.error)).not.toContain(CANARY);
+    }
+    return a;
+  }
+
+  test('country-packs R1.1, R9.3: edge values as the whole input are rejected, never a throw', () => {
+    const inputs: readonly unknown[] = [...NUMBERS, '', LONG, [], {}, { '': 1 }, nested(200)];
+    for (const v of inputs) {
+      for (const mode of ['build', 'release'] as const) {
+        expect(expectContract(v, mode).ok, String(v).slice(0, 12)).toBe(false);
+      }
+    }
+  });
+
+  test('country-packs R1.1, R9.3: edge numbers in rules and the offset keep the contract and are rejected', () => {
+    for (const n of NUMBERS) {
+      const offset = fresh();
+      (offset['meta'] as Json)['utcOffsetMinutes'] = n;
+      const days = fresh();
+      must(arr(days, 'deadlines')[0])['rule'] = { workingDays: n };
+      const months = fresh();
+      must(arr(months, 'deadlines')[0])['rule'] = { months: n };
+      for (const p of [days, months]) {
+        expect(expectContract(p, 'build').ok, `rule ${String(n)}`).toBe(false);
+      }
+      // -0 is an integer offset inside the range, so only NaN and the infinities must fail here.
+      if (!Object.is(n, -0)) expect(expectContract(offset, 'build').ok, String(n)).toBe(false);
+      else expectContract(offset, 'build');
+    }
+  });
+
+  test('country-packs R9.3: a long emoji note and a long message text keep the contract and never echo', () => {
+    const note = fresh();
+    (note['meta'] as Json)['note'] = LONG;
+    const msg = fresh();
+    ((msg['messages'] as Json)['en'] as Json)['contact.helpline-main.purpose'] = LONG;
+    ((msg['messages'] as Json)['te'] as Json)['contact.helpline-main.purpose'] = LONG;
+    for (const p of [note, msg]) {
+      for (const mode of ['build', 'release'] as const) expectContract(p, mode);
+    }
+  });
+
+  test('country-packs R1.1: __proto__, constructor and empty-string keys on a step or contact are rejected', () => {
+    for (const k of ['__proto__', 'constructor', '']) {
+      const step = fresh();
+      setOwn(must(arr(step, 'steps')[0]), k, 'x');
+      const contact = fresh();
+      setOwn(must(arr(contact, 'contacts')[0]), k, 'x');
+      for (const p of [step, contact]) expect(expectContract(p, 'build').ok, k).toBe(false);
+    }
+  });
+
+  test('country-packs R1.1: empty and deeply nested arrays in place of a section keep the contract', () => {
+    for (const section of ['steps', 'contacts', 'deadlines', 'packetFields']) {
+      for (const v of [[], nested(200), [nested(200)]]) {
+        const p = fresh();
+        p[section] = v;
+        expectContract(p, 'build');
+      }
+    }
   });
 });

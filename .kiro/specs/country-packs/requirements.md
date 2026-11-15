@@ -183,6 +183,8 @@ points to `BOUND` (foundation R10.10). (3) R4.2 now states the month-end rule th
 Needs owner decision at step 1 (answered on 15 Nov 2026, see below): R7 to R12, Hindi in R5.1, sources
 and helplines, R6.1.
 
+16 Nov 2026 (owner decision): R1.1 is met in build mode by an item that carries a needs-official-url marker with its asOf; the release check (R10.2) rejects every such marker. The release gate is T-147.
+
 ## Owner decisions, 15 Nov 2026 (step 2 of 2)
 
 Applied above: (1) R7 to R12 moved in from `design.md` as drafted; R10.2 and the new R10.5, R11.3, R6.2

@@ -242,7 +242,7 @@ describe('validateMessages: PACK-MSG-2 (placeholders)', () => {
     expect(formatMessage('Call } now {value}.', { value: '1930' }).ok).toBe(true);
   });
 
-  test('country-packs R12.1: validation rejects exactly the contact texts that formatMessage rejects (agreement)', () => {
+  test('country-packs R12.1: for contact texts, validation rejects exactly what formatMessage rejects (agreement)', () => {
     const piece = fc.constantFrom('x', ' ', '{', '}', '{value}', '{other}', '{}', '{{', '}}');
     fc.assert(
       fc.property(fc.array(piece, { maxLength: 8 }), (parts) => {
@@ -254,6 +254,42 @@ describe('validateMessages: PACK-MSG-2 (placeholders)', () => {
       }),
       fcConfig(),
     );
+  });
+
+  // The params each role gets at run time, as pack-view.ts passes them: a deadline with a number
+  // rule gets `count`, an asap deadline gets nothing (R4.3).
+  const ROLE_CASES = [
+    { role: 'deadline', key: 'deadline.bank-window.message', params: { count: 3 } },
+    { role: 'asap deadline', key: 'deadline.report-soon.message', params: {} },
+  ] as const;
+
+  test('country-packs R12.1, R4.3: for deadline and asap texts, validation rejects exactly what formatMessage rejects (agreement)', () => {
+    const piece = fc.constantFrom('x', ' ', '{', '}', '{count}', '{value}', '{other}', '{}', '{{');
+    fc.assert(
+      fc.property(fc.constantFrom(...ROLE_CASES), fc.array(piece, { maxLength: 8 }), (c, parts) => {
+        const text = parts.join('');
+        const p = fresh();
+        for (const l of ['en', 'te']) cat(p, l)[c.key] = text;
+        const flagged = rulesOf(run(p)).includes('PACK-MSG-2');
+        expect(flagged, `${c.role}: ${text}`).toBe(!formatMessage(text, c.params).ok);
+      }),
+      fcConfig(),
+    );
+  });
+
+  test('country-packs R12.1, R4.3: fixed agreement examples per role', () => {
+    const cases: { key: string; text: string; params: Readonly<Record<string, number>> }[] = [
+      { key: 'deadline.bank-window.message', text: 'Within {count} days.', params: { count: 3 } },
+      { key: 'deadline.bank-window.message', text: 'Within {count days.', params: { count: 3 } },
+      { key: 'deadline.report-soon.message', text: 'Within {count} days.', params: {} },
+      { key: 'deadline.report-soon.message', text: 'Report soon.', params: {} },
+    ];
+    for (const c of cases) {
+      const p = fresh();
+      for (const l of ['en', 'te']) cat(p, l)[c.key] = c.text;
+      const flagged = rulesOf(run(p)).includes('PACK-MSG-2');
+      expect(flagged, `${c.key}: ${c.text}`).toBe(!formatMessage(c.text, c.params).ok);
+    }
   });
 
   const ASAP_KEY = 'deadline.report-soon.message';
@@ -386,5 +422,81 @@ describe('validateMessages: shape and robustness', () => {
     const copy = cloneJson(p);
     validateMessages(p);
     expect(p).toEqual(copy);
+  });
+});
+
+// ---------- Edge values (D105, factory-line gate 2) ----------
+describe('validateMessages: edge values (fixed examples)', () => {
+  // A long value with emoji, ending in a canary that must never appear in any issue.
+  const CANARY = 'ZQCANARYMSG';
+  const LONG = `${'Lng\u{1F383}'.repeat(25_000)}${CANARY}`;
+  const nested = (depth: number): unknown => {
+    let v: unknown = [];
+    for (let i = 0; i < depth; i++) v = [v];
+    return v;
+  };
+  const setOwn = (o: object, k: string, v: unknown): void => {
+    Object.defineProperty(o, k, { value: v, enumerable: true, writable: true, configurable: true });
+  };
+  const VALUES: readonly unknown[] = [
+    -0,
+    Number.NaN,
+    Number.POSITIVE_INFINITY,
+    Number.NEGATIVE_INFINITY,
+    '',
+    [],
+    nested(200),
+    { '': 1 },
+    LONG,
+    '\u{1F383}\u{1F987}',
+  ];
+  const TOP_LEVEL: readonly unknown[] = [...VALUES, {}, undefined, null];
+
+  /** The contract: no throw, no mutation, same result twice, exact issue shape, no echo. */
+  function expectContract(input: unknown): readonly { rule: string; path: string }[] {
+    const copy = structuredClone(input);
+    const a = validateMessages(input);
+    const b = validateMessages(input);
+    expect(input).toEqual(copy);
+    expect(a).toEqual(b);
+    expectShape(a);
+    for (const i of a) expect(i.rule.startsWith('PACK-'), i.rule).toBe(true);
+    expect(JSON.stringify(a)).not.toContain(CANARY);
+    return a;
+  }
+
+  test('country-packs R9.3: each edge value as the whole input gives a shape issue, never a throw', () => {
+    for (const v of TOP_LEVEL) {
+      const issues = expectContract(v);
+      expect(issues.length, String(v)).toBeGreaterThan(0);
+    }
+  });
+
+  test('country-packs R5.1, R9.3: each edge value as a message text keeps the contract; a non-string text is PACK-MSG-1', () => {
+    for (const v of VALUES) {
+      const p = fresh();
+      for (const l of ['en', 'te']) setOwn(cat(p, l), CONTACT_KEY_A, v);
+      const rules = rulesOf(expectContract(p));
+      // A string with no placeholder is a valid contact text (the role allows {value}, it does not require it).
+      if (typeof v !== 'string') expect(rules, String(v)).toContain('PACK-MSG-1');
+      else expect(rules, v.slice(0, 12)).not.toContain('PACK-MSG-1');
+    }
+  });
+
+  test('country-packs R5.1, R9.3: __proto__, constructor and empty-string catalog keys are plain unused keys', () => {
+    for (const k of ['__proto__', 'constructor', '']) {
+      const p = fresh();
+      setOwn(cat(p, 'en'), k, 'Plain text.');
+      const issues = expectContract(p);
+      expect(rulesOf(issues), k).toContain('PACK-MSG-3');
+    }
+  });
+
+  test('country-packs R5.1, R9.3: a messages table that is an empty or deeply nested array keeps the contract', () => {
+    for (const m of [[], nested(200)]) {
+      const p = fresh();
+      setOwn(p, 'messages', m);
+      expect(rulesOf(expectContract(p))).toContain('PACK-MSG-1');
+    }
   });
 });

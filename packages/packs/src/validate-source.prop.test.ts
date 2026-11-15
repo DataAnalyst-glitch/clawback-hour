@@ -1,4 +1,4 @@
-// country-packs validator part A, sources: P1 (R1.1), PACK-SRC-1/2/4 (R10.1, R10.2, R10.4, R10.5), P16, R9.3.
+// country-packs validator part A, sources: P1 (R1.1), PACK-SRC-1/2/4 (R10.1, R10.2, R10.5), P16, R9.3.
 // Written before the code (task 4.1). Expected values come from oracles in this file.
 // Host lists are read only as data. Paths: an issue "at that path" is one whose path starts with the item path.
 import fc from 'fast-check';

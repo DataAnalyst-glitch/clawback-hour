@@ -197,7 +197,7 @@ describe('validateRefFormats', () => {
     expect(validateRefFormats([])).toEqual([]);
   });
 
-  test('country-packs R3.2: modes must be unique (PACK-REF-2)', () => {
+  test('country-packs R3.1: modes must be unique, so one mode picks one format (PACK-REF-2)', () => {
     fc.assert(
       fc.property(
         fc.array(fc.constantFrom('a', 'b', 'c'), { minLength: 1, maxLength: 6 }),
@@ -224,5 +224,91 @@ describe('validateRefFormats', () => {
     const copy = cloneJson(input);
     validateRefFormats(input);
     expect(input).toEqual(copy);
+  });
+});
+
+// ---------- Edge values (D105, factory-line gate 2) ----------
+describe('validateRefFormats: edge values (fixed examples)', () => {
+  const CANARY = 'ZQCANARYREF';
+  const LONG = `${'Lng\u{1F383}'.repeat(25_000)}${CANARY}`;
+  const nested = (depth: number): unknown => {
+    let v: unknown = [];
+    for (let i = 0; i < depth; i++) v = [v];
+    return v;
+  };
+  const base = (): Record<string, unknown> => ({
+    mode: 'm',
+    label: 'L',
+    pattern: '^[A-Z]{5}$',
+    minLen: 5,
+    maxLen: 5,
+  });
+  const NUMBERS: readonly number[] = [
+    -0,
+    Number.NaN,
+    Number.POSITIVE_INFINITY,
+    Number.NEGATIVE_INFINITY,
+  ];
+
+  /** The contract: no throw, no mutation, same result twice, exact issue shape, no echo. */
+  function expectContract(input: unknown): string[] {
+    const copy = structuredClone(input);
+    const a = validateRefFormats(input);
+    const b = validateRefFormats(input);
+    expect(input).toEqual(copy);
+    expect(a).toEqual(b);
+    expectShape(a);
+    expect(JSON.stringify(a)).not.toContain(CANARY);
+    return rulesOf(a);
+  }
+
+  test('country-packs R3.1, R9.3: edge values as the whole input give PACK-REF-1, never a throw', () => {
+    const inputs: readonly unknown[] = [
+      ...NUMBERS,
+      '',
+      LONG,
+      {},
+      { '': 1 },
+      nested(200),
+      [nested(200)],
+      [{}],
+      [{ '': 1 }],
+    ];
+    for (const v of inputs)
+      expect(expectContract(v), String(v).slice(0, 12)).toContain('PACK-REF-1');
+    expect(expectContract([])).toEqual([]);
+  });
+
+  test('country-packs R3.1: negative zero, NaN and infinite lengths are rejected with PACK-REF-1', () => {
+    for (const n of NUMBERS) {
+      for (const field of ['minLen', 'maxLen']) {
+        const f = { ...base(), [field]: n };
+        expect(expectContract([f]), `${field} ${String(n)}`).toContain('PACK-REF-1');
+      }
+    }
+    expect(expectContract([base()])).toEqual([]);
+  });
+
+  test('country-packs R3.1, R9.3: long, emoji and empty strings in each field keep the contract and never echo', () => {
+    for (const field of ['mode', 'label', 'pattern']) {
+      for (const s of [LONG, '\u{1F383}\u{1F987}', '', '^[\u{1F383}]{5}$']) {
+        const f = { ...base(), [field]: s };
+        const rules = expectContract([f]);
+        if (field === 'pattern' || s === '') expect(rules, field).toContain('PACK-REF-1');
+      }
+    }
+  });
+
+  test('country-packs R3.1: __proto__ and constructor keys on a format are unknown keys (PACK-REF-1)', () => {
+    for (const k of ['__proto__', 'constructor', '']) {
+      const f = base();
+      Object.defineProperty(f, k, {
+        value: 'x',
+        enumerable: true,
+        writable: true,
+        configurable: true,
+      });
+      expect(expectContract([f]), k).toContain('PACK-REF-1');
+    }
   });
 });

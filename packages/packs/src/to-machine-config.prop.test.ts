@@ -99,9 +99,9 @@ function configOf(pack: Pack): MachineConfig {
 
 // ---------- P5 ----------
 function expectMapsFaithfully(pack: Pack): void {
-  const before = JSON.stringify(pack);
+  const before = structuredClone(pack); // exact copy (D105)
   const cfg = configOf(pack);
-  expect(JSON.stringify(pack)).toBe(before); // mapper does not mutate its input
+  expect(pack).toStrictEqual(before); // mapper does not mutate its input
   expect(
     cfg.steps.map((s) => ({ id: s.id, critical: s.critical, requires: [...s.requires] })),
   ).toEqual(pack.steps.map((s) => ({ id: s.id, critical: s.critical, requires: [...s.requires] })));
@@ -277,6 +277,7 @@ test('country-packs R2.2: a denied step leaves the log byte-for-byte unchanged',
   const cfg = configOf(pack);
   const log = opened(pack, cfg);
   const snapshot = JSON.stringify(log);
+  const exact = structuredClone(log); // exact copy (D105); the string keeps the byte-for-byte claim
   const r = applyAction(
     log,
     draft('try-tell-bank', 'STEP_COMPLETED', { stepId: 'tell-bank' }),
@@ -286,6 +287,7 @@ test('country-packs R2.2: a denied step leaves the log byte-for-byte unchanged',
   expect(r.ok).toBe(false);
   if (!r.ok) expect(r.error.code).toBe('E-TRANSITION-DENIED');
   expect(JSON.stringify(log)).toBe(snapshot);
+  expect(log).toStrictEqual(exact);
 });
 
 // ---------- registered packs (RED until task 6.1: data must be migrated and registered) ----------
