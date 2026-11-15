@@ -7,7 +7,7 @@
       "description": "At session start, asks the agent to append one dated line (active spec and task) to docs/kiro-journal.md. Append only.",
       "action": {
         "type": "agent",
-        "prompt": "Hook H5. At the start of this session, append exactly ONE line to docs/kiro-journal.md with fs_append (never overwrite, rewrite or reorder the file). Format: `- YYYY-MM-DD (session start): active spec <slug or \"none yet\">, task <id or \"none yet\">.` Use today's date from the context. If you do not know the active spec or task, write \"none yet\"; never guess. Skip if the last line of the journal is already a session-start line for today with the same spec and task. Do nothing else in this hook, and do not claim any test or check ran."
+        "prompt": "Hook H5. At the start of this session, append exactly ONE line to docs/kiro-journal.md with fs_append (never overwrite, rewrite or reorder the file). Format: `- YYYY-MM-DD (session start): active spec <slug or \"none yet\">, task <id or \"none yet\">.` Use today's date from the context. If you do not know the active spec or task, write \"none yet\"; never guess. Skip if the last line of the journal is already a session-start line for today with the same spec and task. Never include pasted messages, phone numbers, UPI IDs, account or card numbers, names, emails or any secret. Use task and spec IDs only. Do nothing else in this hook, and do not claim any test or check ran."
       }
     }
   ]

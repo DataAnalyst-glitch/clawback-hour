@@ -1,6 +1,7 @@
 {
   "name": "DEMO hero case: golden hour steps done",
   "fictional": true,
+  "synthetic": true,
   "config": {
     "steps": [
       {

@@ -1,6 +1,7 @@
 {
   "name": "DEMO case: just opened",
   "fictional": true,
+  "synthetic": true,
   "config": {
     "steps": [
       {

@@ -53,6 +53,12 @@ const RULES = [
     re: /(?<!\d)(?:\d{9,}|\d{4}(?:[ -]\d{4}){2,}(?:[ -]\d{1,4})?)(?!\d)/g,
     to: () => '[REDACTED-NUMBER]',
   },
+  // Any run of 9 or more decimal digits of any script (Telugu, Hindi, Arabic-Indic, fullwidth and so on),
+  // also when groups are split by spaces, dots, dashes or parentheses (at most 3 separator characters).
+  {
+    re: /(?<!\p{Nd})[+(]{0,2}\p{Nd}(?:[\s.\-()]{0,3}\p{Nd}){8,}(?!\p{Nd})/gu,
+    to: () => '[REDACTED-NUMBER]',
+  },
   // PAN (5 letters, 4 digits, 1 letter) and IFSC (4 letters, 0, 6 characters); word boundaries
   { re: /\b[A-Za-z]{5}\d{4}[A-Za-z]\b/g, to: () => '[REDACTED-PAN]' },
   { re: /\b[A-Za-z]{4}0[A-Za-z0-9]{6}\b/g, to: () => '[REDACTED-IFSC]' },
@@ -146,7 +152,10 @@ const toText = (v) => {
   if (typeof v === 'object') {
     if (typeof v.text === 'string') return v.text;
     if (v.content !== undefined) return toText(v.content);
-    return JSON.stringify(v);
+    // Never dump raw JSON of image, document or other non-text blocks; name only a safe type label.
+    const type =
+      typeof v.type === 'string' && /^[A-Za-z0-9_./-]{1,32}$/.test(v.type) ? v.type : 'unknown';
+    return `[non-text block: ${type}]`;
   }
   return String(v);
 };

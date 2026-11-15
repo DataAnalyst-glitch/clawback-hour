@@ -1,5 +1,7 @@
+import fc from 'fast-check';
 import { deflateRawSync } from 'node:zlib';
 import { describe, expect, test } from 'vitest';
+import { fcConfig } from '../test/fc';
 import { buildTranscript, errorCode, redact } from './transcripts.mjs';
 
 // Fake secrets are assembled from parts so secret scanners do not flag this file.
@@ -365,5 +367,141 @@ describe('transcripts file name, PAN and IFSC', () => {
     const { out, count } = run(text);
     expect(out).toBe(text);
     expect(count).toBe(0);
+  });
+});
+
+// ---------- Fix pass F1: digits of any script, grouped numbers, non-text blocks (NW12-05 to 07) ----------
+
+// Code points of the digit zero in several scripts. Each script has ten consecutive decimal digits.
+const ZEROS = [
+  0x30, // ASCII
+  0x660, // Arabic-Indic
+  0x6f0, // Extended Arabic-Indic
+  0x966, // Devanagari (Hindi)
+  0x9e6, // Bengali
+  0xbe6, // Tamil
+  0xc66, // Telugu
+  0xce6, // Kannada
+  0xe50, // Thai
+  0xff10, // Fullwidth
+];
+const digitIn = (zero: number) => fc.nat(9).map((d) => String.fromCodePoint(zero + d));
+// One digit from a random script; the script can change inside one number.
+const anyDigit = fc.constantFrom(...ZEROS).chain(digitIn);
+const SEPARATORS = ['', '', ' ', '-', '.', ' - ', ') ', ' (', '-(', '. ', '  '];
+const separator = fc.constantFrom(...SEPARATORS);
+
+/** Nine or more digits, with 0 to 3 separator characters between any two digits. */
+const groupedNumber = fc
+  .integer({ min: 9, max: 22 })
+  .chain((n) =>
+    fc.tuple(
+      fc.array(anyDigit, { minLength: n, maxLength: n }),
+      fc.array(separator, { minLength: n, maxLength: n }),
+    ),
+  )
+  .map(([digits, seps]) =>
+    digits.map((d, i) => d + (i < digits.length - 1 ? (seps[i] ?? '') : '')).join(''),
+  );
+
+/** True if, after dropping the separator characters, nine decimal digits of any script remain in a row. */
+const hasNineDigits = (s: string): boolean => /\p{Nd}{9}/u.test(s.replace(/[\s.\-()]/gu, ''));
+
+describe('transcripts redaction of digits in any script (F1)', () => {
+  test('D93b: no output holds a run of 9 or more decimal digits of any script, with or without separators', () => {
+    fc.assert(
+      fc.property(groupedNumber, (num) => {
+        const { out, count } = run(`Call me on ${num} today, thanks.`);
+        expect(hasNineDigits(out), out).toBe(false);
+        expect(out.startsWith('Call me on ')).toBe(true);
+        expect(out.endsWith(' today, thanks.')).toBe(true);
+        expect(count).toBeGreaterThanOrEqual(1);
+      }),
+      fcConfig(),
+    );
+  });
+
+  test('D93b: a number with letters, quotes or JSON around it is still removed', () => {
+    fc.assert(
+      fc.property(
+        groupedNumber,
+        fc.constantFrom('"', "'", ':', '=', '(', '[', '{'),
+        (num, edge) => {
+          const { out } = run(`x${edge}${num}${edge === '(' ? ')' : ''} y`);
+          expect(hasNineDigits(out), out).toBe(false);
+        },
+      ),
+      fcConfig(),
+    );
+  });
+
+  test.each([
+    ['Telugu digits, 10', '౯౦౦౦౦ ౧౨౩౪౫'],
+    ['Telugu digits, plain 12', '౦౦౦౦౧౧౧౧౨౨౨౨'],
+    ['Devanagari digits, 10', '९०००० १२३४५'],
+    ['Arabic-Indic digits, 10', '٩٠٠٠٠١٢٣٤٥'],
+    ['fullwidth digits, 10', '９００００１２３４５'],
+    ['mixed ASCII and Telugu', '90000 ౧౨౩౪౫'],
+    ['dots', '90000.12345'],
+    ['parentheses and dashes', '(555) 010-0123'],
+    ['dashes only, 12', '0000-1111-2222'],
+    ['US with dots', '555.010.0123'],
+  ])('D93b: %s is redacted', (_label, num) => {
+    const { out, count } = run(`Note ${num} end`);
+    expect(hasNineDigits(out), out).toBe(false);
+    expect(out.startsWith('Note ')).toBe(true);
+    expect(out.endsWith(' end')).toBe(true);
+    expect(count).toBeGreaterThanOrEqual(1);
+  });
+
+  test.each([
+    ['Telugu year', 'సంవత్సరం ౨౦౨౬ లో'],
+    ['Telugu short amount', 'ధర ౪౫౦౦ రూపాయలు'],
+    ['eight digits in a date', 'Dated 2026-11-14 in the log.'],
+  ])('D93b: short numbers (%s) are not over-redacted', (_label, text) => {
+    const { out, count } = run(text);
+    expect(out).toBe(text);
+    expect(count).toBe(0);
+  });
+});
+
+describe('transcripts non-text blocks (F1)', () => {
+  const RAW = 'FAKEBLOCKDATA-7790';
+
+  test('D93b: an image or unknown block becomes a one-line label and its raw JSON is never dumped', () => {
+    const r = buildTranscript(
+      zipWith([
+        {
+          role: 'user',
+          content: [
+            { type: 'text', text: 'Look at this.' },
+            { type: 'image', source: { type: 'base64', data: RAW } },
+            { type: 'we ird/type!', blob: RAW },
+            { blob: RAW },
+          ],
+        },
+      ]),
+      'fallback',
+    );
+    expect(r.markdown).toContain('Look at this.');
+    expect(r.markdown).toContain('[non-text block: image]');
+    expect(r.markdown.match(/\[non-text block: unknown\]/g)).toHaveLength(2);
+    expect(r.markdown).not.toContain(RAW);
+    expect(r.markdown).not.toContain('base64');
+    expect(r.markdown).not.toContain('{"');
+  });
+
+  test('D93b: a non-text block inside a tool result is also a label, not JSON', () => {
+    const r = buildTranscript(
+      zipWith([
+        {
+          role: 'assistant',
+          content: [{ type: 'tool_result', content: [{ type: 'document', data: RAW }] }],
+        },
+      ]),
+      'fallback',
+    );
+    expect(r.markdown).toContain('[non-text block: document]');
+    expect(r.markdown).not.toContain(RAW);
   });
 });

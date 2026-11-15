@@ -73,8 +73,11 @@ export function checkEnvExample(text) {
 export function checkTrackedFiles(paths) {
   return paths
     .filter((p) => {
-      const name = basename(p);
-      return name === '.env' || (name.startsWith('.env.') && name !== '.env.example');
+      const name = basename(p).toLowerCase();
+      if (name === '.env.example') return false;
+      return (
+        name === '.env' || name === '.envrc' || name.startsWith('.env.') || name.endsWith('.env')
+      );
     })
     .map((p) => `GATE-ENV tracked secret file: ${p}`);
 }

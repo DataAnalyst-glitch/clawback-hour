@@ -157,7 +157,7 @@ function buildLog(rows) {
 export function buildDemoCases() {
   return CASES.map(({ file, name, rows }) => ({
     file,
-    text: `${JSON.stringify({ name, fictional: true, config: DEMO_CONFIG, log: buildLog(rows) }, null, 2)}\n`,
+    text: `${JSON.stringify({ name, fictional: true, synthetic: true, config: DEMO_CONFIG, log: buildLog(rows) }, null, 2)}\n`,
   }));
 }
 

@@ -1,6 +1,6 @@
 ---
 name: safety-review
-description: Reusable safety checklist for Clawback Hour changes that touch user-facing copy, packs, redaction, AI output, alert cards or share artifacts. Use when reviewing a diff or file for victim safety, legal limits, cite-or-drop and identifier leaks. Reports PASS or FIX per item with file and line.
+description: Reusable safety checklist for Clawback Hour changes that touch user-facing copy, packs, redaction, AI output, alert cards or share artifacts. Use when reviewing a diff or file for victim safety, legal limits, cite-or-drop and identifier leaks. Reports PASS or FAIL per item with file and line, then ends with one verdict line, PASS or FAIL, and a Reasons list.
 ---
 
 # Safety review checklist
@@ -11,11 +11,12 @@ file wins if this list is out of date.
 
 ## Before you start
 - Say which files you read. Review only what the change touches, plus the rule files below.
-- If you wrote the change yourself, say so and stop. The author never approves (D90a, agent-team.md).
+- If you wrote the change yourself, say so. The author never approves (D90a, agent-team.md), so the
+  verdict is FAIL with the reason "reviewed by its own author". Another reviewer must run this checklist.
 - Never read, print or copy `.env` or any secret (security.md).
 
 ## Checklist
-Mark each item PASS, FIX or N/A (not touched by this change).
+Mark each item PASS, FAIL or N/A (not touched by this change).
 
 1. **Never says "safe".** A check with no hit may only say that no known pattern was found and that this
    does not mean it is genuine. Rule: `.kiro/steering/safety.md` (rule 2), D78.
@@ -46,17 +47,30 @@ Mark each item PASS, FIX or N/A (not touched by this change).
     Rule: `legal-safety.md` (Data), D93.
 12. **Helpline stays reachable.** The 1930 button and first steps work offline and are never blocked by AI.
     Rule: `.kiro/steering/reliability-error-handling.md` (non-negotiables 1 and 4), D68.
+13. **No graveyard imagery.** No graveyards, tombstones, gore or death words in copy, art, icons or alt text;
+    no third-party logos, characters or music. Rule: `.kiro/steering/design-system.md` (Rules line).
+14. **The bank step stays critical.** In any pack, machine config or demo config the step that tells the bank
+    keeps `critical: true`, so the golden-hour phase cannot end without it. Rule: D4.
+15. **Required notices are present** wherever the change touches those screens: the golden-hour start line
+    "We never ask for your OTP, PIN or password", and the footer or about line "Clawback Hour is not a law
+    firm or a bank. This is not legal advice." Rule: `legal-safety.md` (Required notices).
 
 ## Output format
-One line per FIX, then a verdict. Use real file paths and line numbers you actually read.
+One line per FAIL, then the verdict. Use real file paths and line numbers you actually read.
 
 ```
-FIX  <path>:<line>  <item number>  <what is wrong, in one sentence>  ->  <smallest change>
+FAIL <path>:<line>  <item number>  <what is wrong, in one sentence>  ->  <smallest change>
 PASS <item numbers that were checked and are fine>
 N/A  <item numbers not touched by this change>
 Not read: <files you did not read in full>
-Verdict: PASS | FIX (n items)
+PASS
+Reasons:
+- <one reason per bullet>
 ```
 
+The verdict line is exactly `PASS` or `FAIL`, on its own line, followed by the `Reasons:` list, which
+ends the report. The verdict is FAIL if any item is FAIL, if you could not confirm an item, or if you
+wrote the change yourself. It is PASS only when every checked item passes and every unchecked item is N/A.
+
 Do not edit files. Do not state that a test passed unless you saw its output. If you are unsure about an
-item, mark FIX and say what you could not confirm.
+item, mark it FAIL and say what you could not confirm.

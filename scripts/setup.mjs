@@ -2,11 +2,12 @@
 // Steps: node-version, install (npm ci), seed (npm run seed:demo) and, only with --e2e, browser.
 // It reuses runStages from the Gate Runner. It never creates, reads, prints or copies any local
 // secret file: demo mode needs no keys. Safe to run again; the seed writes only demo/cases/.
+import { spawnSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { performance } from 'node:perf_hooks';
 import { argv, env, stdout, versions } from 'node:process';
 import { pathToFileURL } from 'node:url';
-import { realSpawn, runStages } from './check.mjs';
+import { realSpawn, resolveCommand, runStages } from './check.mjs';
 
 /** @typedef {import('./check.mjs').Stage} Stage */
 /** @typedef {import('./check.mjs').RunnerIo} RunnerIo */
@@ -29,6 +30,36 @@ export function satisfiesEngines(version, range) {
   if (r === null || m === null) return false;
   const major = Number(m[1]);
   return major >= Number(r[1]) && major < Number(r[2]);
+}
+
+/**
+ * The npm version: from the `npm_config_user_agent` text when present, otherwise from `npm --version`
+ * through `capture` (an injectable runner that never uses a shell). Null when neither gives a version.
+ * @param {string | undefined} userAgent
+ * @param {(run: readonly string[]) => string | null} capture runs a command, returns its stdout or null
+ * @returns {string | null}
+ */
+export function detectNpmVersion(userAgent, capture) {
+  const fromAgent = /(?:^|\s)npm\/(\d+\.\d+\.\d+)/.exec(userAgent ?? '');
+  if (fromAgent?.[1] !== undefined) return fromAgent[1];
+  const out = capture(['npm', '--version']);
+  return out === null ? null : (/^\s*(\d+\.\d+\.\d+)/.exec(out)?.[1] ?? null);
+}
+
+/**
+ * Real runner for `detectNpmVersion`: no shell, output captured, any failure gives null.
+ * @param {readonly string[]} run
+ * @returns {string | null}
+ */
+function realCapture(run) {
+  const [cmd, ...args] = resolveCommand(run);
+  if (cmd === undefined) return null;
+  try {
+    const r = spawnSync(cmd, args, { encoding: 'utf8', timeout: 20_000, windowsHide: true });
+    return r.status === 0 ? r.stdout : null;
+  } catch {
+    return null;
+  }
 }
 
 /**
@@ -140,11 +171,13 @@ async function main() {
     stdout.write('Next: run this from the repository folder.\n');
     return 1;
   }
-  const agent = /(?:^|\s)npm\/(\d+\.\d+\.\d+)/.exec(env['npm_config_user_agent'] ?? '');
   return runSetup({
     e2e: argv.includes('--e2e'),
     engines,
-    found: { node: versions.node, npm: agent?.[1] ?? null },
+    found: {
+      node: versions.node,
+      npm: detectNpmVersion(env['npm_config_user_agent'], realCapture),
+    },
     io: {
       spawn: realSpawn,
       log: (line) => stdout.write(`${line}\n`),

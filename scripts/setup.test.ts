@@ -4,7 +4,7 @@ import fc from 'fast-check';
 import { readFileSync } from 'node:fs';
 import { describe, expect, test } from 'vitest';
 import { fcConfig } from '../test/fc';
-import { runSetup, satisfiesEngines, setupStages } from './setup.mjs';
+import { detectNpmVersion, runSetup, satisfiesEngines, setupStages } from './setup.mjs';
 
 const ENGINES = { node: '>=24 <25', npm: '>=11 <12' };
 const GOOD = { node: '24.1.0', npm: '11.2.0' };
@@ -125,6 +125,63 @@ describe('setup failures', () => {
     const first = await run({ e2e: true });
     const second = await run({ e2e: true });
     expect(second).toEqual(first);
+  });
+});
+
+describe('npm version detection', () => {
+  const version = fc
+    .tuple(fc.nat(99), fc.nat(99), fc.nat(99))
+    .map(([a, b, c]) => `${String(a)}.${String(b)}.${String(c)}`);
+
+  test('foundation R19.1: the user agent text gives the npm version and no command is run', () => {
+    fc.assert(
+      fc.property(version, (v) => {
+        const calls: string[][] = [];
+        const got = detectNpmVersion(`npm/${v} node/v24.1.0 win32 x64 workspaces/true`, (run) => {
+          calls.push([...run]);
+          return '0.0.0\n';
+        });
+        expect(got).toBe(v);
+        expect(calls).toEqual([]);
+      }),
+      fcConfig(),
+    );
+  });
+
+  test('foundation R19.1: without a user agent, `npm --version` is run (no shell) and its output is used', () => {
+    fc.assert(
+      fc.property(
+        version,
+        fc.constantFrom(undefined, '', 'node/v24.1.0 win32', 'pnpm/9.0.0'),
+        (v, agent) => {
+          const calls: string[][] = [];
+          const got = detectNpmVersion(agent, (run) => {
+            calls.push([...run]);
+            return `${v}\r\n`;
+          });
+          expect(got).toBe(v);
+          expect(calls).toEqual([['npm', '--version']]);
+        },
+      ),
+      fcConfig(),
+    );
+  });
+
+  test('foundation R19.1: if the fallback fails or prints nonsense, the version is unknown and setup fails', async () => {
+    for (const out of [null, '', 'not a version', 'npm ERR!']) {
+      const npm = detectNpmVersion(undefined, () => out);
+      expect(npm).toBeNull();
+      const { exitCode, lines, spawned } = await run({ found: { node: '24.1.0', npm } });
+      expect(exitCode).toBe(1);
+      expect(stepLines(lines)).toEqual(['FAIL node-version 7']);
+      expect(spawned).toEqual([]);
+    }
+  });
+
+  test('foundation R19.1: a version found by the fallback lets setup pass the engines check', async () => {
+    const npm = detectNpmVersion(undefined, () => '11.2.0\n');
+    const { exitCode } = await run({ found: { node: '24.1.0', npm } });
+    expect(exitCode).toBe(0);
   });
 });
 

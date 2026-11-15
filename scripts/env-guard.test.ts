@@ -83,4 +83,36 @@ describe('env guard', () => {
     ]);
     expect(checkTrackedFiles(['docs/env.md', 'my.env.ts'])).toEqual([]);
   });
+
+  test('foundation R6.4: names are compared case-insensitively; .envrc and names ending in .env fail', () => {
+    const bad = ['.ENV', 'a/.Env.Local', 'x/.ENVRC', '.envrc', 'config/secrets.env', 'a/PROD.ENV'];
+    expect(checkTrackedFiles(bad)).toEqual(bad.map((p) => `GATE-ENV tracked secret file: ${p}`));
+    expect(checkTrackedFiles(['.ENV.EXAMPLE', 'a/.Env.Example'])).toEqual([]);
+  });
+
+  test('foundation R6.4: any case of .env, .env.<name> or .envrc under any folder fails, .env.example never', () => {
+    const style = fc.constantFrom(
+      (s: string) => s,
+      (s: string) => s.toUpperCase(),
+      (s: string) =>
+        Array.from(s)
+          .map((c, i) => (i % 2 ? c.toUpperCase() : c))
+          .join(''),
+    );
+    const dir = fc.array(fc.stringMatching(/^[a-z]{1,6}$/), { maxLength: 3 });
+    fc.assert(
+      fc.property(
+        dir,
+        fc.constantFrom('.env', '.env.local', '.env.prod', '.envrc', 'secrets.env'),
+        style,
+        (d, base, f) => {
+          const path = [...d, f(base)].join('/');
+          expect(checkTrackedFiles([path])).toEqual([`GATE-ENV tracked secret file: ${path}`]);
+          const ok = [...d, f('.env.example')].join('/');
+          expect(checkTrackedFiles([ok])).toEqual([]);
+        },
+      ),
+      fcConfig(),
+    );
+  });
 });

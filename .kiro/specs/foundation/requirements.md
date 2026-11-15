@@ -311,6 +311,7 @@ case, so that I can see the app work in minutes without any key.
 2. THE setup script SHALL stop at the first failing step with a plain next action, and running it twice SHALL give the same result and SHALL NOT overwrite local changes outside `demo/cases/`.
 3. THE setup script SHALL NOT create, read, print or copy any `.env` file, and SHALL tell the developer that demo mode needs no keys.
 4. WHEN `npm run seed:demo` runs, THE seed script SHALL write fictional demo cases to `demo/cases/*.json`, each containing a name, a `fictional: true` flag, the machine config used, and a case log built only with `appendEvent` from `@clawback/core`, using fixed ids and fixed times.
+   - Note (15 Nov 2026, fix pass F1): the demo files carry both flags, `"synthetic": true` per D93a (the decision wins over spec text) and `"fictional": true` per R19.4. Criterion text above is unchanged.
 5. THE seed output SHALL be deterministic (two runs give identical bytes), every demo log SHALL pass `parseLog` and `reduceCase` with its config, and the set SHALL include a case that reached `BOUND` and a case still in `GOLDEN_HOUR`.
 6. THE demo data SHALL contain no real names, phone numbers, account numbers, UPI IDs, bank or brand names, and every fact value SHALL start with `DEMO-`.
 7. THE seed files SHALL live in `demo/cases/*.json` (D58), so that the later demo adapter can load them without a format change.

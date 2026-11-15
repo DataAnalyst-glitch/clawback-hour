@@ -15,6 +15,7 @@ const ROOT = fileURLToPath(new URL('..', import.meta.url));
 interface DemoFile {
   name: unknown;
   fictional: unknown;
+  synthetic: unknown;
   config: unknown;
   log: unknown;
 }
@@ -75,10 +76,17 @@ describe('seed output', () => {
     }
   });
 
-  test('foundation R19.4: each file has name, fictional true, the machine config and a log, and nothing else', () => {
+  test('foundation R19.4: each file has name, fictional true, synthetic true (D93a), the machine config and a log, and nothing else', () => {
     for (const { file, data } of loaded()) {
-      expect(Object.keys(data).sort(), file).toEqual(['config', 'fictional', 'log', 'name']);
+      expect(Object.keys(data).sort(), file).toEqual([
+        'config',
+        'fictional',
+        'log',
+        'name',
+        'synthetic',
+      ]);
       expect(data.fictional, file).toBe(true);
+      expect(data.synthetic, file).toBe(true);
       expect(typeof data.name, file).toBe('string');
     }
   });
