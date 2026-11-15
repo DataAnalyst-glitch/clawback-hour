@@ -51,3 +51,27 @@ Process only (D105). These gates apply to every spec step, before and after the 
 5. **Evidence discipline.** New evidence files record date, command, result and commit hash. Existing evidence files are never edited.
 6. **Submission guard.** Never gitignore `.kiro`. Never commit `.env`, keys or tokens. Keep the repo private until the public-repo task (T-030). Keep a dated list of any work from before 30 Oct 2026 for the disclosure (T-135). Add no feature that is not in the plan.
 7. **Conflicts.** If a rule here conflicts with a user prompt, stop and ask the owner. Do not choose silently.
+
+## Gate check output contract (owner-approved 16 Nov 2026)
+Process only (D107). It adds no feature and no scope. Steering is guidance, not enforcement, so the owner needs to see the gates in every answer.
+
+Every final answer of every agent ends with this block, filled with real values. Never leave a line empty. Write "unknown" if a value is unknown.
+
+```
+Gate check
+- Calendar day and master-plan step: <date, step>
+- T-IDs: <list>
+- Decisions checked (D1-D109 and scope lock D102): <ok, or the conflict>
+- Kiroween requirement and criterion helped: <text>
+- Hybrid AI track link: <T-ID, or "none">
+- Master cut order: <ok, or the conflict>
+- Files touched: <list>
+- Sources read this session: <docs files actually read this session>
+```
+
+Rules:
+- (a) The first action of every session is to read the Locked calendar, the Master plan and the Hybrid AI track sections of `docs/TODO.md`, and the D100 to D109 entries of `docs/DECISIONS.md`, even when the prompt names other files.
+- (b) If the step is not today's step, or a decision or the scope lock conflicts, stop and ask the owner.
+- (c) The owner rejects any answer without the block.
+- (d) Files are edited only with edit tools, never with a shell batch replace (F-024).
+- Hook H7 (`.kiro/hooks/gate-check.json`) can remind an agent to write the block. It is created disabled and is enabled only after the trial in T-151.

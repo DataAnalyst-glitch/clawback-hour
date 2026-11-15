@@ -390,3 +390,28 @@ Status of the data change, 16 Nov 2026: NOT applied. `packages/packs/src/registr
 Related content fixes made on 16 Nov 2026 (F-01 to F-05, F-08): unsourced absolute fact-card sentences were replaced with neutral wording in `in.json`, `gb.json` and `us.json`, and the India `deadline.bankZeroLiability` text now states the F5 scope.
 
 Amended 16 Nov 2026 (owner decision, closes T-146): "ready" means app-showable. A pack may have `meta.status` "ready" when (a) every factual, legal or deadline claim in the pack is either sourced with an official URL or written in neutral wording; (b) every helpline contact has an official source URL; and (c) `meta.lastVerified` is within 90 days. The release gate is a separate, stricter check run before submission: no `needs-official-url` marker anywhere, a non-draft `meta.version`, and the release-mode validator passes (T-147, target 28 Nov 2026). This amendment replaces the "no critical step carries a marker" and "non-draft version" parts of D106 for the word "ready"; those two conditions now belong to the release gate. D106's original text is left as written. Result: IN stays "ready" (checked by reading: six contacts with official URLs, lastVerified 2026-11-06); GB and US are "draft" because the GB helpline numbers 159, 101 and 7726 have no official source and the US has no sourced phone helpline. Only the `status` field of `packages/packs/gb.json` was changed. Not run; the owner's `npm run check` is the proof.
+
+## D107 Gate check output contract, first-action rule and hook H7 (owner approved 16 Nov 2026; process only)
+
+Recorded by ghost-scribe from the owner's task text of 16 Nov 2026. It adds no feature, no product scope and no new fact. D1 to D106 are unchanged. Nothing here is run or verified.
+Why: on 16 Nov 2026 most agent answers did not show which calendar day and which T-IDs a step belongs to, so the owner could not tell whether the standing gates of D105 were followed. Steering is guidance, not enforcement.
+(a) Every final answer of every agent ends with the "Gate check" block defined in `.kiro/steering/factory-line.md` (section "Gate check output contract"), filled with real values, "unknown" if unknown. The owner rejects an answer without it.
+(b) The first action of every session is to read the Locked calendar, the Master plan and the Hybrid AI track sections of `docs/TODO.md` and the D100 to D109 entries of this file, even when the prompt names other files. If the step is not today's step, or a decision or the scope lock D102 conflicts, the agent stops and asks the owner.
+(c) Hook H7 (`.kiro/hooks/gate-check.json`) asks the agent to write the block when it stops. It is created disabled. It may loop if its own turn triggers the same hook, so the owner enables it only for the trial in T-151 and keeps it disabled if it loops.
+
+## D108 Agents may run `npm run test` (owner approved 16 Nov 2026; process only; answers T-137)
+
+Recorded by ghost-scribe. D1 to D107 are unchanged.
+(a) The agents pumpkin-smith and web-weaver may run `npm run test` (also with a path argument, for example `npm run test -- packages/packs`) to shorten the fix loop. The sandbox stays on.
+(b) Agents never commit or push. Agents never use a shell batch replace to edit files (F-024); they use the edit tools.
+(c) `npm run check`, `npm install` and every git command stay with the owner.
+(d) Reading note, 16 Nov 2026: both agent files already hold a shell allow with the patterns `npm test*` and `npm run test*`, so no permission was added for this decision. The pumpkin-smith file also already allows `npm run check`, `npm run lint`, `npm run typecheck`, `npm run build`, `git status`, `git diff*` and `git log*`. That conflicts with (c) for `npm run check`. Both lines are left as they are; the owner decides whether to remove that allow (T-152).
+
+## D109 Supervised autopilot ladder (owner approved 16 Nov 2026; process only)
+
+Recorded by ghost-scribe. D1 to D108 are unchanged. The ladder is in `docs/TODO.md`, section "Autonomy ladder (owner approved 16 Nov 2026)".
+- Level 0 (today): the owner pastes prompts.
+- Level 1 (from 17 Nov): one spec-run prompt per spec: pre-flight, requirements reconcile, design, tasks, code and tests, `npm run test`, independent review agents, records, then STOP. The owner runs `npm run check`, commits, pushes and reports failures.
+- Level 2 (only after T-107 is proven): Kiro CLI `/autonomous` with the sandbox on, a Kiro Web schedule job for docs drift (T-106) and a Crew watcher (D84).
+- Always the owner's decisions: commit and push; scope changes; new dependencies; edits to steering, agents or hooks; and "approve for me" before the hooks are proven.
+- Open question: `/autonomous` switches to the Default agent, so how the custom agents behave must be tested on 17 Nov (T-154).

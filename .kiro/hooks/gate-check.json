@@ -1,0 +1,15 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "enabled": false,
+      "name": "H7 Gate check block on stop",
+      "trigger": "Stop",
+      "description": "When an agent run completes, asks the agent to end its answer with the Gate check block from factory-line.md. Created disabled; the trial is T-151. Risk: the hook starts an agent turn, so it could loop; the prompt tells the agent to do nothing on a turn started by this hook.",
+      "action": {
+        "type": "agent",
+        "prompt": "If your last answer does not end with the Gate check block defined in factory-line.md, write that block now. If it already ends with it, reply with the single word ok and do nothing else. Never run this check on a turn that was started by this hook."
+      }
+    }
+  ]
+}
