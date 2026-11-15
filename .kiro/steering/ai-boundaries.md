@@ -1,13 +1,13 @@
 ---
 inclusion: fileMatch
-fileMatchPattern: ["netlify/functions/**", "packages/core/src/extract/**", "packages/core/src/spellcheck/**", "apps/whatsapp/**"]
+fileMatchPattern: ["apps/web/src/ai/**", "netlify/functions/**", "packages/core/src/extract/**", "packages/core/src/spellcheck/**", "apps/whatsapp/**"]
 ---
 
 # AI boundaries: AI proposes, code disposes
 
 ## Rules
-1. LLM calls happen **only** in server functions (`netlify/functions/`), never in the client and
-   never inside `packages/core`.
+1. LLM calls happen **only** inside the single client adapter `apps/web/src/ai/` (D100b), never
+   inside `packages/core`. No AI API key sits on any server.
 2. Every LLM call uses a **strict JSON schema** for its output. Reject and fall back to
    manual entry if the output does not validate.
 3. Every extracted value passes a deterministic validator in `core.extract`

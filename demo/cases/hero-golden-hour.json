@@ -1,0 +1,149 @@
+{
+  "name": "DEMO hero case: golden hour steps done",
+  "fictional": true,
+  "config": {
+    "steps": [
+      {
+        "id": "call-helpline",
+        "critical": true,
+        "requires": []
+      },
+      {
+        "id": "tell-bank",
+        "critical": true,
+        "requires": [
+          "call-helpline"
+        ]
+      },
+      {
+        "id": "keep-reference",
+        "critical": false,
+        "requires": [
+          "call-helpline"
+        ]
+      }
+    ],
+    "helpline": {
+      "label": "Demo helpline",
+      "number": "0000",
+      "sourceUrl": "https://example.org/demo",
+      "asOf": "2026-11-13"
+    }
+  },
+  "log": [
+    {
+      "v": 1,
+      "seq": 0,
+      "id": "hero-01",
+      "at": 1794528000000,
+      "type": "CASE_OPENED",
+      "payload": {
+        "country": "IN",
+        "packVersion": "demo-1"
+      },
+      "prevHash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "c6b61f3b366be52e3f7b275e45df2861e6a99221efb3e5aa91b548abaf6f19c9"
+    },
+    {
+      "v": 1,
+      "seq": 1,
+      "id": "hero-02",
+      "at": 1794528060000,
+      "type": "FACT_CONFIRMED",
+      "payload": {
+        "key": "incident_date",
+        "value": "DEMO-DATE-0001"
+      },
+      "prevHash": "c6b61f3b366be52e3f7b275e45df2861e6a99221efb3e5aa91b548abaf6f19c9",
+      "hash": "f48b9d3bb4771919d187e54fd5ace131f680da39a0519315150f92f4b2ce10aa"
+    },
+    {
+      "v": 1,
+      "seq": 2,
+      "id": "hero-03",
+      "at": 1794528120000,
+      "type": "FACT_CONFIRMED",
+      "payload": {
+        "key": "amount_range",
+        "value": "DEMO-RANGE-1"
+      },
+      "prevHash": "f48b9d3bb4771919d187e54fd5ace131f680da39a0519315150f92f4b2ce10aa",
+      "hash": "44e9b7697785d6e64ad14af54222b659a884b2a14b3cb9a572a7ecf2af82405a"
+    },
+    {
+      "v": 1,
+      "seq": 3,
+      "id": "hero-04",
+      "at": 1794528300000,
+      "type": "STEP_COMPLETED",
+      "payload": {
+        "stepId": "call-helpline"
+      },
+      "prevHash": "44e9b7697785d6e64ad14af54222b659a884b2a14b3cb9a572a7ecf2af82405a",
+      "hash": "ce47b63d6ffbee07de2928bd61e570c4a2433cf813a4f65ad18b554d32d28a68"
+    },
+    {
+      "v": 1,
+      "seq": 4,
+      "id": "hero-05",
+      "at": 1794528480000,
+      "type": "FACT_CONFIRMED",
+      "payload": {
+        "key": "ack_ref",
+        "value": "DEMO-ACK-0001"
+      },
+      "prevHash": "ce47b63d6ffbee07de2928bd61e570c4a2433cf813a4f65ad18b554d32d28a68",
+      "hash": "04fcefe8a2accc4e060cf9a3a80368d7974481bbc3bb0f23998f8c2b49bea57f"
+    },
+    {
+      "v": 1,
+      "seq": 5,
+      "id": "hero-06",
+      "at": 1794528900000,
+      "type": "STEP_COMPLETED",
+      "payload": {
+        "stepId": "tell-bank"
+      },
+      "prevHash": "04fcefe8a2accc4e060cf9a3a80368d7974481bbc3bb0f23998f8c2b49bea57f",
+      "hash": "4e018c870871c7776d1b10d2e9d94da69dafc25241a0cb72d2ab836cc0441b82"
+    },
+    {
+      "v": 1,
+      "seq": 6,
+      "id": "hero-07",
+      "at": 1794528960000,
+      "type": "FACT_CONFIRMED",
+      "payload": {
+        "key": "bank_ref",
+        "value": "DEMO-BANK-0001"
+      },
+      "prevHash": "4e018c870871c7776d1b10d2e9d94da69dafc25241a0cb72d2ab836cc0441b82",
+      "hash": "cfb861f593a6328b255def1341a59d350021910a80399863b582623783d8eebb"
+    },
+    {
+      "v": 1,
+      "seq": 7,
+      "id": "hero-08",
+      "at": 1794529020000,
+      "type": "DEADLINE_SET",
+      "payload": {
+        "deadlineId": "bank-followup",
+        "dueAt": 1794787200000
+      },
+      "prevHash": "cfb861f593a6328b255def1341a59d350021910a80399863b582623783d8eebb",
+      "hash": "172f70924036428f2ac6b762ba3fd32b80c78ff987e5f3e087109d9fb0f30af3"
+    },
+    {
+      "v": 1,
+      "seq": 8,
+      "id": "hero-09",
+      "at": 1794529200000,
+      "type": "STEP_COMPLETED",
+      "payload": {
+        "stepId": "keep-reference"
+      },
+      "prevHash": "172f70924036428f2ac6b762ba3fd32b80c78ff987e5f3e087109d9fb0f30af3",
+      "hash": "270b9b1593dea8a6dc5805c24ecfe1329e5060480b9e19c8d8f6abf4c2eb1d49"
+    }
+  ]
+}

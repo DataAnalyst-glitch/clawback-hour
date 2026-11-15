@@ -12,8 +12,8 @@ the case across cyber cell, bank and escalation. India is the full pack; the US 
 
 ## The problem in 30 seconds
 Victims do tell someone, usually family. But the family does not know what to do either: what to say on 1930,
-what goes in which field of the cybercrime portal, what to write to the bank, or that the bank must be told
-within 3 working days for zero liability (RBI). So they search online, and the first "help" they find is often a
+what goes in which field of the cybercrime portal, what to write to the bank, or that you may want to tell the bank within
+3 working days of its message, because RBI says liability can then be zero (RBI circular, asOf 6 Jul 2017; `docs/facts.json` F5). So they search online, and the first "help" they find is often a
 recovery scammer. **Clawback Hour is what the family opens:** the first-aid book for the hour after a scam.
 
 _(Statistics are added only from `docs/facts.json` entries marked verified-official.)_
@@ -33,7 +33,7 @@ A case that stays with you for weeks, rules that are proven, and AI that must sh
 | A one-time checklist | A case tracked for weeks across cyber cell, bank and escalation (Case Board) |
 | Static advice | Effective-dated rules engine that decides what applies and why, with property tests |
 | AI text you must trust | Cite-or-drop: every AI claim quotes your own input or an official source, plus an eval suite |
-| A downloadable summary | A sealed case record anyone can verify (SHA-256 Case Seal) |
+| A downloadable summary | Planned: a sealed case record anyone can verify (SHA-256 Case Seal) |
 | One country, one language | Country packs as open data, English and Telugu, and a Kiro Power to add a new country |
 
 ## For judges: 2-minute path
@@ -100,7 +100,7 @@ Specs in `.kiro/specs`, steering in `.kiro/steering`, hooks in `.kiro/hooks`, cu
 Friction we hit: `docs/FRICTION_LOG.md`. Files drafted outside Kiro are listed in the journal.
 
 ## Architecture
-Pure TypeScript `core` shared by all channels. Planned: country differences live in versioned JSON packs with
+A pure TypeScript `core` (case log, hash chain, state machine) is built. Planned: every channel shares it. Planned: country differences live in versioned JSON packs with
 an official source for every value (the starter packs are drafts; sources are not yet verified). AI proposes;
 validators dispose.
 

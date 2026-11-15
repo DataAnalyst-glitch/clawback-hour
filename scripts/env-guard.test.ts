@@ -3,12 +3,20 @@ import { describe, expect, test } from 'vitest';
 import { fcConfig } from '../test/fc';
 import { REQUIRED_NAMES, checkEnvExample, checkTrackedFiles } from './env-guard.mjs';
 
+// Oracle for R6.3 (owner decision Option B, 15 Nov 2026): a key-like marker anywhere in a value, also inside
+// `<...>`, makes it key-like. Written here from the rule, not by calling the guard.
+const KEY_MARKERS = ['sk-', 'AKIA', 'ghp_'];
+const looksKeyLike = (s: string): boolean => KEY_MARKERS.some((m) => s.includes(m));
+
 // Each generated value carries a tag; the expectation comes from the tag (the rule), not the guard.
+// A placeholder is labelled valid only if the oracle finds no key-like marker in it (for example `<task-b>`
+// contains `sk-` and so is labelled invalid).
 const value = fc.oneof(
   fc.constant({ v: '', valid: true }),
-  fc
-    .array(fc.stringMatching(/^[a-z]{1,6}$/), { minLength: 1, maxLength: 4 })
-    .map((w) => ({ v: `<${w.join('-')}>`, valid: true })),
+  fc.array(fc.stringMatching(/^[a-z]{1,6}$/), { minLength: 1, maxLength: 4 }).map((w) => {
+    const v = `<${w.join('-')}>`;
+    return { v, valid: !looksKeyLike(v) };
+  }),
   fc.stringMatching(/^[a-z0-9]{1,20}$/).map((s) => ({ v: s, valid: false })),
   fc.stringMatching(/^[A-Za-z0-9]{20,40}$/).map((s) => ({ v: `sk-${s}`, valid: false })),
   fc.stringMatching(/^[A-Z0-9]{16}$/).map((s) => ({ v: `AKIA${s}`, valid: false })),
@@ -30,6 +38,16 @@ describe('env guard', () => {
       }),
       fcConfig(),
     );
+  });
+
+  // regression: seed -2006174012, counterexample <sk-a>, owner decision Option B, 15 Nov 2026
+  test('foundation R6.3: a key-like marker inside <...> is rejected', () => {
+    for (const v of ['<sk-a>', '<AKIA-x>', '<ghp_x>']) {
+      const problems = checkEnvExample(`${required}\nEXTRA_0=${v}\n`);
+      expect(problems).toHaveLength(1);
+      expect(problems[0]).toContain('EXTRA_0');
+    }
+    expect(checkEnvExample(`${required}\nEXTRA_0=<plain-name>\n`)).toEqual([]);
   });
 
   test('foundation R6.3: problems name the line and never print the value', () => {

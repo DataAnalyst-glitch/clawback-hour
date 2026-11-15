@@ -123,6 +123,7 @@ flowchart TD
     - Never open or print any `.env` file.
     - _Requirements: 6.1, 6.2, 6.3, 6.4, 6.5_
   - [ ] 3.3 `check:ci` wiring (wave 8)
+    - Note (15 Nov, records pass): NOT ticked. The task has no Verify line, and the owner-run `npm run check` does not run the `build`, `budgets`, `e2e` or `lhci` stages that this task registers. Wave 11 also found `check:ci` never run (8.3 verdict).
     - Register `build`, `budgets`, `e2e`, `lhci` stages after `check` in the registry; add the scripts; add a runner test that `check:ci` runs `check` first and nothing runs after a failure.
     - _Requirements: 4.3, 4.5, 4.6_
 
@@ -154,14 +155,16 @@ flowchart TD
     - Note (13 Nov): 33 tests in 3 files written; red run shown (33 fail with `not implemented`). Fixtures in `test/log-fixtures.ts` re-hash per R8.3. They turn green in 5.3.
     - Write `append-event.prop.test.ts`, `verify-chain.prop.test.ts`, `parse-log.prop.test.ts` for P4, P5, P6, P7, P8, P9, P20. Expectations come from the rules (edit one field, expect failure at or before that index), not from calling `verifyChain` to compute the expected value. Show the red run.
     - _Requirements: 8.3, 8.4, 8.5, 8.6, 8.8, 8.9, 8.10, 8.11, 11.3, 11.8, 14.3_
-  - [ ] 5.3 Implement `hashEvent`, `appendEvent`, `verifyChain`, `headHash`, `parseLog` (wave 7)
+  - [x] 5.3 Implement `hashEvent`, `appendEvent`, `verifyChain`, `headHash`, `parseLog` (wave 7)
+    - Note (15 Nov, records pass): ticked on the owner-run fact that `npm run check` on 15 Nov 2026 printed "PASS unit 12648", so the 5.2 tests (which run in the `core` project of the unit stage) are green. Kiro did not see per-file output, only the stage line as relayed by the owner.
     - Hash input per design. No mutation; idempotent by `id`. Make 5.2 green; show output. If a test fails, fix the code; never weaken the test.
     - _Requirements: 8.2, 8.3, 8.4, 8.5, 8.6, 8.8, 8.9, 8.10, 8.11_
   - [x] 5.4 **REQUIRED PROPERTY TESTS** reducer (wave 6)
     - Note (13 Nov): 8 tests written (P11, P12, P13, P25, idempotent applyAction); red run shown (8 fail with `not implemented`). Reference model and legal-sequence generator are in `test/log-fixtures.ts`. They turn green in 5.5.
     - Write `reduce-case.prop.test.ts` for P11, P12, P13 (build forged logs by re-hashing), plus P25 (undo by replay: `reduceCase` of every prefix equals the state recorded while building the log, prefix hashes unchanged), and a fixture generator of legal action sequences from a generated `MachineConfig`. Show the red run.
     - _Requirements: 9.1, 9.2, 9.4, 9.5, 9.6, 11.2, 15.1_
-  - [ ] 5.5 Implement `reduceCase` and `applyAction` (wave 9)
+  - [x] 5.5 Implement `reduceCase` and `applyAction` (wave 9)
+    - Note (15 Nov, records pass): ticked on the owner-run fact that `npm run check` on 15 Nov 2026 printed "PASS unit 12648". The 5.4 files and the 6.2 files (`case-machine.prop.test.ts`, `case-machine.model.prop.test.ts`) exist in `packages/core/src` and are matched by the `core` project include pattern, so they are part of that run. Kiro did not see per-file output. Task 6.2 itself stays unticked (see 6.2). Tracked as T-072.
     - Note (14 Nov, wave 9): code exists (`reduce-case.ts`, `apply-action.ts`) and `apply-action.prop.test.ts` was added (R10.2, R10.9; characterisation, not red). NOT ticked: no run output yet. Update (14 Nov, wave 10): the 6.2 tests now exist (`case-machine.prop.test.ts`, `case-machine.model.prop.test.ts`), so the clause "make 6.2 (P14 to P19) green" can be checked once the human runs them. Not ticked until the human reports green results. Tracked as T-072.
     - `reduceCase`: `verifyChain`, then fold through `decide` (from 6.3) and a pure `applyEvent`. `applyAction`: reduce, duplicate check by `id` first, then `decide`, then `appendEvent`; denied or invalid actions leave the log unchanged. Make 5.4 (P11, P12, P13) and 6.2 (P14 to P19) green; show output.
     - _Requirements: 9.1, 9.2, 9.3, 9.4, 9.5, 9.6, 10.2, 10.9_
@@ -172,6 +175,7 @@ flowchart TD
     - Test first: P21 (`validateMachineConfig` exact) and P16 (`selectHelpline`). Implement `machine-config.ts` validation, `case-transitions.ts` (`CASE_TRANSITIONS`, `Phase`, `phaseRank`), `select-helpline.ts`. Add stub signatures for `decide` and `applyAction`.
     - _Requirements: 10.1, 10.6, 10.10, 10.11_
   - [ ] 6.2 **REQUIRED PROPERTY TESTS** state machine and model-based test (wave 7)
+    - Note (15 Nov, records pass): NOT ticked. The Verify text is "Show the red run", and no red run was ever seen because `decide` and `applyAction` already existed (characterisation tests). The owner-run "PASS unit 12648" shows the tests are green, which satisfies 5.5, not this line. Decision for the owner: either accept the characterisation and rewrite the Verify line, or leave this open. Kiro does not change the Verify line.
     - Note (14 Nov, wave 10): both files written (P14, P15, P17, P18 and P19). NOT run, no red run seen: `decide` and `applyAction` already existed, so these are characterisation tests, not red-first. Left unticked until the human reports results. Prettier may need `npm run format` on both files.
     - `case-machine.prop.test.ts` for P14, P15, P17, P18; `case-machine.model.prop.test.ts` using `fc.commands` and `fc.modelRun` for P19 with the commands in R11.1 and the invariants in R11.2. The reference model is a separate simple object in the test, not a call into the code under test. Show the red run.
     - _Requirements: 10.2, 10.3, 10.4, 10.5, 10.7, 10.8, 10.9, 11.1, 11.2_
@@ -226,6 +230,7 @@ flowchart TD
     - _Requirements: 14.4_
   - [ ] 8.3 Independent review (wave 11)
     - A different agent in a clean context (`safety-reviewer` or `architect`, on a different model for `packages/core`) reviews the diff against this spec and steering, including the `@noble/hashes` dependency and the CSP. The agent that wrote a change never approves it (D90a). Record findings in the PR.
+    - Note (15 Nov, wave 11): verdict FAIL, task not ticked. night-watch PASS (0 blocker, 0 major, 5 minor, 6 info). count-architect FAIL (0 blocker, 2 major, 7 minor, 7 info). Majors: task 9.4 skipped so R19 is unmet; only `npm run check` was run (no check:ci, build, size, e2e, axe, Lighthouse). Reviewer models not visible, so the model difference for `packages/core` is unconfirmed. TITLE_EXEMPT: owner decision. Verdict: `docs/evidence/reviews/2026-11-15-foundation-wave-11-verdict.md`; reports: `wave-11-night-watch.md`, `wave-11-count-architect.md`. Files no reviewer read in full: foundation requirements.md, design.md, tasks.md; docs/DECISIONS.md (D100 lines only); apps/web/src/register-worker.ts; scripts/check*; e2e/; vite config, main.tsx, app.tsx; packages/packs; netlify/; remaining core test files; the diff of the 3-line type fix (whole file read).
     - _Requirements: 7.4, 11.8_
   - [ ] 8.4 Final verification (wave 12)
     - Run `npm run check` and `npm run check:ci`; paste the real stage lines. List anything that did not run and why. Update `docs/ENGINEERING_COVERAGE.md` and the proof notes only for what passed.
@@ -244,8 +249,10 @@ flowchart TD
   - [x] 9.3 Conventional Commits check (wave 4)
     - Test first: P26 property test and example tests (valid and invalid headers, 72-character limit, requirement ID rule, GitHub merge commit ignored, fix hint printed). Implement `scripts/hooks/check-commit-message.mjs` (`checkCommitMessage` plus CLI with `--file`, `--range`, `--title`) and `npm run commit-check` (`origin/main..HEAD`). Do not install any git hook and do not change git config.
     - _Requirements: 18.3, 18.4, 18.5, 18.7_
-  - [ ] 9.4 `npm run setup` and demo seed data (wave 10)
+  - [x] 9.4 `npm run setup` and demo seed data (wave 10)
+    - Note (15 Nov, records pass): ticked. Owner-run facts: `npm run check` on 15 Nov 2026 printed "PASS unit 12648"; the owner ran `npm run seed:demo` twice and `git status --short` showed `A  demo/cases/hero-golden-hour.json` and `A  demo/cases/just-opened.json` with no second letter, so the two runs wrote identical bytes. Every file named in this task exists in the repo as far as Kiro can see: `scripts/seed-demo.mjs`, `scripts/seed-demo.test.ts`, `scripts/setup.mjs`, `scripts/setup.test.ts`, `demo/cases/hero-golden-hour.json`, `demo/cases/just-opened.json`, and the root scripts `dev`, `preview`, `setup`, `seed:demo` in `package.json`. `npm run setup` was not run (the Verify line makes it optional and owner-agreed). The results of the format, lint, typecheck and hygiene stages were not shown to Kiro separately.
     - Note (14 Nov, wave 10): SKIPPED, nothing written. `scripts/seed-demo.mjs` must import `@clawback/core`, which is TypeScript with extensionless relative imports, and the repo has no TypeScript runner for plain `node` (no `tsx`, and `packages/core/package.json` has no build or `main`). Running it needs a new dependency or a build step, which the spec does not decide. Tracked as T-072.
+    - Note (15 Nov, fix wave): owner approved `tsx` 4.23.15 (MIT, exact-pinned devDependency, already installed). Written, NOT run, so NOT ticked: tests `scripts/seed-demo.test.ts` (P27, R19.4 to R19.7 and tsx dev-only checks) and `scripts/setup.test.ts` (R19.1 to R19.3, fake spawn), written before the code; code `scripts/seed-demo.mjs` (run as `node --import tsx scripts/seed-demo.mjs`; imports the core source path because core has no build or `main`) and `scripts/setup.mjs` (reuses `runStages`; `realSpawn` is now exported from `scripts/check.mjs`); root scripts `dev`, `preview`, `setup`, `seed:demo` replaced. MISSING: `demo/cases/*.json`, which only `npm run seed:demo` can create. One reading chosen: the `browser` step runs `npm exec -- playwright install chromium` (same as `npx`, but starts without a shell on Windows). Owner steps: `npm run format`, `npm run seed:demo` (twice, compare), `npm run check`; `npm run setup` is optional because it runs `npm ci`.
     - Test first: P27 (deterministic bytes, logs pass `parseLog` and `reduceCase`, `BOUND` and `GOLDEN_HOUR` cases, `DEMO-` values, no identifier shapes) and a runner-based test of setup step order with a fake spawn. Implement `scripts/seed-demo.mjs`, `demo/cases/*.json` and `scripts/setup.mjs` per design. Setup never touches `.env`, downloads the browser only with `--e2e`, and ends with the `Run the app` and `Check the code` lines. Add the root scripts `dev` and `preview` (Vite in `apps/web`).
     - Verify: run `npm run seed:demo` twice and show identical output; run `npm run setup` once on a clean checkout only if the owner agrees (it installs packages).
     - _Requirements: 19.1, 19.2, 19.3, 19.4, 19.5, 19.6, 19.7, 4.6_

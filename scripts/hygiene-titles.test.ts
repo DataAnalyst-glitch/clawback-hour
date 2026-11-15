@@ -44,6 +44,30 @@ describe('hygiene: test titles carry a requirement ID', () => {
     expect(checkTestTitles([{ path: 'a/b.test.ts', text }])).toEqual([]);
   });
 
+  test('foundation R15.2: an ID in a string that is not the first argument of a call does not count', () => {
+    const bad = [
+      "const label = 'foundation R1.1: not a title';",
+      "const titles = ['foundation R1.1: not a title'];",
+      "const pair = { title: 'foundation R1.1: not a title' };",
+      'const t = `foundation R1.1: not a title`;',
+    ];
+    for (const text of bad) {
+      expect(checkTestTitles([{ path: 'x/y.test.ts', text }])).toEqual([problem('x/y.test.ts')]);
+    }
+  });
+
+  test('foundation R15.2: describe, test.each and a title on the next line all count', () => {
+    const good = [
+      "describe('foundation R1.1: group', () => {});",
+      "test.each(rows)('foundation R1.1: row %s', () => {});",
+      "test(\n  'foundation R1.1: wrapped title',\n  () => {},\n);",
+      'it(`foundation R1.1: template title`, () => {});',
+    ];
+    for (const text of good) {
+      expect(checkTestTitles([{ path: 'x/y.test.ts', text }])).toEqual([]);
+    }
+  });
+
   test('foundation R15.2: files that are not test files are ignored', () => {
     const files = [
       { path: 'packages/core/src/index.ts', text: 'export const x = 1;' },

@@ -6,9 +6,19 @@ import * as core from './index';
 
 const TITLE_WITH_ID = /['"`]foundation R\d+\.\d+/;
 
-/** Export names that are not mentioned as a whole word in any of the given texts. */
+/** The text without comments, import lines and re-export lines, so a mention there does not count. */
+function codeOnly(text: string): string {
+  return text
+    .replace(/\/\*[\s\S]*?\*\//g, ' ')
+    .replace(/(^|[^:])\/\/[^\n]*/g, '$1')
+    .replace(/^\s*import\s[^;]*;/gm, ' ')
+    .replace(/^\s*export\s+(?:type\s+)?(?:\{[^}]*\}|\*)\s*from\s*['"][^'"]+['"]\s*;/gm, ' ');
+}
+
+/** Export names that are not used as a whole word in the code of any of the given texts. */
 function missingNames(names: readonly string[], texts: readonly string[]): string[] {
-  return names.filter((name) => !texts.some((t) => new RegExp(`\\b${name}\\b`).test(t)));
+  const code = texts.map(codeOnly);
+  return names.filter((name) => !code.some((t) => new RegExp(`\\b${name}\\b`).test(t)));
 }
 
 function propTestTexts(): string[] {
@@ -35,5 +45,40 @@ describe('export coverage', () => {
   test('foundation R11.4: the checker matches whole words only', () => {
     const texts = ["test('foundation R1.1: x', () => { okay(); });"];
     expect(missingNames(['ok', 'okay'], texts)).toEqual(['ok']);
+  });
+
+  test('foundation R11.4: a name only in a line comment or a block comment does not count', () => {
+    const line = ["test('foundation R1.1: x', () => { run(); }); // covers useThing"];
+    const block = ["/* useThing is tested below */ test('foundation R1.1: x', () => { run(); });"];
+    const multi = ["/**\n * useThing\n */\ntest('foundation R1.1: x', () => { run(); });"];
+    for (const texts of [line, block, multi]) {
+      expect(missingNames(['useThing', 'run'], texts)).toEqual(['useThing']);
+    }
+  });
+
+  test('foundation R11.4: a name only in an import or a re-export does not count', () => {
+    const single = [
+      "import { useThing } from './use-thing';\ntest('foundation R1.1: x', () => {});",
+    ];
+    const multi = [
+      "import {\n  useThing,\n  other,\n} from './x';\ntest('foundation R1.1: x', () => {});",
+    ];
+    const typed = ["import type { useThing } from './x';\ntest('foundation R1.1: x', () => {});"];
+    const reexport = ["export { useThing } from './x';\ntest('foundation R1.1: x', () => {});"];
+    for (const texts of [single, multi, typed, reexport]) {
+      expect(missingNames(['useThing'], texts)).toEqual(['useThing']);
+    }
+  });
+
+  test('foundation R11.4: a name that is imported and also used in code counts', () => {
+    const texts = [
+      "import { useThing } from './x';\ntest('foundation R1.1: x', () => { useThing(); });",
+    ];
+    expect(missingNames(['useThing'], texts)).toEqual([]);
+  });
+
+  test('foundation R11.4: a URL in a string does not hide the code after it on the same line', () => {
+    const texts = ["const u = 'https://example.org'; useThing(); // note"];
+    expect(missingNames(['useThing'], texts)).toEqual([]);
   });
 });

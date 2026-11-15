@@ -73,6 +73,44 @@ describe('hygiene: architecture diagrams', () => {
     expect(problems[0]).toMatch(/README|mermaid|three|3/);
   });
 
+  test('foundation R16.6: a README with three diagrams of the wrong kinds fails, naming each missing kind', () => {
+    const readme = [
+      mermaid('flowchart LR\n  Device --> Core'),
+      mermaid('flowchart LR\n  Device --> Packs'),
+      mermaid('flowchart LR\n  Device --> Web'),
+      'Link: docs/ARCHITECTURE.md',
+    ].join('\n\n');
+    const problems = checkDiagrams(FULL_ARCH, readme);
+    expect(problems).toHaveLength(2);
+    for (const p of problems) expect(p).toMatch(/^GATE-DIAGRAM README\.md: /);
+    expect(problems.join('\n')).toContain('C4Context');
+    expect(problems.join('\n')).toContain('C4Container');
+  });
+
+  test('foundation R16.6: a README flowchart that never mentions Device does not count', () => {
+    const readme = FULL_README.replace(
+      'flowchart LR\n  Device --> Core',
+      'flowchart LR\n  A --> B',
+    );
+    const problems = checkDiagrams(FULL_ARCH, readme);
+    expect(problems).toHaveLength(1);
+    expect(problems[0]).toMatch(/^GATE-DIAGRAM README\.md: /);
+    expect(problems[0]).toMatch(/flowchart|Device/);
+  });
+
+  test('foundation R16.6: a README keyword only in prose or a non-mermaid fence does not count', () => {
+    const readme = [
+      'We describe C4Context in words only.',
+      `${FENCE}text\nC4Container\n${FENCE}`,
+      mermaid('flowchart LR\n  Device --> Core'),
+      mermaid('flowchart LR\n  Device --> Packs'),
+      mermaid('flowchart LR\n  Device --> Web'),
+      'Link: docs/ARCHITECTURE.md',
+    ].join('\n\n');
+    const problems = checkDiagrams(FULL_ARCH, readme);
+    expect(problems).toHaveLength(2);
+  });
+
   test('foundation R16.6: a README without the link to docs/ARCHITECTURE.md fails', () => {
     const readme = FULL_README.replace('docs/ARCHITECTURE.md', 'docs/OTHER.md');
     const problems = checkDiagrams(FULL_ARCH, readme);

@@ -14,7 +14,8 @@ packages/packs    in.json us.json gb.json + schema + validator
 packages/ui-kit   tokens, skins (diya / candle), SVG assets
 apps/web          React + Vite PWA, locales/{en,te,hi}.json, Spirit Pages renderer, Case Board, share cards
 apps/whatsapp     Tier 2 lean bot behind a flag (not created yet; named in ai-boundaries.md)
-netlify/functions server-only code; the only place AI is called (read aloud uses on-device speech, D86c)
+netlify/functions server-only code; no AI calls and no AI API key (AI runs only in the client adapter
+                  apps/web/src/ai/, D100b; read aloud uses on-device speech, D86c)
 scripts/          hooks/ (tested hook logic, D62), check, check:ci, trace, kiro-stats, judge-demo
 mcp/              clawback-server (D54)
 power/            clawback-pack-builder (D53)

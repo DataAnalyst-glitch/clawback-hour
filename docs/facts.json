@@ -315,7 +315,7 @@
       "claim": "For a bank transfer or Zelle payment to a scammer, the FTC advises reporting it to the bank or credit union right away and asking them to reverse the payment and refund the money.",
       "source": "https://consumer.ftc.gov/articles/what-do-if-you-were-scammed",
       "asOf": "2026-11-15",
-      "status": "verified-official",
+      "status": "needs-official-url",
       "note": "Page read by the owner's chat assistant on 2026-11-15 because the Kiro fetch tool returned 404; owner to re-check in a browser before release.",
       "usedIn": [
         "docs"
@@ -326,7 +326,7 @@
       "claim": "For a wire transfer through a wire company, the FTC advises reporting it to the wire company right away, saying you were tricked into sending money, and asking for a refund.",
       "source": "https://consumer.ftc.gov/articles/what-do-if-you-were-scammed",
       "asOf": "2026-11-15",
-      "status": "verified-official",
+      "status": "needs-official-url",
       "note": "Page read by the owner's chat assistant on 2026-11-15 because the Kiro fetch tool returned 404; owner to re-check in a browser before release.",
       "usedIn": [
         "docs"
@@ -337,7 +337,7 @@
       "claim": "For credit card, debit card, payment app, gift card and cryptocurrency payments, the FTC gives a first step for each (report to the issuer, bank, app, gift card issuer, or crypto exchange or ATM operator right away and ask for a refund or reversal), and warns that cryptocurrency recovery can be hard.",
       "source": "https://consumer.ftc.gov/articles/what-do-if-you-were-scammed",
       "asOf": "2026-11-15",
-      "status": "verified-official",
+      "status": "needs-official-url",
       "note": "Page read by the owner's chat assistant on 2026-11-15 because the Kiro fetch tool returned 404; owner to re-check in a browser before release.",
       "usedIn": [
         "docs"
@@ -348,7 +348,7 @@
       "claim": "The FTC says to report a scammer at ReportFraud.ftc.gov and, if a Social Security number was used, to report identity theft at IdentityTheft.gov.",
       "source": "https://consumer.ftc.gov/articles/what-do-if-you-were-scammed",
       "asOf": "2026-11-15",
-      "status": "verified-official",
+      "status": "needs-official-url",
       "note": "Page read by the owner's chat assistant on 2026-11-15 because the Kiro fetch tool returned 404; owner to re-check in a browser before release.",
       "usedIn": [
         "docs"
@@ -359,7 +359,7 @@
       "claim": "The FTC tells consumers to report fraud at ReportFraud.ftc.gov and gives the Consumer Response Center number 1-877-FTC-HELP (382-4357); the page does not state opening hours.",
       "source": "https://www.ftc.gov/about-ftc/contact",
       "asOf": "2026-11-15",
-      "status": "verified-official",
+      "status": "needs-official-url",
       "note": "Page read by the owner's chat assistant on 2026-11-15 because the Kiro fetch tool returned 404; owner to re-check in a browser before release.",
       "usedIn": [
         "docs"
@@ -370,7 +370,7 @@
       "claim": "In the PSR policy statement PS25/5 the maximum APP scam reimbursement is 85,000 pounds per claim for both Faster Payments and CHAPS, and a sending payment firm may deny a claim submitted more than 13 months after the final payment in that claim.",
       "source": "https://www.psr.org.uk/media/rhelv4op/ps25-5-app-scams-reimbursement-consolidated-policy-statement-may-2025.pdf",
       "asOf": "2026-11-15",
-      "status": "verified-official",
+      "status": "needs-official-url",
       "note": "Page read by the owner's chat assistant on 2026-11-15 because the Kiro fetch tool returned 404; owner to re-check in a browser before release.",
       "usedIn": [
         "docs"
@@ -381,7 +381,7 @@
       "claim": "The PSR sets the reimbursement policy, Pay.UK operates Faster Payments and maintains its reimbursement rules, and the Bank of England operates CHAPS and maintains its CHAPS rules; the document does not say the FCA sets or runs these rules.",
       "source": "https://www.psr.org.uk/media/rhelv4op/ps25-5-app-scams-reimbursement-consolidated-policy-statement-may-2025.pdf",
       "asOf": "2026-11-15",
-      "status": "verified-official",
+      "status": "needs-official-url",
       "note": "Page read by the owner's chat assistant on 2026-11-15 because the Kiro fetch tool returned 404; owner to re-check in a browser before release.",
       "usedIn": [
         "docs"
@@ -392,7 +392,7 @@
       "claim": "The PSR consumer page says the maximum claim is 85,000 pounds, a claim should be reported to the bank within 13 months, firms may apply an optional excess of up to 100 pounds (not for vulnerable consumers), and losses above 85,000 pounds can go to the Financial Ombudsman Service, whose compensation limit is stated as 430,000 pounds.",
       "source": "https://www.psr.org.uk/information-for-consumers/app-fraud-reimbursement-protections/",
       "asOf": "2026-11-15",
-      "status": "verified-official",
+      "status": "needs-official-url",
       "note": "Page read by the owner's chat assistant on 2026-11-15 because the Kiro fetch tool returned 404; owner to re-check in a browser before release. The page shows no date and still uses the old name \"Action Fraud\", so it may be out of date.",
       "usedIn": [
         "docs"
@@ -451,6 +451,29 @@
       "note": "Research file US-20. The page does not explain the hold harmless letter, give a time limit, or promise a recall will work.",
       "usedIn": [
         "docs"
+      ]
+    },
+    {
+      "id": "F43",
+      "claim": "A TV9 iSmart News video published on 13 Nov 2026 is titled as reporting that a \"money app\" cheated people of Rs 10 crores.",
+      "source": "https://youtube.com/shorts/VH8Gsp0Kl6k",
+      "asOf": "2026-11-15",
+      "status": "news-report",
+      "note": "Only the title claim is recorded here. The details used for context (an investment app promising daily returns, payouts that stopped, victims said to number over a thousand, police saying no complaint had been received) come from a transcript supplied by the project owner, which the owner's chat assistant could not check against the video. The company name is deliberately omitted. Illustrative context only, never proof of any person's guilt. Demo data stays synthetic.",
+      "usedIn": [
+        "readme (planned, T-089)",
+        "card:investment (planned, T-100)"
+      ]
+    },
+    {
+      "id": "F44",
+      "claim": "On 15 Nov 2026 the Firebase AI Logic models page lists gemini-3.8-flash as stable with no shutdown date, and says gemini-4-argon (listed 13 Oct 2026) requires the Blaze plan regardless of provider.",
+      "source": "https://firebase.google.com/docs/ai-logic/models",
+      "asOf": "2026-11-15",
+      "status": "needs-official-url",
+      "note": "Page read by the owner's chat assistant on 2026-11-15, not by Kiro, so it is not marked verified-official; owner to re-check in a browser before release. Same page as F29, which holds the shutdown dates of older models (not repeated here). F30 to F37 carry the same status and the same provenance, because their pages were also read by the owner's chat assistant.",
+      "usedIn": [
+        "D100"
       ]
     }
   ]

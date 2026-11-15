@@ -65,7 +65,7 @@ export function resolveCommand(run) {
  * @param {Stage} stage
  * @returns {Promise<number>}
  */
-function realSpawn(stage) {
+export function realSpawn(stage) {
   const [cmd, ...args] = resolveCommand(stage.run);
   return new Promise((resolve, reject) => {
     if (cmd === undefined) {

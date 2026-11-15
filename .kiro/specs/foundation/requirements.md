@@ -112,7 +112,7 @@ commits or prints a secret.
 
 1. THE Repository SHALL provide `.env.example` at the root, listing variable names only, grouped with comments, each line either `NAME=` or `NAME=<placeholder>`.
 2. THE `.env.example` SHALL name at least: `AI_PROVIDER_API_KEY`, `AI_DAILY_SPEND_CAP_USD`, `AI_KILL_SWITCH`, `AI_TIMEOUT_MS`, `RATE_LIMIT_PER_IP_PER_MIN`, `RATE_LIMIT_PER_CASE_PER_MIN`, `DEMO_MODE`, `PACK_SIGNING_PUBLIC_KEY` and `APP_BASE_URL`.
-3. IF a value in `.env.example` is not empty and not of the form `<placeholder>`, or looks like a key (prefix `sk-`, `AKIA`, `ghp_`, or a run of 32 or more base64 characters), THEN the `hygiene` stage SHALL fail.
+3. IF a value in `.env.example` is not empty and not of the form `<placeholder>`, or looks like a key (contains `sk-`, `AKIA` or `ghp_` anywhere in the value, including inside `<...>`, or a run of 32 or more base64 characters), THEN the `hygiene` stage SHALL fail. (Clarified 15 Nov 2026 after a flaky test, owner decision Option B: the markers are checked anywhere in the value, matching the guard.)
 4. IF `git ls-files` lists a file named `.env` or `.env.*` other than `.env.example`, THEN the `hygiene` stage SHALL fail.
 5. THE tooling (scripts, Vitest, Playwright, Vite configuration) SHALL NOT open, read, print or copy any `.env` file other than `.env.example`.
 6. IF the built bundle in `apps/web/dist` contains the name of any server-only variable listed in `.env.example`, THEN the `budgets` stage SHALL fail.

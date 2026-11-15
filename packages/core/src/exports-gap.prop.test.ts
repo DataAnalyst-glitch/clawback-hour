@@ -46,6 +46,24 @@ const LEGAL: Readonly<Record<Phase, readonly string[]>> = {
   CLOSED: [],
 };
 
+// The phase `decide` returns for a legal draft, written out by hand from R10.1, R10.4, R10.7 and
+// R10.8. The only step in `config` is critical, so completing it in GOLDEN_HOUR reaches BOUND.
+const expectedPhase = (phase: Phase, type: (typeof EVENT_TYPES)[number]): Phase => {
+  switch (type) {
+    case 'CASE_OPENED':
+      return 'GOLDEN_HOUR';
+    case 'TRACKING_STARTED':
+      return 'TRACKING';
+    case 'CASE_CLOSED':
+      return 'CLOSED';
+    case 'STEP_COMPLETED':
+      return phase === 'GOLDEN_HOUR' ? 'BOUND' : phase;
+    case 'FACT_CONFIRMED':
+    case 'DEADLINE_SET':
+      return phase;
+  }
+};
+
 const phaseArb = fc.constantFrom(...PHASES);
 
 describe('EVENT_TYPES', () => {
@@ -73,7 +91,9 @@ describe('decide', () => {
         fc.stringMatching(/^[A-Za-z0-9_-]{1,64}$/),
         (phase, type, id) => {
           const r = decide({ ...initialState(), phase }, draftFor(type, id), config);
-          if (!LEGAL[phase].includes(type)) {
+          if (LEGAL[phase].includes(type)) {
+            expect(r).toEqual({ ok: true, value: expectedPhase(phase, type) });
+          } else {
             expect(r).toEqual({ ok: false, error: { code: 'E-TRANSITION-DENIED' } });
           }
         },

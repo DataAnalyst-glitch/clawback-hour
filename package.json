@@ -32,11 +32,11 @@
     "hygiene": "node scripts/hygiene.mjs",
     "transcripts": "node scripts/transcripts.mjs",
     "check:ci": "node scripts/check.mjs check:ci",
-    "dev": "echo \"stub: dev (task 9.4)\"",
-    "preview": "echo \"stub: preview (task 9.4)\"",
+    "dev": "npm run dev -w @clawback/web",
+    "preview": "npm run preview -w @clawback/web",
     "commit-check": "node scripts/hooks/check-commit-message.mjs --range origin/main..HEAD",
-    "setup": "echo \"stub: setup (task 9.4)\"",
-    "seed:demo": "echo \"stub: seed:demo (task 9.4)\""
+    "setup": "node scripts/setup.mjs",
+    "seed:demo": "node --import tsx scripts/seed-demo.mjs"
   },
   "devDependencies": {
     "@axe-core/playwright": "4.14.0",
@@ -51,6 +51,7 @@
     "globals": "17.14.0",
     "prettier": "3.10.1",
     "size-limit": "14.3.0",
+    "tsx": "4.23.15",
     "typescript": "6.0.3",
     "typescript-eslint": "8.72.2",
     "vite": "8.3.8",

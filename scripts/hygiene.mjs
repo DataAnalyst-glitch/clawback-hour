@@ -76,7 +76,9 @@ export const TITLE_EXEMPT = [
   },
 ];
 
-const TITLE_ID = /['"`]foundation R\d+\.\d+(?: R\d+\.\d+)*:/;
+// The ID must open a string that is the first argument of a call, as in test('foundation R1.1: x').
+// A string in a variable, array or object does not count.
+const TITLE_ID = /\(\s*['"`]foundation R\d+\.\d+(?: R\d+\.\d+)*:/;
 const UNIT_TEST = /\.test\.tsx?$/;
 const E2E_SPEC = /(?:^|\/)e2e\/(?:.*\/)?[^/]+\.spec\.tsx?$/;
 
@@ -115,6 +117,29 @@ function mermaidBlocks(text) {
 }
 
 /**
+ * One problem per required C4 keyword with no mermaid block that has it, plus one if no mermaid
+ * flowchart block shows the Device.
+ * @param {string} file
+ * @param {readonly string[]} blocks bodies of mermaid blocks
+ * @param {readonly string[]} words C4 keywords that must each appear in some block
+ * @returns {string[]}
+ */
+function missingDiagrams(file, blocks, words) {
+  const problems = words
+    .filter((word) => !blocks.some((b) => b.includes(word)))
+    .map((word) => `GATE-DIAGRAM ${file}: add a mermaid block with ${word}`);
+  const hasFlow = blocks.some(
+    (b) =>
+      (b.split('\n').find((line) => line.trim() !== '') ?? '').trim().startsWith('flowchart') &&
+      /\bDevice\b/.test(b),
+  );
+  if (!hasFlow) {
+    problems.push(`GATE-DIAGRAM ${file}: add a mermaid flowchart block that shows the Device`);
+  }
+  return problems;
+}
+
+/**
  * GATE-DIAGRAM problems for the architecture document and the README.
  * @param {string | null} architectureText
  * @param {string | null} readmeText
@@ -126,29 +151,21 @@ export function checkDiagrams(architectureText, readmeText) {
   if (architectureText === null) {
     problems.push('GATE-DIAGRAM docs/ARCHITECTURE.md: file is missing');
   } else {
-    const blocks = mermaidBlocks(architectureText);
-    for (const word of ['C4Context', 'C4Container', 'C4Component']) {
-      if (!blocks.some((b) => b.includes(word))) {
-        problems.push(`GATE-DIAGRAM docs/ARCHITECTURE.md: add a mermaid block with ${word}`);
-      }
-    }
-    const hasFlow = blocks.some(
-      (b) =>
-        (b.split('\n').find((line) => line.trim() !== '') ?? '').trim().startsWith('flowchart') &&
-        /\bDevice\b/.test(b),
+    problems.push(
+      ...missingDiagrams('docs/ARCHITECTURE.md', mermaidBlocks(architectureText), [
+        'C4Context',
+        'C4Container',
+        'C4Component',
+      ]),
     );
-    if (!hasFlow) {
-      problems.push(
-        'GATE-DIAGRAM docs/ARCHITECTURE.md: add a mermaid flowchart block that shows the Device',
-      );
-    }
   }
   if (readmeText === null) {
     problems.push('GATE-DIAGRAM README.md: file is missing');
   } else {
-    if (mermaidBlocks(readmeText).length < 3) {
-      problems.push('GATE-DIAGRAM README.md: add at least three mermaid diagrams');
-    }
+    // The README embeds the context diagram, the container diagram and flow A (tasks.md 9.1).
+    problems.push(
+      ...missingDiagrams('README.md', mermaidBlocks(readmeText), ['C4Context', 'C4Container']),
+    );
     if (!readmeText.includes('docs/ARCHITECTURE.md')) {
       problems.push('GATE-DIAGRAM README.md: link to docs/ARCHITECTURE.md');
     }

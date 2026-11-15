@@ -23,7 +23,8 @@ inclusion: always
 - The SHA-256 implementation that keeps core I/O-free is chosen in the foundation spec.
 
 ## AI boundary
-- AI calls only in `netlify/functions`, strict JSON schema in and out, 8 s timeout, rate limited,
+- AI calls only inside the single client adapter `apps/web/src/ai/` (Firebase AI Logic, D100b), never in
+  `packages/core`; no AI API key sits on any server. Strict JSON schema in and out, 8 s timeout, rate limited,
   input passed through `maskSensitive` first. Detailed rules: ai-boundaries.md.
 
 ## Browser hardening (D89e)
