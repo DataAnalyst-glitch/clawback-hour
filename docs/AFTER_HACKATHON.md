@@ -16,3 +16,9 @@ Ideas that arrive after the FINAL LOCK (D102) go here, not into the build.
   - Abuse and poisoning controls: rate limits per device, rejection of repeated or coordinated reports, and a review step that can discard a batch.
   - No accusation of a named person or company; an alert describes a pattern, not a party.
   - The published output is a signed alert feed, in the same form as the D101 curated feed.
+- (Owner idea, 16 Nov 2026, not in scope, not claimed) Institution-connected packs. Banks, companies or government bodies, after identity verification and login, connect their own data (retrieval-augmented generation, RAG) to supply official, signed pack content. Victims still need no login, no OTP and no server database. Open points:
+  - Institution verification: how an institution proves who it is before it can supply content.
+  - Content signing: the supplied content is signed, in the same way as the signed packs and alert feed (D89c, D101).
+  - Hallucination guard: every claim must quote the institution's own data (cite-or-drop, D48); AI proposes, validators decide.
+  - Data protection: what the institution may send, what stays on the device, and what is never stored on a server.
+  - A fake institution registers: how it is detected, how its content is revoked, and what a victim sees meanwhile.
