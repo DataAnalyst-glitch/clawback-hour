@@ -55,7 +55,7 @@ _(3-5 people, synthetic case, Drill mode: time-to-ready and one-line quotes. Pla
 1970s-style text pages with a 2026 AI case assistant. An exorcism ritual with a cybercrime complaint procedure.
 Probabilistic AI with deterministic validators. A SHA-256 hash with a hand-drawn sigil.
 
-One brain, four bodies: the same tested core renders a case as a rich UI, as text pages for slow phones, as a printable card and as a WhatsApp message. An MCP server is the fifth body: the same core as an API.
+One brain, four bodies: the same tested core renders a case as a rich UI, as text pages for slow phones, as a printable card and as a WhatsApp message. An MCP server is the fifth body: the same core as an API (Planned: not built yet).
 
 ### Why these should not work together
 | This organ | Stitched to | Why they clash |
@@ -96,7 +96,7 @@ Independent project; not affiliated with any government, bank or police body. No
 recovery. We never ask for your OTP, PIN or password, and never submit anything on your behalf.
 
 ## How Kiro is used
-Specs in `.kiro/specs`, steering in `.kiro/steering`, hooks in `.kiro/hooks`, custom agents in `.kiro/agents`, workflow recipes in `.kiro/workflows`, and a Kiro Power in `power/clawback-pack-builder` that lets anyone add their country's pack. Judge-facing summary: `docs/KIRO_USAGE.md`. Daily notes: `docs/kiro-journal.md`.
+Specs in `.kiro/specs`, steering in `.kiro/steering`, hooks in `.kiro/hooks`, custom agents in `.kiro/agents`, workflow recipes in `.kiro/workflows` (Planned: the folder does not exist yet, T-128), a dev-time MCP server in `mcp/` (Planned: not built yet, T-126), and a Kiro Power in `power/clawback-pack-builder` that lets anyone add their country's pack (Partial: a legacy `POWER.md` draft exists and is not yet proven; the plugin-format Power is Planned, T-127). Judge-facing summary: `docs/KIRO_USAGE.md`. Daily notes: `docs/kiro-journal.md`.
 Friction we hit: `docs/FRICTION_LOG.md`. Files drafted outside Kiro are listed in the journal.
 
 ## Architecture

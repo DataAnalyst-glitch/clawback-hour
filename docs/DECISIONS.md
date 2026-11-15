@@ -359,3 +359,16 @@ These are notes only. They add no feature, scope or fact. Evidence for item (a) 
 (a) Wave 13 and the merge: the wave 13 verdict stays FAIL on file and is not edited. The owner merged PR #34 on the evidence of the green PR CI run (run 43742370266), which closes CA12-30. The Minor findings stay tracked in `docs/TODO.md`. CA12-21 stays disputed: the old wording is kept under dated notes on purpose.
 (b) NW12-14 (the `KEY_PREFIX` boundary in the env guard) is closed as "kept by decision": key markers anywhere in a value stay key-like (Option B, D103 era), because a false positive is cheaper than one leaked key.
 (c) The Crew app (D84) stays only in master cut order row 5 of `docs/TODO.md`. The English wording of the written description stays as recorded in D100(g). The five-person user drill (D73) happens after the app works end to end (calendar 22 to 23 Nov).
+
+## D104 Dev-time pack-validator MCP server and a Power packaged from it (owner approved 16 Nov 2026; development tooling only)
+Owner-approved 16 Nov 2026 in chat; recorded here by ghost-scribe as source of truth. Nothing in this entry was run or verified.
+(a) A dev-time MCP server named `pack-validator` is added, plus a Power packaged from it. Both are development tooling used by Kiro while building and checking packs. They are not shipped in the web app and add no user-facing feature.
+(b) The D102 scope lock is otherwise unchanged. Tracked as T-126 (server) and T-127 (Power) in `docs/TODO.md`; the other master-plan items are T-128 to T-135.
+(c) Facts checked in Kiro docs on 16 Nov 2026 (research, owner to re-read): new Powers should use the Agent Plugins format (`plugin.json`, optional `mcp.json`, `skills/`), and the legacy `POWER.md` format still works; hook file triggers (File Create, File Save, File Delete) fire only for changes made by the agent, not for manual editor edits; MCP config lives in `.kiro/settings/mcp.json` and `autoApprove` lists only named read-only tools, never `"*"`.
+
+## Dated notes, 16 Nov 2026 (master plan, owner approved in chat; no earlier D decision changed in meaning)
+(a) D103 stays process-only. It adds no feature, product scope or fact. The master plan below is process and tooling, not product scope.
+(b) All tiers (1, 1.5 and 2) are planned and reviewed at the 22 Nov and 24 Nov gates. The 24 Nov gate (T-086) stays the Go/No-Go for Firebase; the Tier 1.5 and Tier 2 review is held at the same date. The cut order in `docs/TODO.md` is unchanged.
+(c) The five-person user drill (D73) runs only after the app works end to end.
+(d) One commit and one push per spec step, after `npm run check` run by the owner. A final full check (`npm run check:ci`, independent review, proof screenshots, repo cleanup) runs at the end, 30 Nov to 3 Dec.
+(e) The calendar update is in `docs/TODO.md` under "Master plan (owner approved 16 Nov 2026)".
