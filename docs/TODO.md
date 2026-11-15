@@ -162,7 +162,7 @@ Scope lock returns at D102. These items come from owner decisions of 15 Nov 2026
 | --- | --- |
 | 15 Nov | Fix wave A done; records pass; steering check (owner, T-103) |
 | 16 Nov | Kiro setup C1 (hooks, compaction hook, safety-review skill); Kiro Web docs-review PR (T-104); wave 12 independent review; foundation PR to main; first Netlify deploy of the shell (T-019); Firebase console and App Check debug token (owner, T-108); Nano check (owner, T-085) (16 Nov 2026, master plan: the country-packs spec was started early, on 15 to 16 Nov instead of 17 Nov; the build is committed as 8383c6f and `npm run check` passed on the owner's PC on 16 Nov; independent review 7.3, the PR and CI are still pending; the owner tasks T-108, T-085, T-019 and T-104 are still open) |
-| 17 Nov | Kiro setup C2 (workflows, dev-time MCP, Firebase/Netlify MCP or Power); "Approve for me" on (T-107); country-packs spec (facts T-011 and T-064 checked first) (16 Nov 2026, master plan: the country-packs spec moved to 16 Nov; 17 Nov is C2 plus T-126, T-127 and T-128; T-113 H1 re-test before T-107) (16 Nov 2026, D105: also T-136, the edge-value test audit, and T-137, the owner decision on agents running `npm run test` in the sandbox, at C2) |
+| 17 Nov | Kiro setup C2 (workflows, dev-time MCP, Firebase/Netlify MCP or Power); "Approve for me" on (T-107); country-packs spec (facts T-011 and T-064 checked first) (16 Nov 2026, master plan: the country-packs spec moved to 16 Nov; 17 Nov is C2 plus T-126, T-127 and T-128; T-113 H1 re-test before T-107) (16 Nov 2026, D105: also T-136, the edge-value test audit, and T-137, the owner decision on agents running `npm run test` in the sandbox, at C2) (16 Nov 2026, D107 to D109: also T-151 to T-155, the H7 trial, the D108 proof, the spec-run master prompt test and the `/autonomous` test with the custom agents; T-137 is answered by D108) |
 | 18 Nov | golden-hour-ritual spec |
 | 19 Nov | evidence-extractor spec and the AI adapter (T-073, T-074, T-076) |
 | 20 Nov | recovery-shield and safe-word specs (safe-word through the CLI, T-105) |
@@ -185,8 +185,8 @@ Rules for the calendar:
 Recorded from the owner's chat approval of 16 Nov 2026 (D104 and the dated notes in `docs/DECISIONS.md`). It orders the Locked calendar above and does not replace it. All tiers (1, 1.5, 2) are planned and reviewed at the 22 Nov and 24 Nov gates. Nothing here is verified yet. Deadlines in IST are as the owner gave them and need a browser re-read (T-093).
 | Date | Plan | T-IDs |
 | --- | --- | --- |
-| 16 Nov | Finish country-packs: independent review 7.3, PR, CI green, merge. This records pass. Owner tasks the same day | T-108, T-085, T-019, T-104; T-084 (ask the Firebase organisers); T-116 (read the first PR run's CI logs) |
-| 17 Nov | C2 setup: workflows, dev-time MCP, Firebase/Netlify MCP or Power; the pack-validator MCP server, then the Power packaged from it; the workflow recipe. The T-113 H1 re-test comes before T-107 ("Approve for me") | T-016, T-054, T-126, T-127, T-128, T-133 (H1 part), T-113, T-107, T-058 (16 Nov 2026, D105: also T-136, T-137) |
+| 16 Nov | Finish country-packs: independent review 7.3, PR, CI green, merge. This records pass. Owner tasks the same day | T-108, T-085, T-019, T-104; T-084 (ask the Firebase organisers); T-116 (read the first PR run's CI logs) (16 Nov 2026, owner report: country-packs merged to main as b0149dc on 16 Nov 2026 via PR #37; CI run 43769760984 green for ci and CodeRabbit; the CodeQL analyze failure is the known private-repo limit, T-119; not seen by Kiro) |
+| 17 Nov | C2 setup: workflows, dev-time MCP, Firebase/Netlify MCP or Power; the pack-validator MCP server, then the Power packaged from it; the workflow recipe. The T-113 H1 re-test comes before T-107 ("Approve for me") | T-016, T-054, T-126, T-127, T-128, T-133 (H1 part), T-113, T-107, T-058 (16 Nov 2026, D105: also T-136, T-137) (16 Nov 2026, D107 to D109: also T-151 to T-155; the first spec-run prompt is level 1 of the autonomy ladder below) |
 | 18 to 21 Nov | Specs per the Locked calendar. First real run of the workflow recipe on 18 Nov | T-128, T-129, T-131; specs per the calendar (T-073, T-074, T-076 on 19 Nov; T-105 on 20 Nov) |
 | 22 Nov | Integration, e2e, failure drills, judge-demo, live deploy, Web Schedule job, first user drill (D73, only once the app works end to end) | T-019, T-106 |
 | 23 Nov | Buffer and the Firebase hybrid proof | T-087, T-077 |
@@ -196,6 +196,17 @@ Recorded from the owner's chat approval of 16 Nov 2026 (D104 and the dated notes
 | 30 Nov to 3 Dec | Repo cleanup and the final check; Kiroween submit on 3 Dec (deadline 5 Dec 03:30 IST) | T-068, T-034, T-038, T-135 |
 
 Per spec: one prompt (two if the spec is large), then `npm run check` run by the owner, then independent review, then one commit and one push; edge-value test rule and standing compliance gates (D105). A final full check (`npm run check:ci`, a full independent review, proof screenshots, repo cleanup) runs at the end. Kiro never runs `git commit` or `git push` (D103).
+
+## Autonomy ladder (owner approved 16 Nov 2026)
+Process only; see D109 in `docs/DECISIONS.md`. Nothing here is proven yet.
+| Level | When | What |
+| --- | --- | --- |
+| 0 | Today | The owner pastes prompts |
+| 1 | From 17 Nov | One spec-run prompt per spec: pre-flight, requirements reconcile, design, tasks, code and tests, `npm run test` (D108), independent review agents, records, then STOP. The owner runs `npm run check`, commits, pushes and reports failures (T-153) |
+| 2 | Only after T-107 is proven | Kiro CLI `/autonomous` with the sandbox on, a Kiro Web schedule job for docs drift (T-106) and a Crew watcher (D84) (T-155) |
+
+Always the owner's decisions: commit and push; scope changes; new dependencies; edits to steering, agents or hooks; and "approve for me" before the hooks are proven.
+Open question: `/autonomous` switches to the Default agent, so how the custom agents behave must be tested on 17 Nov (T-154).
 
 ## Master cut order (owner approved 15 Nov 2026; one list, wave 12 CA12-19)
 Work is cut from the bottom of this list first. Items inside one row keep the order written in that row.
@@ -298,6 +309,18 @@ Source: `docs/evidence/reviews/country-packs-verdict-rereview-2026-11-16.md`. Re
 | T-148 | Three test-only conditions before the pull request, no assertion changed: (1) retitle mislabelled tests so each requirement ID matches `requirements.md`: `validate-meta.prop.test.ts:130,150,164,285-314`, `validate-pack.prop.test.ts:556,569`, `validate-ref-formats.prop.test.ts:200`; (2) replace the remaining JSON round trips with `structuredClone`: `registry.prop.test.ts:48`, `pack-view.prop.test.ts:225,228`, `to-machine-config.prop.test.ts:102,104,279,288`; (3) add edge-value fixed examples for `validateMessages`, `validateRefFormats` and `validatePack` (`__proto__` and `constructor` keys, empty-string keys, emoji, very long text, deep nesting). Then `npm run check` by the owner, then night-watch and count-architect on the changed lines only. Update (16 Nov 2026, pumpkin-smith): all three written, not run (retitles in validate-meta, validate-pack, validate-ref-formats and the validate-source header; `structuredClone` snapshots in registry, pack-view and to-machine-config tests; edge-value blocks for validateMessages, validateRefFormats and validatePack; the agreement property now also covers the deadline and asap roles). T-148 is Done once the owner's `npm run check` is green | verdict re-review fix items 1 to 3, D105 | Written, awaiting owner check |
 | T-149 | Waiting items from the re-review: (a) OWNER DESIGN CALL: let `contactViews` and `deadlineViews` keep good items when one message fails, so the helpline view is never dropped (`pack-view.ts:55,83`); (b) agreement property should also generate the `count` and `asap` roles and its title should say "contact texts"; (c) R10.3 tests overlap the META-5 tests and no test covers a `phone` helpline whose value has no digits; (d) a text with a role mismatch and a stray brace raises PACK-MSG-2 twice (`validate-text.ts:258-261`); (e) a note under R1.1 that markers are allowed in build mode, written by the owner. Links T-141, T-142, T-147. Update (16 Nov 2026): (b) is done in T-148 (agreement property for the deadline and asap roles, title says "contact texts"); (e) is done (owner wording appended to the reconcile notes in `.kiro/specs/country-packs/requirements.md`). T-149 keeps only (a), (c) and (d) open | night-watch N1, N2, N4, N5; first-verdict item 7(b) | Open ((a), (c), (d)) |
 | T-150 | Core tests: audit the JSON round trips in `canonical-json.prop.test.ts:52,251`, `reduce-case.prop.test.ts:97`, `parse-log.prop.test.ts:15`, `case-machine.model.prop.test.ts:243`, `verify-chain.dup.test.ts:60` (foundation spec; some may test JSON semantics on purpose) | grim-judge re-review claim 2 | Open |
+
+## Added 16 Nov 2026 (D107 to D109: gate check contract, agents run tests, autonomy ladder; process only)
+Process only, no product feature, D102 scope lock respected. OWNER TASK means the owner does it. Nothing here is run or verified yet. T-137 is answered by D108.
+| ID | Item | Source | Status |
+| --- | --- | --- | --- |
+| T-151 | OWNER TASK: H7 trial. Enable hook H7 (`.kiro/hooks/gate-check.json`, created disabled) once, run one small task, check that H7 does not loop, keep a screenshot under `docs/evidence/kiro-usage/`. If it loops, it stays disabled | D107 | Open |
+| T-152 | Prove D108: an agent (pumpkin-smith or web-weaver) runs `npm run test` and reports the real Vitest summary line; screenshot as Kiroween evidence. Also an OWNER DECISION: `pumpkin-smith.json` already allows `npm run check`, `npm run build`, `npm run lint`, `npm run typecheck` and some git commands, which D108(c) keeps with the owner; decide whether to remove them (the agent file is edited by the owner, D103) | D108, T-137 | Open |
+| T-153 | Write and test the spec-run master prompt (level 1, D109): first on the small safe-word spec through the CLI (links T-105), then use it for golden-hour-ritual on 18 Nov | D109, T-105 | Open |
+| T-154 | Test `/autonomous` with the custom agents on 17 Nov (it switches to the Default agent; find out how pumpkin-smith, web-weaver and the reviewers behave) | D109 | Open |
+| T-155 | Move to level 2 of the autonomy ladder only after T-107 is proven | D109, T-107 | Open |
+| T-156 | At the 22 Nov and 24 Nov gates, check that the last 10 answers carried a filled-in Gate check block (D107). Record the count | D107, T-086 | Open |
+| T-157 | The skipped T-148 re-review: after the test-only edits, night-watch and count-architect were to read the changed lines before the pull request. It was skipped because the edits were test-only, 807 tests were green locally (owner report) and CI passed. The final full independent review covers it | T-148, F-025 | Open |
 
 ## Hybrid AI track (owner approved 16 Nov 2026)
 One track for the #BuildHybridAI 2026 hackathon (Firebase AI Logic hybrid inference). It links existing items from D100 and adds no new T-ID and no new scope. Kiroween stays the main goal (D100). Nothing here is verified yet.
