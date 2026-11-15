@@ -2,16 +2,18 @@
 
 **Claw back from scams in the golden hour.**
 
+[![CI](https://github.com/DataAnalyst-glitch/clawback-hour/actions/workflows/ci.yml/badge.svg)](https://github.com/DataAnalyst-glitch/clawback-hour/actions/workflows/ci.yml)
+
 Clawback Hour guides a scam victim through the first hour after money leaves their account, then tracks
 the case across cyber cell, bank and escalation. India is the full pack; the US and UK are data-only packs.
 
 > Kiroween 2026 · Category: Frankenstein · Status: work in progress
-> Demo video: _(YouTube link)_ · Live app: _(URL)_ · CI: _(badge)_
+> Demo video: _(YouTube link)_ · Live app: _(URL)_
 
 ## The problem in 30 seconds
 Victims do tell someone, usually family. But the family does not know what to do either: what to say on 1930,
-what goes in which field of the cybercrime portal, what to write to the bank, or that the bank must be told
-within 3 working days for zero liability (RBI). So they search online, and the first "help" they find is often a
+what goes in which field of the cybercrime portal, what to write to the bank, or that you may want to tell the bank within
+3 working days of its message, because RBI says liability can then be zero (RBI circular, asOf 6 Jul 2017; `docs/facts.json` F5). So they search online, and the first "help" they find is often a
 recovery scammer. **Clawback Hour is what the family opens:** the first-aid book for the hour after a scam.
 
 _(Statistics are added only from `docs/facts.json` entries marked verified-official.)_
@@ -31,7 +33,7 @@ A case that stays with you for weeks, rules that are proven, and AI that must sh
 | A one-time checklist | A case tracked for weeks across cyber cell, bank and escalation (Case Board) |
 | Static advice | Effective-dated rules engine that decides what applies and why, with property tests |
 | AI text you must trust | Cite-or-drop: every AI claim quotes your own input or an official source, plus an eval suite |
-| A downloadable summary | A sealed case record anyone can verify (SHA-256 Case Seal) |
+| A downloadable summary | Planned: a sealed case record anyone can verify (SHA-256 Case Seal) |
 | One country, one language | Country packs as open data, English and Telugu, and a Kiro Power to add a new country |
 
 ## For judges: 2-minute path
@@ -98,8 +100,61 @@ Specs in `.kiro/specs`, steering in `.kiro/steering`, hooks in `.kiro/hooks`, cu
 Friction we hit: `docs/FRICTION_LOG.md`. Files drafted outside Kiro are listed in the journal.
 
 ## Architecture
-Pure TypeScript `core` shared by all channels. Country differences live in versioned JSON packs with an
-official source for every value. AI proposes; validators dispose.
+A pure TypeScript `core` (case log, hash chain, state machine) is built. Planned: every channel shares it. Planned: country differences live in versioned JSON packs with
+an official source for every value (the starter packs are drafts; sources are not yet verified). AI proposes;
+validators dispose.
+
+Status: the web shell and the core exist. Storage, functions, AI, family links and packs code are **Planned**.
+All diagrams, flows B and C and the component view are in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+
+System context:
+
+```mermaid
+C4Context
+  title Clawback Hour: system context
+  Person(victim, "Person who was targeted", "Uses the app on a phone")
+  System(app, "Clawback Hour", "Installable web app. The case stays on the device")
+  System_Ext(helpline, "Official channels", "1930, cybercrime.gov.in, the bank's official number")
+  System_Ext(ai, "AI provider (Firebase AI Logic)", "Optional, called from the device (planned, D100b)")
+  Rel(victim, app, "Follows steps")
+  Rel(victim, helpline, "Calls or reports; the person sends it, not the app")
+  Rel(app, ai, "Masked text only (planned)")
+```
+
+Containers:
+
+```mermaid
+C4Container
+  title Clawback Hour: containers
+  Person(victim, "Person who was targeted")
+  System_Boundary(device, "Device") {
+    Container(web, "Web shell (apps/web)", "React, Vite, PWA", "Built: empty installable shell")
+    Container(core, "Core (packages/core)", "TypeScript, no I/O", "Built: event log, reducer, state machine")
+    ContainerDb(store, "Device storage", "Browser storage", "Planned: the case log")
+    Container(aiAdapter, "AI adapter (apps/web/src/ai)", "TypeScript", "Planned: the only place AI is called")
+  }
+  System_Ext(firebaseAi, "Firebase AI Logic", "AI provider, called from the device (planned)")
+  Rel(victim, web, "Uses")
+  Rel(web, core, "Will call (planned: the shell does not import core yet)")
+  Rel(web, store, "Saves and restores (planned)")
+  Rel(web, aiAdapter, "Masked text only (planned)")
+  Rel(aiAdapter, firebaseAi, "HTTPS (planned)")
+```
+
+Flow A, the case on the device:
+
+```mermaid
+flowchart LR
+  subgraph Device["Device (trust boundary)"]
+    UI["Web shell (apps/web), not wired to core yet (planned)"] -.-> Act["applyAction (packages/core)"]
+    Act --> Log[("Event log with hash chain")]
+    Log --> Red["reduceCase (packages/core)"]
+    Red -.-> UI
+    Log --> Store[("Device storage (planned)")]
+  end
+  Server["No case data is stored on any server"]
+  Device -.- Server
+```
 
 ## Licence
 MIT. See `LICENSE`.

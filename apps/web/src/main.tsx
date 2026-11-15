@@ -1,0 +1,23 @@
+// Entry: create the Trusted Types policy first, then render, then register the worker.
+import { createRoot } from 'react-dom/client';
+import { App } from './app';
+import './app.css';
+import { registerWorker } from './register-worker';
+import { installTrustedTypes, type ScriptUrlPolicy } from './trusted-types';
+
+/** If the policy cannot be created the app still renders; only the error code is logged. */
+function safeInstall(): ScriptUrlPolicy | null {
+  try {
+    return installTrustedTypes(window);
+  } catch {
+    console.error('E-TRUSTED-TYPES');
+    return null;
+  }
+}
+
+const policy = safeInstall();
+
+const rootEl = document.getElementById('root');
+if (rootEl !== null) createRoot(rootEl).render(<App />);
+
+void registerWorker('serviceWorker' in navigator ? navigator.serviceWorker : undefined, policy);

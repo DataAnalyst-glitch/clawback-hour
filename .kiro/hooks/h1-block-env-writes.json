@@ -1,0 +1,16 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "H1 Block writes to .env files",
+      "trigger": "PreToolUse",
+      "description": "Blocks file-write tools whose target is .env, .env.*, .envrc or a name ending in .env (only the exact name .env.example is allowed) and says why. The logic is the tested script scripts/hooks/block-env-writes.mjs; it fails closed if the payload cannot be read. Shell commands are not covered by this hook; the agent permission deny rules cover the shell.",
+      "matcher": "fs_write|str_replace|fs_append",
+      "action": {
+        "type": "command",
+        "command": "node scripts/hooks/block-env-writes.mjs",
+        "timeout": 10
+      }
+    }
+  ]
+}

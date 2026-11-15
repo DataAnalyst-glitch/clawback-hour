@@ -1,0 +1,74 @@
+{
+  "name": "DEMO case: just opened",
+  "fictional": true,
+  "synthetic": true,
+  "config": {
+    "steps": [
+      {
+        "id": "call-helpline",
+        "critical": true,
+        "requires": []
+      },
+      {
+        "id": "tell-bank",
+        "critical": true,
+        "requires": [
+          "call-helpline"
+        ]
+      },
+      {
+        "id": "keep-reference",
+        "critical": false,
+        "requires": [
+          "call-helpline"
+        ]
+      }
+    ],
+    "helpline": {
+      "label": "Demo helpline",
+      "number": "0000",
+      "sourceUrl": "https://example.org/demo",
+      "asOf": "2026-11-13"
+    }
+  },
+  "log": [
+    {
+      "v": 1,
+      "seq": 0,
+      "id": "open-01",
+      "at": 1794528000000,
+      "type": "CASE_OPENED",
+      "payload": {
+        "country": "IN",
+        "packVersion": "demo-1"
+      },
+      "prevHash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "ef7d88960b367de8673df6ba5cc2ab951bdf84034d6d93f43e1f46b01e84fdc9"
+    },
+    {
+      "v": 1,
+      "seq": 1,
+      "id": "open-02",
+      "at": 1794528060000,
+      "type": "FACT_CONFIRMED",
+      "payload": {
+        "key": "incident_date",
+        "value": "DEMO-DATE-0002"
+      },
+      "prevHash": "ef7d88960b367de8673df6ba5cc2ab951bdf84034d6d93f43e1f46b01e84fdc9",
+      "hash": "57ae924d227179997e2404c2a2e9ac1173d45da75c845be06df26f5c453ac564"
+    },
+    {
+      "v": 1,
+      "seq": 2,
+      "id": "open-03",
+      "at": 1794528240000,
+      "type": "STEP_COMPLETED",
+      "payload": {
+        "stepId": "call-helpline"
+      },
+      "prevHash": "57ae924d227179997e2404c2a2e9ac1173d45da75c845be06df26f5c453ac564",
+      "hash": "d85b65f1c2dd00f8f3a64113ac3b34149196f51d5fba5ef44457b0be5768023e"
+    }
+  ]
+}

@@ -14,7 +14,21 @@ Each row: what fails, what the user sees, what the system does, and the test tha
 | Wrong device clock | Correct deadlines | Core receives `now`; dates from user input | property: deadline order | Planned |
 | Edited sealed case | "Not genuine" on verify | Hash mismatch | property: seal tamper | Planned |
 | Identifier in share text | Redacted preview | redactForShare | property: redaction | Planned |
-| Spend cap hit / AI key fails | Demo/manual mode banner | Kill switch flips adapters | integration: kill-switch | Planned |
+| AI quota or limit reached, or the AI call is refused (no server holds an AI key, D100(b)) | Demo/manual mode banner | Kill switch flips adapters to fixtures; the limit is set in the Firebase console (T-073) | integration: kill-switch | Planned |
 | Site down during judging | Uptime alert to owner | Rollback per `RUNBOOK.md` | manual drill | Planned |
 | Script tags or fake links in a paste | Plain text, links inert | Escape and sanitise; never render pasted HTML | e2e: hostile-input | Planned |
 | Canary account number in demo data | Never shown in outputs | Redaction on every share path and log | property: canary never leaks | Planned |
+| Trusted Types policy setup fails (E-TRUSTED-TYPES) | App and 1930 helpline still render | `safeInstall` catches, logs the code only, continues without a policy | unit: apps/web/src/main.test.ts | Planned |
+| Service worker registration fails (E-SW-REGISTER) | App works online; offline cache may be missing | Registration result is reported as a code; app keeps running | unit: register-worker (test not written yet, see T-070) | Planned |
+
+## Core error codes (foundation task 8.2, R14.4)
+
+Core returns these codes as `Result` errors and never throws for them. A code carries no payload value and no user text (R14.3). The message keys `errors.<code>` are reserved for the English and Telugu messages added by the `i18n-toggle` spec. Status is **Planned** until the human reports a green run of the named test.
+
+| Code | When | Covering test (file: title) | Status |
+| --- | --- | --- | --- |
+| E-EVENT-INVALID | Draft has an unknown type, an unknown payload key or a bad value; a non-JSON value is canonicalised; a bad `now` | `append-event.prop.test.ts`: "foundation R8.7: %s is E-EVENT-INVALID"; `canonical-json.prop.test.ts`: "foundation R7.5: any value containing a non-JSON part is E-EVENT-INVALID"; `apply-action.prop.test.ts`: "foundation R10.9: an unknown type or an extra payload key is E-EVENT-INVALID and the log is unchanged" | Planned |
+| E-EVENT-CONFLICT | An `id` is reused with a different type or payload | `append-event.prop.test.ts`: "foundation R8.6: an existing id with different content is E-EVENT-CONFLICT"; `apply-action.order.test.ts`: "foundation R10.2: a valid log and a draft with the same id but other content gives E-EVENT-CONFLICT" | Planned |
+| E-CHAIN-BROKEN | A log was edited, reordered, truncated in the middle or imported with a bad hash | `verify-chain.prop.test.ts`: "foundation R8.8: a re-hashed edit still breaks the link to the next event"; `parse-log.prop.test.ts`: "foundation R8.10: a tampered import is E-CHAIN-BROKEN; a malformed one is E-EVENT-INVALID"; `reduce-case.prop.test.ts`: "foundation R9.4: a tampered log is E-CHAIN-BROKEN, checked before the order is" | Planned |
+| E-TRANSITION-DENIED | An action is illegal in the phase, a step is not ready, a deadline moves back, or the case is closed | `apply-action.prop.test.ts`: "foundation R10.9: an illegal draft is E-TRANSITION-DENIED and the log is unchanged"; `case-machine.prop.test.ts`: "foundation R10.7: CLOSED denies every action and leaves the log unchanged"; `reduce-case.prop.test.ts`: "foundation R9.4: a valid chain with an illegal order is E-TRANSITION-DENIED" | Planned |
+| E-CONFIG-INVALID | A machine config breaks a rule (duplicate ids, missing prerequisite, cycle, no critical step, bad helpline) | `machine-config.prop.test.ts`: "foundation R10.11: a prerequisite cycle is refused" and the other R10.11 tests in that file | Planned |

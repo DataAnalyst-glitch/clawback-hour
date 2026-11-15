@@ -1,0 +1,16 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "enabled": false,
+      "name": "H4 Run npm run check when the agent stops",
+      "trigger": "Stop",
+      "description": "When an agent run completes, runs the existing fast gate npm run check. It starts no agent turn, so it cannot loop.",
+      "action": {
+        "type": "command",
+        "command": "npm run check",
+        "timeout": 900
+      }
+    }
+  ]
+}

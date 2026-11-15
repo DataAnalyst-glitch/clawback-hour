@@ -1,0 +1,17 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "enabled": false,
+      "name": "H3 Run property tests when core changes",
+      "trigger": "PostFileSave",
+      "description": "When a TypeScript file under packages/core is saved, runs the existing npm script test:prop (property tests, no coverage output).",
+      "matcher": "packages[\\\\/]core[\\\\/].*\\.ts$",
+      "action": {
+        "type": "command",
+        "command": "npm run test:prop",
+        "timeout": 300
+      }
+    }
+  ]
+}
