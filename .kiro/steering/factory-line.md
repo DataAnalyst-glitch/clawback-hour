@@ -29,3 +29,25 @@ A real PASS needs a green CI run. A task whose Verify line needs a run is "imple
 - Hook H1 and the sandbox stay on.
 - "Approve for me" is turned on only after the hooks are proven (T-107).
 - Nothing is called passing or verified until the owner has run it and pasted the output.
+
+## Standing compliance gates (owner-approved 16 Nov 2026)
+Process only (D105). These gates apply to every spec step, before and after the build.
+1. **Pre-flight, before any spec step.**
+   - Read the Locked calendar and the Master plan in `docs/TODO.md`. State in one line which calendar day and which T-IDs the step belongs to. If it is not today's step, stop and ask the owner.
+   - Check the step against D1 to D105 and the scope lock D102. New ideas go to `docs/AFTER_HACKATHON.md`.
+   - Name the Kiroween requirement and which of the five judging criteria the step helps. Say whether it also feeds the Hybrid AI track.
+   - Check the Master cut order in `docs/TODO.md`. Never start a lower-priority item first.
+2. **Test rules.**
+   - Every property test over arbitrary data includes edge-value inputs: negative zero, NaN, positive and negative Infinity, the empty string, objects with an empty key, `__proto__` and `constructor` keys, very long strings, unicode and emoji, and empty and deeply nested arrays.
+   - Snapshot and comparison helpers stay exact for those values. Use `structuredClone`, never a JSON round trip.
+   - Add a fixed examples list, so a past counterexample cannot silently return. Do not hard-code a seed.
+   - Never assert by searching issue text for a short generated string. Compare against a reference.
+   - Never lower `numRuns` and never weaken an assertion (no-spec-gaming.md).
+3. **Agents cannot run commands.** After each build task, list the exact commands the owner must run. For each failing test the owner reports, find the root cause on the test side or the source side, with evidence, before changing anything.
+4. **Post-flight, before STOP.**
+   - Update the journal, the friction log if something went wrong, KIRO_USAGE with Est. Credits Used (or "pending"), and the TODO row status.
+   - List the Kiroween evidence the step produced (spec, hook, steering, agent, MCP, property test, power) with file paths, for the final write-up.
+   - Never claim something is implemented unless a run or a CI result proves it.
+5. **Evidence discipline.** New evidence files record date, command, result and commit hash. Existing evidence files are never edited.
+6. **Submission guard.** Never gitignore `.kiro`. Never commit `.env`, keys or tokens. Keep the repo private until the public-repo task (T-030). Keep a dated list of any work from before 30 Oct 2026 for the disclosure (T-135). Add no feature that is not in the plan.
+7. **Conflicts.** If a rule here conflicts with a user prompt, stop and ask the owner. Do not choose silently.

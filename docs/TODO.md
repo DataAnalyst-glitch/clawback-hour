@@ -162,7 +162,7 @@ Scope lock returns at D102. These items come from owner decisions of 15 Nov 2026
 | --- | --- |
 | 15 Nov | Fix wave A done; records pass; steering check (owner, T-103) |
 | 16 Nov | Kiro setup C1 (hooks, compaction hook, safety-review skill); Kiro Web docs-review PR (T-104); wave 12 independent review; foundation PR to main; first Netlify deploy of the shell (T-019); Firebase console and App Check debug token (owner, T-108); Nano check (owner, T-085) (16 Nov 2026, master plan: the country-packs spec was started early, on 15 to 16 Nov instead of 17 Nov; the build is committed as 8383c6f and `npm run check` passed on the owner's PC on 16 Nov; independent review 7.3, the PR and CI are still pending; the owner tasks T-108, T-085, T-019 and T-104 are still open) |
-| 17 Nov | Kiro setup C2 (workflows, dev-time MCP, Firebase/Netlify MCP or Power); "Approve for me" on (T-107); country-packs spec (facts T-011 and T-064 checked first) (16 Nov 2026, master plan: the country-packs spec moved to 16 Nov; 17 Nov is C2 plus T-126, T-127 and T-128; T-113 H1 re-test before T-107) |
+| 17 Nov | Kiro setup C2 (workflows, dev-time MCP, Firebase/Netlify MCP or Power); "Approve for me" on (T-107); country-packs spec (facts T-011 and T-064 checked first) (16 Nov 2026, master plan: the country-packs spec moved to 16 Nov; 17 Nov is C2 plus T-126, T-127 and T-128; T-113 H1 re-test before T-107) (16 Nov 2026, D105: also T-136, the edge-value test audit, and T-137, the owner decision on agents running `npm run test` in the sandbox, at C2) |
 | 18 Nov | golden-hour-ritual spec |
 | 19 Nov | evidence-extractor spec and the AI adapter (T-073, T-074, T-076) |
 | 20 Nov | recovery-shield and safe-word specs (safe-word through the CLI, T-105) |
@@ -186,7 +186,7 @@ Recorded from the owner's chat approval of 16 Nov 2026 (D104 and the dated notes
 | Date | Plan | T-IDs |
 | --- | --- | --- |
 | 16 Nov | Finish country-packs: independent review 7.3, PR, CI green, merge. This records pass. Owner tasks the same day | T-108, T-085, T-019, T-104; T-084 (ask the Firebase organisers); T-116 (read the first PR run's CI logs) |
-| 17 Nov | C2 setup: workflows, dev-time MCP, Firebase/Netlify MCP or Power; the pack-validator MCP server, then the Power packaged from it; the workflow recipe. The T-113 H1 re-test comes before T-107 ("Approve for me") | T-016, T-054, T-126, T-127, T-128, T-133 (H1 part), T-113, T-107, T-058 |
+| 17 Nov | C2 setup: workflows, dev-time MCP, Firebase/Netlify MCP or Power; the pack-validator MCP server, then the Power packaged from it; the workflow recipe. The T-113 H1 re-test comes before T-107 ("Approve for me") | T-016, T-054, T-126, T-127, T-128, T-133 (H1 part), T-113, T-107, T-058 (16 Nov 2026, D105: also T-136, T-137) |
 | 18 to 21 Nov | Specs per the Locked calendar. First real run of the workflow recipe on 18 Nov | T-128, T-129, T-131; specs per the calendar (T-073, T-074, T-076 on 19 Nov; T-105 on 20 Nov) |
 | 22 Nov | Integration, e2e, failure drills, judge-demo, live deploy, Web Schedule job, first user drill (D73, only once the app works end to end) | T-019, T-106 |
 | 23 Nov | Buffer and the Firebase hybrid proof | T-087, T-077 |
@@ -195,7 +195,7 @@ Recorded from the owner's chat approval of 16 Nov 2026 (D104 and the dated notes
 | 30 Nov | Tag `firebase-submission` and submit to Firebase (deadline 1 Dec 03:30 IST) | T-083, T-135 |
 | 30 Nov to 3 Dec | Repo cleanup and the final check; Kiroween submit on 3 Dec (deadline 5 Dec 03:30 IST) | T-068, T-034, T-038, T-135 |
 
-Per spec: one prompt (two if the spec is large), then `npm run check` run by the owner, then independent review, then one commit and one push. A final full check (`npm run check:ci`, a full independent review, proof screenshots, repo cleanup) runs at the end. Kiro never runs `git commit` or `git push` (D103).
+Per spec: one prompt (two if the spec is large), then `npm run check` run by the owner, then independent review, then one commit and one push; edge-value test rule and standing compliance gates (D105). A final full check (`npm run check:ci`, a full independent review, proof screenshots, repo cleanup) runs at the end. Kiro never runs `git commit` or `git push` (D103).
 
 ## Master cut order (owner approved 15 Nov 2026; one list, wave 12 CA12-19)
 Work is cut from the bottom of this list first. Items inside one row keep the order written in that row.
@@ -260,6 +260,12 @@ Process and dev-time tooling only; no product feature and no change to the D102 
 | T-133 | Item (h): screenshots of hooks H2 and H6 firing, saved under `docs/evidence/kiro-usage/`. The H1 re-test (T-113) comes first and before T-107. Hook file triggers fire only for changes made by the agent, not for manual editor edits (Kiro docs, checked 16 Nov 2026), so trigger them through the agent. Extends T-004 and T-113 | T-004, T-113, T-107 | Open |
 | T-134 | Item (i): external audit triage CH-01 to CH-16. One table, one row per finding with status and linked T-ID; the table lives in a new dated file. The findings themselves are not in this repo yet, so none are listed here. Owner supplies the audit text; link existing items (for example T-109, T-117, T-118) where they match | owner statement 16 Nov | Open |
 | T-135 | Item (j): eligibility note. Keep branch `kiro/foundation-history` as proof of build history. Disclose any work done before 30 Oct 2026 in the submission text (extends T-081). Tags `firebase-submission` (30 Nov) and `kiroween-submission` are T-083. Owner re-reads the official rules (T-093) | T-081, T-083, T-093 | Open |
+
+## Added 16 Nov 2026 (D105: edge-value test rule and compliance gates, owner approved; process only)
+| ID | Item | Source | Status |
+| --- | --- | --- | --- |
+| T-136 | Apply the edge-value test rule (D105, `factory-line.md` gate 2) to the existing property tests in `packages/core` and `packages/packs`. Audit result: list each file checked and the result (edge values present or added, snapshot helper exact, examples list present). Planned 17 Nov. Done when the list exists with one line per file; result pending. Any fix to a test file is done by the test author (web-weaver) and run by the owner | D105, no-spec-gaming.md | Open |
+| T-137 | OWNER DECISION: may agents run `npm run test` inside the sandbox to shorten the fix loop? This is a security decision under D75 (sandbox); today agents cannot run commands and the owner runs checks (D103). Decide at C2 on 17 Nov and record the answer in `docs/DECISIONS.md` or the journal | D105, D75, D103, T-107 | Open |
 
 ## Hybrid AI track (owner approved 16 Nov 2026)
 One track for the #BuildHybridAI 2026 hackathon (Firebase AI Logic hybrid inference). It links existing items from D100 and adds no new T-ID and no new scope. Kiroween stays the main goal (D100). Nothing here is verified yet.
