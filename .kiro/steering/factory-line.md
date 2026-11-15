@@ -11,6 +11,12 @@ One fixed way to run every feature spec. Process only; it adds no feature and no
 6. Records: journal, friction log, KIRO_USAGE, Est. Credits Used.
 7. STOP. The owner runs the check, commits and pushes.
 
+## Three proof layers (owner, 15 Nov 2026)
+1. **Running proof:** `npm run check` on the owner's PC and the GitHub CI run. Only this can show that code works.
+2. **Reading proof:** AI reviewers (night-watch, count-architect, grim-judge). They cannot run anything, so their PASS means "as read" only.
+3. **Human proof:** the owner's own runs, screenshots and the user drill (D73).
+A real PASS needs a green CI run. A task whose Verify line needs a run is "implemented, awaiting owner check" until then.
+
 ## Process rules from the owner (15 Nov 2026)
 - One prompt per spec step. Then `npm run check`. Then ONE commit and push.
 - A final double check at the end: `npm run check:ci`, a full independent review, proof screenshots, and the repo cleanup (30 Nov to 3 Dec).

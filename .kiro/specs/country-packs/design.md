@@ -365,3 +365,29 @@ Screens, the ritual, copy review of Telugu and Hindi by a native speaker (T-020)
 (`follow-up-tracker`, T-067), signed packs and SBOM (Tier 1.5, D89c), the release-mode script in `npm run check`
 (T-117), fact checks against `docs/facts.json` (T-011, T-052), the Pack Watcher (D84), the demo case for T-100
 (demo-mode spec), and any state packs (Tier 2).
+
+## Owner decisions 15 Nov 2026 (step 2 of 2; these override the defaults above where they differ)
+
+Numbers are the owner's numbers from the step 1 list. Nothing here changes a D decision or a fact.
+
+| # | Decision | Effect on this design |
+| --- | --- | --- |
+| 1 | R7 to R12 approved | Moved into `requirements.md`. The "Proposed" heading above is now history; the IDs stay |
+| 2 | Hindi optional | `REQUIRED_LOCALES`: IN `en`, `te`; US `en`; GB `en`. `hi` in the India pack is checked for missing keys only when present (PACK-MSG-1) |
+| 3 | Unsourced items stay `needs-official-url`; no US phone helpline, no FTC contact lines until verified (T-065) | The US pack has no `helplineContact` and no `ftc` or `identitytheft` contact; it is `meta.status: 'draft'` (see "Consequences" below) |
+| 4 | Industry-body hosts only as a labelled secondary source | New optional field `secondary: { url, asOf, label: 'industry-body' }[]` on contacts, steps, deadlines and scam scripts. `OFFICIAL_DOMAINS` is unchanged; `INDUSTRY_DOMAINS` (stopscamsuk.org.uk, takefive-stopfraud.org.uk) is a second list. Rule PACK-SRC-4: in any mode a `secondary` entry must have `label: 'industry-body'` and a host in `INDUSTRY_DOMAINS`; a primary `source` on an industry host is rejected in release mode (PACK-SRC-2) and an item whose primary is only a marker still carries the marker. The view model returns the label with the link |
+| 5 | Remove card, wire, p2p, faster_payments formats | Only `upi` and `imps` 12-digit formats stay (they stay unsourced; marked in the journal as needing a source) |
+| 6 | R6.1 reworded | Registry list plus folder comparison test (R6.2). Country list in core stays `IN`, `US`, `GB` |
+| 7 | Offsets and weekends | `utcOffsetMinutes`: IN 330, GB 0, US -300. Approximate: GB daylight saving and US other zones are not modelled. Saturday and Sunday are weekends; holidays are empty. The view model sets `checkWithBank: true` for every `due` outcome |
+| 8 | `E-CONFIG-INVALID` reused; `GATE-PACK` developer only | As designed |
+| 9 | `packs` links to `core` | `"@clawback/core": "workspace:*"` in `packages/packs/package.json` |
+| 10 | Copy | No unsourced or legal-sounding claims; numbers only through `{value}` and `{count}`; `fact.investment` neutral ("These signs can point to an investment scam. Check before you pay.") |
+| 11 | Content with no home spec is not built | Listed with a home spec in `docs/TODO.md`. `packetFields` kept, each entry gets no source field in the schema, so the pack carries `packetFieldsSource: Source` with `status: 'needs-official-url'` |
+
+Consequences the owner did not spell out (the build used these defaults; they need a yes or no):
+
+- **Draft marker.** With no US phone helpline, core cannot get a `Helpline` for the US. `meta.status` is `'ready'` or `'draft'`. A draft pack may omit `helplineContact`, is not listed by `listCountries`, is not mapped to a core config, and fails release mode (R6.3, R10.3).
+- **GB helpline.** The only GB phone with a verified official source is Report Fraud (F38, 0300 123 2040). `meta.helplineContact` for GB is `report-fraud-phone`. The 159 step stays critical, with the marker as its primary source and the Stop Scams UK page (F10, F39) as a labelled secondary source (decision 4).
+- **Marker with no URL.** A primary `source` of `{ asOf, status: 'needs-official-url' }` has no `url`. Build mode accepts it; release mode rejects it (R10.2).
+
+Needs owner decision: (a) the draft marker and the GB helpline choice above; (b) whether `upi` and `imps` formats (12 digits, no source) may stay as they are until an NPCI page is found.

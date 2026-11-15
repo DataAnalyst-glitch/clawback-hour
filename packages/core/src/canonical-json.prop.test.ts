@@ -110,14 +110,21 @@ const bad = fc.oneof(
 );
 
 /** Wraps a bad value at a random depth inside arrays and objects. */
+function wrapBad(
+  b: unknown,
+  wrappers: readonly (readonly [boolean, string])[],
+  sibling: Json,
+): unknown {
+  // The sibling key is written first, so a generated key "s" replaces the sibling and never the bad part.
+  return wrappers.reduce<unknown>(
+    (inner, [asArray, key]) => (asArray ? [sibling, inner] : { s: sibling, [key]: inner }),
+    b,
+  );
+}
+
 const containsBad = fc
   .tuple(bad, fc.array(fc.tuple(fc.boolean(), fc.string()), { maxLength: 4 }), json)
-  .map(([b, wrappers, sibling]) =>
-    wrappers.reduce<unknown>(
-      (inner, [asArray, key]) => (asArray ? [sibling, inner] : { [key]: inner, s: sibling }),
-      b,
-    ),
-  );
+  .map(([b, wrappers, sibling]) => wrapBad(b, wrappers, sibling));
 
 function cyclic(): unknown {
   const a: { self?: unknown; list: unknown[] } = { list: [] };
@@ -136,6 +143,13 @@ describe('canonicalJson: rejected values (P3)', () => {
       }),
       fcConfig(),
     );
+  });
+
+  test('foundation R7.5: regression, a wrapper key "s" must not replace the bad part (seed 553353460)', () => {
+    for (const b of [Number.NaN, undefined, 1n]) {
+      const v = wrapBad(b, [[false, 's']], null);
+      expect(canonicalJson(v)).toEqual({ ok: false, error: { code: 'E-EVENT-INVALID' } });
+    }
   });
 
   test('foundation R14.1: cycles are rejected without throwing', () => {

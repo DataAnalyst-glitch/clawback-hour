@@ -41,12 +41,13 @@ C4Container
     ContainerDb(store, "Device storage", "Browser storage", "Planned: the case log")
     Container(aiAdapter, "AI adapter (apps/web/src/ai)", "TypeScript", "Planned: the only place AI is called")
   }
-  Container(packs, "Packs (packages/packs)", "JSON data", "Built: data files only; no code reads them yet; sources not yet verified")
+  Container(packs, "Packs (packages/packs)", "JSON data", "Written, not yet run: schema-v1 data files, a validator, a mapper to the core machine config, and a registry (spec country-packs). Imports @clawback/core. Many sources are still needs-official-url markers")
   System_Ext(ai, "AI provider (Firebase AI Logic)", "Optional, called from the device")
   Rel(victim, web, "Uses")
   Rel(web, core, "Will call (planned: the shell does not import core yet)")
   Rel(web, store, "Saves and restores (planned)")
   Rel(web, packs, "Will load a machine config and pass it to core (planned)")
+  Rel(packs, core, "Imports types, dates and Result from (written, not yet run; spec country-packs)")
   Rel(web, aiAdapter, "Masked text only (planned)")
   Rel(aiAdapter, ai, "Schema-checked calls over HTTPS (planned)")
 ```

@@ -15,6 +15,10 @@
 
 `web-weaver` writes tests. `pumpkin-smith` writes code and pack data. `night-watch` and `count-architect` review in fresh contexts and `grim-judge` decides. `crystal-ball` is used only if the owner asks for research into a `needs-official-url` fact. Reviews of `packages/core` and the pack copy use a different model from the builder, picked by the owner (T-111). Owner tasks are marked OWNER.
 
+## Build status (15 Nov 2026, step 2 of 2; nothing run, nothing verified, no box ticked)
+
+Every task below is "implemented, awaiting owner check" except 0.1 (decided by the owner on 15 Nov, recorded in `requirements.md` and `design.md`), 7.3 (not started, separate step) and 7.4 (owner). Red runs were never observed: the agents cannot run tests. Wave 1: 1.1, 1.2, 1.3. Wave 2: 2.1, 3.1, 4.1, 4.3, 4.5 (tests). Wave 3: 2.2, 2.3, 3.2, 4.2, 4.4, 4.6. Wave 4: 2.4, 4.7. Wave 5: 4.8, 5.1. Wave 6: 5.2, 6.1. Wave 7: 6.2 to 6.5 (copy edits and investment red flags; the Telugu strings were applied by the orchestrator after an H2 hook stopped the agent). Wave 8: 7.1 (night-watch FAIL as read, see `docs/evidence/reviews/2026-11-15-country-packs-7-1-night-watch.md`), 7.2. Deviations: the fixture `packages/packs/test/pack-fixtures.ts` was written by pumpkin-smith because web-weaver cannot write non-test files; `workspace:*` was replaced by `"@clawback/core": "0.0.0"` (npm has no `workspace:` protocol) and core's `package.json` got `"exports": "./src/index.ts"`; the registry (`REGISTRY_FILES`, `getPack`, `listCountries`) replaces the `PACKS` constant in the design; `bank-block` in `in.json` was changed to critical per D4 after the 7.1 review; the cross-section tests that need real data are red until the owner runs `npm run format` and `npm run check`.
+
 ## Dependency graph (waves)
 
 | Wave | Tasks (can run in parallel) | Needs |

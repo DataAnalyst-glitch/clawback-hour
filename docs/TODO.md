@@ -214,6 +214,16 @@ Already covered by an existing item, so no new id: the steering-warnings screens
 | T-117 | After the specs (Minor): add the missing stages to `npm run check`: pack validator, locale parity, copy lint, secret scan, dependency audit, AI eval suite, traceability. Until then `tech.md` (Gates) says they are planned | wave 13 N-03, NEW-04, NW12-SI1 | Open |
 | T-118 | After the specs (Minor): make `checkTestTitles` in `scripts/hygiene.mjs` check each `test(` and `it(` title, not one title per file | wave 13 N-01 | Open |
 
+## Added 15 Nov 2026 (country-packs step 2; content with no home spec, owner decision 11)
+These are NOT built in the country-packs spec. The "suggested home" is the orchestrator's suggestion; the owner decides.
+| ID | Item | Source | Suggested home | Status |
+| --- | --- | --- | --- | --- |
+| T-121 | D77 scam types (AI impersonation, fake government APK) and the compromised-phone stop-loss rule: pack scam scripts and cards | D77, product.md | recovery-shield spec | Open |
+| T-122 | D86 CEIR contact (no verified-official fact in `docs/facts.json` yet; needs a source first) | D86 | a pack-content follow-up after T-094 style research | Open |
+| T-123 | D87 Scam Alert Cards ("never" lines, forward to family, pressure check) | D87 | a new spec `scam-alert-cards` (Tier 1.5, after Tier 1) | Open |
+| T-124 | T-100 remaining parts: "after payouts stop" section (needs a schema field and official sources) and the synthetic demo case | T-100, D93a | demo-mode spec (case) and a later pack schema change (section) | Open |
+| T-125 | Country-packs follow-ups from the 7.1 review (`docs/evidence/reviews/2026-11-15-country-packs-7-1-night-watch.md`): brand names as red-flag keywords; English-only contact names, `own-bank` value and labels (message keys for them); native review of te and hi (T-020); `spam-7726` typed `phone`; `asOf` meaning; decide whether `bank-block` stays critical (changed to critical by the orchestrator per D4) | wave 7.1 | country-packs owner review | Open |
+
 ## Added 15 Nov 2026 (evening, after PR #34 merged; records only)
 | ID | Item | Source | Status |
 | --- | --- | --- | --- |
