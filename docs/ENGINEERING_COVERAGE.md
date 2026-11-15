@@ -12,7 +12,7 @@ Project type: AI application + offline-first mobile PWA + high-risk domain (mone
 | 3 | Scope management | Tiers, cut order, scope freeze | `docs/DECISIONS.md` (D75) | Done |
 | 4 | UX | Calm panic screens, 3-minute time-to-ready, five-person drill | D20, D73, `ux-stress.md` | Planned |
 | 5 | UI / design system | Design tokens, Spirit Pages limits | `design-system.md`, D76 | Planned |
-| 6 | Architecture | Modular monorepo: pure core, PWA, serverless AI boundary | `structure.md`, `tech.md` | Planned |
+| 6 | Architecture | Modular monorepo: pure core, PWA, AI only in the client adapter `apps/web/src/ai/` (D100b) | `structure.md`, `tech.md` | Planned |
 | 7 | Code quality | TypeScript strict, lint, small modules, reviews | `npm run check` | Planned |
 | 8 | Database | No server database by design; case lives on the device; family mode link carries a redacted, encrypted snapshot in the URL fragment | `tech.md` | N/A by design |
 | 9 | API | Netlify Functions with strict JSON schema in and out; MCP server tools | D54, `tech.md` | Planned |

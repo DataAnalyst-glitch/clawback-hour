@@ -1,7 +1,7 @@
 # Clawback Hour to-do list
 
 Every item has an ID. Say "T-0xx done" to close one. This file and docs/REPO_CLEANUP.md are scaffolding: they are archived and removed from main before the repo goes public (T-068). Scope is locked at D102 (D101 was the one reopening, 15 Nov 2026); new ideas go to `AFTER_HACKATHON.md`.
-Status: Open, Doing, Done. Last updated 15 Nov 2026.
+Status: Open, Doing, Done. Last updated 15 Nov 2026 (pass F2).
 
 ## Week 1 (14-20 Nov): foundation and Kiro setup
 | ID | Item | Source | Status |
@@ -54,7 +54,7 @@ Status: Open, Doing, Done. Last updated 15 Nov 2026.
 | T-024 | Game-day drill (AI down, offline, bad pack) with blameless write-up | D91b | Open |
 | T-025 | OpenAPI docs for the Netlify Functions (after code exists) | Nov 13 to-do | Open |
 | T-026 | Storybook component catalogue (only if Tier 1 is done) | Nov 13 to-do | Open |
-| T-027 | D84 Crew Pack Watcher (Best Kiro Crew App bonus, stays in plan): paste official bonus rules from the Devpost rules page first; Windows needs WSL (one-time setup). Note (15 Nov 2026): decide at the 24 Nov gate (T-086); the Best Kiro Crew App bonus is judged only among the top 50 submissions (see docs/evidence/rules/2026-11-15-official-rules.md; owner to re-read in a browser) | D84, D97g | Open |
+| T-027 | D84 Crew Pack Watcher (Best Kiro Crew App bonus, stays in plan): paste official bonus rules from the Devpost rules page first; Windows needs WSL (one-time setup). Note (15 Nov 2026): the owner decides on 24 Nov at the same review as the gate (T-086); T-086 itself covers Firebase only, so the Crew decision is recorded separately in the journal; the Best Kiro Crew App bonus is judged only among the top 50 submissions (see docs/evidence/rules/2026-11-15-official-rules.md; owner to re-read in a browser) | D84, D97g | Open |
 | T-028 | npm account for D85 | D85 | Open |
 | T-029 | Tier 1.5 in cut order; feature freeze 1 Dec | plan | Open |
 
@@ -90,7 +90,7 @@ Status: Open, Doing, Done. Last updated 15 Nov 2026.
 | T-062 | Video cold-open title card (5 s, dark): "The first hour is the golden hour", then calm screens | D97h | Open |
 | T-063 | (part of T-067) D98: extend aftercare and Your Situation specs with the Money Restoration track (Kiro refines spec first, then builds; Tier 1.5) | D98 | Open |
 | T-064 | D98: verify MRM/GRM portal URLs, the Rs 50,000 rule and the 90-day lien rule from PIB/MHA/I4C pages and record them in docs/facts.json (Ram or Claude pastes official pages; unverified lines are not shown) | D98b | Open |
-| T-065 | D99: find the official CFPB/FTC page for the 60-day notice window and the CFPB complaint step; record as the next free F-ids (F30 and F31 at 15 Nov 2026) | D99d | Open |
+| T-065 | D99: find the official CFPB/FTC page for the 60-day notice window and the CFPB complaint step; record each as the next free F-id in docs/facts.json (F30 and F31 are taken by FTC facts; the next free id was F45 on 15 Nov 2026). Note (15 Nov 2026, wave 12 CA12-05): F40 already records a verified 60-day report window, for unauthorised transfers only (Regulation E 1005.6); it does not cover payments a victim was tricked into making, and it does not cover a CFPB complaint step, so those two parts stay open | D99d | Open |
 | T-066 | (part of T-067) D99: pack `followUp` milestones for in/gb/us as data via the pack-builder Power (Kiro), only from facts marked verified-official; spec update with D98 (T-063) | D99a | Open |
 | T-067 | Build D98 (Money Restoration) and D99 (follow-up tracker) together: one spec `follow-up-tracker`, one PR; covers T-063 and T-066; starts only after Tier 1 is live; verified-official facts only | D98, D99 | Open |
 | T-068 | Pre-submission repo clean-up per docs/REPO_CLEANUP.md: archive branch, remove scaffolding, wording scrub (names, emails, paths), final checks, then make public | REPO_CLEANUP | Open |
@@ -135,7 +135,7 @@ These tasks prove what is already built or locked. Only measured numbers may app
 | T-090 | Guard drills and harness. (a) AI-off drill: with AI fully disabled every step, phone number and link still shows. (b) Hybrid chaos drills: offline, Nano still downloading, Nano missing, App Check failure, quota exhausted; each ends in a working cloud, fixture or offline path with the correct badge. (c) Output claim-verifier: every phone number, URL, amount and date in an AI output exists in the verified packs or the user's own input, otherwise the output is blocked. (d) Prompt-injection drill: a scam message that instructs the AI cannot change the output rules. (e) Kiro hooks run the guard tests on file save (hook logic in scripts/hooks, D62). (f) Results saved under docs/evidence/. Done when each drill has a test and a dated result file; builds on T-046, T-047, T-077 | D92, D95, D100 d | Open |
 | T-091 | Competitor benchmark (learning only, no copying, no new scope): crystal-ball reads the public repos and Devpost pages of Seance, COBOL Phoenix, Poltergeist Switch, GhostBridge, UMBRAL, Second Look and Roundabout and writes benchmark notes under docs/evidence/research/. Done when every claim in the notes has a source URL and a read date | D90a, D97a | Open |
 | T-092 | OWNER TASK: after Tier 1 is live, decide the Kiroween category (Frankenstein or Costume Contest) with an honest theme-fit story, using T-091 notes and the T-018 stranger test. Done when the choice and its reason are written in docs/DECISIONS.md or the journal; T-018 keeps its id | T-018, D44 | Open |
-| T-093 | Rules verification on the official pages, each result saved as a dated note: (a) the Kiroween Kiro credit request deadline (listed as 1 Dec 2026); (b) CORRECTED 15 Nov 2026: the 2026 Bonus Blog rule on the official Devpost page says a public post on ANY third-party blog platform that states it was written for the Kiroween 2026 hackathon, published inside the submission period, with its URL added to the submission form. The earlier dev.to and `#kiro` tag assumption is not a rule. The Social Blitz rule: a post that starts with #KiroweenHackathon26, published inside the submission period, link in the form. Both: read on the official page on 15 Nov 2026; owner to re-read in a browser. Then ghost-scribe drafts the post; (c) Kiroween judging runs 16 Dec to 29 Jan, so the tagged commit stays untouched; (d) the Firebase Grand prize amount (the Devpost page says 10,000 USD; one third-party site said 30,000 USD, probably the total); (e) the Firebase branding clause. Model names are not hard-coded: use Remote Config and verify the current Gemini model id at build time (facts F28 and F29 apply). Done when each of (a) to (e) says confirmed or unverified with a source URL; OWNER TASK for the Devpost form steps | D100 g, j, D97, D80g | Open |
+| T-093 | Rules verification on the official pages, each result saved as a dated note: (a) the Kiroween Kiro credit request deadline (listed as 1 Dec 2026); (b) CORRECTED 15 Nov 2026: the 2026 Bonus Blog rule on the official Devpost page says a public post on ANY third-party blog platform that states it was written for the Kiroween 2026 hackathon, published inside the submission period, with its URL added to the submission form. The earlier dev.to and `#kiro` tag assumption is not a rule. The Social Blitz rule: a post that starts with #KiroweenHackathon26, published inside the submission period, link in the form. Both: read on the official page on 15 Nov 2026; owner to re-read in a browser. Then ghost-scribe drafts the post; (c) Kiroween judging runs 16 Dec to 29 Jan, so the tagged commit stays untouched; (d) the Firebase Grand prize amount (the Devpost page says 10,000 USD; one third-party site said 30,000 USD, probably the total); (e) the Firebase branding clause. Model names are not hard-coded: use Remote Config (one fallback default for when Remote Config is unreachable is allowed, D100(m)) and verify the current Gemini model id at build time (facts F28 and F29 apply). Done when each of (a) to (e) says confirmed or unverified with a source URL; OWNER TASK for the Devpost form steps | D100 g, j, D97, D80g | Open |
 | T-094 | UK and US official-source research: crystal-ball writes docs/evidence/research/DATE-uk.md (police fraud reporting, 159, bank reimbursement rules) and docs/evidence/research/DATE-us.md (FTC ReportFraud, FBI IC3, CFPB unauthorised-transfer rules, wire recall). Every contact, step and deadline carries source.url and source.asOf; unverified items are listed, not guessed. Verified items then go into docs/facts.json with new F-ids and later into the packs. Done when both notes exist and the facts are added; feeds T-065 and T-066 | D9, D99, D35 | Open |
 
 ## Added 15 Nov 2026 (records pass: owner decisions D101 and D102, schedule and production readiness)
@@ -166,24 +166,45 @@ Scope lock returns at D102. These items come from owner decisions of 15 Nov 2026
 | 18 Nov | golden-hour-ritual spec |
 | 19 Nov | evidence-extractor spec and the AI adapter (T-073, T-074, T-076) |
 | 20 Nov | recovery-shield and safe-word specs (safe-word through the CLI, T-105) |
-| 21 Nov | aftercare spec (D98, D99) and i18n-toggle spec |
+| 21 Nov | aftercare spec: spec refine only (D98, D99; the build starts only after Tier 1 is live, T-067, D102), and the i18n-toggle spec |
 | 22 Nov | Integration, e2e, failure drills, judge-demo, live deploy (T-019), Web Schedule job (T-106) |
 | 23 Nov | Buffer and the Firebase hybrid proof (T-087, T-077) |
 | 24 Nov | Go/No-Go gate (T-086) |
+| 29 Nov | Proof screenshots due at the latest (owner, T-113) |
+| 30 Nov to 3 Dec | Submission cleanup pass (T-068, T-034, T-035, T-036, T-038); Firebase tag on 30 Nov (T-083) |
 
 The order of specs is a draft. Each spec's own dependencies may adjust it.
 
 Rules for the calendar:
 - Every spec starts with a reconcile step (T-102).
 - When a feature works, save a 20-second real footage clip (D97e).
-- Priority if time runs short: (1) Tier 1 and the video; (2) Kiro variety (hooks, skills, workflows, MCP, agents); (3) Firebase hybrid if the gate says Go; (4) D87 cards and D98/D99; (5) D77, the D86 widget, D101 and the Crew app.
-- Cut order for the Kiro extras: Crew, then Schedule, then CLI v3, then workflows. Never cut hooks, the compaction hook, the skill or the steering check.
-- Freeze: no new features, decisions or documents until Tier 1 is live (D102).
+- Cut order: see the master cut order below. It is the only cut order; other files point here.
+- Freeze: no new features, decisions or documents until Tier 1 is live (D102; process-only exceptions are listed in D102 and D103).
+
+## Master cut order (owner approved 15 Nov 2026; one list, wave 12 CA12-19)
+Work is cut from the bottom of this list first. Items inside one row keep the order written in that row.
+1. Tier 1 and the video. Never cut.
+2. Kiro variety: hooks, the compaction hook, the skill, the steering check, agents, MCP. Never cut hooks, the compaction hook, the skill or the steering check. The Kiro extras inside this row are cut in this order: Crew, then Schedule, then CLI v3, then workflows.
+3. Firebase hybrid, only if the 24 Nov gate says Go (D100(i)). Inside it, the Firebase-only items in D100(g) go first; D100 (a) to (f), (k) and (l) never.
+4. D87 cards and D98/D99 (D98 and D99 ship together or not at all, and go before Tactic Highlighter D51).
+5. D77, the D86 widget, D101 and the Crew app. D101 is dropped first of all Tier 1.5 work, so it is cut before anything else in this row.
+Note: the Crew app appears in row 2 (as a Kiro extra, first to go inside that row) and in row 5 (as the calendar listed it). The owner confirms how the two fit (see the F2 slips list in the 15 Nov journal entry).
 
 ## Added 15 Nov 2026 (final fix pass)
 | ID | Item | Source | Status |
 | --- | --- | --- | --- |
-| T-109 | Reconcile server-side-AI leftovers with D100(b), after the Tier 1 spec work: AI_DAILY_SPEND_CAP_USD, AI_KILL_SWITCH, AI_TIMEOUT_MS and the two rate-limit variables in .env.example and R6.2 (needs a guard change too); the "rate limited" wording in AGENTS.md and tech.md; the E-RATE-LIMIT and E-KILL-SWITCH rows in docs/RELIABILITY.md and reliability-error-handling.md. Decide per item whether it still applies when AI runs client-side with App Check and Remote Config. Docs and config only | D100 b, R6.2 | Open |
+| T-109 | Reconcile server-side-AI leftovers with D100(b), after the Tier 1 spec work: AI_DAILY_SPEND_CAP_USD, AI_KILL_SWITCH, AI_TIMEOUT_MS and the two rate-limit variables in .env.example and R6.2 (needs a guard change too); the "rate limited" wording in AGENTS.md and tech.md; the E-RATE-LIMIT and E-KILL-SWITCH rows in docs/RELIABILITY.md and reliability-error-handling.md. Decide per item whether it still applies when AI runs client-side with App Check and Remote Config. Docs and config only. Pass F2 (15 Nov 2026, wave 12 CA12-21), files FIXED: `README.md` (system context and container diagrams), `docs/ARCHITECTURE.md` (context, containers, Flow B), `.kiro/specs/foundation/requirements.md` R16.2 (dated note), `.kiro/specs/foundation/design.md` (dated note), `.kiro/specs/evidence-extractor/requirements.md` (introduction line), `CONTRIBUTING.md` (rule 5), `docs/KIRO_WEEK1_PROMPTS.md` (prompt 1), `docs/ENGINEERING_COVERAGE.md` (row 6). Files LEFT OPEN: `.env.example` AI variables and R6.2 (CA12-22); `docs/RUNBOOK.md` L10-18 and `docs/RELIABILITY.md` L17 (Netlify key, spend cap); `.kiro/steering/reliability-error-handling.md` L26 (E-KILL-SWITCH row); `.kiro/steering/security.md` rate-limit and spend-cap wording and the `ai-boundaries.md` fileMatchPattern (T-075); `docs/ENGINEERING_COVERAGE.md` rows 9, 11 and 13 ("Netlify Functions with strict JSON schema", "secrets only in Netlify", "same-origin functions"), which may still be right for non-AI functions and need an owner decision; `docs/DECISIONS.md` D96(d) and D70 notice and kill-switch wording. Nothing was run or verified by Kiro | D100 b, R6.2 | Open |
+
+## Added 15 Nov 2026 (fix pass F2, records only)
+Already covered by an existing item, so no new id: the steering-warnings screenshot is T-103; the Kiro Web docs-review PR is T-104; the CLI `/spec run` for safe-word on 20 Nov is T-105.
+| ID | Item | Source | Status |
+| --- | --- | --- | --- |
+| T-110 | evidence-extractor spec pass on 19 Nov (do not edit criteria before then). Findings from the hook H6 check of `.kiro/specs/evidence-extractor/requirements.md` on 15 Nov 2026: R2.1 and R2.2 are not testable (no observable result, no field formats); R3.1 does not define the flag; R3.2 and R3.3 are vague, and "unconfirmed" should be "Proposed"; R4.1 has no observable result; R4.2 has no behaviour on violation; R4.4 uses undefined terms ("beyond the request", "evidence vault"); R1.1 has no confidence range or type; there is no requirement for cite-or-drop (D48); there are no criteria for E-AI-INVALID, E-AI-TIMEOUT, E-RATE-LIMIT or the 2-retry limit; the properties cite "Req 3.2" without the spec slug (use `evidence-extractor R3.2`); "OTP-like code" is undefined. Also reconcile with D92, D95 and T-040 and T-046 | H6 check 15 Nov, T-102 | Open |
+| T-111 | OWNER TASK: confirm the builder and reviewer models in the IDE. The IDE shows "Auto", so the model names are not visible to Kiro. The two-key rule for `packages/core` and the AI boundary needs reviewers on a different model from the builder (agent-team.md). Open since wave 12 | wave 12 verdict, agent-team.md | Open |
+| T-112 | OWNER TASK: clarify the credits. The owner reports about 392 of about 4,000 credits used (unverified; read from the account panel). The IDE status bar shows "Kiro Free 0 / 50" at the same time (see F-004). Find which counter is right and record both in the journal. T-010 stays the daily read | owner statement 15 Nov, F-004, T-010 | Open |
+| T-113 | OWNER TASK: proof screenshots, due by 29 Nov at the latest, saved under `docs/evidence/kiro-usage/`: H1 re-test after the hardening in F1, H2, H6, compaction (pre and post), and the skill (loaded). Extends T-004, T-055 and T-058 | owner statement 15 Nov, T-004, T-055, T-058 | Open |
+| T-114 | OWNER TASK: one real run of `npm run setup` (the real `npm ci`, browser step and Windows spawn path), with the output pasted into the journal. R19.1 and R19.2 are proved only with a fake spawn so far | wave 12 CA12-26 | Open |
+| T-115 | OWNER TASK: keep at least 5 GB free on C: (about 8 GB free on 15 Nov 2026, owner statement). The Kiro CLI install first failed with exit code 112 (disk full). Check before each large install or build | owner statement 15 Nov, F-019 | Open |
 
 ## Owner guidance rule
 Every step given to the owner must state four things:

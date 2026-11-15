@@ -115,7 +115,7 @@ C4Context
   Person(victim, "Person who was targeted", "Uses the app on a phone")
   System(app, "Clawback Hour", "Installable web app. The case stays on the device")
   System_Ext(helpline, "Official channels", "1930, cybercrime.gov.in, the bank's official number")
-  System_Ext(ai, "AI provider", "Optional, server side only (planned)")
+  System_Ext(ai, "AI provider (Firebase AI Logic)", "Optional, called from the device (planned, D100b)")
   Rel(victim, app, "Follows steps")
   Rel(victim, helpline, "Calls or reports; the person sends it, not the app")
   Rel(app, ai, "Masked text only (planned)")
@@ -131,12 +131,14 @@ C4Container
     Container(web, "Web shell (apps/web)", "React, Vite, PWA", "Built: empty installable shell")
     Container(core, "Core (packages/core)", "TypeScript, no I/O", "Built: event log, reducer, state machine")
     ContainerDb(store, "Device storage", "Browser storage", "Planned: the case log")
+    Container(aiAdapter, "AI adapter (apps/web/src/ai)", "TypeScript", "Planned: the only place AI is called")
   }
-  Container(fn, "Functions (netlify/functions)", "Netlify Functions", "Planned: the only place AI is called")
+  System_Ext(firebaseAi, "Firebase AI Logic", "AI provider, called from the device (planned)")
   Rel(victim, web, "Uses")
   Rel(web, core, "Will call (planned: the shell does not import core yet)")
   Rel(web, store, "Saves and restores (planned)")
-  Rel(web, fn, "HTTPS, same origin (planned)")
+  Rel(web, aiAdapter, "Masked text only (planned)")
+  Rel(aiAdapter, firebaseAi, "HTTPS (planned)")
 ```
 
 Flow A, the case on the device:

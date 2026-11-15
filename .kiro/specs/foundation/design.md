@@ -299,6 +299,8 @@ the keywords `C4Context`, `C4Container`, `C4Component` and a `flowchart` block w
 `docs/ARCHITECTURE.md`, and for three mermaid blocks plus the link in the README (R16.6). Later specs update the
 diagrams when they build a planned box.
 
+> Note, 15 Nov 2026 (wave 12 CA12-21, D100b): the AI path no longer runs through Netlify Functions. Read the paragraph above as: containers include the client AI adapter `apps/web/src/ai/`; trust boundaries are Device, AI provider (Firebase AI Logic) and Official channel; Flow B is pasted text to `maskSensitive` (planned) to the adapter to the provider to schema check to "Proposed" to user confirms to event, all on the device. `netlify/functions` stays for non-AI code only. The text above is kept as written on 14 Nov 2026.
+
 ### Governance and commit rules (D91a, R18)
 
 - Root `SECURITY.md`: report through the repository's private vulnerability reporting (Security tab), what is

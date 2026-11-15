@@ -1,5 +1,5 @@
 {
-  "_policy": "Every statistic used in the video, README or Devpost text must appear here with a source URL (official preferred) and an asOf date. Unverified figures are not quoted. status: verified-official = read on an official page; needs-official-url = figure seen in reporting of an official statement, find the PIB/MHA page before quoting.",
+  "_policy": "Every statistic used in the video, README or Devpost text must appear here with a source URL (official preferred) and an asOf date. Unverified figures are not quoted. status: verified-official = read on an official page; needs-official-url = figure seen in reporting of an official statement, find the PIB/MHA page before quoting; news-report = illustrative news report or video, not official guidance, never quoted as a statistic or as advice.",
   "facts": [
     {
       "id": "F1",

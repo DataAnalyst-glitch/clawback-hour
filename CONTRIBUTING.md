@@ -8,7 +8,7 @@ Thank you for helping scam victims act faster. Read `AGENTS.md` and `.kiro/steer
 2. Work on a branch; open a pull request to `main` (never push to `main`). Use the PR template checklist.
 3. Commit messages follow Conventional Commits and carry requirement IDs, e.g. `feat(core): deadline rules (R3.2)`.
 4. Run `npm run check` before every push. A test is only "passing" if you ran it.
-5. Changes to `packages/core` need property tests; AI code lives only in `netlify/functions`.
+5. Changes to `packages/core` need property tests; AI code lives only in the client adapter `apps/web/src/ai/` (D100b), never in `packages/core` or `netlify/functions`.
 
 ## Hard rules
 No real victim data, no secrets, no OTP/PIN/card numbers, no scraping, no auto-submission to any authority,

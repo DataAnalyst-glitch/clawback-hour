@@ -20,7 +20,7 @@ C4Context
   Person(guardian, "Family guardian", "Read-only link (planned)")
   System(app, "Clawback Hour", "Installable web app. The case stays on the device")
   System_Ext(helpline, "Official channels", "1930, cybercrime.gov.in, the bank's official number")
-  System_Ext(ai, "AI provider", "Optional, server side only (planned)")
+  System_Ext(ai, "AI provider (Firebase AI Logic)", "Optional, called from the device (planned, D100b)")
   System_Ext(host, "Netlify", "Serves static files over HTTPS")
   Rel(victim, app, "Follows steps")
   Rel(guardian, app, "Reads a shared snapshot (planned)")
@@ -39,16 +39,16 @@ C4Container
     Container(web, "Web shell (apps/web)", "React, Vite, PWA", "Built: empty installable shell")
     Container(core, "Core (packages/core)", "TypeScript, no I/O", "Built: event log, hash chain, reducer, state machine")
     ContainerDb(store, "Device storage", "Browser storage", "Planned: the case log")
+    Container(aiAdapter, "AI adapter (apps/web/src/ai)", "TypeScript", "Planned: the only place AI is called")
   }
   Container(packs, "Packs (packages/packs)", "JSON data", "Built: data files only; no code reads them yet; sources not yet verified")
-  Container(fn, "Functions (netlify/functions)", "Netlify Functions", "Planned: the only place AI is called")
-  System_Ext(ai, "AI provider", "Optional")
+  System_Ext(ai, "AI provider (Firebase AI Logic)", "Optional, called from the device")
   Rel(victim, web, "Uses")
   Rel(web, core, "Will call (planned: the shell does not import core yet)")
   Rel(web, store, "Saves and restores (planned)")
   Rel(web, packs, "Will load a machine config and pass it to core (planned)")
-  Rel(web, fn, "HTTPS, same origin (planned)")
-  Rel(fn, ai, "Schema-checked calls (planned)")
+  Rel(web, aiAdapter, "Masked text only (planned)")
+  Rel(aiAdapter, ai, "Schema-checked calls over HTTPS (planned)")
 ```
 
 ## 3. Components of core (C4 level 3)
@@ -91,28 +91,27 @@ flowchart LR
   Device -.- Server
 ```
 
-Flow B: the AI path (planned). Pasted text is masked on the device first. The function checks the answer against
-a schema. The answer is shown as Proposed until the person confirms it.
+Flow B: the AI path (planned). Pasted text is masked on the device first. The AI adapter in `apps/web/src/ai/`
+calls Firebase AI Logic and checks the answer against a schema, all on the device (D100b). The answer is shown as
+Proposed until the person confirms it. Updated 15 Nov 2026 (wave 12 CA12-21): this flow used to run through a
+Netlify function, which D100(b) replaced.
 
 ```mermaid
 flowchart LR
   subgraph Device["Device (trust boundary)"]
     Paste["Pasted text"] --> Mask["maskSensitive (planned)"]
-    Confirm["Person confirms (planned)"] --> Event["New event in the log"]
+    Mask --> Adapter["AI adapter (apps/web/src/ai): 8 s timeout, rate limit (planned)"]
+    Model --> Schema["JSON schema check (planned)"]
+    Schema --> Proposed["Shown as Proposed"]
+    Proposed --> Confirm["Person confirms (planned)"]
+    Confirm --> Event["New event in the log"]
   end
-  subgraph Netlify["Netlify Functions (planned)"]
-    Fn["Function: rate limit, 8 s timeout"] --> Schema["JSON schema check"]
-  end
-  subgraph AIProvider["AI provider (external)"]
+  subgraph AIProvider["Firebase AI Logic (external)"]
     Model["Model call"]
   end
-  Mask --> Fn
-  Fn --> Model
-  Model --> Schema
-  Schema --> Proposed["Shown as Proposed"]
-  Proposed --> Confirm
+  Adapter --> Model
   None["No case data is stored on any server"]
-  Netlify -.- None
+  Device -.- None
 ```
 
 Flow C: the Family-mode link (planned). A redacted, encrypted snapshot sits in the URL fragment. The fragment

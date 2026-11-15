@@ -266,6 +266,7 @@ so that I can check the privacy claims (device-only case, no server database) wi
 
 1. THE Repository SHALL provide `docs/ARCHITECTURE.md` with Mermaid diagrams for C4 level 1 (system context), C4 level 2 (containers) and C4 level 3 (components of `@clawback/core`).
 2. THE `docs/ARCHITECTURE.md` SHALL include Mermaid data-flow diagrams for: the case on the device (event log, reducer, storage, export and import); the AI path (paste, `maskSensitive`, server function, schema check, user confirmation); and the Family-mode link (redacted, encrypted snapshot in the URL fragment).
+   > Note, 15 Nov 2026 (wave 12 CA12-21): D100(b) moved AI to the client adapter `apps/web/src/ai/` (Firebase AI Logic). Read "server function" here as "client AI adapter (`apps/web/src/ai/`)". The wording above is kept as written on 14 Nov 2026. `docs/ARCHITECTURE.md` Flow B now shows device, adapter, Firebase AI Logic, schema check.
 3. THE data-flow diagrams SHALL mark trust boundaries and SHALL show that no case data is stored on any server.
 4. THE README SHALL embed the C4 context diagram, the C4 container diagram and the case data-flow diagram, and link to `docs/ARCHITECTURE.md`.
 5. EVERY box in a diagram SHALL map to a path in `structure.md` or to a named external system, and a box for something not yet built SHALL be marked "planned".
