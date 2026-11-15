@@ -181,18 +181,36 @@ describe('scanForDigitRuns (PACK-PII-1)', () => {
     expect(issues[0]?.path).toContain('c');
   });
 
+  /**
+   * The snapshot must keep every value exactly. A JSON round trip turns -0 into 0, and toEqual
+   * tells -0 from 0, so a harmless input holding -0 would look "mutated". structuredClone keeps -0.
+   */
+  function expectScanIsPure(v: unknown): void {
+    const copy = structuredClone(v);
+    const a = scanForDigitRuns(v);
+    const b = scanForDigitRuns(v);
+    expect(a).toEqual(b);
+    expect(v).toEqual(copy);
+    expectShape(a, 'PACK-PII-1');
+  }
+
   test('country-packs R7.1: never throws, never mutates, and is deterministic for arbitrary JSON', () => {
     fc.assert(
       fc.property(fc.jsonValue(), (v) => {
-        const copy = cloneJson(v);
-        const a = scanForDigitRuns(v);
-        const b = scanForDigitRuns(v);
-        expect(a).toEqual(b);
-        expect(v).toEqual(copy);
-        expectShape(a, 'PACK-PII-1');
+        expectScanIsPure(v);
       }),
       fcConfig(),
     );
+  });
+
+  test('country-packs R7.1: regression, negative zero is read without change (shrunk example [{"":-0}])', () => {
+    const v: unknown = [{ '': -0 }];
+    expectScanIsPure(v);
+    // The snapshot itself must keep -0, otherwise the comparison above proves nothing for it.
+    const copy = structuredClone(v) as { '': number }[];
+    expect(Object.is(copy[0]?.[''], -0)).toBe(true);
+    expect(scanForDigitRuns(v)).toEqual([]);
+    expect(Object.is((v as { '': number }[])[0]?.[''], -0)).toBe(true);
   });
 });
 
