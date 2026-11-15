@@ -353,3 +353,9 @@ This is a process-only exception to the D102 scope lock. It adds no feature, no 
 (b) Guardrails: Kiro never runs `git commit` or `git push`. Kiro stops and asks before adding a dependency, changing any D decision or fact, adding scope, or touching steering files or agents. Hook H1 and the sandbox stay on. "Approve for me" is turned on only after the hooks are proven (T-107).
 (c) Why: the Kiro CLI sandbox blocks git and gives access-denied noise (FRICTION_LOG), so check runs and git are owner steps.
 FINAL LOCK returns at D103. Nothing else changes.
+
+## Dated notes, 15 Nov 2026 (evening, owner statements; no D decision changed in meaning)
+These are notes only. They add no feature, scope or fact. Evidence for item (a) is in `docs/evidence/pr-34-ci-2026-11-15.md`.
+(a) Wave 13 and the merge: the wave 13 verdict stays FAIL on file and is not edited. The owner merged PR #34 on the evidence of the green PR CI run (run 43742370266), which closes CA12-30. The Minor findings stay tracked in `docs/TODO.md`. CA12-21 stays disputed: the old wording is kept under dated notes on purpose.
+(b) NW12-14 (the `KEY_PREFIX` boundary in the env guard) is closed as "kept by decision": key markers anywhere in a value stay key-like (Option B, D103 era), because a false positive is cheaper than one leaked key.
+(c) The Crew app (D84) stays only in master cut order row 5 of `docs/TODO.md`. The English wording of the written description stays as recorded in D100(g). The five-person user drill (D73) happens after the app works end to end (calendar 22 to 23 Nov).

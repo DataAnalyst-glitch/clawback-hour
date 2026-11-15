@@ -11,6 +11,12 @@ One fixed way to run every feature spec. Process only; it adds no feature and no
 6. Records: journal, friction log, KIRO_USAGE, Est. Credits Used.
 7. STOP. The owner runs the check, commits and pushes.
 
+## Process rules from the owner (15 Nov 2026)
+- One prompt per spec step. Then `npm run check`. Then ONE commit and push.
+- A final double check at the end: `npm run check:ci`, a full independent review, proof screenshots, and the repo cleanup (30 Nov to 3 Dec).
+- Every commit message follows foundation R18: `type(scope): subject`, 72 characters at most, and `feat`, `fix`, `test` or `refactor` carry a requirement ID or "(spec <slug>, task <id>)". Owner commit commands therefore use `docs(<scope>): ...` or `feat(<scope>): ... (spec <slug>, task <id>)`.
+- Writing code with Kiro in chat is the expected way to build for Kiroween. The owner re-reads the official rules in a browser (T-093).
+
 ## Guardrails
 - Kiro never runs `git commit` or `git push`.
 - Kiro stops and asks before: adding a dependency, changing any D decision or fact, adding scope, or touching steering files or agents.

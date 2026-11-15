@@ -10,7 +10,8 @@ full), United States (`US`) and United Kingdom (`GB`). PRD module M9.
 ## Glossary
 
 - **Pack**: one JSON file per country in `packages/packs/`.
-- **Source URL**: the official or reputable page a value was verified against.
+- **Source URL**: the official page (government, regulator, police or bank-of-record domain, see
+  `pack-sources.md` and D35) a value was verified against.
 - **Deadline rule**: `{ "workingDays": n }`, `{ "months": n }` or `"asap"`.
 
 ## Requirements
@@ -38,7 +39,8 @@ my country, so that I contact the right place first.
 1. WHEN the active country changes THEN THE SYSTEM SHALL load that country's steps,
    contacts, deadlines and formats without code changes.
 2. THE SYSTEM SHALL order ritual steps exactly as listed in the pack.
-3. WHERE the pack marks a step `critical`, THE SYSTEM SHALL require it before binding.
+3. WHERE the pack marks a step `critical`, THE SYSTEM SHALL require it before the case can reach
+   `BOUND` (foundation R10.10: `BOUND` is reached exactly when every critical step is done).
 
 ### Requirement 3: Reference validation
 
@@ -61,7 +63,8 @@ rights by waiting.
 
 1. WHEN a rule is `workingDays` THEN THE SYSTEM SHALL count only working days, skipping
    weekends and the pack's listed holidays, excluding the event day.
-2. WHEN a rule is `months` THEN THE SYSTEM SHALL add calendar months to the event date.
+2. WHEN a rule is `months` THEN THE SYSTEM SHALL add calendar months to the event date, using the
+   last day of the target month when that month is shorter than the event day.
 3. WHEN a rule is `asap` THEN THE SYSTEM SHALL show an "act as soon as possible" message
    and no date.
 4. THE SYSTEM SHALL always compute a due time later than the event time.
@@ -88,9 +91,28 @@ product can scale.
 
 ## Correctness properties
 
-- P1 (Req 1.1): for any pack, every contact and deadline has a non-empty `sourceUrl`.
-- P2 (Req 4.1): for any event time and holiday list, a `workingDays: 3` deadline lands
+- P1 (country-packs R1.1): for any pack, every contact and deadline has a non-empty `sourceUrl`.
+- P2 (country-packs R4.1): for any event time and holiday list, a `workingDays: 3` deadline lands
   on a working day that is not a listed holiday, and is after the event time.
-- P3 (Req 4.2): for any event date, a `months: 13` deadline is 13 calendar months later
+- P3 (country-packs R4.2): for any event date, a `months: 13` deadline is 13 calendar months later
   (clamped to month end where needed).
-- P4 (Req 5.2): for any message key, proper placeholders are identical across locales.
+- P4 (country-packs R5.2): for any message key, proper placeholders are identical across locales.
+
+## Reconcile notes (15 Nov 2026, country-packs step 1 of 2)
+
+Nothing was run. The Kiro `/spec analyze_requirements` command was not run by this agent (it is an IDE
+or CLI command). A manual analysis is in `design.md` under "Reconcile findings".
+
+Wording-only edits made above, nothing else changed: (1) Glossary "Source URL" said "official or
+reputable page"; `pack-sources.md` and D35 allow official sources only. (2) R2.3 "before binding" now
+points to `BOUND` (foundation R10.10). (3) R4.2 now states the month-end rule that P3 already assumed.
+(4) Property IDs now use the `country-packs R<x.y>` form (`testing.md`, `structure.md`).
+
+Needs owner decision (meaning changes, not edited here; the full list is in the step 1 report and the
+proposed criteria R7 to R12 are in `design.md`):
+1. Approve the proposed new requirements R7 to R12 (sources on every pack item, official-domain check,
+   build and release modes, no card-length numbers, effective dates and anchors, unknown inputs,
+   placeholders in messages).
+2. R5.1 requires `hi` for India. D8 and `i18n.md` rule 2 say Hindi is optional until Tier 2.
+3. Starter pack sources are not official (pack-sources.md), and the US pack has no verified phone helpline.
+4. R6.1 "no other code change" cannot hold while core fixes the country list to `IN`, `US`, `GB`.

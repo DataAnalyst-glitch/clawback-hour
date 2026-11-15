@@ -214,6 +214,12 @@ Already covered by an existing item, so no new id: the steering-warnings screens
 | T-117 | After the specs (Minor): add the missing stages to `npm run check`: pack validator, locale parity, copy lint, secret scan, dependency audit, AI eval suite, traceability. Until then `tech.md` (Gates) says they are planned | wave 13 N-03, NEW-04, NW12-SI1 | Open |
 | T-118 | After the specs (Minor): make `checkTestTitles` in `scripts/hygiene.mjs` check each `test(` and `it(` title, not one title per file | wave 13 N-01 | Open |
 
+## Added 15 Nov 2026 (evening, after PR #34 merged; records only)
+| ID | Item | Source | Status |
+| --- | --- | --- | --- |
+| T-119 | CodeQL note for T-068 and T-080: the CodeQL "analyze" job failed on PR #34 because code scanning is not enabled for the private repo ("Code scanning is not enabled for this repository"). It is not a required check. Expected to work once the repo is public. Re-check the first run after the repo goes public; evidence in `docs/evidence/pr-34-ci-2026-11-15.md` | owner statement 15 Nov, T-068, T-080 | Open |
+| T-120 | Append the CI run ids (and the commit each ran at) of the next pull request to `docs/evidence/pr-34-ci-2026-11-15.md`, or to a new dated file if the next PR needs its own. The run ids so far are owner statements | owner statement 15 Nov | Open |
+
 ## Owner guidance rule
 Every step given to the owner must state four things:
 1. The exact place (Kiro chat or Terminal) and the exact command or prompt to paste.
