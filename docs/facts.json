@@ -100,6 +100,7 @@
       "source": "https://www.stopscamsuk.org.uk/159",
       "asOf": "2026-11-13",
       "status": "verified-official",
+      "note": "F39 also records 159, from a second Stop Scams UK page (asOf 2026-11-15); the two overlap on purpose and are kept as separate source records. Stop Scams UK is an industry body, not a government, regulator or police page; whether industry-body pages count as official is an owner decision (F3 note, 15 Nov 2026; status unchanged).",
       "usedIn": [
         "pack:gb",
         "pause-gate"
@@ -143,6 +144,7 @@
       "source": "https://www.takefive-stopfraud.org.uk/advice/general-advice/impersonation-fraud/",
       "asOf": "2026-11-13",
       "status": "verified-official",
+      "note": "The source is Take Five, an industry-run campaign site, not a government, regulator or police page. Whether industry-body pages count as official is an owner decision (F3 note, 15 Nov 2026; status unchanged).",
       "usedIn": [
         "card:courier",
         "card:safe-account",
@@ -155,6 +157,7 @@
       "source": "https://www.psr.org.uk/information-for-consumers/app-fraud-reimbursement-protections",
       "asOf": "2026-11-14",
       "status": "verified-official",
+      "note": "F37 records the same PSR figures from the same page, read on 2026-11-15 with status needs-official-url. The two records overlap on purpose and have different statuses; the owner decides whether to merge them after re-checking the page in a browser (F3 note, 15 Nov 2026; status unchanged).",
       "usedIn": [
         "pack:gb",
         "followup:gb"
@@ -393,7 +396,7 @@
       "source": "https://www.psr.org.uk/information-for-consumers/app-fraud-reimbursement-protections/",
       "asOf": "2026-11-15",
       "status": "needs-official-url",
-      "note": "Page read by the owner's chat assistant on 2026-11-15 because the Kiro fetch tool returned 404; owner to re-check in a browser before release. The page shows no date and still uses the old name \"Action Fraud\", so it may be out of date.",
+      "note": "Page read by the owner's chat assistant on 2026-11-15 because the Kiro fetch tool returned 404; owner to re-check in a browser before release. The page shows no date and still uses the old name \"Action Fraud\", so it may be out of date. F15 records the same PSR figures from the same page with status verified-official; see the note on F15 (F3 note, 15 Nov 2026).",
       "usedIn": [
         "docs"
       ]
@@ -415,7 +418,7 @@
       "source": "https://stopscamsuk.org.uk/our-programmes/159-phone-number/",
       "asOf": "2026-11-15",
       "status": "verified-official",
-      "note": "Research file UK-11 to UK-14. Stop Scams UK launched 159 in September 2021 (https://stopscamsuk.org.uk/our-programmes/); telecom companies provide the phone service and banks handle the calls. The research file could not confirm from an opened page what 159 is not used for.",
+      "note": "Research file UK-11 to UK-14. Stop Scams UK launched 159 in September 2021 (https://stopscamsuk.org.uk/our-programmes/); telecom companies provide the phone service and banks handle the calls. The research file could not confirm from an opened page what 159 is not used for. F10 also records 159; see the note on F10. Stop Scams UK is an industry body; whether such pages count as official is an owner decision (F3 note, 15 Nov 2026; status unchanged).",
       "usedIn": [
         "docs"
       ]

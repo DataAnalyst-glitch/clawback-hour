@@ -17,7 +17,7 @@ Status: Open, Doing, Done. Last updated 15 Nov 2026 (pass F2).
 | T-009 | Decide runtime AI provider, API key and monthly cap (not Kiro credits) | scope notes | Open |
 | T-040 | Apply D92: Kiro adds the three rules (AI never does money/date maths, unknown is not zero, resume per AI stage) to ai-boundaries.md and reliability-error-handling.md, and as requirements plus property tests in evidence-extractor and recovery-shield specs | D92 | Open |
 | T-041 | Save redacted Kiro session transcripts (about 8 key sessions) in docs/evidence/transcripts/ with an index in KIRO_USAGE.md; start now with steering review, permissions, foundation spec | D93b | Open |
-| T-042 | SYNTHETIC DEMO mark on all demo screens/data/video frames plus a test that fails without it (Kiro adds in the demo/judge-mode work) | D93a | Open |
+| T-042 | SYNTHETIC DEMO mark on all demo screens/data/video frames plus a test that fails without it (Kiro adds in the demo/judge-mode work). Note (F3, 15 Nov 2026, wave 12 CA12-25): fixed in 19fcae9 for the data part only; `scripts/seed-demo.mjs` writes `synthetic: true` and the test pins the key list. The visible mark and the test that fails without it stay open | D93a | Open |
 | T-043 | Surface parity test: the same fixtures through app, share-to-check, before-you-pay, Stitch View, MCP and demo give the same verdict class; one verdict function in core | D94a | Open |
 | T-044 | README "Known limitations" section written from the D94(b) list, each limit linked to its decision or test; tick it in SUBMISSION_QA. Note (15 Nov 2026): also a "non-goals" part linking D102 (see T-098) | D94b | Open |
 | T-045 | README "Five engineering rules" table (AI is not final authority; evidence first; least privilege; fail secure; human approval), each row linked to the decision, steering file or test that enforces it (D48/D92a, D90g, D90a + permissions, D92b, AGENTS rule 1/D94) | Nov 13 review | Open |
@@ -119,7 +119,7 @@ Kiroween stays the main goal. Tasks marked OWNER TASK are done by the project ow
 | T-079 | THIRD_PARTY_NOTICES.md | D100 g | Open |
 | T-080 | Pull T-068 repo clean-up and the public release (T-030) forward to 29 Nov; T-068 and T-030 keep their ids and wording | D100 g, h | Open |
 | T-081 | Firebase Devpost page: English description, how Firebase AI Logic is used, "built during the period" summary, disclosure of pre-existing work (project started 7 Nov, Firebase period began 11 Nov) | D100 g | Open |
-| T-082 | Firebase video cut: 3 minutes maximum, English, no Kiro or other third-party branding, same real footage as the Kiroween cut | D100 g | Open |
+| T-082 | Firebase video cut: 3 minutes maximum; language per the rules (English, or with English subtitles; owner to decide which); no Kiro or other third-party branding, same real footage as the Kiroween cut | D100 g | Open |
 | T-083 | Tag firebase-submission on 30 Nov and kiroween-submission on the Kiroween submission day (3 Dec IST), on the submitted commits | D100 g, j | Open |
 | T-084 | OWNER TASK: ask the Firebase organisers whether a PWA or TWA counts as the Android platform; save the answer as a file. Until answered, platform is Web (Chrome) | D100 j | Open |
 | T-085 | OWNER TASK: check Gemini Nano readiness on the owner's own PC: Chrome 139 or newer, the Prompt API flag, free disk space; report what happens. Note (15 Nov 2026): planned 16 Nov as an early-setup owner task | D100 a | Open |
@@ -184,11 +184,11 @@ Rules for the calendar:
 ## Master cut order (owner approved 15 Nov 2026; one list, wave 12 CA12-19)
 Work is cut from the bottom of this list first. Items inside one row keep the order written in that row.
 1. Tier 1 and the video. Never cut.
-2. Kiro variety: hooks, the compaction hook, the skill, the steering check, agents, MCP. Never cut hooks, the compaction hook, the skill or the steering check. The Kiro extras inside this row are cut in this order: Crew, then Schedule, then CLI v3, then workflows.
+2. Kiro variety: hooks, the compaction hook, the skill, the steering check, agents, MCP. Never cut hooks, the compaction hook, the skill or the steering check. The Kiro extras inside this row are cut in this order: Schedule, then CLI v3, then workflows. The Crew app is not in this row; it is listed once, in row 5.
 3. Firebase hybrid, only if the 24 Nov gate says Go (D100(i)). Inside it, the Firebase-only items in D100(g) go first; D100 (a) to (f), (k) and (l) never.
 4. D87 cards and D98/D99 (D98 and D99 ship together or not at all, and go before Tactic Highlighter D51).
 5. D77, the D86 widget, D101 and the Crew app. D101 is dropped first of all Tier 1.5 work, so it is cut before anything else in this row.
-Note: the Crew app appears in row 2 (as a Kiro extra, first to go inside that row) and in row 5 (as the calendar listed it). The owner confirms how the two fit (see the F2 slips list in the 15 Nov journal entry).
+Note (F3, 15 Nov 2026): the Crew app now appears once in this list, in row 5. The earlier second mention in row 2 was removed so the list has one place per item; the owner can move it if they disagree.
 
 ## Added 15 Nov 2026 (final fix pass)
 | ID | Item | Source | Status |
