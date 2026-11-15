@@ -14,7 +14,7 @@ const quoteArb = fc.constantFrom("'", '"', '`');
 const numArb = fc.integer({ min: 0, max: 99 });
 
 const problem = (path: string): string =>
-  `GATE-TITLE ${path}: add a test title that starts with "foundation R<x.y>:"`;
+  `GATE-TITLE ${path}: add a test title that starts with "<spec-slug> R<x.y>:"`;
 
 describe('hygiene: test titles carry a requirement ID', () => {
   test('foundation R15.2: a title that starts with an ID passes, one without it fails', () => {
@@ -115,6 +115,53 @@ describe('hygiene: test titles carry a requirement ID', () => {
     ];
     const expected = [problem('a/one.test.ts'), problem('e2e/three.spec.ts')];
     expect(checkTestTitles(files)).toEqual(expected);
+  });
+
+  test('foundation R15.2: a kebab-case spec slug such as country-packs passes', () => {
+    const good = [
+      "test('country-packs R1.1: x', () => {});",
+      "test('foundation R10.2 R10.3: x', () => {});",
+      "it('golden-hour-ritual R2.1: x', () => {});",
+      "test('country-packs R1.1 R2.2: x', () => {});",
+      "describe(\n  'country-packs R1.1: wrapped',\n  () => {},\n);",
+    ];
+    for (const text of good) {
+      expect(checkTestTitles([{ path: 'x/y.test.ts', text }])).toEqual([]);
+    }
+  });
+
+  test('foundation R15.2: a non-kebab slug or an ID without R fails', () => {
+    const bad = [
+      "test('Country_Packs R1.1: x', () => {});",
+      "test('country_packs R1.1: x', () => {});",
+      "test('CountryPacks R1.1: x', () => {});",
+      "test('country-packs 1.1: x', () => {});",
+      "test('country-packs R1: x', () => {});",
+      "test('country-packs r1.1: x', () => {});",
+      "test('-country-packs R1.1: x', () => {});",
+      "test('R1.1: x', () => {});",
+    ];
+    for (const text of bad) {
+      expect(checkTestTitles([{ path: 'x/y.test.ts', text }])).toEqual([problem('x/y.test.ts')]);
+    }
+  });
+
+  test('foundation R15.2: a kebab-case ID outside the first string argument still fails', () => {
+    const bad = [
+      "const label = 'country-packs R1.1: not a title';",
+      "const titles = ['country-packs R1.1: not a title'];",
+      "const pair = { title: 'country-packs R1.1: not a title' };",
+      '// country-packs R1.1: only in a comment',
+    ];
+    for (const text of bad) {
+      expect(checkTestTitles([{ path: 'x/y.test.ts', text }])).toEqual([problem('x/y.test.ts')]);
+    }
+  });
+
+  test('foundation R15.2: the GATE-TITLE message names <spec-slug> R<x.y>', () => {
+    const [message] = checkTestTitles([{ path: 'a/b.test.ts', text: 'export {};' }]);
+    expect(message).toContain('<spec-slug> R<x.y>');
+    expect(message).not.toContain('foundation R<x.y>');
   });
 
   test('foundation R15.2: an empty list of files gives no problems', () => {

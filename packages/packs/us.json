@@ -1,36 +1,68 @@
 {
   "meta": {
+    "schemaVersion": 1,
     "country": "US",
-    "version": "0.1.0-draft",
+    "version": "0.2.0-draft",
+    "status": "draft",
     "lastVerified": "2026-11-06",
     "locales": ["en"],
-    "note": "DRAFT: re-verify every value on the official source before the demo."
+    "utcOffsetMinutes": -300,
+    "note": "DRAFT: re-verify every value on the official source before the demo. No US phone helpline has a verified official source yet. The time zone offset is approximate (other US zones and daylight saving are not modelled)."
   },
   "steps": [
-    { "id": "tell", "titleKey": "ritual.step.tell.title", "critical": true },
-    { "id": "evidence", "titleKey": "ritual.step.evidence.title", "critical": true },
-    { "id": "confirm", "titleKey": "ritual.step.confirm.title", "critical": true },
-    { "id": "call_bank", "titleKey": "ritual.step.callBank.title", "contactRef": "own_bank", "critical": true },
-    { "id": "save_ack", "titleKey": "ritual.step.saveAck.title", "critical": true },
-    { "id": "report_ftc", "titleKey": "ritual.step.reportFtc.title", "contactRef": "ftc", "critical": false },
-    { "id": "report_ic3", "titleKey": "ritual.step.reportIc3.title", "contactRef": "ic3", "critical": false }
+    {
+      "id": "tell",
+      "titleKey": "ritual.step.tell.title",
+      "critical": true,
+      "requires": [],
+      "source": { "asOf": "2026-11-15", "status": "needs-official-url" }
+    },
+    {
+      "id": "evidence",
+      "titleKey": "ritual.step.evidence.title",
+      "critical": true,
+      "requires": ["tell"],
+      "source": { "asOf": "2026-11-15", "status": "needs-official-url" }
+    },
+    {
+      "id": "confirm",
+      "titleKey": "ritual.step.confirm.title",
+      "critical": true,
+      "requires": ["evidence"],
+      "source": { "asOf": "2026-11-15", "status": "needs-official-url" }
+    },
+    {
+      "id": "call-bank",
+      "titleKey": "ritual.step.callBank.title",
+      "critical": true,
+      "requires": ["confirm"],
+      "contactRef": "own-bank",
+      "source": { "asOf": "2026-11-15", "status": "needs-official-url" }
+    },
+    {
+      "id": "save-ack",
+      "titleKey": "ritual.step.saveAck.title",
+      "critical": true,
+      "requires": ["call-bank"],
+      "source": { "asOf": "2026-11-15", "status": "needs-official-url" }
+    },
+    {
+      "id": "report-ic3",
+      "titleKey": "ritual.step.reportIc3.title",
+      "critical": false,
+      "requires": ["save-ack"],
+      "contactRef": "ic3",
+      "source": { "url": "https://www.ic3.gov/", "asOf": "2026-11-15" }
+    }
   ],
   "contacts": [
     {
-      "id": "own_bank",
+      "id": "own-bank",
       "name": "Your bank or money transfer service's fraud line",
       "value": "Use the number on your card, statement or the official app. Ask for a recall of the transfer.",
       "type": "instruction",
       "purposeKey": "contact.ownBank.purpose",
-      "sourceUrl": "https://www2.helpwithmybank.gov/help-topics/fraud-scams/scams/wire-transfer-scams/wire-transfer-scams-victim.html"
-    },
-    {
-      "id": "ftc",
-      "name": "Federal Trade Commission — ReportFraud",
-      "value": "https://reportfraud.ftc.gov",
-      "type": "url",
-      "purposeKey": "contact.ftc.purpose",
-      "sourceUrl": "https://www.scamwarners.com/report-a-scam"
+      "source": { "asOf": "2026-11-15", "status": "needs-official-url" }
     },
     {
       "id": "ic3",
@@ -38,50 +70,44 @@
       "value": "https://www.ic3.gov",
       "type": "url",
       "purposeKey": "contact.ic3.purpose",
-      "sourceUrl": "https://www.scamwarners.com/report-a-scam"
-    },
-    {
-      "id": "identitytheft",
-      "name": "IdentityTheft.gov",
-      "value": "https://www.identitytheft.gov",
-      "type": "url",
-      "purposeKey": "contact.identityTheft.purpose",
-      "sourceUrl": "https://www.scamwarners.com/report-a-scam"
+      "source": { "url": "https://www.ic3.gov/", "asOf": "2026-11-15" }
     }
   ],
   "deadlines": [
     {
-      "id": "wire_recall",
+      "id": "wire-recall",
       "rule": "asap",
+      "anchor": "incident",
       "messageKey": "deadline.wireRecall",
-      "sourceUrl": "https://www2.helpwithmybank.gov/help-topics/fraud-scams/scams/wire-transfer-scams/wire-transfer-scams-victim.html"
+      "source": { "asOf": "2026-11-15", "status": "needs-official-url" }
     }
   ],
-  "holidays": [],
-  "refFormats": [
-    { "mode": "wire", "label": "Wire confirmation / reference number", "pattern": "^[A-Za-z0-9-]{6,35}$", "minLen": 6, "maxLen": 35 },
-    { "mode": "p2p", "label": "Payment app transaction ID", "pattern": "^[A-Za-z0-9-]{6,40}$", "minLen": 6, "maxLen": 40 }
-  ],
+  "holidays": { "dates": [] },
+  "refFormats": [],
   "scamScripts": [
     {
-      "id": "task_job",
+      "id": "task-job",
       "redFlags": { "en": ["work from home", "task", "rate products", "pay to unlock", "Telegram", "crypto deposit"] },
-      "factCardKey": "fact.taskJob"
+      "factCardKey": "fact.taskJob",
+      "source": { "asOf": "2026-11-15", "status": "needs-official-url" }
     },
     {
-      "id": "tech_support",
+      "id": "tech-support",
       "redFlags": { "en": ["your computer is infected", "Microsoft support", "remote access", "AnyDesk", "refund overpaid"] },
-      "factCardKey": "fact.techSupport"
+      "factCardKey": "fact.techSupport",
+      "source": { "asOf": "2026-11-15", "status": "needs-official-url" }
     },
     {
-      "id": "gov_impersonation",
+      "id": "gov-impersonation",
       "redFlags": { "en": ["IRS", "Social Security suspended", "warrant", "pay with gift cards", "bitcoin ATM"] },
-      "factCardKey": "fact.govImpersonation"
+      "factCardKey": "fact.govImpersonation",
+      "source": { "url": "https://consumer.ftc.gov/articles/how-avoid-government-impersonation-scam", "asOf": "2026-11-13" }
     },
     {
       "id": "grandparent",
       "redFlags": { "en": ["grandma it's me", "I'm in jail", "bail money", "don't tell mom", "accident"] },
-      "factCardKey": "fact.grandparent"
+      "factCardKey": "fact.grandparent",
+      "source": { "asOf": "2026-11-15", "status": "needs-official-url" }
     }
   ],
   "packetFields": [
@@ -93,15 +119,20 @@
     { "portalField": "How the scammer contacted you", "caseField": "contactMethod" },
     { "portalField": "What happened", "caseField": "description" }
   ],
+  "packetFieldsSource": { "asOf": "2026-11-15", "status": "needs-official-url" },
   "messages": {
     "en": {
+      "ritual.step.tell.title": "Tell someone you trust",
+      "ritual.step.evidence.title": "Keep your evidence",
+      "ritual.step.confirm.title": "Confirm the details",
+      "ritual.step.callBank.title": "Call your bank's fraud line",
+      "ritual.step.saveAck.title": "Save your acknowledgement number",
+      "ritual.step.reportIc3.title": "Report to the FBI's IC3",
       "contact.ownBank.purpose": "Call first. Ask them to recall or stop the transfer and secure your account.",
-      "contact.ftc.purpose": "Report the scam to the FTC. It feeds national law enforcement.",
-      "contact.ic3.purpose": "Report online scams to the FBI's IC3, especially large losses.",
-      "contact.identityTheft.purpose": "Use this if your personal information was stolen.",
-      "deadline.wireRecall": "Contact your bank right away. A recall works best within hours.",
-      "fact.taskJob": "Real jobs never ask you to pay to earn money.",
-      "fact.techSupport": "Real tech companies don't call you about viruses or ask for remote access.",
+      "contact.ic3.purpose": "Report online scams to the FBI's IC3. You can report even if you are not sure.",
+      "deadline.wireRecall": "Contact your bank right away. Ask about recalling the transfer.",
+      "fact.taskJob": "These signs can point to a scam. Check with your bank or an official channel before you act.",
+      "fact.techSupport": "These signs can point to a scam. Check with your bank or an official channel before you act.",
       "fact.govImpersonation": "Government agencies never demand payment by gift card, crypto or wire.",
       "fact.grandparent": "Hang up and call your family member back on their usual number."
     }

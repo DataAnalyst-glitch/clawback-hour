@@ -32,3 +32,18 @@ export { verifyChain } from './verify-chain';
 export { headHash } from './head-hash';
 export { parseLog } from './parse-log';
 export { reduceCase } from './reduce-case';
+export {
+  parseIsoDate,
+  formatIsoDate,
+  dayNumber,
+  fromDayNumber,
+  weekday,
+  addMonths,
+} from './civil-date';
+export type { CivilDate } from './civil-date';
+export { validateDeadlineRule } from './deadline-rule';
+export type { DeadlineRule } from './deadline-rule';
+export { computeDeadline } from './compute-deadline';
+export type { DeadlineContext, DeadlineOutcome } from './compute-deadline';
+export { validateRef } from './validate-ref';
+export type { RefCheck, RefFormat } from './validate-ref';

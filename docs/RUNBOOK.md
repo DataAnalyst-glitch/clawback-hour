@@ -3,7 +3,7 @@
 Short, do-this-now steps for the owner. Keep it current; test each drill once before submission.
 
 ## Site down or broken deploy
-1. Check the uptime monitor and `/api/health`.
+1. Check the uptime monitor and `/api/health`. (Planned, not built as of 16 Nov 2026: no `/api/health` function and no uptime monitor exist yet. Until they do, open the live site by hand.)
 2. Netlify → Deploys → pick the last good deploy → **Publish deploy** (one-click rollback).
 3. Open an issue with what happened; fix on a branch; merge only with CI green.
 

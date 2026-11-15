@@ -1,7 +1,7 @@
 # Clawback Hour to-do list
 
 Every item has an ID. Say "T-0xx done" to close one. This file and docs/REPO_CLEANUP.md are scaffolding: they are archived and removed from main before the repo goes public (T-068). Scope is locked at D102 (D101 was the one reopening, 15 Nov 2026); new ideas go to `AFTER_HACKATHON.md`.
-Status: Open, Doing, Done. Last updated 15 Nov 2026 (pass F2).
+Status: Open, Doing, Done. Last updated 16 Nov 2026 (master plan records; earlier passes F2 to F4 on 15 Nov).
 
 ## Week 1 (14-20 Nov): foundation and Kiro setup
 | ID | Item | Source | Status |
@@ -13,7 +13,7 @@ Status: Open, Doing, Done. Last updated 15 Nov 2026 (pass F2).
 | T-005 | Agent team with two-key rule (architect, implementer, test-author, safety-reviewer, critic-judge, pack-researcher) | D90a | Open |
 | T-006 | Remake the imported agents and the Power inside Kiro | prompt 5b | Open |
 | T-007 | STRIDE threat model, including the device-lock/app-PIN question. Note (15 Nov 2026): this is the STRIDE table inside docs/SECURITY.md (D82d) named in the production-readiness documents item T-101; one item, not two. `docs/SECURITY.md` has no STRIDE table yet | prompt 6b | Open |
-| T-008 | Refine and run specs one at a time: golden-hour-ritual, evidence-extractor, country-packs, recovery-shield, safe-word, aftercare, i18n-toggle | prompt 6 | Open |
+| T-008 | Refine and run specs one at a time: golden-hour-ritual, evidence-extractor, country-packs, recovery-shield, safe-word, aftercare, i18n-toggle. Note (16 Nov 2026, country-packs task 7.3): independent review done as read at fc401b5; night-watch, count-architect and the safety-review skill all ended FAIL and grim-judge's verdict is FAIL, with 7 items to fix before the pull request (see `docs/evidence/reviews/country-packs-verdict-2026-11-16.md`). country-packs stays "implemented, awaiting fixes and a green CI run"; no PR yet. Update (16 Nov 2026, content fixes): verdict items 1, 2, 3, 5 and 6 (code and tests) and the content part of item 4 (fact cards F-01 to F-05, scope phrase F-08) are written, not run; item 7 (status "draft", D106) is NOT applied and waits for the owner decision T-146; re-review is T-145. Update (16 Nov 2026): T-146 was decided (GB draft, IN ready) and the re-review of commit 1741062 ended PASS WITH CONDITIONS as read; three test-only conditions are T-148; no pull request and no CI run yet | prompt 6 | Open |
 | T-009 | Decide runtime AI provider, API key and monthly cap (not Kiro credits) | scope notes | Open |
 | T-040 | Apply D92: Kiro adds the three rules (AI never does money/date maths, unknown is not zero, resume per AI stage) to ai-boundaries.md and reliability-error-handling.md, and as requirements plus property tests in evidence-extractor and recovery-shield specs | D92 | Open |
 | T-041 | Save redacted Kiro session transcripts (about 8 key sessions) in docs/evidence/transcripts/ with an index in KIRO_USAGE.md; start now with steering review, permissions, foundation spec | D93b | Open |
@@ -161,8 +161,8 @@ Scope lock returns at D102. These items come from owner decisions of 15 Nov 2026
 | Date | Plan |
 | --- | --- |
 | 15 Nov | Fix wave A done; records pass; steering check (owner, T-103) |
-| 16 Nov | Kiro setup C1 (hooks, compaction hook, safety-review skill); Kiro Web docs-review PR (T-104); wave 12 independent review; foundation PR to main; first Netlify deploy of the shell (T-019); Firebase console and App Check debug token (owner, T-108); Nano check (owner, T-085) |
-| 17 Nov | Kiro setup C2 (workflows, dev-time MCP, Firebase/Netlify MCP or Power); "Approve for me" on (T-107); country-packs spec (facts T-011 and T-064 checked first) |
+| 16 Nov | Kiro setup C1 (hooks, compaction hook, safety-review skill); Kiro Web docs-review PR (T-104); wave 12 independent review; foundation PR to main; first Netlify deploy of the shell (T-019); Firebase console and App Check debug token (owner, T-108); Nano check (owner, T-085) (16 Nov 2026, master plan: the country-packs spec was started early, on 15 to 16 Nov instead of 17 Nov; the build is committed as 8383c6f and `npm run check` passed on the owner's PC on 16 Nov; independent review 7.3, the PR and CI are still pending; the owner tasks T-108, T-085, T-019 and T-104 are still open) |
+| 17 Nov | Kiro setup C2 (workflows, dev-time MCP, Firebase/Netlify MCP or Power); "Approve for me" on (T-107); country-packs spec (facts T-011 and T-064 checked first) (16 Nov 2026, master plan: the country-packs spec moved to 16 Nov; 17 Nov is C2 plus T-126, T-127 and T-128; T-113 H1 re-test before T-107) (16 Nov 2026, D105: also T-136, the edge-value test audit, and T-137, the owner decision on agents running `npm run test` in the sandbox, at C2) |
 | 18 Nov | golden-hour-ritual spec |
 | 19 Nov | evidence-extractor spec and the AI adapter (T-073, T-074, T-076) |
 | 20 Nov | recovery-shield and safe-word specs (safe-word through the CLI, T-105) |
@@ -180,6 +180,22 @@ Rules for the calendar:
 - When a feature works, save a 20-second real footage clip (D97e).
 - Cut order: see the master cut order below. It is the only cut order; other files point here.
 - Freeze: no new features, decisions or documents until Tier 1 is live (D102; process-only exceptions are listed in D102 and D103).
+
+## Master plan (owner approved 16 Nov 2026)
+Recorded from the owner's chat approval of 16 Nov 2026 (D104 and the dated notes in `docs/DECISIONS.md`). It orders the Locked calendar above and does not replace it. All tiers (1, 1.5, 2) are planned and reviewed at the 22 Nov and 24 Nov gates. Nothing here is verified yet. Deadlines in IST are as the owner gave them and need a browser re-read (T-093).
+| Date | Plan | T-IDs |
+| --- | --- | --- |
+| 16 Nov | Finish country-packs: independent review 7.3, PR, CI green, merge. This records pass. Owner tasks the same day | T-108, T-085, T-019, T-104; T-084 (ask the Firebase organisers); T-116 (read the first PR run's CI logs) |
+| 17 Nov | C2 setup: workflows, dev-time MCP, Firebase/Netlify MCP or Power; the pack-validator MCP server, then the Power packaged from it; the workflow recipe. The T-113 H1 re-test comes before T-107 ("Approve for me") | T-016, T-054, T-126, T-127, T-128, T-133 (H1 part), T-113, T-107, T-058 (16 Nov 2026, D105: also T-136, T-137) |
+| 18 to 21 Nov | Specs per the Locked calendar. First real run of the workflow recipe on 18 Nov | T-128, T-129, T-131; specs per the calendar (T-073, T-074, T-076 on 19 Nov; T-105 on 20 Nov) |
+| 22 Nov | Integration, e2e, failure drills, judge-demo, live deploy, Web Schedule job, first user drill (D73, only once the app works end to end) | T-019, T-106 |
+| 23 Nov | Buffer and the Firebase hybrid proof | T-087, T-077 |
+| 24 Nov | Go/No-Go gate and the Tier 1.5 / Tier 2 review | T-086, T-027 |
+| 25 to 29 Nov | Proof screenshots by 29 Nov; repo public with an OSI licence; one video per hackathon; blog post; Social Blitz post | T-113, T-133, T-030, T-035, T-082, T-036, T-093 |
+| 30 Nov | Tag `firebase-submission` and submit to Firebase (deadline 1 Dec 03:30 IST) | T-083, T-135 |
+| 30 Nov to 3 Dec | Repo cleanup and the final check; Kiroween submit on 3 Dec (deadline 5 Dec 03:30 IST) | T-068, T-034, T-038, T-135 |
+
+Per spec: one prompt (two if the spec is large), then `npm run check` run by the owner, then independent review, then one commit and one push; edge-value test rule and standing compliance gates (D105). A final full check (`npm run check:ci`, a full independent review, proof screenshots, repo cleanup) runs at the end. Kiro never runs `git commit` or `git push` (D103).
 
 ## Master cut order (owner approved 15 Nov 2026; one list, wave 12 CA12-19)
 Work is cut from the bottom of this list first. Items inside one row keep the order written in that row.
@@ -210,9 +226,112 @@ Already covered by an existing item, so no new id: the steering-warnings screens
 
 | ID | Item | Source | Status |
 | --- | --- | --- | --- |
-| T-116 | OWNER TASK: identify the flaky test. One full-suite run at 3b80185 had 1 failed of 445; reruns passed (445 of 445, and 15 reruns of `vitest run scripts` all passed). The failing test was not identified. Read the CI logs of the first PR run; if it fails, fix before merge | owner statement 15 Nov, wave 13 CA12-30 | Open |
+| T-116 | OWNER TASK: identify the flaky test. One full-suite run at 3b80185 had 1 failed of 445; reruns passed (445 of 445, and 15 reruns of `vitest run scripts` all passed). The failing test was not identified. Read the CI logs of the first PR run; if it fails, fix before merge. Note (16 Nov 2026, records): a test-wrapper bug in `packages/core/src/canonical-json.prop.test.ts` was found and fixed on 16 Nov (a generated key "s" overwrote the bad part), and a regression test was added. Whether this is the flaky test of this item is NOT confirmed; the link stays open until the failing test is identified | owner statement 15 Nov, wave 13 CA12-30 | Open |
 | T-117 | After the specs (Minor): add the missing stages to `npm run check`: pack validator, locale parity, copy lint, secret scan, dependency audit, AI eval suite, traceability. Until then `tech.md` (Gates) says they are planned | wave 13 N-03, NEW-04, NW12-SI1 | Open |
 | T-118 | After the specs (Minor): make `checkTestTitles` in `scripts/hygiene.mjs` check each `test(` and `it(` title, not one title per file | wave 13 N-01 | Open |
+
+## Added 15 Nov 2026 (country-packs step 2; content with no home spec, owner decision 11)
+These are NOT built in the country-packs spec. The "suggested home" is the orchestrator's suggestion; the owner decides.
+| ID | Item | Source | Suggested home | Status |
+| --- | --- | --- | --- | --- |
+| T-121 | D77 scam types (AI impersonation, fake government APK) and the compromised-phone stop-loss rule: pack scam scripts and cards | D77, product.md | recovery-shield spec | Open |
+| T-122 | D86 CEIR contact (no verified-official fact in `docs/facts.json` yet; needs a source first) | D86 | a pack-content follow-up after T-094 style research | Open |
+| T-123 | D87 Scam Alert Cards ("never" lines, forward to family, pressure check) | D87 | a new spec `scam-alert-cards` (Tier 1.5, after Tier 1) | Open |
+| T-124 | T-100 remaining parts: "after payouts stop" section (needs a schema field and official sources) and the synthetic demo case | T-100, D93a | demo-mode spec (case) and a later pack schema change (section) | Open |
+| T-125 | Country-packs follow-ups from the 7.1 review (`docs/evidence/reviews/2026-11-15-country-packs-7-1-night-watch.md`): brand names as red-flag keywords; English-only contact names, `own-bank` value and labels (message keys for them); native review of te and hi (T-020); `spam-7726` typed `phone`; `asOf` meaning; decide whether `bank-block` stays critical (changed to critical by the orchestrator per D4) | wave 7.1 | country-packs owner review | Open |
+
+## Added 15 Nov 2026 (evening, after PR #34 merged; records only)
+| ID | Item | Source | Status |
+| --- | --- | --- | --- |
+| T-119 | CodeQL note for T-068 and T-080: the CodeQL "analyze" job failed on PR #34 because code scanning is not enabled for the private repo ("Code scanning is not enabled for this repository"). It is not a required check. Expected to work once the repo is public. Re-check the first run after the repo goes public; evidence in `docs/evidence/pr-34-ci-2026-11-15.md` | owner statement 15 Nov, T-068, T-080 | Open |
+| T-120 | Append the CI run ids (and the commit each ran at) of the next pull request to `docs/evidence/pr-34-ci-2026-11-15.md`, or to a new dated file if the next PR needs its own. The run ids so far are owner statements | owner statement 15 Nov | Open |
+
+## Added 16 Nov 2026 (master plan, owner approved in chat; records only, D104)
+Process and dev-time tooling only; no product feature and no change to the D102 scope lock. Nothing here is built or verified yet. Existing items are linked, not duplicated: T-016, T-054, T-058, T-065, T-070c, T-084, T-085, T-086, T-104 to T-107, T-109, T-111, T-113, T-116 to T-118, T-019, T-108 and N-07 (review finding N-07 of wave 13: names in committed transcripts need a manual read; it belongs to T-070 item 1).
+| ID | Item | Source | Status |
+| --- | --- | --- | --- |
+| T-126 | Item (a): dev-time `pack-validator` MCP server (Node) in `mcp/`, with tests, registered in `.kiro/settings/mcp.json` with `autoApprove` listing only named read-only tools (never `"*"`), and made part of `npm run check`. Planned 17 Nov. Dev tooling only, not shipped in the web app. Links T-016 and T-065 (pack facts) | D104, T-016 | Open |
+| T-127 | Item (b): Power packaged from T-126 in the Agent Plugins format (`plugin.json`, optional `mcp.json`, `skills/`); the legacy `POWER.md` format still works. Planned 17 Nov, after T-126. Links T-058 (safety-review skill) and the existing `power/clawback-pack-builder` | D104, T-058 | Open |
+| T-128 | Item (c): workflow recipe `clawback-feature-pipeline` in `.kiro/workflows/` with five roles: implementer, test-author, two independent reviewers, grim-judge. Extends T-054. Written 17 Nov; first real run 18 Nov | D104, T-054 | Open |
+| T-129 | Item (d): agent-permission adversarial tests. For each custom agent, a test or dated drill shows it cannot do what its role forbids (for example, night-watch cannot write, pumpkin-smith cannot edit tests). Results saved as dated evidence | agent-team.md, D90a | Open |
+| T-130 | Item (e): steering with-and-without experiment. Run one small task with a steering rule on and off and record the difference as a dated evidence file (fills the KIRO_USAGE row "Steering: which rule changed output most") | KIRO_USAGE, D90 | Open |
+| T-131 | Item (f): grim-judge reads the source files named in the reviews, not only the two reviewer reports. Needs a change to the agent prompt (a steering and agent file, so Kiro stops and asks first, D103) | agent-team.md, factory-line.md | Open |
+| T-132 | Item (g): evidence folder structure. Every new evidence file under `docs/evidence/` carries date, command, result and commit hash. Existing evidence files are immutable and are not edited. Links N-07 (name check before committing transcripts) and T-041 | factory-line.md, T-041 | Open |
+| T-133 | Item (h): screenshots of hooks H2 and H6 firing, saved under `docs/evidence/kiro-usage/`. The H1 re-test (T-113) comes first and before T-107. Hook file triggers fire only for changes made by the agent, not for manual editor edits (Kiro docs, checked 16 Nov 2026), so trigger them through the agent. Extends T-004 and T-113 | T-004, T-113, T-107 | Open |
+| T-134 | Item (i): external audit triage CH-01 to CH-16. One table, one row per finding with status and linked T-ID; the table lives in a new dated file. The findings themselves are not in this repo yet, so none are listed here. Owner supplies the audit text; link existing items (for example T-109, T-117, T-118) where they match | owner statement 16 Nov | Open |
+| T-135 | Item (j): eligibility note. Keep branch `kiro/foundation-history` as proof of build history. Disclose any work done before 30 Oct 2026 in the submission text (extends T-081). Tags `firebase-submission` (30 Nov) and `kiroween-submission` are T-083. Owner re-reads the official rules (T-093) | T-081, T-083, T-093 | Open |
+
+## Added 16 Nov 2026 (D105: edge-value test rule and compliance gates, owner approved; process only)
+| ID | Item | Source | Status |
+| --- | --- | --- | --- |
+| T-136 | Apply the edge-value test rule (D105, `factory-line.md` gate 2) to the existing property tests in `packages/core` and `packages/packs`. Audit result: list each file checked and the result (edge values present or added, snapshot helper exact, examples list present). Planned 17 Nov. Done when the list exists with one line per file; result pending. Any fix to a test file is done by the test author (web-weaver) and run by the owner | D105, no-spec-gaming.md | Open |
+| T-137 | OWNER DECISION: may agents run `npm run test` inside the sandbox to shorten the fix loop? This is a security decision under D75 (sandbox); today agents cannot run commands and the owner runs checks (D103). Decide at C2 on 17 Nov and record the answer in `docs/DECISIONS.md` or the journal | D105, D75, D103, T-107 | Open |
+
+## Added 16 Nov 2026 (country-packs 7.3 review: items that can wait, proposed by grim-judge)
+Source: `docs/evidence/reviews/country-packs-verdict-2026-11-16.md`, section "Can wait". Records only; the seven "Fix before the pull request" items are in that file, not here. Existing items T-117, T-125, T-020 and T-065 already cover the other waiting items.
+| ID | Item | Source | Status |
+| --- | --- | --- | --- |
+| T-138 | Verify RBI working-day wording and holiday data for the India pack and record it in `docs/facts.json`. Owner decision 7 in country-packs `design.md` (Saturday and Sunday are weekends, empty holidays, `checkWithBank`) stays in force until then | night-watch M3, grim-judge | Open |
+| T-139 | GB contact sources: official sources for 159, 101 and 7726, and the owner call on whether industry-body pages count as official (F14). Links T-125 | safety F-04, F-07, grim-judge | Open |
+| T-140 | State the F5 scope (unauthorised transactions from a third-party breach) in the India `deadline.bankZeroLiability` text, with an official source | safety F-08, grim-judge | Open |
+| T-141 | Country-packs validator hardening: future `lastVerified`, ASCII-only digit scan, key leaking into an issue path, unbounded `anchorAt`, array copy in `validateRef`, DST for GB, the two-outcome assertion in `compute-deadline.prop.test.ts` (decide the intended behaviour, then assert it exactly), shared-object mutation in `registry.ts`, `PACK-META-5` rule id for a draft pack in `to-machine-config.ts`, duplicate scam-script source issues | night-watch m3 to m10, grim-judge | Open |
+| T-142 | Registry test independence: compare `REGISTRY_FILES` and `BUNDLED`, add a synthetic fourth pack test for R6.1, and have an author other than the builder write the shared fixtures | night-watch m12, count-architect 7 to 10, grim-judge | Open |
+
+## Added 16 Nov 2026 (country-packs content fixes after the 7.3 review; D106)
+Source: `docs/evidence/reviews/country-packs-verdict-2026-11-16.md` and `country-packs-safety-review-2026-11-16.md`. Nothing here is verified by a run yet.
+| ID | Item | Source | Status |
+| --- | --- | --- | --- |
+| T-143 | Native review of the Hindi pack text in `packages/packs/in.json` (companion to T-020 for Telugu). The neutral fact-card sentences and the new `deadline.bankZeroLiability` text in te and hi are AI drafts written on 16 Nov 2026 and not traced word by word to a native speaker | safety F-12, T-020 | Open |
+| T-144 | Minor safety findings from the 7.3 review, one list: F-09 (`deadline.report1930` "next few minutes" wording rests on F7, still needs-official-url); F-10 (US `wire-recall` deadline marker; F30, F31 and F42 exist, F30 and F31 are not yet verified-official; links T-065); F-11 (real brand names as red-flag keywords: Microsoft, AnyDesk, IRS, PayPal, FedEx, CBI; owner call, links T-125); F-13 (GB `deadline.appClaim` does not mention the claim limits of F15; F37 duplicates F15's page); F-14 (GB and US have no Telugu block; accepted for data-only packs); F-15 (`asOf` meaning differs: the RBI circular date 2017-07-06 is not a verification date) | safety F-09 to F-15 | Open |
+| T-145 | Re-run the safety review (skill `safety-review`, fresh agent) on the changed pack lines: the fact cards in `in.json` (en, te, hi), `gb.json` and `us.json`, and the new `deadline.bankZeroLiability` text. Then night-watch and count-architect on the changed lines, then grim-judge. Result (16 Nov 2026, re-review at commit 1741062, reading only): safety re-review PASS, count-architect PASS, night-watch FAIL (only because it did not see the owner decision recorded in D106's amendment), grim-judge PASS WITH CONDITIONS (`docs/evidence/reviews/country-packs-verdict-rereview-2026-11-16.md`). Three test-only conditions are tracked as T-148. A green CI run on a pull request is still required | verdict "Next commands" | Done as a reading review; conditions open (T-148) |
+| T-146 | OWNER DECISION: D106 says IN and GB are "draft" until no critical step or helpline carries a marker, but `registry.prop.test.ts` ("at least one registered pack is ready") would fail and no country would be listed. Options for the owner: (a) keep IN "ready" and record that D106 applies from release time; (b) change the test with a recorded reason (an agent may not weaken it); (c) source the IN critical steps first. Until decided, `in.json` and `gb.json` stay "ready" in the data. Also unfixed for lack of a verified official source: GB 101 and 7726 (`police-scotland`, `spam-7726`), GB 159 as primary, and the IN steps `tell`, `evidence`, `confirm`, `save-ack`. Result (16 Nov 2026, owner decision, see the D106 amendment in `docs/DECISIONS.md`): "ready" means app-showable (every claim sourced or neutral, every helpline contact has an official URL, lastVerified within 90 days). By reading, IN meets this (six contacts, all on hosts in `official-domains.ts`; lastVerified 2026-11-06), so IN stays "ready". `gb.json` status was set to "draft" (the only field changed); `us.json` was already "draft". The registry, `listCountries`, `toMachineConfig` and the pack-view tests were read: none requires GB to be ready, and IN satisfies "at least one ready pack". Not run. The stricter release gate is T-147 | D106, verdict item 7, safety F-06, F-07 | Closed by owner decision, awaiting the owner's check run |
+
+## Added 16 Nov 2026 (release gate, from the D106 amendment)
+| ID | Item | Source | Status |
+| --- | --- | --- | --- |
+| T-147 | Release gate, target 28 Nov 2026: before submission, clear every `needs-official-url` marker or document why not; the release-mode validator (`validatePack` with `mode: 'release'`) must pass for the packs that ship; non-draft `meta.version`. This is stricter than "ready" (app-showable). Wiring the release check into `npm run check` stays T-117. Links T-065 (official US sources) and T-144 | D106 amendment, T-065, T-117 | Open |
+
+## Added 16 Nov 2026 (country-packs re-review, T-145 result)
+Source: `docs/evidence/reviews/country-packs-verdict-rereview-2026-11-16.md`. Reading proof only; nothing run.
+| ID | Item | Source | Status |
+| --- | --- | --- | --- |
+| T-148 | Three test-only conditions before the pull request, no assertion changed: (1) retitle mislabelled tests so each requirement ID matches `requirements.md`: `validate-meta.prop.test.ts:130,150,164,285-314`, `validate-pack.prop.test.ts:556,569`, `validate-ref-formats.prop.test.ts:200`; (2) replace the remaining JSON round trips with `structuredClone`: `registry.prop.test.ts:48`, `pack-view.prop.test.ts:225,228`, `to-machine-config.prop.test.ts:102,104,279,288`; (3) add edge-value fixed examples for `validateMessages`, `validateRefFormats` and `validatePack` (`__proto__` and `constructor` keys, empty-string keys, emoji, very long text, deep nesting). Then `npm run check` by the owner, then night-watch and count-architect on the changed lines only. Update (16 Nov 2026, pumpkin-smith): all three written, not run (retitles in validate-meta, validate-pack, validate-ref-formats and the validate-source header; `structuredClone` snapshots in registry, pack-view and to-machine-config tests; edge-value blocks for validateMessages, validateRefFormats and validatePack; the agreement property now also covers the deadline and asap roles). T-148 is Done once the owner's `npm run check` is green | verdict re-review fix items 1 to 3, D105 | Written, awaiting owner check |
+| T-149 | Waiting items from the re-review: (a) OWNER DESIGN CALL: let `contactViews` and `deadlineViews` keep good items when one message fails, so the helpline view is never dropped (`pack-view.ts:55,83`); (b) agreement property should also generate the `count` and `asap` roles and its title should say "contact texts"; (c) R10.3 tests overlap the META-5 tests and no test covers a `phone` helpline whose value has no digits; (d) a text with a role mismatch and a stray brace raises PACK-MSG-2 twice (`validate-text.ts:258-261`); (e) a note under R1.1 that markers are allowed in build mode, written by the owner. Links T-141, T-142, T-147. Update (16 Nov 2026): (b) is done in T-148 (agreement property for the deadline and asap roles, title says "contact texts"); (e) is done (owner wording appended to the reconcile notes in `.kiro/specs/country-packs/requirements.md`). T-149 keeps only (a), (c) and (d) open | night-watch N1, N2, N4, N5; first-verdict item 7(b) | Open ((a), (c), (d)) |
+| T-150 | Core tests: audit the JSON round trips in `canonical-json.prop.test.ts:52,251`, `reduce-case.prop.test.ts:97`, `parse-log.prop.test.ts:15`, `case-machine.model.prop.test.ts:243`, `verify-chain.dup.test.ts:60` (foundation spec; some may test JSON semantics on purpose) | grim-judge re-review claim 2 | Open |
+
+## Hybrid AI track (owner approved 16 Nov 2026)
+One track for the #BuildHybridAI 2026 hackathon (Firebase AI Logic hybrid inference). It links existing items from D100 and adds no new T-ID and no new scope. Kiroween stays the main goal (D100). Nothing here is verified yet.
+
+Hybrid AI track status 16 Nov 2026: pending
+
+**Rules of the track**
+- Same repo and same project as Kiroween. Devpost Support ticket HS:3515014434 allows the same project in both hackathons with a tagged commit (D100(j); the owner re-reads the ticket reply and saves it as a file, T-093).
+- Tag `firebase-submission` on 30 Nov 2026 (T-083).
+- Deadline: 30 Nov 2026 2:00 PM PT, which is 1 Dec 03:30 IST.
+- A separate demo video for each hackathon (T-082 for the Firebase cut; T-035 for the Kiroween cut).
+- Go/No-Go gate: T-086 on 24 Nov. If No-Go, drop Firebase and submit only to Kiroween. T-073 to T-078 stay in force either way (D100(i)).
+
+**Track items (existing T-IDs only)**
+| Item | T-ID | Source | Status |
+| --- | --- | --- | --- |
+| OWNER TASK: Firebase project and App Check debug token (never committed) | T-108 | D100 a | Open |
+| OWNER TASK: Gemini Nano check on the owner's own PC | T-085 | D100 a | Open |
+| Quota and spend settings recorded | T-073 | D100 a, f | Open |
+| AI adapter in `apps/web/src/ai/` through Firebase AI Logic, model name read from Remote Config, never hard-coded | T-074 | D100 b, m | Open |
+| Hybrid path works on the web (Nano live proof, cloud and offline fallback tests) | T-087, T-077 | D100 a, d, e | Open |
+| Hybrid chaos drills: offline, Nano downloading, Nano missing, App Check failure, quota exhausted | T-090 (b) | D100 d | Open |
+| AI-off drill and the claim-verifier | T-090 (a), (c) | D92, D95, D100 d | Open |
+| OWNER TASK: ask the organisers whether a PWA or TWA counts as the Android platform; until answered the platform is Web (Chrome) | T-084 | D100 j | Open |
+
+**Calendar**
+| Date | Plan | T-IDs |
+| --- | --- | --- |
+| 16 Nov | Owner tasks | T-108, T-085 |
+| 19 Nov | AI adapter | T-074 (with T-073, T-076) |
+| 23 Nov | Hybrid proof | T-087, T-077, T-090 |
+| 24 Nov | Go/No-Go gate | T-086 |
+| 25 to 29 Nov | Proof screenshots and the demo video for Hybrid | T-113, T-082 |
+| 30 Nov | Tag `firebase-submission` and submit | T-083 |
 
 ## Owner guidance rule
 Every step given to the owner must state four things:

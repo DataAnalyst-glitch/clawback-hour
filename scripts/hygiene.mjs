@@ -64,7 +64,7 @@ export function checkFileNames(paths) {
 }
 
 /**
- * Test files that do not need a "foundation R<x.y>:" title.
+ * Test files that do not need a "<spec-slug> R<x.y>:" title.
  * scripts/transcripts.test.ts is owned by D93b, not the foundation spec, and uses D93b-style
  * titles. T-070(4) tracks moving it to an ID format; remove it from this list then.
  * @type {readonly { path: string, reason: string }[]}
@@ -76,9 +76,9 @@ export const TITLE_EXEMPT = [
   },
 ];
 
-// The ID must open a string that is the first argument of a call, as in test('foundation R1.1: x').
-// A string in a variable, array or object does not count.
-const TITLE_ID = /\(\s*['"`]foundation R\d+\.\d+(?: R\d+\.\d+)*:/;
+// The ID must open a string that is the first argument of a call, as in test('country-packs R1.1: x').
+// The slug is kebab-case. A string in a variable, array or object does not count.
+const TITLE_ID = /\(\s*['"`][a-z][a-z0-9]*(?:-[a-z0-9]+)* R\d+\.\d+(?: R\d+\.\d+)*:/;
 const UNIT_TEST = /\.test\.tsx?$/;
 const E2E_SPEC = /(?:^|\/)e2e\/(?:.*\/)?[^/]+\.spec\.tsx?$/;
 
@@ -92,7 +92,7 @@ function isTestFile(path) {
 }
 
 /**
- * GATE-TITLE problems for test files with no title that starts with a foundation requirement ID.
+ * GATE-TITLE problems for test files with no title that starts with "<spec-slug> R<x.y>".
  * @param {readonly { path: string, text: string }[]} files
  * @returns {string[]}
  */
@@ -104,7 +104,7 @@ export function checkTestTitles(files) {
         !TITLE_EXEMPT.some((e) => e.path === f.path) &&
         !TITLE_ID.test(f.text),
     )
-    .map((f) => `GATE-TITLE ${f.path}: add a test title that starts with "foundation R<x.y>:"`);
+    .map((f) => `GATE-TITLE ${f.path}: add a test title that starts with "<spec-slug> R<x.y>:"`);
 }
 
 /**

@@ -4,7 +4,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { describe, expect, test } from 'vitest';
 import * as core from './index';
 
-const TITLE_WITH_ID = /['"`]foundation R\d+\.\d+/;
+const TITLE_WITH_ID = /['"`][a-z][a-z0-9]*(?:-[a-z0-9]+)* R\d+\.\d+/;
 
 /** The text without comments, import lines and re-export lines, so a mention there does not count. */
 function codeOnly(text: string): string {
@@ -75,6 +75,18 @@ describe('export coverage', () => {
       "import { useThing } from './x';\ntest('foundation R1.1: x', () => { useThing(); });",
     ];
     expect(missingNames(['useThing'], texts)).toEqual([]);
+  });
+
+  test('foundation R11.4: any kebab-case spec slug counts as a requirement-ID title', () => {
+    const counted = ["test('country-packs R4.1: x', () => { useThing(); });"];
+    const wrongCase = ["test('Country_Packs R4.1: x', () => { useThing(); });"];
+    const noId = ["test('x', () => { useThing(); });"];
+    const withId = (texts: string[]) => texts.filter((t) => TITLE_WITH_ID.test(t));
+    expect(missingNames(['useThing'], withId(counted))).toEqual([]);
+    expect(withId(wrongCase)).toEqual([]);
+    expect(withId(noId)).toEqual([]);
+    expect(missingNames(['useThing'], withId(wrongCase))).toEqual(['useThing']);
+    expect(missingNames(['useThing'], withId(noId))).toEqual(['useThing']);
   });
 
   test('foundation R11.4: a URL in a string does not hide the code after it on the same line', () => {
