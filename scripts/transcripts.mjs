@@ -92,10 +92,17 @@ export function redact(text, counter) {
 // ---------- minimal zip reader (store + deflate) ----------
 
 /**
+ * Largest size one unpacked zip entry may have: 64 MiB. A Kiro chat export is a few MB at most, so this
+ * leaves room and still stops a zip bomb (a tiny file that unpacks to gigabytes) from filling memory.
+ */
+export const MAX_ENTRY_BYTES = 64 * 1024 * 1024;
+
+/**
  * @param {Buffer} buf
+ * @param {number} [maxEntryBytes] limit for one unpacked entry; the default is MAX_ENTRY_BYTES
  * @returns {Map<string, Buffer>} entry name -> file bytes
  */
-export function readZip(buf) {
+export function readZip(buf, maxEntryBytes = MAX_ENTRY_BYTES) {
   let eocd = -1;
   for (let i = buf.length - 22; i >= Math.max(0, buf.length - 65557); i -= 1) {
     if (buf.readUInt32LE(i) === 0x06054b50) {
@@ -122,9 +129,27 @@ export function readZip(buf) {
     const lhExtra = buf.readUInt16LE(localOffset + 28);
     const start = localOffset + 30 + lhName + lhExtra;
     const data = buf.subarray(start, start + compSize);
-    if (method === 0) files.set(name, Buffer.from(data));
-    else if (method === 8) files.set(name, inflateRawSync(data));
-    else throw new Error(`E-ZIP-UNSUPPORTED: compression method ${String(method)}`);
+    if (method === 0) {
+      if (data.length > maxEntryBytes)
+        throw new Error('E-ZIP-TOO-LARGE: entry over the size limit');
+      files.set(name, Buffer.from(data));
+    } else if (method === 8) {
+      /** @type {Buffer} */
+      let inflated;
+      try {
+        inflated = inflateRawSync(data, { maxOutputLength: maxEntryBytes });
+      } catch (e) {
+        // zlib throws RangeError ERR_BUFFER_TOO_LARGE past the limit; any other failure is a bad zip.
+        const tooLarge = e instanceof RangeError;
+        throw new Error(
+          tooLarge
+            ? 'E-ZIP-TOO-LARGE: entry over the size limit'
+            : 'E-ZIP-INVALID: entry could not be unpacked',
+          { cause: e },
+        );
+      }
+      files.set(name, inflated);
+    } else throw new Error(`E-ZIP-UNSUPPORTED: compression method ${String(method)}`);
   }
   return files;
 }

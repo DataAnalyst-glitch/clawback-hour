@@ -14,7 +14,7 @@ Each row: what fails, what the user sees, what the system does, and the test tha
 | Wrong device clock | Correct deadlines | Core receives `now`; dates from user input | property: deadline order | Planned |
 | Edited sealed case | "Not genuine" on verify | Hash mismatch | property: seal tamper | Planned |
 | Identifier in share text | Redacted preview | redactForShare | property: redaction | Planned |
-| Spend cap hit / AI key fails | Demo/manual mode banner | Kill switch flips adapters | integration: kill-switch | Planned |
+| AI quota or limit reached, or the AI call is refused (no server holds an AI key, D100(b)) | Demo/manual mode banner | Kill switch flips adapters to fixtures; the limit is set in the Firebase console (T-073) | integration: kill-switch | Planned |
 | Site down during judging | Uptime alert to owner | Rollback per `RUNBOOK.md` | manual drill | Planned |
 | Script tags or fake links in a paste | Plain text, links inert | Escape and sanitise; never render pasted HTML | e2e: hostile-input | Planned |
 | Canary account number in demo data | Never shown in outputs | Redaction on every share path and log | property: canary never leaks | Planned |

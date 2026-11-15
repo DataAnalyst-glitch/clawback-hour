@@ -21,6 +21,7 @@ the requirement (`credits-budget.md`).
 ├─ apps/web             @clawback/web     React + Vite shell, security-headers.mjs, PWA
 ├─ netlify/functions    @clawback/functions   package.json + tsconfig + empty index
 ├─ scripts/             check.mjs  check-stages.mjs  bundle-scan.mjs  env-guard.mjs  hygiene.mjs  make-icons.mjs  setup.mjs  seed-demo.mjs  hooks/check-commit-message.mjs
+│                       initial-js.mjs  size.mjs  lhci.mjs  git-output.mjs  transcripts.mjs  hooks/block-env-writes.mjs   (added to this tree 15 Nov 2026, F4)
 ├─ e2e/                 Playwright + axe specs
 └─ .github/workflows/ci.yml
 ```

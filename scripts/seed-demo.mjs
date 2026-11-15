@@ -24,7 +24,7 @@ const DAY = 24 * 60 * MINUTE;
 /** 2026-11-13T00:00:00Z in milliseconds. Every demo time is this plus a fixed offset. */
 const BASE = 1_794_528_000_000;
 
-/** A clearly fake config: the helpline is not a real number and has no official source. */
+/** A clearly fake config: the helpline is not a real number. Its `sourceUrl` is the example.org placeholder, not an official source. */
 /** @type {MachineConfig} */
 const DEMO_CONFIG = {
   steps: [

@@ -23,7 +23,7 @@ A scam victim in panic must never be stopped by a failure. When in doubt, degrad
 | E-VALIDATION | A field fails a validator | Inline hint next to the field | Keep user input; no reset |
 | E-STORAGE | Storage full or private mode | "Saving is limited here. Download your case card." | Offer export; keep in memory |
 | E-RATE-LIMIT | Too many AI calls | "Please wait a moment, or continue manually." | Back off; manual path |
-| E-KILL-SWITCH | Spend cap hit or key failure | Demo/manual mode banner | Switch adapters to fixtures |
+| E-KILL-SWITCH | AI quota or limit reached, or the AI call is refused (no AI key on any server, D100(b)) | Demo/manual mode banner | Switch adapters to fixtures |
 
 ## Patterns
 - React error boundary per screen with a "Continue safely" button that returns to the last saved step.

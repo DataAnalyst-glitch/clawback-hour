@@ -8,7 +8,7 @@ inclusion: always
 1. Pick a task from a Kiro spec. Note its requirement ID (format `<spec-slug> R<x.y>`, e.g. `golden-hour-ritual R2.1`).
 2. Write the failing test first (property test for `core`, example test for edge cases).
 3. Write the minimum code to pass.
-4. Refactor. Hooks re-run property tests on save.
+4. Refactor. The owner runs `npm run check` (hooks H3 and H4 are disabled).
 5. User-facing copy goes through the `safety-reviewer` agent.
 
 ## Rules

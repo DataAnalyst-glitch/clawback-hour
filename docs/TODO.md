@@ -154,7 +154,7 @@ Scope lock returns at D102. These items come from owner decisions of 15 Nov 2026
 | T-104 | Kiro Web early evidence: one small docs-review pull request opened through Kiro Web on 16 Nov (extends D64) | D64 | Open |
 | T-105 | Kiro CLI v3 real use: run the small safe-word spec with `/spec run` in the CLI on 20 Nov and write the IDE-versus-CLI differences in `docs/kiro-journal.md` | D90c, D97 | Open |
 | T-106 | Kiro Web Schedule job for the weekly guard drill and pack-freshness check that opens a dated PR (the implementation method for D95c). Only after guard drills exist; planned 22 Nov | D95c, D96e | Open |
-| T-107 | "Approve for me": turn it on 17 Nov only after the hooks are proven and only with the sandbox on. The H1 hook (block writes to `.env*`) must be active first | D14, D75 sandbox note | Open |
+| T-107 | "Approve for me": turn it on 17 Nov only after the hooks are proven and only with the sandbox on. The H1 hook (block writes to `.env*`) must be active first. Caveat (wave 13, 15 Nov 2026): H1 matches only `fs_write`, `str_replace` and `fs_append`, so it does NOT cover shell writes, and it was not re-tested live after the F1 rewrite. The T-113 H1 re-test is a precondition for this task | D14, D75 sandbox note, wave 13 N-02, NW12-01 | Open |
 | T-108 | OWNER TASK: create the Firebase project and the App Check debug token (never committed). The Nano check is T-085 and the first Netlify deploy is in T-019 | D100 a, T-073 | Open |
 
 ## Locked calendar (owner approved 15 Nov 2026)
@@ -205,6 +205,14 @@ Already covered by an existing item, so no new id: the steering-warnings screens
 | T-113 | OWNER TASK: proof screenshots, due by 29 Nov at the latest, saved under `docs/evidence/kiro-usage/`: H1 re-test after the hardening in F1, H2, H6, compaction (pre and post), and the skill (loaded). Extends T-004, T-055 and T-058 | owner statement 15 Nov, T-004, T-055, T-058 | Open |
 | T-114 | OWNER TASK: one real run of `npm run setup` (the real `npm ci`, browser step and Windows spawn path), with the output pasted into the journal. R19.1 and R19.2 are proved only with a fake spawn so far | wave 12 CA12-26 | Open |
 | T-115 | OWNER TASK: keep at least 5 GB free on C: (about 8 GB free on 15 Nov 2026, owner statement). The Kiro CLI install first failed with exit code 112 (disk full). Check before each large install or build | owner statement 15 Nov, F-019 | Open |
+
+## Added 15 Nov 2026 (fix pass F4, after wave 13, records only)
+
+| ID | Item | Source | Status |
+| --- | --- | --- | --- |
+| T-116 | OWNER TASK: identify the flaky test. One full-suite run at 3b80185 had 1 failed of 445; reruns passed (445 of 445, and 15 reruns of `vitest run scripts` all passed). The failing test was not identified. Read the CI logs of the first PR run; if it fails, fix before merge | owner statement 15 Nov, wave 13 CA12-30 | Open |
+| T-117 | After the specs (Minor): add the missing stages to `npm run check`: pack validator, locale parity, copy lint, secret scan, dependency audit, AI eval suite, traceability. Until then `tech.md` (Gates) says they are planned | wave 13 N-03, NEW-04, NW12-SI1 | Open |
+| T-118 | After the specs (Minor): make `checkTestTitles` in `scripts/hygiene.mjs` check each `test(` and `it(` title, not one title per file | wave 13 N-01 | Open |
 
 ## Owner guidance rule
 Every step given to the owner must state four things:

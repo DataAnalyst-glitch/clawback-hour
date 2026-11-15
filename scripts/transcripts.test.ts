@@ -2,7 +2,7 @@ import fc from 'fast-check';
 import { deflateRawSync } from 'node:zlib';
 import { describe, expect, test } from 'vitest';
 import { fcConfig } from '../test/fc';
-import { buildTranscript, errorCode, redact } from './transcripts.mjs';
+import { buildTranscript, errorCode, MAX_ENTRY_BYTES, readZip, redact } from './transcripts.mjs';
 
 // Fake secrets are assembled from parts so secret scanners do not flag this file.
 const fake = {
@@ -503,5 +503,32 @@ describe('transcripts non-text blocks (F1)', () => {
     );
     expect(r.markdown).toContain('[non-text block: document]');
     expect(r.markdown).not.toContain(RAW);
+  });
+});
+
+describe('transcripts zip size limit (NW12-15)', () => {
+  test('D93b: an entry that unpacks past the limit is refused with E-ZIP-TOO-LARGE and a fixed code', () => {
+    // 5000 zeros deflate to a few bytes but unpack to 5000, over a limit of 1000.
+    const zip = makeZip({ 'abc/session.json': '0'.repeat(5000) });
+    let thrown: unknown;
+    try {
+      readZip(zip, 1000);
+    } catch (e) {
+      thrown = e;
+    }
+    expect(thrown).toBeInstanceOf(Error);
+    expect((thrown as Error).message).toMatch(/^E-ZIP-TOO-LARGE/);
+    expect(errorCode(thrown)).toBe('E-TRANSCRIPT-PARSE');
+  });
+
+  test('D93b: an entry exactly at the limit is still read', () => {
+    const zip = makeZip({ 'abc/session.json': '0'.repeat(1000) });
+    expect(readZip(zip, 1000).get('abc/session.json')?.length).toBe(1000);
+  });
+
+  test('D93b: the default limit is 64 MiB and normal files are read under it', () => {
+    expect(MAX_ENTRY_BYTES).toBe(64 * 1024 * 1024);
+    const zip = makeZip({ 'abc/session.json': '{}' });
+    expect(readZip(zip).get('abc/session.json')?.toString('utf8')).toBe('{}');
   });
 });
