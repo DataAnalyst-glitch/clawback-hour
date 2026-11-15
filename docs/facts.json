@@ -1,5 +1,5 @@
 {
-  "_policy": "Every statistic used in the video, README or Devpost text must appear here with a source URL (official preferred) and an asOf date. Unverified figures are not quoted. status: verified-official = read on an official page; needs-official-url = figure seen in reporting of an official statement, find the PIB/MHA page before quoting.",
+  "_policy": "Every statistic used in the video, README or Devpost text must appear here with a source URL (official preferred) and an asOf date. Unverified figures are not quoted. status: verified-official = read on an official page; needs-official-url = figure seen in reporting of an official statement, find the PIB/MHA page before quoting; news-report = illustrative news report or video, not official guidance, never quoted as a statistic or as advice.",
   "facts": [
     {
       "id": "F1",
@@ -100,6 +100,7 @@
       "source": "https://www.stopscamsuk.org.uk/159",
       "asOf": "2026-11-13",
       "status": "verified-official",
+      "note": "F39 also records 159, from a second Stop Scams UK page (asOf 2026-11-15); the two overlap on purpose and are kept as separate source records. Stop Scams UK is an industry body, not a government, regulator or police page; whether industry-body pages count as official is an owner decision (F3 note, 15 Nov 2026; status unchanged).",
       "usedIn": [
         "pack:gb",
         "pause-gate"
@@ -143,6 +144,7 @@
       "source": "https://www.takefive-stopfraud.org.uk/advice/general-advice/impersonation-fraud/",
       "asOf": "2026-11-13",
       "status": "verified-official",
+      "note": "The source is Take Five, an industry-run campaign site, not a government, regulator or police page. Whether industry-body pages count as official is an owner decision (F3 note, 15 Nov 2026; status unchanged).",
       "usedIn": [
         "card:courier",
         "card:safe-account",
@@ -155,6 +157,7 @@
       "source": "https://www.psr.org.uk/information-for-consumers/app-fraud-reimbursement-protections",
       "asOf": "2026-11-14",
       "status": "verified-official",
+      "note": "F37 records the same PSR figures from the same page, read on 2026-11-15 with status needs-official-url. The two records overlap on purpose and have different statuses; the owner decides whether to merge them after re-checking the page in a browser (F3 note, 15 Nov 2026; status unchanged).",
       "usedIn": [
         "pack:gb",
         "followup:gb"
@@ -189,6 +192,291 @@
       "status": "needs-official-url",
       "usedIn": [
         "followup:in"
+      ]
+    },
+    {
+      "id": "F19",
+      "claim": "Times of India (Pune) reports that a 71-year-old retired central government officer complained to the Vishrantwadi police that callers on video calls posing as Karnataka police and CBI officers threatened him with arrest in a child trafficking case and cheated him of Rs 22 lakh between 5 and 15 October.",
+      "source": "https://timesofindia.indiatimes.com/articleshow/135781186.cms",
+      "asOf": "2026-11-15",
+      "status": "news-report",
+      "note": "Illustrative news report, not official guidance. Demo uses synthetic data only, never real victims.",
+      "usedIn": [
+        "demo",
+        "readme"
+      ]
+    },
+    {
+      "id": "F20",
+      "claim": "A news video reports that a farmer from Nizamabad district, who had Rs 6 lakh in his bank account after selling his crops, opened an APK file from a link in a message that appeared to come from traffic police about a pending challan, and within an hour four unauthorised transactions totalling Rs 6 lakh left his account; he called 1930 and complained to the Armoor police, who were able to freeze the account that received the money.",
+      "source": "https://youtu.be/yisWUS142WM",
+      "asOf": "2026-11-15",
+      "status": "news-report",
+      "note": "Illustrative news report; claim text supplied by the project owner from the video; the demo uses synthetic data only.",
+      "usedIn": [
+        "demo",
+        "readme"
+      ]
+    },
+    {
+      "id": "F21",
+      "claim": "Firebase AI Logic hybrid inference runs on-device models when available and falls back to cloud-hosted models otherwise (and the reverse). Listed benefits of on-device: privacy, local context, no-cost inference, offline use. Listed benefits of hybrid: a similar experience on any device, and better availability despite connectivity, quota or device limits.",
+      "source": "https://firebase.google.com/docs/ai-logic/hybrid",
+      "asOf": "2026-11-15",
+      "status": "verified-official",
+      "usedIn": [
+        "D100"
+      ]
+    },
+    {
+      "id": "F22",
+      "claim": "On-device inference through Firebase AI Logic on the web needs Firebase AI Logic SDK v12.5.0 or newer and Chrome on Desktop version 139 or higher, with the required flag enabled. It uses Chrome's Prompt API; cloud inference uses the Gemini Developer API or the Agent Platform Gemini API (formerly Vertex AI).",
+      "source": "https://firebase.google.com/docs/ai-logic/hybrid/web/get-started",
+      "asOf": "2026-11-15",
+      "status": "verified-official",
+      "usedIn": [
+        "D100"
+      ]
+    },
+    {
+      "id": "F23",
+      "claim": "On-device inference supports single-turn text generation only (not chat): text from text, text from JPEG or PNG images plus text, and structured output (JSON, enums). The on-device maximum is 9216 tokens for image prompts. Not supported on-device: tools such as function calling, multi-turn chat, and image, audio, video or PDF inputs (some of these can fall back to cloud). Count tokens is not supported for hybrid use.",
+      "source": "https://firebase.google.com/docs/ai-logic/hybrid/web/get-started",
+      "asOf": "2026-11-15",
+      "status": "verified-official",
+      "note": "The 9216-token limit is stated on the page in the image-input section; confirm whether it covers text-only prompts before relying on it.",
+      "usedIn": [
+        "D100"
+      ]
+    },
+    {
+      "id": "F24",
+      "claim": "Inference modes: PREFER_ON_DEVICE (on-device if available, else cloud), ONLY_ON_DEVICE (else throws), PREFER_IN_CLOUD (cloud if available, else on-device), ONLY_IN_CLOUD (else throws). The SDK reports whether on-device or in-cloud inference was used. The default cloud model is gemini-3.5-flash-lite and can be overridden.",
+      "source": "https://firebase.google.com/docs/ai-logic/hybrid/web/get-started",
+      "asOf": "2026-11-15",
+      "status": "verified-official",
+      "note": "The page links to the configuration-options page for how the inference source is read; that page was not read, so the exact field name is not recorded here.",
+      "usedIn": [
+        "D100"
+      ]
+    },
+    {
+      "id": "F25",
+      "claim": "The on-device model is not on the device by default. The first on-device request, or initializeDeviceModel(), starts the download, which can take several minutes and needs enough free storage. initializeDeviceModel() must be called after an end-user interaction such as a button click and before the first query. With PREFER_ON_DEVICE or PREFER_IN_CLOUD, a request made before the download finishes falls back to the cloud model; with ONLY_ON_DEVICE it waits.",
+      "source": "https://firebase.google.com/docs/ai-logic/hybrid/web/get-started",
+      "asOf": "2026-11-15",
+      "status": "verified-official",
+      "usedIn": [
+        "D100"
+      ]
+    },
+    {
+      "id": "F26",
+      "claim": "The AI Logic setup workflow in the Firebase console automatically enforces Firebase App Check for AI Logic to protect the Gemini API. For local development the App Check debug provider is used (self.FIREBASE_APPCHECK_DEBUG_TOKEN = true before initializing App Check, then register the printed token in the console). The page says to keep the debug token and debug build private, never commit the token to a public repository, never ship either in production, and to register a production attestation provider before release. It also warns against adding localhost to the reCAPTCHA allowed domains.",
+      "source": "https://firebase.google.com/docs/ai-logic/hybrid/web/get-started",
+      "asOf": "2026-11-15",
+      "status": "verified-official",
+      "usedIn": [
+        "D100"
+      ]
+    },
+    {
+      "id": "F27",
+      "claim": "AI monitoring in the Firebase console shows no data for on-device inference (including on-device logs); cloud inference can be monitored as usual. The page recommends the Gemini Developer API as a way to start quickly at no cost, and says the Agent Platform Gemini API requires billing.",
+      "source": "https://firebase.google.com/docs/ai-logic/hybrid/web/get-started",
+      "asOf": "2026-11-15",
+      "status": "verified-official",
+      "note": "Free-tier quotas and limits are not stated on this page; do not quote any quota figure until it is read from an official page.",
+      "usedIn": [
+        "D100"
+      ]
+    },
+    {
+      "id": "F28",
+      "claim": "Starting November 2, 2026, Firebase App Check enforcement is required to use Firebase AI Logic; on that date App Check is enforced automatically, and auto-enforcement can be delayed only until January 21, 2027.",
+      "source": "https://firebase.google.com/docs/ai-logic/app-check",
+      "asOf": "2026-11-15",
+      "status": "verified-official",
+      "note": "Stated on the Firebase AI Logic App Check page (caution banner and FAQ). The hybrid overview page https://firebase.google.com/docs/ai-logic/hybrid showed no banner when fetched as text, so the banner wording there was not seen.",
+      "usedIn": [
+        "docs"
+      ]
+    },
+    {
+      "id": "F29",
+      "claim": "The Firebase AI Logic models page lists these older Gemini versions with shutdown or routing dates: on the Agent Platform Gemini API, gemini-2.5-pro, gemini-2.5-flash and gemini-2.5-flash-lite shut down on October 20, 2026, gemini-3.6-flash on November 19, 2026 and gemini-3.7-flash on January 28, 2027; on the Gemini Developer API, requests to gemini-2.5-pro and gemini-2.5-flash are routed to replacement models starting December 1, 2026; the gemini-2.0-flash models were shut down on June 1, 2026 on both APIs.",
+      "source": "https://firebase.google.com/docs/ai-logic/models",
+      "asOf": "2026-11-15",
+      "status": "verified-official",
+      "note": "The page does not list a Gemini Developer API shutdown date for gemini-2.5-flash-lite, gemini-3.6-flash or gemini-3.7-flash (shown as '---' or as routed to a newer model). It recommends Firebase Remote Config for the model name and advises against -latest aliases. Re-read the page at build time for the current model id.",
+      "usedIn": [
+        "docs"
+      ]
+    },
+    {
+      "id": "F30",
+      "claim": "For a bank transfer or Zelle payment to a scammer, the FTC advises reporting it to the bank or credit union right away and asking them to reverse the payment and refund the money.",
+      "source": "https://consumer.ftc.gov/articles/what-do-if-you-were-scammed",
+      "asOf": "2026-11-15",
+      "status": "needs-official-url",
+      "note": "Page read by the owner's chat assistant on 2026-11-15 because the Kiro fetch tool returned 404; owner to re-check in a browser before release.",
+      "usedIn": [
+        "docs"
+      ]
+    },
+    {
+      "id": "F31",
+      "claim": "For a wire transfer through a wire company, the FTC advises reporting it to the wire company right away, saying you were tricked into sending money, and asking for a refund.",
+      "source": "https://consumer.ftc.gov/articles/what-do-if-you-were-scammed",
+      "asOf": "2026-11-15",
+      "status": "needs-official-url",
+      "note": "Page read by the owner's chat assistant on 2026-11-15 because the Kiro fetch tool returned 404; owner to re-check in a browser before release.",
+      "usedIn": [
+        "docs"
+      ]
+    },
+    {
+      "id": "F32",
+      "claim": "For credit card, debit card, payment app, gift card and cryptocurrency payments, the FTC gives a first step for each (report to the issuer, bank, app, gift card issuer, or crypto exchange or ATM operator right away and ask for a refund or reversal), and warns that cryptocurrency recovery can be hard.",
+      "source": "https://consumer.ftc.gov/articles/what-do-if-you-were-scammed",
+      "asOf": "2026-11-15",
+      "status": "needs-official-url",
+      "note": "Page read by the owner's chat assistant on 2026-11-15 because the Kiro fetch tool returned 404; owner to re-check in a browser before release.",
+      "usedIn": [
+        "docs"
+      ]
+    },
+    {
+      "id": "F33",
+      "claim": "The FTC says to report a scammer at ReportFraud.ftc.gov and, if a Social Security number was used, to report identity theft at IdentityTheft.gov.",
+      "source": "https://consumer.ftc.gov/articles/what-do-if-you-were-scammed",
+      "asOf": "2026-11-15",
+      "status": "needs-official-url",
+      "note": "Page read by the owner's chat assistant on 2026-11-15 because the Kiro fetch tool returned 404; owner to re-check in a browser before release.",
+      "usedIn": [
+        "docs"
+      ]
+    },
+    {
+      "id": "F34",
+      "claim": "The FTC tells consumers to report fraud at ReportFraud.ftc.gov and gives the Consumer Response Center number 1-877-FTC-HELP (382-4357); the page does not state opening hours.",
+      "source": "https://www.ftc.gov/about-ftc/contact",
+      "asOf": "2026-11-15",
+      "status": "needs-official-url",
+      "note": "Page read by the owner's chat assistant on 2026-11-15 because the Kiro fetch tool returned 404; owner to re-check in a browser before release.",
+      "usedIn": [
+        "docs"
+      ]
+    },
+    {
+      "id": "F35",
+      "claim": "In the PSR policy statement PS25/5 the maximum APP scam reimbursement is 85,000 pounds per claim for both Faster Payments and CHAPS, and a sending payment firm may deny a claim submitted more than 13 months after the final payment in that claim.",
+      "source": "https://www.psr.org.uk/media/rhelv4op/ps25-5-app-scams-reimbursement-consolidated-policy-statement-may-2025.pdf",
+      "asOf": "2026-11-15",
+      "status": "needs-official-url",
+      "note": "Page read by the owner's chat assistant on 2026-11-15 because the Kiro fetch tool returned 404; owner to re-check in a browser before release.",
+      "usedIn": [
+        "docs"
+      ]
+    },
+    {
+      "id": "F36",
+      "claim": "The PSR sets the reimbursement policy, Pay.UK operates Faster Payments and maintains its reimbursement rules, and the Bank of England operates CHAPS and maintains its CHAPS rules; the document does not say the FCA sets or runs these rules.",
+      "source": "https://www.psr.org.uk/media/rhelv4op/ps25-5-app-scams-reimbursement-consolidated-policy-statement-may-2025.pdf",
+      "asOf": "2026-11-15",
+      "status": "needs-official-url",
+      "note": "Page read by the owner's chat assistant on 2026-11-15 because the Kiro fetch tool returned 404; owner to re-check in a browser before release.",
+      "usedIn": [
+        "docs"
+      ]
+    },
+    {
+      "id": "F37",
+      "claim": "The PSR consumer page says the maximum claim is 85,000 pounds, a claim should be reported to the bank within 13 months, firms may apply an optional excess of up to 100 pounds (not for vulnerable consumers), and losses above 85,000 pounds can go to the Financial Ombudsman Service, whose compensation limit is stated as 430,000 pounds.",
+      "source": "https://www.psr.org.uk/information-for-consumers/app-fraud-reimbursement-protections/",
+      "asOf": "2026-11-15",
+      "status": "needs-official-url",
+      "note": "Page read by the owner's chat assistant on 2026-11-15 because the Kiro fetch tool returned 404; owner to re-check in a browser before release. The page shows no date and still uses the old name \"Action Fraud\", so it may be out of date. F15 records the same PSR figures from the same page with status verified-official; see the note on F15 (F3 note, 15 Nov 2026).",
+      "usedIn": [
+        "docs"
+      ]
+    },
+    {
+      "id": "F38",
+      "claim": "The UK police fraud reporting service is now called \"Report Fraud\", described as the UK's national cyber crime and fraud reporting service for individuals and businesses; you can report online at any time, or by phone on 0300 123 2040 (from abroad +44 300 123 2040), or by textphone on 0300 123 2050 if you are deaf or hard of hearing.",
+      "source": "https://www.reportfraud.police.uk/contact-us",
+      "asOf": "2026-11-15",
+      "status": "verified-official",
+      "note": "Research file UK-1 to UK-5. The service name is from https://www.reportfraud.police.uk/ (asOf 2026-11-15). The PSR page (F37) still says \"Action Fraud\"; use Report Fraud. The research file records that phone agents are available 24 hours a day, 7 days a week with reduced availability 8pm to 8am, and that the webchat hours the page gives differ (8am to 8pm, and 24 hours); re-check hours before use.",
+      "usedIn": [
+        "docs"
+      ]
+    },
+    {
+      "id": "F39",
+      "claim": "159 is a short number for people who get an unexpected phone call about a financial matter; it connects them to their bank, and Stop Scams UK says it connects customers of more than 99% of UK retail bank current accounts directly with their bank and cannot be spoofed or impersonated.",
+      "source": "https://stopscamsuk.org.uk/our-programmes/159-phone-number/",
+      "asOf": "2026-11-15",
+      "status": "verified-official",
+      "note": "Research file UK-11 to UK-14. Stop Scams UK launched 159 in September 2021 (https://stopscamsuk.org.uk/our-programmes/); telecom companies provide the phone service and banks handle the calls. The research file could not confirm from an opened page what 159 is not used for. F10 also records 159; see the note on F10. Stop Scams UK is an industry body; whether such pages count as official is an owner decision (F3 note, 15 Nov 2026; status unchanged).",
+      "usedIn": [
+        "docs"
+      ]
+    },
+    {
+      "id": "F40",
+      "claim": "US Regulation E (12 CFR 1005.6): if you tell your institution within two business days of learning your access device was lost or stolen, your liability for unauthorised transfers is capped at the lesser of $50 or the amount taken before notice; if you miss that window the cap rises to the lesser of $500 or a sum the rule defines in paragraph (b)(2); you should report an unauthorised transfer shown on a statement within 60 days of the institution sending the statement, or you can be liable for later transfers the institution shows would not have occurred if you had reported in time.",
+      "source": "https://www.ecfr.gov/api/renderer/v1/content/enhanced/current/title-12?part=1005&section=1005.6",
+      "asOf": "2026-11-15",
+      "status": "verified-official",
+      "note": "Research file US-14 to US-16, read on eCFR. This applies to unauthorised transfers. The rule text read does not say it covers payments a victim was tricked into making; do not describe it as covering scams.",
+      "usedIn": [
+        "docs"
+      ]
+    },
+    {
+      "id": "F41",
+      "claim": "The FBI's IC3 (Internet Crime Complaint Center) page says to file a report even if you are unsure your complaint qualifies, and says IC3 cannot guarantee a response to every complaint.",
+      "source": "https://www.ic3.gov/",
+      "asOf": "2026-11-15",
+      "status": "verified-official",
+      "note": "Research file US-2 and US-3. IC3 is run by the FBI (US-1). Do not present filing as a way to get money back.",
+      "usedIn": [
+        "docs"
+      ]
+    },
+    {
+      "id": "F42",
+      "claim": "The FBI IC3 elder fraud page says to contact your bank and other financial institutions and, if wire transfers were sent, to request a recall and a \"hold harmless letter\".",
+      "source": "https://www.ic3.gov/crimeinfo/elderfraud",
+      "asOf": "2026-11-15",
+      "status": "verified-official",
+      "note": "Research file US-20. The page does not explain the hold harmless letter, give a time limit, or promise a recall will work.",
+      "usedIn": [
+        "docs"
+      ]
+    },
+    {
+      "id": "F43",
+      "claim": "A TV9 iSmart News video published on 13 Nov 2026 is titled as reporting that a \"money app\" cheated people of Rs 10 crores.",
+      "source": "https://youtube.com/shorts/VH8Gsp0Kl6k",
+      "asOf": "2026-11-15",
+      "status": "news-report",
+      "note": "Only the title claim is recorded here. The details used for context (an investment app promising daily returns, payouts that stopped, victims said to number over a thousand, police saying no complaint had been received) come from a transcript supplied by the project owner, which the owner's chat assistant could not check against the video. The company name is deliberately omitted. Illustrative context only, never proof of any person's guilt. Demo data stays synthetic.",
+      "usedIn": [
+        "readme (planned, T-089)",
+        "card:investment (planned, T-100)"
+      ]
+    },
+    {
+      "id": "F44",
+      "claim": "On 15 Nov 2026 the Firebase AI Logic models page lists gemini-3.8-flash as stable with no shutdown date, and says gemini-4-argon (listed 13 Oct 2026) requires the Blaze plan regardless of provider.",
+      "source": "https://firebase.google.com/docs/ai-logic/models",
+      "asOf": "2026-11-15",
+      "status": "needs-official-url",
+      "note": "Page read by the owner's chat assistant on 2026-11-15, not by Kiro, so it is not marked verified-official; owner to re-check in a browser before release. Same page as F29, which holds the shutdown dates of older models (not repeated here). F30 to F37 carry the same status and the same provenance, because their pages were also read by the owner's chat assistant.",
+      "usedIn": [
+        "D100"
       ]
     }
   ]

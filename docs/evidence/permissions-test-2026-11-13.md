@@ -1,6 +1,6 @@
 # Permissions live test (13 Nov 2026)
 
-Global file: `C:\Users\ADMIN\.kiro\settings\permissions.yaml` (installed by the human from `docs/evidence/permissions.yaml`).
+Global file: `%USERPROFILE%\.kiro\settings\permissions.yaml` (installed by the human from `docs/evidence/permissions.yaml`).
 Run by the Kiro agent in the IDE, one test at a time, model Auto.
 
 | # | Test | Expected | Actual result (as reported by Kiro) | Result |

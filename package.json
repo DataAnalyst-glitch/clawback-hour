@@ -1,0 +1,60 @@
+{
+  "name": "clawback-hour",
+  "version": "0.0.0",
+  "private": true,
+  "license": "MIT",
+  "description": "Claw back from scams in the golden hour.",
+  "type": "module",
+  "engines": {
+    "node": ">=24 <25",
+    "npm": ">=11 <12"
+  },
+  "workspaces": [
+    "packages/*",
+    "apps/*",
+    "netlify/functions",
+    "mcp/*",
+    "integrations/*"
+  ],
+  "scripts": {
+    "format": "prettier --write packages apps netlify scripts test e2e demo .github *.ts *.mjs *.json --no-error-on-unmatched-pattern",
+    "format:check": "prettier --check packages apps netlify scripts test e2e demo .github *.ts *.mjs *.json --no-error-on-unmatched-pattern",
+    "lint": "eslint . --max-warnings 0",
+    "typecheck": "tsc --noEmit -p tsconfig.json && npm run typecheck --workspaces --if-present",
+    "test": "vitest run --configLoader native --coverage",
+    "test:prop": "vitest run --configLoader native prop.test",
+    "build": "npm run build -w @clawback/web",
+    "budgets": "npm run size && node scripts/bundle-scan.mjs",
+    "e2e": "playwright test",
+    "lhci": "node scripts/lhci.mjs",
+    "size": "node scripts/size.mjs",
+    "check": "node scripts/check.mjs check",
+    "hygiene": "node scripts/hygiene.mjs",
+    "transcripts": "node scripts/transcripts.mjs",
+    "check:ci": "node scripts/check.mjs check:ci",
+    "dev": "npm run dev -w @clawback/web",
+    "preview": "npm run preview -w @clawback/web",
+    "commit-check": "node scripts/hooks/check-commit-message.mjs --range origin/main..HEAD",
+    "setup": "node scripts/setup.mjs",
+    "seed:demo": "node --import tsx scripts/seed-demo.mjs"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.0",
+    "@eslint/js": "10.0.1",
+    "@lhci/cli": "0.16.1",
+    "@playwright/test": "1.65.0",
+    "@size-limit/file": "14.3.0",
+    "@types/node": "24.19.2",
+    "@vitest/coverage-v8": "5.1.0",
+    "eslint": "10.14.0",
+    "fast-check": "4.10.2",
+    "globals": "17.14.0",
+    "prettier": "3.10.1",
+    "size-limit": "14.3.0",
+    "tsx": "4.23.15",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.72.2",
+    "vite": "8.3.8",
+    "vitest": "5.1.0"
+  }
+}

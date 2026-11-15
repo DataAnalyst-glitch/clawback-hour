@@ -1,0 +1,14 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Post-compaction: re-read the house rules",
+      "trigger": "PostCompact",
+      "description": "After conversation compaction, asks the agent to re-read AGENTS.md and the steering files in .kiro/steering/ before continuing.",
+      "action": {
+        "type": "agent",
+        "prompt": "Post-compaction hook (T-055). The conversation was just compacted. Before continuing, re-read AGENTS.md and list the files in .kiro/steering/ (there is no separate index file; the directory listing is the index), then re-check the five hard rules in AGENTS.md against what you are about to do. Do not edit any file in this step. Then continue the task from the last journal line or the compacted summary; if the next step is unclear, ask the user one question."
+      }
+    }
+  ]
+}

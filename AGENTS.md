@@ -6,7 +6,7 @@ note conflicts with a decision, the decision wins and the conflict is logged in 
 ## Five hard rules
 1. Never auto-submit to any government, police, bank, payment or telecom system. Never scrape their portals.
 2. Never ask for OTP, PIN, CVV, passwords or full card numbers. Mask them on input.
-3. The model proposes, validators dispose. AI runs only in `netlify/functions`; never in `packages/core`.
+3. The model proposes, validators dispose. AI runs only inside the single client adapter `apps/web/src/ai/`, never in `packages/core`; no AI API key sits on any server (D100b).
 4. Every helpline, deadline and portal comes from a pack with an official source URL and asOf date.
 5. Never publish identifying details; no real victim data anywhere; never read, print or commit `.env`.
 

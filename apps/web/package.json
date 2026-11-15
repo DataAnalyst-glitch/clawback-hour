@@ -1,0 +1,22 @@
+{
+  "name": "@clawback/web",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "icons": "node ../../scripts/make-icons.mjs",
+    "build": "node ../../scripts/make-icons.mjs && vite build --configLoader native",
+    "dev": "node ../../scripts/make-icons.mjs && vite --configLoader native",
+    "preview": "vite preview --configLoader native"
+  },
+  "dependencies": {
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
+    "vite-plugin-pwa": "2.0.0"
+  }
+}

@@ -15,7 +15,7 @@ Check that the Kiro panel lists the specs and steering files.
 
 ## 1. Steering review (Vibe chat)
 > Read every file in `.kiro/steering/` and `docs/DECISIONS.md` (D1-D81). Refine `tech.md` and `structure.md`
-> so they match the decisions (monorepo layout, `packages/core` pure, AI only in `netlify/functions`,
+> so they match the decisions (monorepo layout, `packages/core` pure, AI only in the client adapter `apps/web/src/ai/` (D100b; this prompt said `netlify/functions` before 15 Nov 2026),
 > `npm run check`). Find overlaps or conflicts between `safety.md`, `legal-safety.md` and `security.md`;
 > merge duplicates without losing any rule, and log each conflict in `docs/FRICTION_LOG.md`. Show me the diff
 > before saving.

@@ -7,3 +7,11 @@
 | OpenPhish community feed | Phishing URLs | "Available free of charge"; no clear redistribution licence | **Do not bundle.** | 2026-11-13 |
 
 Rule (D35, D77): no scraping, no runtime calls to blocklist services, and a miss never says "safe".
+
+## Development dependencies
+
+| Package | Version | Licence | Use | Why | Checked |
+| --- | --- | --- | --- | --- | --- |
+| tsx | 4.23.15 | MIT | Dev-only; never imported by `apps/web/src` or `packages/*/src`, never in the production bundle | Runs the TypeScript core in `scripts/seed-demo.mjs` (`node --import tsx`) | 2026-11-15 |
+
+Owner decision, 15 Nov 2026: approved as an exact-pinned root devDependency.

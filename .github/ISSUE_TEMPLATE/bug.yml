@@ -4,7 +4,7 @@ labels: [bug]
 body:
   - type: markdown
     attributes:
-      value: "Never paste real personal data, OTPs, account or card numbers. Use synthetic examples only."
+      value: 'Never paste real personal data, OTPs, account or card numbers. Use synthetic examples only.'
   - type: textarea
     id: what
     attributes:

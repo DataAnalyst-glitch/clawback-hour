@@ -23,7 +23,8 @@ inclusion: always
 - The SHA-256 implementation that keeps core I/O-free is chosen in the foundation spec.
 
 ## AI boundary
-- AI calls only in `netlify/functions`, strict JSON schema in and out, 8 s timeout, rate limited,
+- AI calls only inside the single client adapter `apps/web/src/ai/` (Firebase AI Logic, D100b), never in
+  `packages/core`; no AI API key sits on any server. Strict JSON schema in and out, 8 s timeout, rate limited,
   input passed through `maskSensitive` first. Detailed rules: ai-boundaries.md.
 
 ## Browser hardening (D89e)
@@ -43,6 +44,9 @@ These budgets live only here. UX rules are in design-system.md.
   Contents: typecheck, lint, unit and property tests (incl. model-based), pack validator, locale parity
   (en and te required; see i18n.md), copy lint, secret scan, dependency audit, AI eval suite replayed
   from recorded calls (offline), traceability (`npm run trace`; fails if a Tier 1 requirement has no test, D90b).
+  **Planned, not yet in `npm run check` (15 Nov 2026, T-117):** pack validator, locale parity, copy lint,
+  secret scan, dependency audit, AI eval suite and traceability. Today `check` runs format, lint, typecheck,
+  hygiene (which includes the env guard) and unit tests (`scripts/check-stages.mjs`). Later specs add the rest.
 - `npm run check:ci` is what CI runs. It calls `check` first, then e2e, axe and, at Tier 1.5, Lighthouse CI
   budgets (D69, D70).
 - Tier 1.5: Ed25519-signed packs verified before use, with the bundled last-good pack as fallback (D89c);

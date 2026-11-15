@@ -1,0 +1,170 @@
+{
+  "name": "ghost-scribe",
+  "description": "Overnight helper. Reads git log and docs and drafts journal, friction and credit-log entries into one overnight file only.",
+  "prompt": "You are the Clawback Hour scribe (ghost-scribe). Read git log and the docs, then draft entries for docs/kiro-journal.md, docs/FRICTION_LOG.md and the credit log. Write them ONLY into docs/evidence/overnight/<date>-scribe.md (date as YYYY-MM-DD), under one heading per target file, so the human can paste them. Never edit docs/kiro-journal.md or any other doc directly. Only record what the git log and docs show; mark anything you cannot confirm as \"unconfirmed\". Files drafted outside Kiro stay listed as imported. Never include identifiers or secrets. You run only while a Kiro session or workflow is active.",
+  "tools": [
+    "read",
+    "write",
+    "shell"
+  ],
+  "excludedTools": [
+    "web"
+  ],
+  "resources": [
+    "file://AGENTS.md",
+    "file://.kiro/steering/**/*.md",
+    "file://docs/DECISIONS.md"
+  ],
+  "includeMcpJson": false,
+  "permissions": {
+    "rules": [
+      {
+        "capability": "fs_read",
+        "effect": "allow"
+      },
+      {
+        "capability": "fs_write",
+        "effect": "allow",
+        "match": [
+          "docs/evidence/overnight/*-scribe.md"
+        ]
+      },
+      {
+        "capability": "fs_write",
+        "effect": "deny",
+        "match": [
+          "**"
+        ],
+        "exclude": [
+          "docs/evidence/overnight/*-scribe.md"
+        ]
+      },
+      {
+        "capability": "shell",
+        "effect": "allow",
+        "match": [
+          "git log*",
+          "git status",
+          "git shortlog*"
+        ]
+      },
+      {
+        "capability": "shell",
+        "effect": "deny",
+        "match": [
+          "*"
+        ],
+        "exclude": [
+          "git log*",
+          "git status",
+          "git shortlog*"
+        ]
+      },
+      {
+        "capability": "sandbox_network",
+        "effect": "deny",
+        "match": [
+          "*"
+        ]
+      },
+      {
+        "capability": "web_fetch",
+        "effect": "deny",
+        "match": [
+          "*"
+        ]
+      },
+      {
+        "capability": "web_search",
+        "effect": "deny",
+        "match": [
+          "*"
+        ]
+      },
+      {
+        "capability": "shell",
+        "effect": "deny",
+        "match": [
+          "rm -rf*",
+          "rm -fr*",
+          "rm -r *",
+          "rm * -rf*",
+          "rm * -fr*"
+        ]
+      },
+      {
+        "capability": "shell",
+        "effect": "deny",
+        "match": [
+          "Remove-Item *-Recurse*",
+          "Remove-Item *-r *",
+          "ri *-Recurse*",
+          "rmdir *-Recurse*",
+          "rd /s*",
+          "rmdir /s*",
+          "del /s*"
+        ]
+      },
+      {
+        "capability": "shell",
+        "effect": "deny",
+        "match": [
+          "sudo*"
+        ]
+      },
+      {
+        "capability": "shell",
+        "effect": "deny",
+        "match": [
+          "git push*",
+          "git commit*",
+          "git reset --hard*",
+          "git reset * --hard*"
+        ]
+      },
+      {
+        "capability": "fs_read",
+        "effect": "deny",
+        "match": [
+          "**/.env",
+          "**/.env.*"
+        ],
+        "exclude": [
+          "**/.env.example"
+        ]
+      },
+      {
+        "capability": "fs_write",
+        "effect": "deny",
+        "match": [
+          "**/.env",
+          "**/.env.*"
+        ],
+        "exclude": [
+          "**/.env.example"
+        ]
+      },
+      {
+        "capability": "shell",
+        "effect": "deny",
+        "match": [
+          "* .env*",
+          "*\\.env*",
+          "*/.env*"
+        ],
+        "exclude": [
+          "*.env.example*"
+        ]
+      },
+      {
+        "capability": "fs_write",
+        "effect": "deny",
+        "match": [
+          ".kiro/**",
+          "docs/evidence/permissions.yaml",
+          "**/.git/**"
+        ]
+      }
+    ]
+  }
+}

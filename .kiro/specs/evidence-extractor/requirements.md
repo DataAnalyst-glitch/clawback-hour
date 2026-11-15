@@ -3,7 +3,7 @@
 ## Introduction
 
 The extractor turns voice transcripts, typed stories and payment screenshots into proposed
-case fields. It runs in server functions only. AI proposes; `core.extract` validators and
+case fields. It runs only in the client adapter `apps/web/src/ai/` (Firebase AI Logic, D100b); no server function calls AI. Updated 15 Nov 2026 (wave 12 CA12-21); this line used to say "server functions only". AI proposes; `core.extract` validators and
 the user decide. Supports PRD M1.2–M1.4 and M7.7. Follows `ai-boundaries` steering.
 
 ## Requirements
