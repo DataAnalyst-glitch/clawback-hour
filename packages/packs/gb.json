@@ -186,10 +186,10 @@
       "contact.spam7726.purpose": "Forward scam texts to {value} to help stop them.",
       "deadline.bankContact": "Call your bank as soon as you can. Acting in the next few minutes helps most.",
       "deadline.appClaim": "You may be able to ask your bank for reimbursement. You may want to do this within {count} months of the payment. Check with your bank.",
-      "fact.taskJob": "Real jobs never ask you to pay to earn money.",
-      "fact.safeAccount": "Your bank will never ask you to move money to a \"safe account\".",
-      "fact.rental": "Never pay a deposit before viewing a property and checking the landlord.",
-      "fact.purchase": "Sellers who insist on bank transfer only are a common scam sign."
+      "fact.taskJob": "These signs can point to a scam. Check with your bank or an official channel before you act.",
+      "fact.safeAccount": "These signs can point to a scam. Check with your bank or an official channel before you act.",
+      "fact.rental": "These signs can point to a scam. Check with your bank or an official channel before you act.",
+      "fact.purchase": "These signs can point to a scam. Check with your bank or an official channel before you act."
     }
   }
 }

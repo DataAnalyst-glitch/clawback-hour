@@ -224,13 +224,13 @@
       "contact.chakshu.purpose": "Report the scam call or message to protect others.",
       "contact.upiDispute.purpose": "Raise a UPI payment complaint in your UPI app.",
       "contact.teleManas.purpose": "Free 24x7 support if you feel overwhelmed. You can call any time.",
-      "deadline.bankZeroLiability": "You may want to tell your bank within {count} working days of its message. Check with your bank.",
+      "deadline.bankZeroLiability": "This window is in RBI rules for unauthorised transactions caused by a third-party breach. You may want to tell your bank within {count} working days of its message. Check with your bank whether it applies to your case.",
       "deadline.report1930": "Call the helpline as soon as you can. Acting in the next few minutes helps most.",
-      "fact.digitalArrest": "There is no such thing as a \"digital arrest\". Real police never arrest or demand money on a video call.",
-      "fact.courierParcel": "Courier and customs officers do not ask you to transfer money over a phone call.",
-      "fact.kycBlock": "Banks never ask for your OTP or PIN, or send links to update KYC.",
+      "fact.digitalArrest": "These signs can point to a scam. Check with your bank or an official channel before you act.",
+      "fact.courierParcel": "These signs can point to a scam. Check with your bank or an official channel before you act.",
+      "fact.kycBlock": "These signs can point to a scam. Check with your bank or an official channel before you act.",
       "fact.investment": "These signs can point to an investment scam. Check before you pay.",
-      "fact.taskJob": "Real jobs never ask you to pay a fee or deposit money to earn."
+      "fact.taskJob": "These signs can point to a scam. Check with your bank or an official channel before you act."
     },
     "te": {
       "ritual.step.tell.title": "మీరు నమ్మే వారికి చెప్పండి",
@@ -246,13 +246,13 @@
       "contact.chakshu.purpose": "ఇతరులను కాపాడటానికి ఆ మోసపు కాల్‌ను రిపోర్ట్ చేయండి.",
       "contact.upiDispute.purpose": "మీ UPI యాప్‌లో UPI చెల్లింపు ఫిర్యాదును నమోదు చేయండి.",
       "contact.teleManas.purpose": "మీరు కుంగిపోయినట్లు అనిపిస్తే ఉచిత 24x7 సహాయం. ఎప్పుడైనా కాల్ చేయవచ్చు.",
-      "deadline.bankZeroLiability": "బ్యాంకు సందేశం వచ్చిన {count} పని దినాల్లోగా బ్యాంకుకు చెప్పడం మంచిది. మీ బ్యాంకును అడిగి నిర్ధారించుకోండి.",
+      "deadline.bankZeroLiability": "ఈ గడువు RBI నియమాల్లో, మూడో పక్షం ఉల్లంఘన వల్ల జరిగిన అనధికార లావాదేవీలకు ఉంది. బ్యాంకు సందేశం వచ్చిన {count} పని దినాల్లోగా బ్యాంకుకు చెప్పడం మంచిది. ఇది మీ కేసుకు వర్తిస్తుందో లేదో మీ బ్యాంకును అడిగి నిర్ధారించుకోండి.",
       "deadline.report1930": "వీలైనంత త్వరగా హెల్ప్‌లైన్‌కు కాల్ చేయండి. ఈ కొన్ని నిమిషాల్లో చర్య తీసుకుంటే ఎక్కువ ఉపయోగం.",
-      "fact.digitalArrest": "\"డిజిటల్ అరెస్ట్\" అనేది చట్టంలో లేదు. నిజమైన పోలీసులు వీడియో కాల్‌లో అరెస్ట్ చేయరు, డబ్బు అడగరు.",
-      "fact.courierParcel": "కొరియర్, కస్టమ్స్ అధికారులు ఫోన్‌లో డబ్బు పంపమని అడగరు.",
-      "fact.kycBlock": "బ్యాంకులు మీ OTP, PIN అడగవు. KYC కోసం లింక్‌లు పంపవు.",
+      "fact.digitalArrest": "ఈ సంకేతాలు మోసాన్ని సూచించవచ్చు. చర్య తీసుకునే ముందు మీ బ్యాంకును లేదా అధికారిక మార్గాన్ని అడిగి సరిచూసుకోండి.",
+      "fact.courierParcel": "ఈ సంకేతాలు మోసాన్ని సూచించవచ్చు. చర్య తీసుకునే ముందు మీ బ్యాంకును లేదా అధికారిక మార్గాన్ని అడిగి సరిచూసుకోండి.",
+      "fact.kycBlock": "ఈ సంకేతాలు మోసాన్ని సూచించవచ్చు. చర్య తీసుకునే ముందు మీ బ్యాంకును లేదా అధికారిక మార్గాన్ని అడిగి సరిచూసుకోండి.",
       "fact.investment": "ఈ సంకేతాలు పెట్టుబడి మోసాన్ని సూచించవచ్చు. చెల్లించే ముందు సరిచూసుకోండి.",
-      "fact.taskJob": "నిజమైన ఉద్యోగాలు సంపాదించడానికి ముందుగా ఫీజు లేదా డబ్బు కట్టమని అడగవు."
+      "fact.taskJob": "ఈ సంకేతాలు మోసాన్ని సూచించవచ్చు. చర్య తీసుకునే ముందు మీ బ్యాంకును లేదా అధికారిక మార్గాన్ని అడిగి సరిచూసుకోండి."
     },
     "hi": {
       "ritual.step.tell.title": "किसी भरोसेमंद व्यक्ति को बताएं",
@@ -268,13 +268,13 @@
       "contact.chakshu.purpose": "दूसरों को बचाने के लिए धोखाधड़ी वाली कॉल की रिपोर्ट करें।",
       "contact.upiDispute.purpose": "अपने UPI ऐप में UPI भुगतान की शिकायत दर्ज करें।",
       "contact.teleManas.purpose": "अगर आप बहुत परेशान महसूस करें, तो मुफ़्त 24x7 सहायता। आप कभी भी कॉल कर सकते हैं।",
-      "deadline.bankZeroLiability": "बैंक के संदेश के {count} कार्य दिवसों में बैंक को बताना ठीक रहेगा। अपने बैंक से पूछ लें।",
+      "deadline.bankZeroLiability": "यह समय-सीमा RBI के नियमों में तीसरे पक्ष के उल्लंघन से हुए अनधिकृत लेन-देन के लिए है। बैंक के संदेश के {count} कार्य दिवसों में बैंक को बताना ठीक रहेगा। यह आपके मामले पर लागू होता है या नहीं, अपने बैंक से पूछ लें।",
       "deadline.report1930": "जितनी जल्दी हो सके हेल्पलाइन पर कॉल करें। अगले कुछ मिनटों में कदम उठाना सबसे ज़्यादा मदद करता है।",
-      "fact.digitalArrest": "\"डिजिटल अरेस्ट\" जैसी कोई चीज़ नहीं होती। असली पुलिस वीडियो कॉल पर गिरफ्तार नहीं करती, पैसे नहीं मांगती।",
-      "fact.courierParcel": "कूरियर और कस्टम्स अधिकारी फ़ोन पर पैसे भेजने को नहीं कहते।",
-      "fact.kycBlock": "बैंक कभी आपका OTP या PIN नहीं मांगते, न ही KYC के लिए लिंक भेजते हैं।",
+      "fact.digitalArrest": "ये संकेत धोखाधड़ी की ओर इशारा कर सकते हैं। कदम उठाने से पहले अपने बैंक या किसी आधिकारिक माध्यम से जाँच लें।",
+      "fact.courierParcel": "ये संकेत धोखाधड़ी की ओर इशारा कर सकते हैं। कदम उठाने से पहले अपने बैंक या किसी आधिकारिक माध्यम से जाँच लें।",
+      "fact.kycBlock": "ये संकेत धोखाधड़ी की ओर इशारा कर सकते हैं। कदम उठाने से पहले अपने बैंक या किसी आधिकारिक माध्यम से जाँच लें।",
       "fact.investment": "ये संकेत निवेश धोखाधड़ी की ओर इशारा कर सकते हैं। पैसे देने से पहले जाँच लें।",
-      "fact.taskJob": "असली नौकरी कमाने के लिए पहले फीस या पैसे जमा करने को नहीं कहती।"
+      "fact.taskJob": "ये संकेत धोखाधड़ी की ओर इशारा कर सकते हैं। कदम उठाने से पहले अपने बैंक या किसी आधिकारिक माध्यम से जाँच लें।"
     }
   }
 }
