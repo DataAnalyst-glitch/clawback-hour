@@ -261,6 +261,40 @@ Process and dev-time tooling only; no product feature and no change to the D102 
 | T-134 | Item (i): external audit triage CH-01 to CH-16. One table, one row per finding with status and linked T-ID; the table lives in a new dated file. The findings themselves are not in this repo yet, so none are listed here. Owner supplies the audit text; link existing items (for example T-109, T-117, T-118) where they match | owner statement 16 Nov | Open |
 | T-135 | Item (j): eligibility note. Keep branch `kiro/foundation-history` as proof of build history. Disclose any work done before 30 Oct 2026 in the submission text (extends T-081). Tags `firebase-submission` (30 Nov) and `kiroween-submission` are T-083. Owner re-reads the official rules (T-093) | T-081, T-083, T-093 | Open |
 
+## Hybrid AI track (owner approved 16 Nov 2026)
+One track for the #BuildHybridAI 2026 hackathon (Firebase AI Logic hybrid inference). It links existing items from D100 and adds no new T-ID and no new scope. Kiroween stays the main goal (D100). Nothing here is verified yet.
+
+Hybrid AI track status 16 Nov 2026: pending
+
+**Rules of the track**
+- Same repo and same project as Kiroween. Devpost Support ticket HS:3515014434 allows the same project in both hackathons with a tagged commit (D100(j); the owner re-reads the ticket reply and saves it as a file, T-093).
+- Tag `firebase-submission` on 30 Nov 2026 (T-083).
+- Deadline: 30 Nov 2026 2:00 PM PT, which is 1 Dec 03:30 IST.
+- A separate demo video for each hackathon (T-082 for the Firebase cut; T-035 for the Kiroween cut).
+- Go/No-Go gate: T-086 on 24 Nov. If No-Go, drop Firebase and submit only to Kiroween. T-073 to T-078 stay in force either way (D100(i)).
+
+**Track items (existing T-IDs only)**
+| Item | T-ID | Source | Status |
+| --- | --- | --- | --- |
+| OWNER TASK: Firebase project and App Check debug token (never committed) | T-108 | D100 a | Open |
+| OWNER TASK: Gemini Nano check on the owner's own PC | T-085 | D100 a | Open |
+| Quota and spend settings recorded | T-073 | D100 a, f | Open |
+| AI adapter in `apps/web/src/ai/` through Firebase AI Logic, model name read from Remote Config, never hard-coded | T-074 | D100 b, m | Open |
+| Hybrid path works on the web (Nano live proof, cloud and offline fallback tests) | T-087, T-077 | D100 a, d, e | Open |
+| Hybrid chaos drills: offline, Nano downloading, Nano missing, App Check failure, quota exhausted | T-090 (b) | D100 d | Open |
+| AI-off drill and the claim-verifier | T-090 (a), (c) | D92, D95, D100 d | Open |
+| OWNER TASK: ask the organisers whether a PWA or TWA counts as the Android platform; until answered the platform is Web (Chrome) | T-084 | D100 j | Open |
+
+**Calendar**
+| Date | Plan | T-IDs |
+| --- | --- | --- |
+| 16 Nov | Owner tasks | T-108, T-085 |
+| 19 Nov | AI adapter | T-074 (with T-073, T-076) |
+| 23 Nov | Hybrid proof | T-087, T-077, T-090 |
+| 24 Nov | Go/No-Go gate | T-086 |
+| 25 to 29 Nov | Proof screenshots and the demo video for Hybrid | T-113, T-082 |
+| 30 Nov | Tag `firebase-submission` and submit | T-083 |
+
 ## Owner guidance rule
 Every step given to the owner must state four things:
 1. The exact place (Kiro chat or Terminal) and the exact command or prompt to paste.
