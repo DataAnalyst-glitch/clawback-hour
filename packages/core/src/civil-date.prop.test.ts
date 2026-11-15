@@ -323,3 +323,85 @@ describe('civil-date: addMonths (R4.2)', () => {
     });
   });
 });
+
+// ---- Edge values (D105, factory-line gate 2) ----
+// Strings that look like a date to a loose parser but are not YYYY-MM-DD in ASCII digits.
+const EDGE_DATE_STRINGS: readonly string[] = [
+  '',
+  '__proto__',
+  'constructor',
+  '\u{1F600}\u{1F600}\u{1F600}\u{1F600}-\u{1F600}\u{1F600}-\u{1F600}\u{1F600}',
+  '\u0662\u0660\u0662\u0666-\u0660\u0661-\u0660\u0665', // Arabic-Indic digits, 10 characters
+  '\uFF12\uFF10\uFF12\uFF16-\uFF10\uFF11-\uFF10\uFF15', // full-width digits, 10 characters
+  '2026-01-05\u0000',
+  '2026-01-0\u{1F600}',
+  '0'.repeat(10_000),
+];
+
+describe('civil-date: edge values (R4.1, R4.2)', () => {
+  test('country-packs R4.1: parseIsoDate rejects each fixed edge string with E-CONFIG-INVALID and never throws', () => {
+    for (const s of EDGE_DATE_STRINGS) {
+      const r = parseIsoDate(s);
+      expect(r.ok, JSON.stringify(s.slice(0, 20))).toBe(false);
+      if (!r.ok) expect(r.error.code).toBe('E-CONFIG-INVALID');
+    }
+  });
+
+  test('country-packs R4.1: for any unicode string, parseIsoDate succeeds only for ASCII YYYY-MM-DD of a real date', () => {
+    fc.assert(
+      fc.property(
+        fc.oneof(
+          fc.string({ unit: 'binary', maxLength: 24 }),
+          fc.string({ unit: 'grapheme', maxLength: 12 }),
+          fc.constantFrom(...EDGE_DATE_STRINGS),
+        ),
+        (s) => {
+          const r = parseIsoDate(s);
+          if (r.ok) {
+            expect(/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/.test(s)).toBe(true);
+            expect(r.value.day).toBeLessThanOrEqual(monthLen(r.value.year, r.value.month));
+          } else {
+            expect(r.error.code).toBe('E-CONFIG-INVALID');
+          }
+        },
+      ),
+      fcConfig(),
+    );
+  });
+
+  test('country-packs R4.2: negative zero months and day numbers behave exactly like zero', () => {
+    const d: CivilDate = { year: 2026, month: 1, day: 31 };
+    expect(addMonths(d, -0)).toEqual(d);
+    expect(addMonths(d, -0)).toEqual(addMonths(d, 0));
+    expect(fromDayNumber(-0)).toEqual(fromDayNumber(0));
+    expect(weekday(-0)).toBe(weekday(0));
+    // toBe uses Object.is, so day zero must be +0, never -0.
+    expect(dayNumber({ year: 1970, month: 1, day: 1 })).toBe(0);
+    expect(fromDayNumber(0)).toEqual({ year: 1970, month: 1, day: 1 });
+  });
+
+  test('country-packs R4.1: NaN and infinite numbers never throw and never turn into a real date', () => {
+    const isRealDate = (x: CivilDate): boolean =>
+      Number.isSafeInteger(x.year) && Number.isSafeInteger(x.month) && Number.isSafeInteger(x.day);
+    const bad = [Number.NaN, Number.POSITIVE_INFINITY, Number.NEGATIVE_INFINITY];
+    const base: CivilDate = { year: 2026, month: 1, day: 31 };
+    for (const n of bad) {
+      const label = String(n);
+      expect(isRealDate(addMonths(base, n)), `addMonths ${label}`).toBe(false);
+      expect(isRealDate(fromDayNumber(n)), `fromDayNumber ${label}`).toBe(false);
+      expect(Number.isNaN(weekday(n)), `weekday ${label}`).toBe(true);
+      expect(Number.isFinite(dayNumber({ ...base, day: n })), `dayNumber ${label}`).toBe(false);
+    }
+  });
+
+  test('country-packs R4.2: addMonths does not change its input date', () => {
+    fc.assert(
+      fc.property(validDate, fc.integer({ min: -600, max: 600 }), (d, k) => {
+        const copy = structuredClone(d);
+        addMonths(d, k);
+        expect(d).toEqual(copy);
+      }),
+      fcConfig(),
+    );
+  });
+});

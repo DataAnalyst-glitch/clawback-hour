@@ -1,3 +1,4 @@
+import { hasStrayBrace } from './format-message';
 import type { CountryCode, Locale, PackIssue } from './pack-types';
 import { REQUIRED_LOCALES } from './validate-meta';
 import {
@@ -130,11 +131,14 @@ export function validateRefFormats(input: unknown): readonly PackIssue[] {
 // Messages: PACK-MSG-1 to PACK-MSG-4
 // ---------------------------------------------------------------------------
 
-type Role = 'title' | 'contact' | 'deadline' | 'fact';
+// `deadlineAsap` has no `count`: `deadlineViews` passes none for an `asap` rule (R4.3), so a
+// `{count}` there would fail at run time. Validation rejects it here instead (R5.2, R12.1).
+type Role = 'title' | 'contact' | 'deadline' | 'deadlineAsap' | 'fact';
 const ROLE_PLACEHOLDERS: Readonly<Record<Role, readonly string[]>> = {
   title: [],
   contact: ['value'],
   deadline: ['count'],
+  deadlineAsap: [],
   fact: [],
 };
 
@@ -146,17 +150,22 @@ interface MessageRef {
 
 function collectRefs(pack: Readonly<Record<string, unknown>>): MessageRef[] {
   const out: MessageRef[] = [];
-  const add = (section: string, field: string, role: Role): void => {
+  const add = (
+    section: string,
+    field: string,
+    roleOf: (item: Readonly<Record<string, unknown>>) => Role,
+  ): void => {
     arrayAt(pack, section).forEach((item, i) => {
       if (!isRecord(item)) return;
       const key = own(item, field);
-      if (typeof key === 'string') out.push({ key, role, at: `${section}[${String(i)}].${field}` });
+      if (typeof key === 'string')
+        out.push({ key, role: roleOf(item), at: `${section}[${String(i)}].${field}` });
     });
   };
-  add('steps', 'titleKey', 'title');
-  add('contacts', 'purposeKey', 'contact');
-  add('deadlines', 'messageKey', 'deadline');
-  add('scamScripts', 'factCardKey', 'fact');
+  add('steps', 'titleKey', () => 'title');
+  add('contacts', 'purposeKey', () => 'contact');
+  add('deadlines', 'messageKey', (d) => (own(d, 'rule') === 'asap' ? 'deadlineAsap' : 'deadline'));
+  add('scamScripts', 'factCardKey', () => 'fact');
   return out;
 }
 
@@ -248,6 +257,8 @@ export function validateMessages(pack: unknown): readonly PackIssue[] {
       else if (baseline !== joined) issues.push(issue('PACK-MSG-2', at));
       if (names.some((n) => !ROLE_PLACEHOLDERS[ref.role].includes(n)))
         issues.push(issue('PACK-MSG-2', at));
+      // A `{` that is not a complete `{name}` makes `formatMessage` fail at run time (R5.2, R12.1).
+      if (hasStrayBrace(text)) issues.push(issue('PACK-MSG-2', at));
       if (needles.some((n) => hasStandalone(text, n))) issues.push(issue('PACK-MSG-4', at));
     }
   }

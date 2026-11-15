@@ -259,7 +259,7 @@ test('country-packs R2.3: any generated pack binds exactly after its last critic
     fc.property(fc.array(extraArb, { maxLength: 8 }), (extras) => {
       expectBindsOnLastCritical(buildPack(extras, [], 0));
     }),
-    fcConfig({ numRuns: 50 }),
+    fcConfig(),
   );
 });
 
@@ -268,7 +268,7 @@ test('country-packs R2.2: any generated pack denies a step whose requirement is 
     fc.property(fc.array(extraArb, { maxLength: 8 }), (extras) => {
       expectDeniedBeforeRequires(buildPack(extras, [], 0));
     }),
-    fcConfig({ numRuns: 50 }),
+    fcConfig(),
   );
 });
 

@@ -284,8 +284,8 @@ describe('country-packs R10.2: PACK-SRC-2 official hosts in release mode', () =>
   });
 });
 
-describe('country-packs R10.4: industry bodies are never primary', () => {
-  test('country-packs R10.4: a primary source on an industry host gives PACK-SRC-2 in release', () => {
+describe('country-packs R10.5: industry bodies are never primary', () => {
+  test('country-packs R10.5: a primary source on an industry host gives PACK-SRC-2 in release', () => {
     fc.assert(
       fc.property(
         fc.constantFrom(...INDUSTRY),
@@ -302,7 +302,7 @@ describe('country-packs R10.4: industry bodies are never primary', () => {
     );
   });
 
-  test('country-packs R10.4: a primary source on an industry host is accepted in build mode', () => {
+  test('country-packs R10.2: a primary source on an industry host is accepted in build mode (the host rule applies in release only)', () => {
     for (const host of INDUSTRY) {
       expect(
         validateSource({ url: `https://${host}/x`, asOf: asOfOk }, 's', { mode: 'build' }).ok,

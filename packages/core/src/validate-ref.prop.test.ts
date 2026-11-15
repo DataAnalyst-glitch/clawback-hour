@@ -282,3 +282,94 @@ describe('validateRef: unknown modes, bad patterns, no echo (R3.1, R8.1, P8)', (
     );
   });
 });
+
+// ---- Edge values (D105, factory-line gate 2) ----
+describe('validateRef: edge values (R3.1, R3.2, R8.1)', () => {
+  const digits12: RefFormat = { mode: 'upi', pattern: '^[0-9]{12}$', minLen: 12, maxLen: 12 };
+  const EMOJI = '\u{1F600}';
+  // Fixed examples: empty, prototype names, emoji, unicode digits, line separators, very long.
+  const EDGE_INPUTS: readonly string[] = [
+    '',
+    '__proto__',
+    'constructor',
+    EMOJI.repeat(12),
+    EMOJI.repeat(65),
+    '\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669\u0660\u0661\u0662', // Arabic-Indic digits
+    '\uFF11\uFF12\uFF13\uFF14\uFF15\uFF16\uFF17\uFF18\uFF19\uFF10\uFF11\uFF12', // full-width digits
+    '12345678901\u0000',
+    '1'.repeat(100_000),
+  ];
+
+  test('country-packs R3.1: no fixed edge input is ever valid for a 12-digit ASCII format', () => {
+    for (const input of EDGE_INPUTS) {
+      const r = validateRef('upi', input, [digits12]);
+      expect(r.status, JSON.stringify(input.slice(0, 20))).not.toBe('valid');
+    }
+  });
+
+  test('country-packs R3.2: empty, over-long and emoji inputs get the documented reason', () => {
+    expect(validateRef('upi', '', [digits12])).toEqual({ status: 'invalid', reason: 'empty' });
+    expect(validateRef('upi', '1'.repeat(100_000), [digits12])).toEqual({
+      status: 'invalid',
+      reason: 'too-long',
+    });
+    expect(validateRef('none', EMOJI.repeat(65), [])).toEqual({
+      status: 'invalid',
+      reason: 'too-long',
+    });
+    expect(validateRef('none', EMOJI.repeat(12), [])).toEqual({ status: 'unverified-format' });
+  });
+
+  test('country-packs R3.1: prototype names as mode or input are plain text, never a format', () => {
+    for (const name of ['__proto__', 'constructor', 'toString', 'hasOwnProperty']) {
+      expect(validateRef(name, '123456', [])).toEqual({ status: 'unverified-format' });
+      expect(validateRef('upi', name, [digits12]).status).toBe('invalid');
+      expect(validateRef(name, '123456789012', [{ ...digits12, mode: name }])).toEqual({
+        status: 'valid',
+      });
+    }
+  });
+
+  test('country-packs R3.1: a format whose lengths are NaN or infinite never makes an input valid', () => {
+    const lengths = [Number.NaN, Number.POSITIVE_INFINITY, Number.NEGATIVE_INFINITY];
+    for (const n of lengths) {
+      for (const f of [
+        { ...digits12, minLen: n },
+        { ...digits12, maxLen: n },
+      ]) {
+        expect(validateRef('upi', '123456789012', [f]).status, String(n)).not.toBe('valid');
+      }
+    }
+  });
+
+  test('country-packs R3.1: a minLen of negative zero behaves exactly like zero', () => {
+    const wide = (minLen: number): RefFormat => ({
+      mode: 'w',
+      pattern: '^[0-9]{0,12}$',
+      minLen,
+      maxLen: 12,
+    });
+    for (const input of ['1', '123456789012', '1234567890123', 'abc']) {
+      const withNegativeZero = validateRef('w', input, [wide(-0)]);
+      expect(withNegativeZero, input).toEqual(validateRef('w', input, [wide(0)]));
+    }
+  });
+
+  test('country-packs R3.1, R8.1: for any unicode input and mode the result has the documented shape and never throws', () => {
+    fc.assert(
+      fc.property(
+        fc.string({ unit: 'binary', maxLength: 100 }),
+        fc.string({ unit: 'binary', maxLength: 12 }),
+        fc.constantFrom<readonly RefFormat[]>([], [digits12]),
+        (input, mode, formats) => {
+          const r = validateRef(mode, input, formats);
+          expect(Object.keys(r).sort()).toEqual(
+            r.status === 'invalid' ? ['reason', 'status'] : ['status'],
+          );
+          if (input.length === 0) expect(r).toEqual({ status: 'invalid', reason: 'empty' });
+        },
+      ),
+      fcConfig(),
+    );
+  });
+});

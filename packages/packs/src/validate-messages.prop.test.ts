@@ -5,6 +5,7 @@ import { describe, expect, test } from 'vitest';
 import { fcConfig } from '../../../test/fc';
 import { must } from '../test/must';
 import { cloneJson, validPack } from '../test/pack-fixtures';
+import { formatMessage } from './format-message';
 import type { Pack } from './pack-types';
 import { REQUIRED_LOCALES } from './validate-meta';
 import { validateMessages } from './validate-text';
@@ -220,6 +221,61 @@ describe('validateMessages: PACK-MSG-2 (placeholders)', () => {
       for (const l of ['en', 'te']) cat(p, l)[key] = txt(p, l, key) + ` ${ph}`;
       expect(rulesOf(run(p)), `${key} ${ph}`).toContain('PACK-MSG-2');
     }
+  });
+
+  // Fixed examples: a past counterexample must not return. Same text in every locale, so only the brace rule can flag it.
+  const STRAY_BRACE_EXAMPLES = ['Open {', 'Call {value now.', '{{value}', '{', 'a { b {value}'];
+
+  test('country-packs R5.2: a stray { that formatMessage rejects gives PACK-MSG-2 (fixed examples)', () => {
+    for (const text of STRAY_BRACE_EXAMPLES) {
+      const p = fresh();
+      for (const l of ['en', 'te']) cat(p, l)[CONTACT_KEY_A] = text;
+      expect(rulesOf(run(p)), text).toContain('PACK-MSG-2');
+      expect(formatMessage(text, { value: '1930' }).ok, text).toBe(false);
+    }
+  });
+
+  test('country-packs R5.2: a lone } is not a placeholder and formatMessage accepts it, so validation accepts it too', () => {
+    const p = fresh();
+    for (const l of ['en', 'te']) cat(p, l)[CONTACT_KEY_A] = 'Call } now {value}.';
+    expect(rulesOf(run(p))).not.toContain('PACK-MSG-2');
+    expect(formatMessage('Call } now {value}.', { value: '1930' }).ok).toBe(true);
+  });
+
+  test('country-packs R12.1: validation rejects exactly the contact texts that formatMessage rejects (agreement)', () => {
+    const piece = fc.constantFrom('x', ' ', '{', '}', '{value}', '{other}', '{}', '{{', '}}');
+    fc.assert(
+      fc.property(fc.array(piece, { maxLength: 8 }), (parts) => {
+        const text = parts.join('');
+        const p = fresh();
+        for (const l of ['en', 'te']) cat(p, l)[CONTACT_KEY_A] = text;
+        const flagged = rulesOf(run(p)).includes('PACK-MSG-2');
+        expect(flagged, text).toBe(!formatMessage(text, { value: '1930' }).ok);
+      }),
+      fcConfig(),
+    );
+  });
+
+  const ASAP_KEY = 'deadline.report-soon.message';
+  const COUNT_TEXT = 'Report within {count} days.';
+  const deadlineOf = (p: Loose, key: string): { messageKey: string; rule: unknown } =>
+    must(p.deadlines.find((d) => d.messageKey === key));
+
+  test('country-packs R4.3: {count} in the message of an asap deadline gives PACK-MSG-2 (fixed example)', () => {
+    const p = fresh();
+    for (const l of ['en', 'te']) cat(p, l)[ASAP_KEY] = COUNT_TEXT;
+    expect(deadlineOf(p, ASAP_KEY).rule).toBe('asap');
+    expect(rulesOf(run(p))).toContain('PACK-MSG-2');
+  });
+
+  test('country-packs R4.3: the allowed placeholders follow the deadline rule, not the key', () => {
+    const p = fresh();
+    deadlineOf(p, DEADLINE_KEY).rule = 'asap';
+    expect(rulesOf(run(p))).toContain('PACK-MSG-2'); // the fixture text still holds {count}
+    const q = fresh();
+    deadlineOf(q, ASAP_KEY).rule = { workingDays: 3 };
+    for (const l of ['en', 'te']) cat(q, l)[ASAP_KEY] = COUNT_TEXT;
+    expect(rulesOf(run(q))).not.toContain('PACK-MSG-2');
   });
 
   test('country-packs R5.2: allowed placeholders in the right role pass', () => {

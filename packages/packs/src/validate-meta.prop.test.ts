@@ -257,6 +257,30 @@ describe('country-packs R5.1: PACK-META-5 helpline contact', () => {
   });
 });
 
+describe('country-packs R10.3: the helpline is a phone number with a source, unless the pack is draft', () => {
+  test('country-packs R10.3: a ready pack whose helpline is a url contact, unknown, or a phone without a source fails PACK-META-5', () => {
+    const urlHelpline = withMeta({ helplineContact: 'report-portal' });
+    expect(has(build(urlHelpline.pack, urlHelpline.meta), 'PACK-META-5')).toBe(true);
+    const unknown = withMeta({ helplineContact: 'no-such-contact' });
+    expect(has(build(unknown.pack, unknown.meta), 'PACK-META-5')).toBe(true);
+    const noSource = cloneJson(validPack());
+    delete (noSource.contacts[0] as unknown as Json)['source'];
+    expect(has(build(noSource, noSource.meta), 'PACK-META-5')).toBe(true);
+  });
+
+  test('country-packs R10.3: a draft pack with the same helpline problems is not rejected for it', () => {
+    for (const helplineContact of ['report-portal', 'no-such-contact']) {
+      const { pack, meta } = withMeta({ status: 'draft', helplineContact });
+      expect(has(build(pack, meta), 'PACK-META-5')).toBe(false);
+    }
+  });
+
+  test('country-packs R10.3: a ready pack with a sourced phone helpline passes', () => {
+    const { pack, meta } = withMeta({});
+    expect(has(build(pack, meta), 'PACK-META-5')).toBe(false);
+  });
+});
+
 describe('country-packs R10.1: isPackStale', () => {
   test('country-packs R10.1: stale exactly when more than 90 days old (90 not stale, 91 stale)', () => {
     expect(isPackStale(dayOffset(RELEASE_NOW, 90), RELEASE_NOW)).toBe(false);
@@ -346,6 +370,31 @@ describe('country-packs R10.1: release rules PACK-META-7 and PACK-META-8', () =>
     expect(has(rel(meta), 'PACK-META-8')).toBe(true);
     expect(has(validateMeta(meta, releaseReadyPack(), { mode: 'build' }), 'PACK-META-8')).toBe(
       false,
+    );
+  });
+
+  test('country-packs R10.4: release rejects lastVerified older than 90 days (fixed examples at 89, 90, 91 and 400 days)', () => {
+    const verdict = (n: number): boolean =>
+      has(rel(relMeta({ lastVerified: dayOffset(RELEASE_NOW, n) }), RELEASE_NOW), 'PACK-META-8');
+    expect(verdict(89)).toBe(false);
+    expect(verdict(90)).toBe(false);
+    expect(verdict(91)).toBe(true);
+    expect(verdict(400)).toBe(true);
+  });
+
+  test('country-packs R10.4: the same stale date passes in build mode and the issue holds no pack value', () => {
+    fc.assert(
+      fc.property(fc.integer({ min: 91, max: 800 }), (n) => {
+        const meta = relMeta({ lastVerified: dayOffset(RELEASE_NOW, n) });
+        const issues = rel(meta, RELEASE_NOW);
+        expect(has(issues, 'PACK-META-8')).toBe(true);
+        expectShape(issues);
+        expect(JSON.stringify(issues)).not.toContain(dayOffset(RELEASE_NOW, n));
+        expect(has(validateMeta(meta, releaseReadyPack(), { mode: 'build' }), 'PACK-META-8')).toBe(
+          false,
+        );
+      }),
+      fcConfig(),
     );
   });
 

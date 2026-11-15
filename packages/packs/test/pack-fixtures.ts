@@ -7,8 +7,12 @@ import type { Pack } from '../src/pack-types';
 /** 2026-11-20T00:00:00Z in epoch milliseconds, written as a literal (digit groups split by underscores). */
 export const RELEASE_NOW = 1_795_132_800_000;
 
+/**
+ * An exact deep copy. A JSON round trip would turn -0 into 0, NaN into null and drop undefined,
+ * so a snapshot or a mutated copy would differ from what the test generated (D105, factory-line gate 2).
+ */
 export function cloneJson<T>(v: T): T {
-  return JSON.parse(JSON.stringify(v)) as T;
+  return structuredClone(v);
 }
 
 const HELPLINE_SOURCE = {
