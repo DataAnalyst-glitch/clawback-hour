@@ -9,7 +9,7 @@ Status: Open, Doing, Done. Last updated 15 Nov 2026.
 | T-001 | Foundation spec: run waves 6-12, then PR to main | foundation spec | Doing (waves 1-2 done, 3-5 running) |
 | T-002 | Check typescript-eslint supports TypeScript 7.0.2 before the lint task; else pin the newest supported TypeScript | wave 1-2 review | Open |
 | T-003 | Verify the `.env.example` write once when the foundation creates it | permissions | Open |
-| T-004 | Hooks H1-H6. Note (15 Nov 2026, owner schedule): 16 Nov morning, "Kiro setup prompt C1"; each hook needs proof that it fired (a screenshot or a journal line) | KIRO_WEEK1_PROMPTS 4 | Open |
+| T-004 | Hooks H1-H6. Note (15 Nov 2026, owner schedule): 16 Nov morning, "Kiro setup prompt C1"; each hook needs proof that it fired (a screenshot or a journal line). Note: configured 15 Nov 2026 (C1); proof pending (owner). Note (15 Nov 2026): H1 fired (blocked a .env.test write) and H5 fired (session-start line added), both observed in chat; one screenshot saved at docs/evidence/kiro-usage/h1-h5-h4-fired-15nov.png, other screenshots pending (owner). H4 fired but vitest failed to load in the IDE hook environment (owner's terminal run passed); H3 runs the same runner and was never proven. H3 and H4 disabled; `npm run check` stays an owner or CLI step. H2 and H6 not yet seen | KIRO_WEEK1_PROMPTS 4 | Open |
 | T-005 | Agent team with two-key rule (architect, implementer, test-author, safety-reviewer, critic-judge, pack-researcher) | D90a | Open |
 | T-006 | Remake the imported agents and the Power inside Kiro | prompt 5b | Open |
 | T-007 | STRIDE threat model, including the device-lock/app-PIN question. Note (15 Nov 2026): this is the STRIDE table inside docs/SECURITY.md (D82d) named in the production-readiness documents item T-101; one item, not two. `docs/SECURITY.md` has no STRIDE table yet | prompt 6b | Open |
@@ -80,10 +80,10 @@ Status: Open, Doing, Done. Last updated 15 Nov 2026.
 | ID | Item | Source | Status |
 | --- | --- | --- | --- |
 | T-054 | Workflow recipes in .kiro/workflows/ (feature-pipeline style: implementer, test-author, two independent reviewers) used from wave 7 on. Note (15 Nov 2026, owner schedule): 17 Nov morning, "Kiro setup prompt C2" | D97b | Open |
-| T-055 | Pre/Post Compaction hook that saves a copy of the conversation (feeds T-041 transcripts). Note (15 Nov 2026, owner schedule): 16 Nov morning, "Kiro setup prompt C1"; needs proof that it fired (a screenshot or a journal line) | D97c | Open |
+| T-055 | Pre/Post Compaction hook that saves a copy of the conversation (feeds T-041 transcripts). Note (15 Nov 2026, owner schedule): 16 Nov morning, "Kiro setup prompt C1"; needs proof that it fired (a screenshot or a journal line). Note: configured 15 Nov 2026 (C1); proof pending (owner) | D97c | Open |
 | T-056 | Run Analyze Requirements on the 19 foundation requirements, log findings | D97d | Open |
 | T-057 | Record real runs as they happen (agent team, workflows, reviews) into docs/evidence/video/; no staged re-enactments. Note (15 Nov 2026): recording of real runs starts 16 Nov; waves 1 to 11 were not recorded and will not be re-enacted (D97e) | D97e | Open |
-| T-058 | Safety-review rules packaged as a skill/Power (ties to D85). Note (15 Nov 2026, owner schedule): 16 Nov morning, "Kiro setup prompt C1"; needs proof that it fired or loaded (a screenshot or a journal line) | D97f | Open |
+| T-058 | Safety-review rules packaged as a skill/Power (ties to D85). Note (15 Nov 2026, owner schedule): 16 Nov morning, "Kiro setup prompt C1"; needs proof that it fired or loaded (a screenshot or a journal line). Note: configured 15 Nov 2026 (C1); proof pending (owner) | D97f | Open |
 | T-059 | Overnight helpers night-janitor and ghost-scribe: reports only in docs/evidence/overnight/ | D97a | Open |
 | T-060 | The Coven costume sheet (docs/COVEN.md + SVGs) used in README, Devpost and the AI-team video shot; add journal line that SVGs were drafted outside Kiro | D97h | Drafted, journal line open |
 | T-061 | judge-demo scorecard prints pass as "treat" and fail as "trick" (text only; checks themselves unchanged); Kiro does it | D97h | Open |

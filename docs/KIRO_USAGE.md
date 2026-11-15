@@ -6,7 +6,7 @@ Organised by the Kiroween 2026 write-up questions. Every row says whether it is 
 | --- | --- | --- | --- |
 | Kiro IDE, CLI, Web, Crew: how they differed | _to fill_ | | Not yet verified |
 | Custom agents (`safety-reviewer`, `pack-researcher`) | _to fill_ | `.kiro/agents/` | Not yet verified |
-| Agent hooks (H1-H6) and what they stopped | _to fill_ | `.kiro/hooks/`, `scripts/hooks/` | Not yet verified |
+| Agent hooks (H1-H6) and what they stopped | Six hooks written (H1 to H6). H1: fired: blocked a .env.test write, observed in chat 15 Nov 2026, screenshot docs/evidence/kiro-usage/h1-h5-h4-fired-15nov.png. H5: fired: session-start line added, observed 15 Nov 2026, same screenshot. H4: fired but failed in the IDE hook environment, disabled 15 Nov 2026 (see FRICTION_LOG), same screenshot. H3: disabled 15 Nov 2026, same reason, never proven. H2 and H6: not yet seen | `.kiro/hooks/h1-block-env-writes.json` to `h6-requirements-review-on-save.json`; planned proof in `docs/evidence/kiro-usage/`: `h1-env-block.png`, `h2-pack-review.png`, `h3-core-tests.png`, `h4-check-on-stop.png`, `h5-session-start.png`, `h6-requirements-review.png` | Configured 15 Nov 2026, proof pending |
 | Spec-driven vs vibe coding | _to fill_ | `.kiro/specs/` | Not yet verified |
 | Steering: which rule changed output most | _to fill_ | `.kiro/steering/` | Not yet verified |
 | MCP: what it made possible | _to fill_ | `mcp/clawback-server/`, `.kiro/settings/mcp.json` | Not yet verified |
@@ -21,8 +21,8 @@ Organised by the Kiroween 2026 write-up questions. Every row says whether it is 
 | Steering `safety.md`, `no-spec-gaming.md`: what they stopped | _to fill_ | `.kiro/steering/` | Not yet verified |
 | Dev-time MCP `validate_pack` used by Kiro while building packs | _to fill_ | `.kiro/settings/mcp.json` | Not yet verified |
 | Sandbox: local command sandbox (IDE) and cloud sandbox (Web) | _to fill_ (what it blocked) | `.kiro/settings/sandbox.json` | Not yet verified |
-| Agent Skills | _to fill_ | `.kiro/skills/` (planned) | Not yet verified |
-| Pre/Post Compaction hook | _to fill_ | `.kiro/hooks/` and `scripts/hooks/` (planned), `docs/evidence/transcripts/` | Not yet verified |
+| Agent Skills | One skill written (`safety-review`). Whether Kiro loads it is not yet seen | `.kiro/skills/safety-review/SKILL.md`; planned proof in `docs/evidence/kiro-usage/`: `skill-safety-review-loaded.png` | Configured 15 Nov 2026, proof pending |
+| Pre/Post Compaction hook | Two hooks written (before and after compaction). Whether they fired is not yet seen | `.kiro/hooks/compaction-pre-save-state.json`, `.kiro/hooks/compaction-post-reload.json`; planned proof in `docs/evidence/kiro-usage/`: `compaction-pre.png`, `compaction-post.png` | Configured 15 Nov 2026, proof pending |
 | Kiro CLI v3 `/spec run` | _to fill_ | `docs/kiro-journal.md` (planned IDE-versus-CLI note) | Not yet verified |
 | Kiro Web Schedule | _to fill_ | dated PR from the scheduled job (planned) | Not yet verified |
 | "Approve for me" with the sandbox on | _to fill_ | `.kiro/settings/sandbox.json`, `docs/kiro-journal.md` (planned) | Not yet verified |
