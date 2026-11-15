@@ -13,7 +13,7 @@ Status: Open, Doing, Done. Last updated 16 Nov 2026 (master plan records; earlie
 | T-005 | Agent team with two-key rule (architect, implementer, test-author, safety-reviewer, critic-judge, pack-researcher) | D90a | Open |
 | T-006 | Remake the imported agents and the Power inside Kiro | prompt 5b | Open |
 | T-007 | STRIDE threat model, including the device-lock/app-PIN question. Note (15 Nov 2026): this is the STRIDE table inside docs/SECURITY.md (D82d) named in the production-readiness documents item T-101; one item, not two. `docs/SECURITY.md` has no STRIDE table yet | prompt 6b | Open |
-| T-008 | Refine and run specs one at a time: golden-hour-ritual, evidence-extractor, country-packs, recovery-shield, safe-word, aftercare, i18n-toggle | prompt 6 | Open |
+| T-008 | Refine and run specs one at a time: golden-hour-ritual, evidence-extractor, country-packs, recovery-shield, safe-word, aftercare, i18n-toggle. Note (16 Nov 2026, country-packs task 7.3): independent review done as read at fc401b5; night-watch, count-architect and the safety-review skill all ended FAIL and grim-judge's verdict is FAIL, with 7 items to fix before the pull request (see `docs/evidence/reviews/country-packs-verdict-2026-11-16.md`). country-packs stays "implemented, awaiting fixes and a green CI run"; no PR yet | prompt 6 | Open |
 | T-009 | Decide runtime AI provider, API key and monthly cap (not Kiro credits) | scope notes | Open |
 | T-040 | Apply D92: Kiro adds the three rules (AI never does money/date maths, unknown is not zero, resume per AI stage) to ai-boundaries.md and reliability-error-handling.md, and as requirements plus property tests in evidence-extractor and recovery-shield specs | D92 | Open |
 | T-041 | Save redacted Kiro session transcripts (about 8 key sessions) in docs/evidence/transcripts/ with an index in KIRO_USAGE.md; start now with steering review, permissions, foundation spec | D93b | Open |
@@ -266,6 +266,16 @@ Process and dev-time tooling only; no product feature and no change to the D102 
 | --- | --- | --- | --- |
 | T-136 | Apply the edge-value test rule (D105, `factory-line.md` gate 2) to the existing property tests in `packages/core` and `packages/packs`. Audit result: list each file checked and the result (edge values present or added, snapshot helper exact, examples list present). Planned 17 Nov. Done when the list exists with one line per file; result pending. Any fix to a test file is done by the test author (web-weaver) and run by the owner | D105, no-spec-gaming.md | Open |
 | T-137 | OWNER DECISION: may agents run `npm run test` inside the sandbox to shorten the fix loop? This is a security decision under D75 (sandbox); today agents cannot run commands and the owner runs checks (D103). Decide at C2 on 17 Nov and record the answer in `docs/DECISIONS.md` or the journal | D105, D75, D103, T-107 | Open |
+
+## Added 16 Nov 2026 (country-packs 7.3 review: items that can wait, proposed by grim-judge)
+Source: `docs/evidence/reviews/country-packs-verdict-2026-11-16.md`, section "Can wait". Records only; the seven "Fix before the pull request" items are in that file, not here. Existing items T-117, T-125, T-020 and T-065 already cover the other waiting items.
+| ID | Item | Source | Status |
+| --- | --- | --- | --- |
+| T-138 | Verify RBI working-day wording and holiday data for the India pack and record it in `docs/facts.json`. Owner decision 7 in country-packs `design.md` (Saturday and Sunday are weekends, empty holidays, `checkWithBank`) stays in force until then | night-watch M3, grim-judge | Open |
+| T-139 | GB contact sources: official sources for 159, 101 and 7726, and the owner call on whether industry-body pages count as official (F14). Links T-125 | safety F-04, F-07, grim-judge | Open |
+| T-140 | State the F5 scope (unauthorised transactions from a third-party breach) in the India `deadline.bankZeroLiability` text, with an official source | safety F-08, grim-judge | Open |
+| T-141 | Country-packs validator hardening: future `lastVerified`, ASCII-only digit scan, key leaking into an issue path, unbounded `anchorAt`, array copy in `validateRef`, DST for GB, the two-outcome assertion in `compute-deadline.prop.test.ts` (decide the intended behaviour, then assert it exactly), shared-object mutation in `registry.ts`, `PACK-META-5` rule id for a draft pack in `to-machine-config.ts`, duplicate scam-script source issues | night-watch m3 to m10, grim-judge | Open |
+| T-142 | Registry test independence: compare `REGISTRY_FILES` and `BUNDLED`, add a synthetic fourth pack test for R6.1, and have an author other than the builder write the shared fixtures | night-watch m12, count-architect 7 to 10, grim-judge | Open |
 
 ## Hybrid AI track (owner approved 16 Nov 2026)
 One track for the #BuildHybridAI 2026 hackathon (Firebase AI Logic hybrid inference). It links existing items from D100 and adds no new T-ID and no new scope. Kiroween stays the main goal (D100). Nothing here is verified yet.
