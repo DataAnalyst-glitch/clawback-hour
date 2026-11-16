@@ -9,7 +9,7 @@ export default defineConfig({
     // The default `forks` pool hangs inside the Kiro sandbox on Windows; threads work everywhere.
     pool: 'threads',
     testTimeout: 10_000,
-    // ui-kit, web and functions have no tests yet.
+    // ui-kit has no tests yet.
     passWithNoTests: true,
     projects: [
       {
@@ -44,9 +44,10 @@ export default defineConfig({
       },
       {
         test: {
-          name: 'functions',
-          root: './netlify/functions',
+          name: 'mcp-pack-validator',
+          root: './mcp/pack-validator',
           include: include('src'),
+          setupFiles: [networkGuard],
         },
       },
       {

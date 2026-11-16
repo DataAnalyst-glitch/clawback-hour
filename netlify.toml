@@ -2,4 +2,3 @@
 # and are written to dist/_headers at build time.
 [build]
   publish = "apps/web/dist"
-  functions = "netlify/functions"

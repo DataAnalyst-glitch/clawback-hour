@@ -29,17 +29,17 @@ Organised by the Kiroween 2026 write-up questions. Every row says whether it is 
 | Records pass after PR #40, 16 Nov 2026 (ghost-scribe, documentation only) | D112 (reviews once after 22 Nov), D113 (golden-hour-ritual owner decisions), D114 (a real custom MCP server, planned 17 Nov); `docs/research/2025-winners-lessons.md`; `docs/SUBMISSION_CLEANUP.md`; T-158 to T-165; F-031 to F-033. The MCP row "Dev-time MCP `validate_pack` used by Kiro while building packs" below stays "to fill" until a real call is captured. Nothing run by Kiro. Est. Credits Used: pending | `docs/DECISIONS.md`, `docs/TODO.md`, `docs/FRICTION_LOG.md`, `docs/research/2025-winners-lessons.md`, `docs/SUBMISSION_CLEANUP.md` | Not yet verified |
 | Spec-driven vs vibe coding | _to fill_ | `.kiro/specs/` | Not yet verified |
 | Steering: which rule changed output most | _to fill_ | `.kiro/steering/` | Not yet verified |
-| MCP: what it made possible | _to fill_ | `mcp/clawback-server/`, `.kiro/settings/mcp.json` | Not yet verified |
+| MCP: what it made possible | Server `clawback-pack-validator` built 16 Nov 2026 (tools `validate_pack`, `lint_copy`, `check_deadlines`; no SDK; tests written; nothing run by Kiro). The `.kiro/settings/mcp.json` file could not be written by the agent (permission rule), so the owner creates it (T-170). No Kiro tool call seen yet. Est. Credits Used: pending | `mcp/pack-validator/`, `.kiro/settings/mcp.json` (owner step), planned proof `docs/evidence/kiro-usage/` (MCP panel screenshot and one real call) | Not yet verified |
 | Property-based testing: a real bug caught | _to fill_ (shrunk input) | `packages/core/**/*.prop.test.ts` | Not yet verified |
 | Kiro Powers | _to fill_ | `power/clawback-pack-builder/` | Not yet verified |
-| Workflows | _to fill_ | `.kiro/workflows/` | Not yet verified |
+| Workflows | Recipe `clawback-feature-pipeline.md` exists; `scripts/kiro-config.test.ts` checks its role order, agent files, named paths and D112 timing (written 16 Nov 2026, not yet run by the owner). The recipe itself has not been run | `.kiro/workflows/clawback-feature-pipeline.md`, `scripts/kiro-config.test.ts` | Not yet verified |
 | Agent team + two-key review (D90) | _to fill_ | `.kiro/agents/`, PR reviews | Not yet verified |
 | Traceability as code: requirement -> property -> task -> test -> PR | _to fill_ | `docs/TRACEABILITY.md`, CI | Not yet verified |
 | Spec health (`/spec analyze_requirements`) | _to fill_ | `docs/evidence/spec-health/` | Not yet verified |
 | Async agent backlog (Kiro Web, issue -> PR) | _to fill_ | issues labelled `kiro-web` | Not yet verified |
 | Engineering metrics ledger | _to fill_ | `docs/KIRO_METRICS.md` | Not yet verified |
 | Steering `safety.md`, `no-spec-gaming.md`: what they stopped | _to fill_ | `.kiro/steering/` | Not yet verified |
-| Dev-time MCP `validate_pack` used by Kiro while building packs | _to fill_ | `.kiro/settings/mcp.json` | Not yet verified |
+| Dev-time MCP `validate_pack` used by Kiro while building packs | Not yet verified: no Kiro call of `validate_pack` has been seen. Agent access to the server is an open question (T-171) | `.kiro/settings/mcp.json` (owner step, T-170) | Not yet verified |
 | Sandbox: local command sandbox (IDE) and cloud sandbox (Web) | _to fill_ (what it blocked) | `.kiro/settings/sandbox.json` | Not yet verified |
 | Agent Skills | One skill written (`safety-review`). Whether Kiro loads it is not yet seen | `.kiro/skills/safety-review/SKILL.md`; planned proof in `docs/evidence/kiro-usage/`: `skill-safety-review-loaded.png` | Configured 15 Nov 2026, proof pending |
 | Pre/Post Compaction hook | Two hooks written (before and after compaction). Whether they fired is not yet seen | `.kiro/hooks/compaction-pre-save-state.json`, `.kiro/hooks/compaction-post-reload.json`; planned proof in `docs/evidence/kiro-usage/`: `compaction-pre.png`, `compaction-post.png` | Configured 15 Nov 2026, proof pending |

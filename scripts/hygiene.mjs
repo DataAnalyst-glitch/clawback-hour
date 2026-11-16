@@ -1,7 +1,7 @@
 // Hygiene stage of `npm run check` (foundation R1.5, R3.5, R6.3, R6.4).
 // Also: test titles start with a requirement ID (R15.2) and the architecture diagrams exist
 // in docs/ARCHITECTURE.md and README.md (R16.6).
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { basename } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { runEnvGuard } from './env-guard.mjs';
@@ -214,11 +214,26 @@ function checkAllDiagrams() {
   return checkDiagrams(arch.text, readme.text);
 }
 
-/** @returns {string[]} tracked and untracked (not ignored) files */
+/**
+ * Drops paths that are not on disk. `git ls-files --cached` still lists a tracked file that was
+ * deleted but not yet staged, and no check can read it.
+ * @param {readonly string[]} paths
+ * @param {(path: string) => boolean} exists
+ * @returns {string[]}
+ */
+export function keepExisting(paths, exists) {
+  return paths.filter((p) => exists(p));
+}
+
+/** @returns {string[]} tracked and untracked (not ignored) files that exist on disk */
 function listFiles() {
-  return gitOutput(['ls-files', '--cached', '--others', '--exclude-standard', '-z'], 'GATE-HYGIENE')
+  const listed = gitOutput(
+    ['ls-files', '--cached', '--others', '--exclude-standard', '-z'],
+    'GATE-HYGIENE',
+  )
     .split('\0')
     .filter((p) => p !== '');
+  return keepExisting(listed, existsSync);
 }
 
 /**

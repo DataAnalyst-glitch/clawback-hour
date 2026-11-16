@@ -212,7 +212,7 @@ describe('tsx is a development tool only', () => {
     expect(root.dependencies?.['tsx']).toBeUndefined();
     const workspaces = [
       ['apps', 'web'],
-      ['netlify', 'functions'],
+      ['mcp', 'pack-validator'],
     ];
     for (const pkg of readdirSync(join(ROOT, 'packages'))) workspaces.push(['packages', pkg]);
     for (const parts of workspaces) {

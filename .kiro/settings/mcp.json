@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "clawback-pack-validator": {
+      "command": "node",
+      "args": ["--import", "tsx", "mcp/pack-validator/src/server.ts"],
+      "env": {},
+      "disabled": false,
+      "autoApprove": ["lint_copy", "validate_pack", "check_deadlines"]
+    }
+  }
+}
