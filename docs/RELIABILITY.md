@@ -20,6 +20,7 @@ Each row: what fails, what the user sees, what the system does, and the test tha
 | Canary account number in demo data | Never shown in outputs | Redaction on every share path and log | property: canary never leaks | Planned |
 | Trusted Types policy setup fails (E-TRUSTED-TYPES) | App and 1930 helpline still render | `safeInstall` catches, logs the code only, continues without a policy | unit: apps/web/src/main.test.ts | Planned |
 | Service worker registration fails (E-SW-REGISTER) | App works online; offline cache may be missing | Registration result is reported as a code; app keeps running | unit: register-worker (test not written yet, see T-070) | Planned |
+| Judge Board sample case cannot be read (E-VALIDATION) | The Seal section says the sample could not be read, shows the code and says to reload or go back; other sections work | `runSampleTamperOf` returns "invalid" with no input text; the board shows the code only | unit: `apps/web/src/judge/tamper-sample.test.ts` (judge-board R3.4) | Planned (written, awaiting owner run) |
 
 ## Core error codes (foundation task 8.2, R14.4)
 

@@ -349,3 +349,154 @@ textarea {
   width: 100%;
   justify-content: center;
 }
+
+/* judge-board: the judge page and its footer link. Tokens only, no inline styles, no fixed widths.
+   Moon, Flame and Mist on Ink are all above 4.5:1 (Mist on Ink is about 6:1). */
+.footer-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap-min);
+  color: var(--color-flame);
+}
+
+.judge-board {
+  position: relative;
+  isolation: isolate;
+  margin: var(--space-4) 0;
+  padding: var(--space-3) 0;
+}
+
+/* Night sky: a few stars drawn with gradients behind the text. */
+.judge-board::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image:
+    radial-gradient(circle at 8% 6%, var(--color-moon) 0 1px, transparent 2px),
+    radial-gradient(circle at 32% 14%, var(--color-flame) 0 1px, transparent 2px),
+    radial-gradient(circle at 71% 9%, var(--color-moon) 0 1px, transparent 2px),
+    radial-gradient(circle at 92% 28%, var(--color-moon) 0 1px, transparent 2px),
+    radial-gradient(circle at 15% 42%, var(--color-flame) 0 1px, transparent 2px),
+    radial-gradient(circle at 84% 61%, var(--color-moon) 0 1px, transparent 2px),
+    radial-gradient(circle at 25% 83%, var(--color-moon) 0 1px, transparent 2px),
+    radial-gradient(circle at 66% 94%, var(--color-flame) 0 1px, transparent 2px);
+  pointer-events: none;
+}
+
+.judge-moon {
+  float: right;
+  width: var(--space-6);
+  height: var(--space-6);
+  margin: var(--space-2);
+  border-radius: 50%;
+  background: var(--color-moon);
+}
+
+.judge-section {
+  margin: var(--space-5) 0;
+}
+
+.judge-result {
+  margin: var(--space-3) 0;
+  padding: var(--space-3) var(--space-4);
+  border: 2px solid var(--color-mist);
+  border-radius: var(--radius-1);
+  background: var(--color-panel);
+}
+
+.judge-pasted {
+  margin: 0 0 var(--space-2);
+  font-family: ui-monospace, monospace;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.judge-verdict {
+  font-weight: 600;
+}
+
+.judge-list {
+  margin: var(--space-3) 0;
+  padding: 0;
+  list-style: none;
+}
+
+.judge-list li {
+  margin: 0 0 var(--space-2);
+  padding: var(--space-3) var(--space-4);
+  border: 2px solid var(--color-mist);
+  border-radius: var(--radius-1);
+}
+
+.judge-coven-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+  margin: var(--space-3) 0;
+  padding: 0;
+  list-style: none;
+}
+
+.judge-coven-card {
+  padding: var(--space-3);
+  border: 2px solid var(--color-mist);
+  border-radius: var(--radius-1);
+  background: var(--color-panel);
+  text-align: center;
+}
+
+.judge-coven-img {
+  display: block;
+  width: 100%;
+  max-width: 6rem;
+  height: auto;
+  margin: 0 auto var(--space-2);
+}
+
+.judge-how dt {
+  color: var(--color-mist);
+}
+
+.judge-how dd {
+  margin: 0 0 var(--space-3);
+  overflow-wrap: anywhere;
+}
+
+.judge-section > .button,
+.judge-board > section > .button,
+.judge-section p > .button {
+  display: flex;
+  width: 100%;
+  margin: var(--space-3) 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes judge-twinkle {
+    from {
+      opacity: 0.6;
+    }
+
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes judge-float {
+    from {
+      transform: translateY(0);
+    }
+
+    to {
+      transform: translateY(var(--space-1));
+    }
+  }
+
+  .judge-board::before {
+    animation: judge-twinkle 4s ease-in-out infinite alternate;
+  }
+
+  .judge-moon {
+    animation: judge-float 6s ease-in-out infinite alternate;
+  }
+}

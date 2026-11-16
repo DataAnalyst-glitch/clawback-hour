@@ -37,7 +37,16 @@ A case that stays with you for weeks, rules that are proven, and AI that must sh
 | One country, one language | Country packs as open data, English and Telugu, and a Kiro Power to add a new country |
 
 ## For judges: 2-minute path
-_(Keyless demo mode; no login. Steps to be filled when the hero flow is built.)_
+No login and no key. Everything below works offline after the first visit.
+
+1. Run `npm run judge-demo`. It runs a fixed set of tests (masking, seal and chain, pack validation, the Judge Lab
+   presets, the tamper demo) and prints one line per check: "Treat (passed)" or "Trick (failed)". The exit code is 0
+   only when every check passed. _(Written, not yet run by the owner. See the proof table.)_
+2. Open `/judge` in the app (the "For judges" link in the footer). Try the Lab (hostile pastes are masked), the Seal
+   (a changed copy of a sample case fails while the original passes), the Ledger (the three bundled packs are
+   validated) and the Drill (`/?drill=ai-down`, `/?drill=slow`). The Coven section shows the agent team and the repo
+   paths of the specs, steering, hooks, agents, MCP server and workflow.
+3. Go back to the app and walk the hero path: Pause Gate, golden hour, case card, Complaint Packet and Case Seal.
 
 ## Where to look (for judges)
 | Criterion | Evidence |
