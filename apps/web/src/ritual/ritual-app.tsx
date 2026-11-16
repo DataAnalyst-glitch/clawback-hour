@@ -3,7 +3,8 @@
 // The finale is plain words: the Halloween theme stays off victim screens (safety rule 3, owner decision D-1).
 // hero-path task 3.2: the session is held by HeroApp and passed in, and `preOpen` draws what shows before the
 // case is opened (the Gate, the Check or the start screen).
-import { Notice } from '@clawback/ui-kit';
+import { Button, Notice } from '@clawback/ui-kit';
+import { ArrowRightIcon } from '@clawback/ui-kit/icons/arrow-right-icon';
 import type { ReactNode } from 'react';
 import type { AppLocale, Translate } from '../i18n/translate';
 import { ReadAloud } from '../read-aloud/read-aloud';
@@ -21,12 +22,14 @@ export function RitualApp({
   context,
   controller,
   preOpen,
+  onOpenCard,
 }: {
   readonly t: Translate;
   readonly locale: AppLocale;
   readonly context: RitualContext;
   readonly controller: RitualController;
   readonly preOpen: (send: (command: Command) => void) => ReactNode;
+  readonly onOpenCard?: () => void;
 }) {
   const { session, view, storageIssue, restoreFailed, send, startNew } = controller;
 
@@ -74,6 +77,15 @@ export function RitualApp({
                 <p>{t('ritual.finale.body')}</p>
                 {view.next !== null && <p>{t('ritual.finale.optional')}</p>}
                 {view.next === null && <ReadAloud t={t} screen={{ id: 'finale' }} />}
+                {onOpenCard !== undefined && (
+                  <Button
+                    variant="secondary"
+                    onClick={onOpenCard}
+                    icon={<ArrowRightIcon size={20} />}
+                  >
+                    {t('card.open.cta')}
+                  </Button>
+                )}
               </section>
             )}
             {view.next !== null && (
