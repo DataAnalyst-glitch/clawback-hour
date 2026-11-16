@@ -223,6 +223,11 @@ textarea {
   color: #8c90b3;
 }
 
+/* The chosen country has a Flame background, so its note takes the Ink text colour (Mist on Flame is 1.74:1). */
+.picker .button[aria-pressed='true'] .picker-note {
+  color: #0e1021;
+}
+
 .check-row {
   display: flex;
   align-items: center;
