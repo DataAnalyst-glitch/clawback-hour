@@ -2,9 +2,12 @@
 // country picker. Nothing is stored and nothing is sent from here.
 import type { CountryCode } from '@clawback/packs';
 import { Button } from '@clawback/ui-kit';
+import { CheckIcon } from '@clawback/ui-kit/icons/check-icon';
+import { ScreenHeading } from '../a11y/screen-heading';
 import type { CountryOption } from '../country/country-list';
 import { CountryPicker } from '../country/country-picker';
 import type { Translate } from '../i18n/translate';
+import { ReadAloud } from '../read-aloud/read-aloud';
 
 export function PauseGate({
   t,
@@ -23,15 +26,16 @@ export function PauseGate({
 }) {
   return (
     <section aria-labelledby="gate-title">
-      <h2 id="gate-title">{t('gate.question.title')}</h2>
+      <ScreenHeading id="gate-title">{t('gate.question.title')}</ScreenHeading>
+      <ReadAloud t={t} screen={{ id: 'gate' }} />
       <p className="hint">{t('ritual.notice.otp')}</p>
-      <Button variant="primary" onClick={onYes}>
+      <CountryPicker t={t} value={country} options={options} onChange={onCountry} />
+      <Button variant="primary" onClick={onYes} icon={<CheckIcon size={20} />}>
         {t('gate.answer.yes')}
       </Button>
       <Button variant="secondary" onClick={onNo}>
         {t('gate.answer.no')}
       </Button>
-      <CountryPicker t={t} value={country} options={options} onChange={onCountry} />
     </section>
   );
 }

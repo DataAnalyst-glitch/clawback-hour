@@ -4,7 +4,12 @@
   "private": true,
   "type": "module",
   "exports": {
-    ".": "./src/index.ts"
+    ".": "./src/index.ts",
+    "./tokens.css": "./src/tokens.css",
+    "./text-size-control": "./src/text-size-control.tsx",
+    "./read-aloud-button": "./src/read-aloud-button.tsx",
+    "./help-block": "./src/help-block.tsx",
+    "./icons/*": "./src/icons/*.tsx"
   },
   "peerDependencies": {
     "react": "19.3.1"

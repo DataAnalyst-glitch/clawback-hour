@@ -1,9 +1,15 @@
 // hero-path R1.1, R1.7, R2.3 to R2.8 (task 3.2): the hero path. It holds the country and the route as state of
 // their own, so switching language or country never resets the ritual session (i18n.md rule 4). The session is
 // created once here and handed to RitualApp. It adds no main and no h1 (the shell has them, foundation R13.1).
-import { getPack, type CountryCode } from '@clawback/packs';
-import { Button, Notice } from '@clawback/ui-kit';
-import { useMemo, useState } from 'react';
+// inclusive-ui R3.3, R6.1 to R6.4 (tasks 6.1, 6.2): focus moves to the new screen heading, and the preview error
+// screen keeps the India helpline, Read aloud and one way back.
+import { getPack, type CountryCode, type Pack } from '@clawback/packs';
+import type { Helpline } from '@clawback/core';
+import { Button } from '@clawback/ui-kit';
+import { ArrowLeftIcon } from '@clawback/ui-kit/icons/arrow-left-icon';
+import { useMemo, useState, type ReactNode } from 'react';
+import { HeadingRefProvider, ScreenHeading } from './a11y/screen-heading';
+import { useScreenFocus } from './a11y/use-screen-focus';
 import { chooseScreen, type Route } from './app-screen';
 import { countryOptions } from './country/country-list';
 import { CountryPreview } from './country/country-preview';
@@ -11,11 +17,40 @@ import { PauseGate } from './gate/pause-gate';
 import { pauseVerdict, type PauseRuleId, type PauseVerdict } from './gate/pause-check';
 import { PauseCheck } from './gate/pause-check-screen';
 import type { AppLocale, Translate } from './i18n/translate';
+import { ReadAloud } from './read-aloud/read-aloud';
 import { browserStorage } from './ritual/browser-storage';
+import { HelplineBar } from './ritual/helpline-bar';
 import type { RitualContext } from './ritual/ritual-context';
 import { RitualApp } from './ritual/ritual-app';
 import { StartScreen } from './ritual/start-screen';
 import { useSession } from './ritual/use-session';
+
+function PreviewError({
+  t,
+  helpline,
+  pack,
+  onBack,
+}: {
+  readonly t: Translate;
+  readonly helpline: Helpline;
+  readonly pack: Pack;
+  readonly onBack: () => void;
+}) {
+  return (
+    <>
+      <section aria-labelledby="preview-error-title">
+        <ScreenHeading id="preview-error-title">{t('preview.error.title')}</ScreenHeading>
+        <ReadAloud t={t} screen={{ id: 'preview-error' }} />
+        <p>{t('ritual.error.generic')}</p>
+        <p>{t('preview.error.next')}</p>
+        <Button variant="secondary" onClick={onBack} icon={<ArrowLeftIcon size={20} />}>
+          {t('preview.back')}
+        </Button>
+      </section>
+      <HelplineBar t={t} helpline={helpline} pack={pack} />
+    </>
+  );
+}
 
 export function HeroApp({
   t,
@@ -47,14 +82,28 @@ export function HeroApp({
   const screen = chooseScreen({ fullFlow, opened: controller.view.opened, route });
   const previewPack = useMemo(() => (fullFlow ? null : getPack(country)), [fullFlow, country]);
 
+  // One id per victim screen. A change moves focus to the new heading (the Check result keeps its screen id).
+  const screenId =
+    screen === 'preview'
+      ? previewPack?.ok === true
+        ? 'preview'
+        : 'preview-error'
+      : controller.view.opened
+        ? controller.view.next === null
+          ? 'finale'
+          : `step:${controller.view.next.id}`
+        : route;
+  const headingRef = useScreenFocus(screenId, t);
+
   const backToIndia = () => {
     setCountry('IN');
     setRoute('gate');
   };
 
+  let content: ReactNode;
   if (screen === 'preview') {
-    if (previewPack?.ok === true) {
-      return (
+    content =
+      previewPack?.ok === true ? (
         <CountryPreview
           t={t}
           locale={locale}
@@ -64,74 +113,74 @@ export function HeroApp({
           onCountry={setCountry}
           onBack={backToIndia}
         />
+      ) : (
+        <PreviewError
+          t={t}
+          helpline={controller.view.helpline}
+          pack={context.pack}
+          onBack={backToIndia}
+        />
       );
-    }
-    return (
-      <Notice>
-        <p>{t('ritual.error.generic')}</p>
-        <Button variant="secondary" onClick={backToIndia}>
-          {t('preview.back')}
-        </Button>
-      </Notice>
+  } else {
+    content = (
+      <RitualApp
+        t={t}
+        locale={locale}
+        context={context}
+        controller={controller}
+        preOpen={(send) => {
+          if (route === 'check') {
+            return (
+              <PauseCheck
+                t={t}
+                ticked={ticked}
+                onToggle={(id) => {
+                  setResult(null);
+                  setTicked((previous) =>
+                    previous.includes(id)
+                      ? previous.filter((item) => item !== id)
+                      : [...previous, id],
+                  );
+                }}
+                result={result}
+                onCheck={() => {
+                  setResult(pauseVerdict(ticked));
+                }}
+                onBack={() => {
+                  setResult(null);
+                  setRoute('gate');
+                }}
+              />
+            );
+          }
+          if (route === 'ritual-start') {
+            return (
+              <StartScreen
+                t={t}
+                onStart={() => {
+                  send({ type: 'open' });
+                }}
+              />
+            );
+          }
+          return (
+            <PauseGate
+              t={t}
+              country={country}
+              options={options}
+              onCountry={setCountry}
+              onYes={() => {
+                setRoute('ritual-start');
+              }}
+              onNo={() => {
+                setRoute('check');
+              }}
+            />
+          );
+        }}
+      />
     );
   }
 
-  return (
-    <RitualApp
-      t={t}
-      locale={locale}
-      context={context}
-      controller={controller}
-      preOpen={(send) => {
-        if (route === 'check') {
-          return (
-            <PauseCheck
-              t={t}
-              ticked={ticked}
-              onToggle={(id) => {
-                setResult(null);
-                setTicked((previous) =>
-                  previous.includes(id)
-                    ? previous.filter((item) => item !== id)
-                    : [...previous, id],
-                );
-              }}
-              result={result}
-              onCheck={() => {
-                setResult(pauseVerdict(ticked));
-              }}
-              onBack={() => {
-                setResult(null);
-                setRoute('gate');
-              }}
-            />
-          );
-        }
-        if (route === 'ritual-start') {
-          return (
-            <StartScreen
-              t={t}
-              onStart={() => {
-                send({ type: 'open' });
-              }}
-            />
-          );
-        }
-        return (
-          <PauseGate
-            t={t}
-            country={country}
-            options={options}
-            onCountry={setCountry}
-            onYes={() => {
-              setRoute('ritual-start');
-            }}
-            onNo={() => {
-              setRoute('check');
-            }}
-          />
-        );
-      }}
-    />
-  );
+  return <HeadingRefProvider value={headingRef}>{content}</HeadingRefProvider>;
 }

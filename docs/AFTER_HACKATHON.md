@@ -26,3 +26,8 @@ Ideas that arrive after the FINAL LOCK (D102) go here, not into the build.
   - Whether the Permissions-Policy may allow the microphone for the app's own origin, and what that does to the strict policy in `tech.md` and `security.md`.
   - Speech recognition on the device for English and Telugu: which engine, and what happens when the device has no voice or no network.
   - The spoken words must pass `maskSensitive` before anything is stored or logged, in the same way as typed text.
+- (Owner decision D116(e), 16 Nov 2026, not built, not claimed) Sign-language videos for deaf users. They need certified Indian Sign Language (ISL) interpreters, and AI-generated signing could be wrong, so none is built. Open points:
+  - Who records and certifies each video, and who reviews updates when a pack step changes.
+  - Where the videos are hosted without third-party scripts (tech.md), and how they work offline.
+  - UK and US need their own sign languages (BSL, ASL), each with its own interpreters.
+  - Until then, the Deaf path is text: the "Cannot call? Report online" link and the family message (inclusive-ui R4).

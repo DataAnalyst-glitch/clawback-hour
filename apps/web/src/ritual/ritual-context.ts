@@ -4,6 +4,12 @@ import { err, ok, type Result } from '@clawback/core';
 import { getPack, listCountries, toMachineConfig, type Pack } from '@clawback/packs';
 import type { SessionInit } from './session';
 
+/**
+ * inclusive-ui R6.3: the number shown when the India pack itself cannot load, so a failure never leaves a blank
+ * screen. It is the same national helpline number as the India pack, kept here only for that failure.
+ */
+export const FALLBACK_HELPLINE = '1930';
+
 export interface RitualContext {
   readonly pack: Pack;
   readonly init: SessionInit;

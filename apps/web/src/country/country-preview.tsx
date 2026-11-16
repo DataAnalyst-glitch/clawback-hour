@@ -2,7 +2,10 @@
 // It shows verified items only, each with its source link and checked date. No steps, no progress, no 1930.
 import type { CountryCode, Pack } from '@clawback/packs';
 import { Button } from '@clawback/ui-kit';
+import { ArrowLeftIcon } from '@clawback/ui-kit/icons/arrow-left-icon';
+import { ScreenHeading } from '../a11y/screen-heading';
 import type { AppLocale, Translate } from '../i18n/translate';
+import { ReadAloud } from '../read-aloud/read-aloud';
 import { contactAction } from '../ritual/contact-action';
 import { HelplineBar } from '../ritual/helpline-bar';
 import type { CountryOption } from './country-list';
@@ -94,7 +97,8 @@ export function CountryPreview({
 
   return (
     <section aria-labelledby="preview-title">
-      <h2 id="preview-title">{t('picker.preview.label')}</h2>
+      <ScreenHeading id="preview-title">{t('picker.preview.label')}</ScreenHeading>
+      <ReadAloud t={t} screen={{ id: 'preview' }} />
       <p>{t('preview.body')}</p>
       <CountryPicker t={t} value={country} options={options} onChange={onCountry} />
       {empty && <p>{t('preview.empty')}</p>}
@@ -115,6 +119,7 @@ export function CountryPreview({
       ) : (
         <HelplineBar
           t={t}
+          pack={pack}
           helpline={{
             label: facts.helpline.name,
             number: facts.helpline.value,
@@ -123,7 +128,7 @@ export function CountryPreview({
           }}
         />
       )}
-      <Button variant="secondary" onClick={onBack}>
+      <Button variant="secondary" onClick={onBack} icon={<ArrowLeftIcon size={20} />}>
         {t('preview.back')}
       </Button>
     </section>

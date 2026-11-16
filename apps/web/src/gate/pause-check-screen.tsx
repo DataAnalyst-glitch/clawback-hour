@@ -1,7 +1,11 @@
 // hero-path R1.3, R1.5, R1.6, R1.9 (task 1.2): the five-tick Check and its result. Ticks are held by the parent,
 // so they stay while the language changes. The text never uses the word "safe".
 import { Button } from '@clawback/ui-kit';
+import { ArrowLeftIcon } from '@clawback/ui-kit/icons/arrow-left-icon';
+import { CheckIcon } from '@clawback/ui-kit/icons/check-icon';
+import { ScreenHeading } from '../a11y/screen-heading';
 import type { Translate } from '../i18n/translate';
+import { ReadAloud } from '../read-aloud/read-aloud';
 import { PAUSE_RULES, type PauseRuleId, type PauseVerdict } from './pause-check';
 
 export function PauseCheck({
@@ -21,7 +25,17 @@ export function PauseCheck({
 }) {
   return (
     <section aria-labelledby="check-title">
-      <h2 id="check-title">{t('gate.check.title')}</h2>
+      <ScreenHeading id="check-title">{t('gate.check.title')}</ScreenHeading>
+      <ReadAloud
+        t={t}
+        screen={
+          result?.kind === 'stop'
+            ? { id: 'check-stop' }
+            : result?.kind === 'no-pattern'
+              ? { id: 'check-none' }
+              : { id: 'check' }
+        }
+      />
       <p className="hint">{t('gate.check.intro')}</p>
       {PAUSE_RULES.map((id) => (
         <label key={id} className="check-row">
@@ -35,10 +49,10 @@ export function PauseCheck({
           <span>{t(`gate.rule.${id}`)}</span>
         </label>
       ))}
-      <Button variant="primary" onClick={onCheck}>
+      <Button variant="primary" onClick={onCheck} icon={<CheckIcon size={20} />}>
         {t('gate.check.cta')}
       </Button>
-      <Button variant="secondary" onClick={onBack}>
+      <Button variant="secondary" onClick={onBack} icon={<ArrowLeftIcon size={20} />}>
         {t('gate.check.back')}
       </Button>
       {result?.kind === 'stop' && (

@@ -1,0 +1,62 @@
+/* inclusive-ui R5 (design 2): the only file with raw colour values. Night-sky palette of design-system.md.
+   Every pair that is used is listed in token-pairs.ts and checked by a unit test. */
+:root {
+  --color-ink: #0e1021;
+  --color-panel: #1a1d36;
+  --color-moon: #e8e6f2;
+  --color-flame: #f2b84b;
+  --color-ember: #e07a3f;
+  --color-mist: #8c90b3;
+  --color-calm: #6fcf97;
+
+  --font-body: 1rem;
+  --font-small: 1rem;
+  --font-h1: 2rem;
+  --font-h2: 1.5rem;
+  --font-h3: 1.125rem;
+  --line-body: 1.5;
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+
+  --radius-1: 0.5rem;
+  --radius-2: 0.75rem;
+
+  --tap-min: max(48px, 3rem);
+
+  --focus-width: 3px;
+  --focus-color: var(--color-moon);
+  --focus-offset: 2px;
+
+  --motion-fast: 150ms;
+}
+
+/* Text size (design 2.3): the root size is set by the data-text-size attribute on html. */
+html[data-text-size='normal'] {
+  font-size: 100%;
+}
+
+html[data-text-size='large'] {
+  font-size: 125%;
+}
+
+html[data-text-size='largest'] {
+  font-size: 150%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --motion-fast: 0ms;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation: none;
+    transition: none;
+  }
+}

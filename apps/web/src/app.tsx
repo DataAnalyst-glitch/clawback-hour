@@ -1,10 +1,15 @@
 // The Web Shell (foundation R13.1): one main landmark and one h1 with the product name, then the golden-hour
 // flow (spec golden-hour-ritual). The product name is a brand constant, not a translated string.
 // Language is its own state, so switching it never resets the steps or the typed values (i18n.md rule 4).
-import { useEffect, useMemo, useState } from 'react';
+// inclusive-ui R1.1, R1.3, R3.6: the text size control sits above the screen, language and text size are saved
+// together, and one polite live region lives here.
+import { TextSizeControl } from '@clawback/ui-kit/text-size-control';
+import { useEffect, useMemo } from 'react';
+import { AnnouncerProvider } from './a11y/announcer';
 import { CATALOGS } from './i18n/catalogs';
 import { APP_LOCALES, createTranslator, type AppLocale } from './i18n/translate';
-import { buildContext } from './ritual/ritual-context';
+import { usePreferences } from './preferences/use-preferences';
+import { buildContext, FALLBACK_HELPLINE } from './ritual/ritual-context';
 import { HeroApp } from './hero-app';
 
 export const PRODUCT_NAME = 'Clawback Hour';
@@ -16,7 +21,7 @@ const LANGUAGE_NAMES: Readonly<Record<AppLocale, string>> = {
 };
 
 export function App() {
-  const [locale, setLocale] = useState<AppLocale>('en');
+  const { locale, textSize, setLocale, setTextSize } = usePreferences();
   const t = useMemo(() => createTranslator(CATALOGS, locale), [locale]);
   const context = useMemo(() => buildContext(), []);
 
@@ -26,29 +31,48 @@ export function App() {
 
   return (
     <main>
-      <h1>{PRODUCT_NAME}</h1>
-      <div className="lang" role="group" aria-label={t('ritual.lang.label')}>
-        {APP_LOCALES.map((code) => (
-          <button
-            key={code}
-            type="button"
-            lang={code}
-            className="button button-secondary"
-            aria-pressed={code === locale}
-            onClick={() => {
-              setLocale(code);
-            }}
-          >
-            {LANGUAGE_NAMES[code]}
-          </button>
-        ))}
-      </div>
-      {context.ok ? (
-        <HeroApp t={t} locale={locale} context={context.value} />
-      ) : (
-        <p>{t('ritual.error.generic')}</p>
-      )}
-      <p className="hint footer-notice">{t('ritual.notice.footer')}</p>
+      <AnnouncerProvider>
+        <h1>{PRODUCT_NAME}</h1>
+        <TextSizeControl
+          groupLabel={t('text.size.label')}
+          names={{
+            normal: t('text.size.normal'),
+            large: t('text.size.large'),
+            largest: t('text.size.largest'),
+          }}
+          value={textSize}
+          onChange={setTextSize}
+        />
+        <div className="lang" role="group" aria-label={t('ritual.lang.label')}>
+          {APP_LOCALES.map((code) => (
+            <button
+              key={code}
+              type="button"
+              lang={code}
+              className="button button-secondary"
+              aria-pressed={code === locale}
+              onClick={() => {
+                setLocale(code);
+              }}
+            >
+              {LANGUAGE_NAMES[code]}
+            </button>
+          ))}
+        </div>
+        {context.ok ? (
+          <HeroApp t={t} locale={locale} context={context.value} />
+        ) : (
+          <>
+            <p>{t('ritual.error.generic')}</p>
+            <p>
+              <a className="button button-primary" href={`tel:${FALLBACK_HELPLINE}`}>
+                {t('ritual.helpline.call', { number: FALLBACK_HELPLINE })}
+              </a>
+            </p>
+          </>
+        )}
+        <p className="hint footer-notice">{t('ritual.notice.footer')}</p>
+      </AnnouncerProvider>
     </main>
   );
 }

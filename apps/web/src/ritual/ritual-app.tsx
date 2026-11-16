@@ -6,6 +6,7 @@
 import { Notice } from '@clawback/ui-kit';
 import type { ReactNode } from 'react';
 import type { AppLocale, Translate } from '../i18n/translate';
+import { ReadAloud } from '../read-aloud/read-aloud';
 import { errorMessageKey } from './error-text';
 import { HelplineBar } from './helpline-bar';
 import type { RitualContext } from './ritual-context';
@@ -72,6 +73,7 @@ export function RitualApp({
                 <h2 id="finale-title">{t('ritual.finale.title')}</h2>
                 <p>{t('ritual.finale.body')}</p>
                 {view.next !== null && <p>{t('ritual.finale.optional')}</p>}
+                {view.next === null && <ReadAloud t={t} screen={{ id: 'finale' }} />}
               </section>
             )}
             {view.next !== null && (
@@ -88,7 +90,7 @@ export function RitualApp({
           </>
         )}
       </ScreenBoundary>
-      <HelplineBar t={t} helpline={view.helpline} />
+      <HelplineBar t={t} helpline={view.helpline} pack={context.pack} />
     </div>
   );
 }
