@@ -1,6 +1,6 @@
 // Hygiene stage of `npm run check` (foundation R1.5, R3.5, R6.3, R6.4).
 // Also: test titles start with a requirement ID (R15.2) and the architecture diagrams exist
-// in docs/ARCHITECTURE.md and README.md (R16.6).
+// in docs/ARCHITECTURE.md and README.md (R16.6). GATE-WORDS blocks planning wording (D117).
 import { existsSync, readFileSync } from 'node:fs';
 import { basename } from 'node:path';
 import { pathToFileURL } from 'node:url';
@@ -173,6 +173,41 @@ export function checkDiagrams(architectureText, readmeText) {
   return problems;
 }
 
+// GATE-WORDS: planning wording that must not reach the public repo. Generic phrases only, never
+// project or person names. Official-rule notes (docs/evidence/rules/) quote the rules and are
+// skipped. This script and its test file hold the phrases themselves and are skipped too.
+/** @type {readonly string[]} */
+export const BANNED_PHRASES = [
+  'competitor',
+  '2025 winner',
+  'critic-judge',
+  'critic review',
+  'critic fixes',
+  'benchmark against',
+  'bonus prize',
+  '2025-winner',
+  'winners-lessons',
+];
+const WORDS_SKIP_PREFIX = 'docs/evidence/rules/';
+const WORDS_SKIP_FILES = new Set(['scripts/hygiene.mjs', 'scripts/hygiene.test.ts']);
+const TEXT_EXT = /\.(?:md|json|ts|tsx|mts|cts|mjs|cjs|js|jsx|yml|yaml|html|css|txt|toml|svg)$/;
+
+/**
+ * GATE-WORDS problems: one per banned phrase per file, in list order, matched without case.
+ * @param {readonly { path: string, text: string }[]} files
+ * @returns {string[]}
+ */
+export function checkBannedWords(files) {
+  return files
+    .filter((f) => !f.path.startsWith(WORDS_SKIP_PREFIX) && !WORDS_SKIP_FILES.has(f.path))
+    .flatMap((f) => {
+      const lower = f.text.toLowerCase();
+      return BANNED_PHRASES.filter((phrase) => lower.includes(phrase)).map(
+        (phrase) => `GATE-WORDS ${f.path}: remove the phrase "${phrase}"`,
+      );
+    });
+}
+
 /**
  * @param {string} path
  * @returns {{ text: string | null, problem: string | null }} text is null when the file is missing
@@ -203,6 +238,26 @@ function checkAllTitles(files) {
     else if (text !== null) read.push({ path, text });
   }
   return [...problems, ...checkTestTitles(read)];
+}
+
+/**
+ * @param {readonly string[]} files
+ * @returns {string[]}
+ */
+function checkAllWords(files) {
+  /** @type {string[]} */
+  const problems = [];
+  /** @type {{ path: string, text: string }[]} */
+  const read = [];
+  const textFiles = files.filter(
+    (p) => TEXT_EXT.test(p) && !p.split('/').some((segment) => SKIP_DIRS.has(segment)),
+  );
+  for (const path of textFiles) {
+    const { text, problem } = readOptional(path);
+    if (problem !== null) problems.push(problem);
+    else if (text !== null) read.push({ path, text });
+  }
+  return [...problems, ...checkBannedWords(read)];
 }
 
 /** @returns {string[]} */
@@ -265,6 +320,7 @@ export function main() {
     ...checkFileNames(files),
     ...runEnvGuard(files),
     ...checkAllTitles(files),
+    ...checkAllWords(files),
     ...checkAllDiagrams(),
   ];
   for (const p of problems) process.stderr.write(`${p}\n`);

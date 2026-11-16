@@ -70,13 +70,13 @@ D70 Deployment readiness (Tier 1): CI gates on every PR (typecheck, lint, unit a
 
 Budget for D60-D70: about 150-200 credits, mostly inside Week 1 foundation work. They ride alongside Tier 1 features and never replace them.
 
-## Added 8 Nov 2026 (final): critic fixes and scope freeze (owner approved)
+## Added 8 Nov 2026 (final): review fixes and scope freeze (owner approved)
 
 D71 `npm run judge-demo`: one command, offline, no keys; replays recorded AI calls, runs the eval suite, property tests and a seal tamper check, and prints a pass/fail scorecard. README gets a five-row "Where to look" table (criterion -> video timestamp, file or test), evidence links only, no self-scores.
 D72 Judge Lab "Try to break it" (tests Tier 1, panel UI Tier 1.5): preset hostile pastes (instructions to ask for an OTP, script tags, fake bank links, very long text, misleading Unicode) shown being handled safely; a synthetic canary account number in demo data must never appear in any share link, QR, log or AI output. Hostile-input e2e tests and a canary property test back it.
 D73 Five-person drill: 3 to 5 people run the hero flow in Drill mode on a synthetic case; record time-to-ready (target 3 minutes, D20) and one-line quotes with consent; no real victim data. Results go in README.
 D74 Pitch fixes: headline is "a case that stays with you for weeks + rules that are proven + AI that must show its source"; the Case Seal is supporting proof, not the novelty claim. Spooky elements live in the Seance Ring, Spirit Pages and ritual narration, never on panic screens; the video shows this contrast. One-line context for non-Indian judges ("1930 is India's national cyber-fraud helpline"), English subtitles, and a 5-second switch to the US and UK packs. Country claim stays honest: India full flow; US and UK data-only packs with official sources.
-D75 Scope freeze: no new decisions after D75 unless Ram explicitly reopens scope or a verified fact forces a change. Build order: hero flow (triage, ritual, extractor, seal, board) first; existing cut order unchanged.
+D75 Scope freeze: no new decisions after D75 unless the owner explicitly reopens scope or a verified fact forces a change. Build order: hero flow (triage, ritual, extractor, seal, board) first; existing cut order unchanged.
 
 Harness note under D14/D15 (not a new decision; scope stays frozen): Kiro local command sandbox on for this repo via `.kiro/settings/sandbox.json` (enabled, network mode COMMON_DEPENDENCIES so package installs work). Windows needs the one-time administrator setup that Kiro IDE prompts for. Kiro Web tasks (D64 review PRs) run in Kiro's cloud sandbox, where hooks do not run.
 
@@ -84,7 +84,7 @@ Harness note under D14/D15 (not a new decision; scope stays frozen): Kiro local 
 
 D76 Make the stitches visible. (a) README "Why these should not work together" table: LLM vs validators, 1970s Teletext vs a 2026 AI case, offline paper card vs live board, WhatsApp plain text vs rich UI, immutable SHA-256 seal vs an evolving case. (b) Spirit Pages keep real Teletext limits (40x24 grid, 8 colours). (c) Video "stitching sequence": one case passes AI proposed -> user confirmed -> validator passed -> sealed -> rendered five ways, with seam labels. (d) Stitch View (S12, D42) moves from Tier 1.5 to Tier 1: one case side by side as rich UI, Teletext page, A6 card, WhatsApp text and MCP JSON. Trade to keep scope flat: Pass the Flame levels 1-2 (D39) move from Tier 1.5 to Tier 2. Drill mode stays at Tier 1.5 because the five-person drill (D73) uses it. (e) Seams provenance trail (Tier 1.5): a small stitch mark beside each field opens which organ produced it and who verified it (AI, user, validator, seal), built on truth labels (D33).
 
-Note from the official rules: theme fit is a Stage 1 pass/fail check, and category prizes go to the highest Stage 2 score in the category on the same five criteria. D76 therefore mainly lifts Innovation, Design and Presentation, and secures Stage 1. Scope is frozen again after D76.
+Note from the official rules: theme fit is a Stage 1 pass/fail check, and Stage 2 scoring uses the same five criteria. D76 therefore mainly lifts Innovation, Design and Presentation, and secures Stage 1. Scope is frozen again after D76.
 
 ## Scope reopened once more (8 Nov 2026): D77 and content additions (owner approved)
 
@@ -109,7 +109,7 @@ Roadmap line (not built): a company support bot's "already paid" case could hand
 Build rule: every part is written fresh through Kiro specs in this repo during the submission period; no code is copied from other projects.
 Budget: about 9-12 hours. Scope frozen again after D79.
 
-## Added 12 Nov 2026: D80 lessons from Kiroween 2025 winners (owner approved)
+## Added 12 Nov 2026: D80 Kiro evidence and safety steering (owner approved)
 
 D80 (mostly writing and hooks, no new product features):
 (a) Kiro numbers: `npm run kiro-stats` counts specs, requirements, tasks, hooks, steering files, property and unit tests from the repo and writes the table in `docs/KIRO_USAGE.md` and the README; never hand-typed (Tier 1, Week 4; Kiro writes the script).
@@ -118,17 +118,17 @@ D80 (mostly writing and hooks, no new product features):
 (d) Write-up section "Where Kiro got it wrong and how we caught it", filled from journal entries (Tier 1, Week 4).
 (e) Dev-time MCP: the D54 Clawback MCP server gains a `validate_pack` tool (schema, official-source URL present, helpline number format) and is registered in `.kiro/settings/mcp.json` so Kiro calls it while building packs; dead-link checks run in CI only, never in the app (Tier 1.5, with D54).
 (f) Video: the golden-hour reason ("acting in the first hour gives the best chance to stop the money") is said in the first 20 seconds.
-(g) Bonus prizes: one dev.to blog post (Blog bonus) and the Social Blitz posts in Week 4.
+(g) Blog and social posts (submission task): one dev.to blog post and the social posts in Week 4.
 Already covered, no change: recorded-response fallback with no judge keys (D70, D71); voiceover and video order (webinar notes); specs for core and vibe for UI polish (journal).
 Budget: about 6-8 hours. Scope frozen again after D80.
 
 ## Added 13 Nov 2026: D81 gaps from a general build-strategy review (owner approved)
 
 D81 (no new product features; about 2-3 hours):
-(a) Steering `tech.md` and `structure.md` already exist (imported); in Week 1 Kiro reviews and refines them against the repo (every 2025 winner had product, tech and structure files).
-(b) Custom agent `critic-judge` (created in Kiro, Week 1): read-only; scores the repo on the five official criteria with evidence links and lists the top three weaknesses; run every two days, results logged in kiro-journal.
+(a) Steering `tech.md` and `structure.md` already exist (imported); in Week 1 Kiro reviews and refines them against the repo (product, tech and structure files keep the project context in one place).
+(b) Self-review agent (not built; grim-judge covers this): read-only; scores the repo on the five official criteria with evidence links and lists the top three weaknesses; run every two days, results logged in kiro-journal.
 (c) README "Why no login or database": privacy-first and local-first by design (the case stays on the device; no accounts means no victim data to leak); plus a "Known limitations" section that feeds the honest built/not-built table.
-(d) Submission checks: `.env.example` with no real values; Social Blitz posts start with #KiroweenHackathon26; the blog says it was written for the Kiroween 2026 hackathon and is published inside the submission period.
+(d) Submission checks: `.env.example` with no real values; social posts start with #KiroweenHackathon26; the blog says it was written for the Kiroween 2026 hackathon and is published inside the submission period.
 Not adopted (does not fit, or already covered): login, RBAC, SQL database and migrations (no accounts by design); load testing (static PWA on a CDN); eight separate planning .md files (the PRD, Technical and Design docs already exist); a demo order with Kiro at 2:15 (we follow the judge's order: why, Kiro, how, innovation).
 Scope frozen again after D81.
 
@@ -146,15 +146,15 @@ Scope frozen again after D82.
 D83 (about 1 hour, docs and config only): PR template carrying the Definition of Done; bug and feature/country-pack issue templates (no real data warning; security reports go to private advisories); CONTRIBUTING.md (Conventional Commits with requirement IDs) and CODE_OF_CONDUCT.md; Dependabot (npm + GitHub Actions, weekly) and a CodeQL workflow; `docs/ACCESSIBILITY.md` (WCAG 2.2 AA target) and `docs/PRIVACY.md` (plain-language notice); branch protection on `main` (require PR + passing CI) set by the owner in GitHub settings. Not adopted: CODEOWNERS (single maintainer), a separate ADR folder (DECISIONS.md already serves as the decision log), Storybook and OpenAPI files before the code exists (Kiro may add OpenAPI for the functions in Week 2 if time allows).
 Scope frozen again after D83.
 
-## Added 13 Nov 2026: D84 Kiro Crew for the Best Kiro Crew App bonus (owner approved)
+## Added 13 Nov 2026: D84 Pack Watcher as a small Kiro Crew app (owner approved)
 
-D84: D59 Pack Watcher moves from Tier 3 to Tier 2 and is built on Kiro Crew as its own small app, aimed at the Best Kiro Crew App bonus ($1,000; bonus prizes stack with a category or overall prize). Shape: a separate public repo (same GitHub account as the main submission) where a Crew of agents checks the official source pages listed in each pack's `sourceUrl` once a week, drafts a pack diff with the changed text quoted, and opens a PR on clawback-hour for human review; it never auto-merges, never touches portals or forms, and stops on any page that disallows automated access. Built in Week 3 only after Tier 1 is live; about 6-8 hours plus one-time WSL setup on Windows. Before building, Ram pastes the official bonus rules text from the Devpost rules page so the exact eligibility (separate repo, video, write-up) is checked.
+D84: D59 Pack Watcher moves from Tier 3 to Tier 2 and is built on Kiro Crew as its own small app. Shape: a separate public repo (same GitHub account as the main submission) where a Crew of agents checks the official source pages listed in each pack's `sourceUrl` once a week, drafts a pack diff with the changed text quoted, and opens a PR on clawback-hour for human review; it never auto-merges, never touches portals or forms, and stops on any page that disallows automated access. Built in Week 3 only after Tier 1 is live; about 6-8 hours plus one-time WSL setup on Windows. Before building, the owner pastes the official rules text from the Devpost rules page so the exact eligibility (separate repo, video, write-up) is checked.
 Scope frozen again after D84.
 
 ## Added 13 Nov 2026: D85 let others plug Clawback in (owner approved)
 
 D85 builds on D53 (Kiro Power) and D54 (MCP server); no new core features.
-(a) Publish the D54 MCP server as an npm package (`npx clawback-hour-mcp`), keyless by default (pack data and rules only; no AI key needed), with copy-paste config for Kiro, Claude and other MCP clients in `mcp/clawback-server/README.md`; list it in the public MCP registry if time allows (Tier 1.5, Week 3-4; Ram's npm account).
+(a) Publish the D54 MCP server as an npm package (`npx clawback-hour-mcp`), keyless by default (pack data and rules only; no AI key needed), with copy-paste config for Kiro, Claude and other MCP clients in `mcp/clawback-server/README.md`; list it in the public MCP registry if time allows (Tier 1.5, Week 3-4; the owner's npm account).
 (b) "Use Clawback in your product" README section: banks, telcos, helplines and NGOs can call the MCP tools or embed the PWA via a link with a country preset; MIT licence; no data is sent to us because there is no server copy (Week 4, docs only).
 (c) Country packs stay the extension point: anyone can add a country with the Kiro Power (D53); packs must cite official sources.
 (d) After the hackathon (not built now): an embeddable web widget for bank and helpline websites, a versioned public API, and a Claude/Kiro plugin bundle.
@@ -205,11 +205,11 @@ FINAL LOCK remains at D89.
 ## Added 13 Nov 2026: D90 Kiro usage at senior-team depth (owner approved; no new user features)
 
 D90 makes Kiro the engineering system, organised the way a large senior team runs delivery. It extends D53-D59, D64, D80 and D84; nothing here adds product scope.
-(a) Agent team with least privilege and a two-key rule (Week 1): custom agents `architect` (read-only; reviews design.md against steering), `implementer` (writes code only inside the files of its task), `test-author` (writes tests only), `safety-reviewer` (read-only), `critic-judge` (read-only), `pack-researcher` (official sources only). The agent that wrote a change never approves it: every PR gets a review from a different agent in a clean context, on a different model for `packages/core` and the AI boundary (D55 workflow).
+(a) Agent team with least privilege and a two-key rule (Week 1): custom agents `architect` (read-only; reviews design.md against steering), `implementer` (writes code only inside the files of its task), `test-author` (writes tests only), `safety-reviewer` (read-only), a self-review agent (not built; grim-judge covers this; read-only), `pack-researcher` (official sources only). The agent that wrote a change never approves it: every PR gets a review from a different agent in a clean context, on a different model for `packages/core` and the AI boundary (D55 workflow).
 (b) Traceability as code (Week 2): `npm run trace` reads requirement IDs in `.kiro/specs/*/requirements.md`, "Validates: Requirements x.y" in design.md, task IDs in tasks.md, test names and PR titles, and writes `docs/TRACEABILITY.md` (requirement -> property -> task -> test -> PR). CI fails if a Tier 1 requirement has no test. Kiro writes the script.
 (c) Spec health checks (weekly): run `kiro-cli` `/spec analyze_requirements` on each spec (command seen in the Kiro CLI 3.0 demo; confirm availability on our machine before relying on it) and save the output under `docs/evidence/spec-health/` with the date.
 (d) Dev-time MCP for agents (Week 2-3): besides `validate_pack` (D80), register the Playwright MCP and Chrome DevTools MCP so agents run e2e, performance and accessibility audits themselves and attach results to PRs; a GitHub MCP (or Kiro Web) for issue -> PR flow. Least privilege: read-only where possible, never production secrets.
-(e) Async agent backlog (Week 2 onward): well-scoped GitHub issues labelled `kiro-web` are handed to Kiro Web to run while Ram is offline; each returns a PR reviewed the next morning (frontier-teams practice "feed agents, don't babysit"). Cloud sandbox: no hooks there, so CI is the gate.
+(e) Async agent backlog (Week 2 onward): well-scoped GitHub issues labelled `kiro-web` are handed to Kiro Web to run while the owner is offline; each returns a PR reviewed the next morning. Cloud sandbox: no hooks there, so CI is the gate.
 (f) Engineering metrics ledger (Week 4): `docs/KIRO_METRICS.md` from `npm run kiro-stats` plus the journal: specs, requirements, tasks done, tests added per task, hook catches, agent-review findings fixed, PR count and lead time, Kiro credits per spec (from the Est. Credits Used line). Real numbers only.
 (g) Evidence rule: every Kiro feature claimed in KIRO_USAGE.md links to a file, PR, screenshot or CI run; anything not done is marked Planned.
 Budget: about 6-8 hours spread over the weeks; most of it is configuration Kiro creates. Cut order: (f) then (c), then (e); (a), (b), (d) stay.
@@ -284,11 +284,11 @@ FINAL LOCK remains at D96.
 (d) Analyze Requirements runs on the foundation spec (T-056).
 (e) Demo video uses footage of real runs captured as they happen, saved in `docs/evidence/video/`, never staged re-enactments (T-057, T-035).
 (f) Safety-review rules packaged as a skill/Power (T-058, D85).
-(g) Correction: Kiro Crew is NOT dropped. D84 stands (Pack Watcher on Kiro Crew for the Best Kiro Crew App bonus); WSL setup is a one-time cost.
+(g) Correction: Kiro Crew is NOT dropped. D84 stands (Pack Watcher as a small Kiro Crew app); WSL setup is a one-time cost.
 (h) Memorable theme, zero new features: The Coven costume sheet (T-060), judge-demo "treat/trick" scorecard wording (T-061), video cold-open (T-062). Limits: panic screens, helpline and instructions stay calm and plain (D74); no graveyard imagery; no third-party characters or brands; animations respect reduced-motion; contrast tests unchanged; test logic unchanged.
 FINAL LOCK remains at D96; D97 adds no product features.
 
-## D98 Money Restoration track (scope reopened once by Ram on 14 Nov 2026; Tier 1.5, about 6-8 hours)
+## D98 Money Restoration track (scope reopened once by the owner on 14 Nov 2026; Tier 1.5, about 6-8 hours)
 Why: the story today ends at "freeze the money in the first hour". India's 2026 system continues after the freeze: an MHA SOP (January 2026) with a Money Restoration Module (MRM) for victims and a Grievance Redressal Module (GRM) for frozen or lien-marked accounts, both live since April 2026. Victims mostly do not know this step exists. Clawback Hour adds it so the case runs from hour one to money back, without promising any recovery.
 (a) Restoration track inside aftercare (D28) and Your Situation (D46): after the bank confirms a freeze or lien, the case shows the restoration step, what to prepare, and which official portal to use. Deadlines and amounts are computed by pure code (D92); effective-dated rules.
 (b) Facts to verify before any text is shown (T-064): the official MRM and GRM portal addresses; whether refunds below Rs 50,000 can be processed without a court order; the rule that a freeze is lifted within 90 days when no court or restoration order exists. Today these come only from secondary news pages, so they stay "Not yet verified" in `docs/facts.json` until a PIB, MHA or I4C page is recorded. If a fact cannot be verified, that line is not shown (no guessing).
@@ -299,7 +299,7 @@ Why: the story today ends at "freeze the money in the first hour". India's 2026 
 Not added (kept in AFTER_HACKATHON): GRM persona for people whose own accounts were frozen (a different user), bank-side integrations beyond D86.
 FINAL LOCK returns at D98; no further reopening without a verified-fact reason.
 
-## D99 Follow-up tracker for every country (Ram, 14 Nov 2026; Tier 1.5, builds on D98, about 3-4 hours more)
+## D99 Follow-up tracker for every country (owner, 14 Nov 2026; Tier 1.5, builds on D98, about 3-4 hours more)
 Why: India is not the only place where the story continues after the first report. D98's "restoration track" becomes a pack-driven Follow-up lane, so the same case card tracks the next process for India, the UK and the US. US and UK stay data-only packs (D9): the new part is pack data and rules, not new screens.
 (a) Each pack gets effective-dated `followUp` milestones: who acts, what to prepare, the date or window, and the official page. The Case Board's third lane (D32) renders them as one tracking card, with calculated dates (D92) and .ics reminders (D47).
 (b) India (D98): restoration application and the lien review window, once the facts F17 and F18 are verified (T-064); unverified lines are not shown.
@@ -310,7 +310,7 @@ Why: India is not the only place where the story continues after the first repor
 FINAL LOCK returns at D99.
 
 
-## D100 Firebase AI Logic hybrid inference as the runtime AI layer; bonus entry to #BuildHybridAI 2026 (scope reopened once by the owner, 15 Nov 2026)
+## D100 Firebase AI Logic hybrid inference as the runtime AI layer; second entry to #BuildHybridAI 2026 (scope reopened once by the owner, 15 Nov 2026)
 Spelling note (15 Nov 2026, wave 12 CA12-02): the sub-items below are written D100(a) to D100(m). Steering files, AGENTS.md, `.env.example` and code comments write the same thing as "D100b", and `docs/TODO.md` writes "D100 b". All three spellings mean the same sub-item. New text should use D100(b).
 Why: this settles the open runtime-AI line (see "Added after lock") and lets the same project enter Google's #BuildHybridAI 2026 hackathon (deadline 30 Nov 2026, 2:00 PM PT) from the same repo. Kiroween 2026 stays the main goal at every decision point. Official facts are in `docs/facts.json` (F21 onward).
 (a) Provider: Firebase AI Logic Web SDK (`firebase/ai`). Gemini Nano on-device when available (Chrome on desktop), Gemini cloud otherwise, protected by Firebase App Check (debug token in development only, never committed or shipped). No other AI provider and no AI API key on any server.
@@ -498,3 +498,16 @@ Decision: "Inclusive by default. The victim app must be usable by an older adult
 (f) Victim screens stay calm (D74, D88): night-sky palette, no spooky elements, reduced motion respected. The full Halloween experience lives only on `/judge` (D97h), built in a later run.
 (g) Safety fix from hero-path: the country preview error screen now carries the India helpline bar and one calm next action.
 Spec: `.kiro/specs/inclusive-ui/`. Reading note: language is now saved with the text size (one `localStorage` key); the owner confirms (requirements open question 2).
+
+## D117 Production readiness plan (owner approved 16 Nov 2026)
+
+Recorded by ghost-scribe from the owner's statement of 16 Nov 2026 (not seen by Kiro). Process and engineering practice only. It adds no feature. D1 to D116 keep their meaning and the scope lock D102 stays. Nothing here is built or verified yet.
+(1) Code review: the AI code-review app is rate-limited. A full-repo review plus the D112 independent review run once, after the 22 Nov integration (T-182).
+(2) The repo goes public (the owner decides; default 29 Nov, T-030). Then branch protection with `ci` required and CodeQL (T-183).
+(3) Live deploy with a preview for every pull request (T-019, owner).
+(4) Firebase project and App Check (T-108, owner). This is the critical path for the AI adapter in `apps/web/src/ai/`.
+(5) The five-person drill (D73, T-184), the native Telugu review (T-162) and fact verification (T-064, T-065) happen on 22 to 23 Nov.
+(6) Keep pull requests small and use the pass-by-reading checklist in `docs/PROMPT_STANDARD.md` (T-185).
+Engineering practices adopted: the README opens with a cover image and Live, Video and Crew links (T-186); themed labels always show the plain meaning beside them on the judge board (T-187); a screenshots table, desktop and mobile, after deploy (T-188); a production smoke test against the live site (T-189); a small spec for the MCP server (T-190).
+Rule: Tier 1.5 work stays in Tier 1.5 and Tier 2 work stays in Tier 2.
+Wording cleanup (owner approved 16 Nov 2026): the owner gave full permission to change the wording of any line in any doc, including D1 to D116 in this file, the journal, TODO and steering files, only to remove planning wording about other entries, past winners, scored reviews by a critic and prize hunting, and to use "the owner" in place of the owner's first name. The meaning of every decision is unchanged. Planning notes were removed from the repo (owner decision, 16 Nov 2026), and `npm run hygiene` now has a GATE-WORDS check for the generic phrases. Official-rule notes in `docs/evidence/rules/` are not reworded.

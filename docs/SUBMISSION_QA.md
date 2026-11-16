@@ -8,7 +8,7 @@
 - [ ] Every claim in the Devpost text appears in the README proof table with the same status
 - [ ] Repo public; licence visible in About; `/.kiro` committed and not ignored
 - [ ] `docs/KIRO_USAGE.md` rows marked Verified only with evidence
-- [ ] Category and bonus prizes selected; blog and social post links added
+- [ ] Category selected; blog and social post links added
 - [ ] Social posts start with #KiroweenHackathon26; blog says it was written for Kiroween 2026; both published before the deadline
 - [ ] `.env.example` present with placeholder values only; no secrets in git history
 - [ ] README has "Why no login or database" and "Known limitations" sections

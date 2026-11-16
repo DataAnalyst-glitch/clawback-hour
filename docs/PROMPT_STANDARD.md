@@ -62,3 +62,19 @@ Template with placeholders only:
 - New ideas go to `docs/AFTER_HACKATHON.md` (D102). They do not enter the plan.
 - The Gate check block names the Kiroween requirement and judging criterion that the step helps.
 - The Gate check block also names the Hybrid AI track link (a T-ID, or "none").
+
+## (i) Pass-by-reading checklist (permanent, D117)
+
+Agents cannot run the gates (D108). Read every change against this list before handing it over.
+
+- `tsc` strict, including `noUncheckedIndexedAccess` and `exactOptionalPropertyTypes`.
+- No TS2556 spreads (a spread into a call needs a tuple type).
+- No casts from an interface to `Record`.
+- ESLint `strict-type-checked` rules, including `no-unnecessary-condition`, `no-unnecessary-type-assertion`, `no-unnecessary-type-conversion`, `no-useless-escape`, `no-dynamic-delete`, `no-misused-spread` and `restrict-template-expressions`.
+- Prettier width 100.
+- Hygiene `GATE-TITLE`: a test title starts with `<spec-slug> R<x.y>:`. Hygiene `GATE-WORDS`: no planning wording about other entries or reviews.
+- A new React package needs `@types/react` and the node types.
+- axe: colour contrast and label-in-name.
+- A test with a 100,000-character input gets a 60_000 ms timeout.
+
+Commit subject lines are counted by a tool before they are given, at most 72 characters.
