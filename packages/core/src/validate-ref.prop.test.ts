@@ -258,7 +258,16 @@ describe('validateRef: unknown modes, bad patterns, no echo (R3.1, R8.1, P8)', (
         specArb,
         (input, which, s) => {
           const r = validateRef(which, input, [formatOf('known', s)]);
-          expect(JSON.stringify(r)).not.toContain(input);
+          // Compare with the exact result from the independent oracle, not a substring search for the
+          // input (D105): a result that equals a closed-set object cannot hold any part of the input.
+          if (which === 'unknown') {
+            expect(r).toEqual({ status: 'unverified-format' });
+          } else {
+            const verdict = oracle(s, input);
+            expect(r).toEqual(
+              verdict === 'valid' ? { status: 'valid' } : { status: 'invalid', reason: verdict },
+            );
+          }
         },
       ),
       fcConfig(),

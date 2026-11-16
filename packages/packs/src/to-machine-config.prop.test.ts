@@ -312,3 +312,189 @@ test('country-packs R2.1: every registered ready pack maps faithfully (RED until
     expectMapsFaithfully(r.value);
   }
 });
+
+// ---------- Edge values (D105, factory-line gate 2) ----------
+// Expected results are read from to-machine-config.ts and core validateMachineConfig: the mapper needs a ready
+// pack, a phone contact with an https source, and a config that core accepts (non-blank label and number,
+// a step id of [a-z0-9.-]{1,48}, known requires, no cycle, one critical step, a month 1 to 12 date). Every
+// refusal is the one PACK-META-5 issue. Only values the Pack type allows are used (text, numbers cast, never
+// a missing section), because the mapper is fed validated packs.
+const EDGE_LONG = 'Lng\u{1F383}'.repeat(25_000);
+const EDGE_EMOJI = '\u{1F383}\u{1F987}';
+const EDGE_NUMBERS: readonly number[] = [
+  -0,
+  Number.NaN,
+  Number.POSITIVE_INFINITY,
+  Number.NEGATIVE_INFINITY,
+];
+const EDGE_BAD_TEXT: readonly unknown[] = ['', EDGE_EMOJI, EDGE_LONG, '__proto__', ...EDGE_NUMBERS];
+const META5_RESULT = {
+  ok: false,
+  error: [{ code: 'GATE-PACK', rule: 'PACK-META-5', path: 'meta.helplineContact' }],
+} as const;
+
+function edgeShow(v: unknown): string {
+  if (typeof v === 'string') return JSON.stringify(v.slice(0, 12));
+  if (typeof v === 'number') return Object.is(v, -0) ? '-0' : String(v);
+  return Array.isArray(v) ? 'array' : typeof v;
+}
+function edgeNested(depth: number): unknown {
+  let v: unknown = [];
+  for (let i = 0; i < depth; i++) v = [v];
+  return v;
+}
+/** validPack with one change made by `mutate` on its plain JSON view. */
+function edgePack(mutate: (p: Json) => void): Pack {
+  const p = cloneJson(validPack()) as unknown as Json;
+  mutate(p);
+  return p as unknown as Pack;
+}
+const edgeContact = (p: Json, i: number): Json => (p['contacts'] as Json[])[i] as Json;
+const edgeStep = (p: Json, i: number): Json => (p['steps'] as Json[])[i] as Json;
+const edgeMeta = (p: Json): Json => p['meta'] as Json;
+
+/** The contract: no throw, pack unchanged, same result twice, a refusal is exactly the PACK-META-5 issue. */
+function configContract(pack: Pack): ReturnType<typeof toMachineConfig> {
+  const copy = structuredClone(pack);
+  const a = toMachineConfig(pack);
+  const b = toMachineConfig(pack);
+  expect(pack).toEqual(copy);
+  expect(a).toEqual(b);
+  if (!a.ok) expect(a).toEqual(META5_RESULT);
+  return a;
+}
+function expectRefused(
+  label: string,
+  values: readonly unknown[],
+  build: (v: unknown) => Pack,
+): void {
+  for (const v of values) {
+    const r = configContract(build(v));
+    expect(r.ok, `${label} ${edgeShow(v)}`).toBe(false);
+  }
+}
+
+test('country-packs R2.1: a helplineContact that names no contact, or is not text, is refused with PACK-META-5', () => {
+  expectRefused(
+    'helplineContact',
+    [...EDGE_BAD_TEXT, 'constructor', 'toString', edgeNested(200)],
+    (v) =>
+      edgePack((p) => {
+        edgeMeta(p)['helplineContact'] = v;
+      }),
+  );
+});
+
+test('country-packs R2.1: a contact named "constructor" is an ordinary contact and maps faithfully', () => {
+  const pack = edgePack((p) => {
+    edgeContact(p, 0)['id'] = 'constructor';
+    edgeMeta(p)['helplineContact'] = 'constructor';
+    edgeStep(p, 0)['contactRef'] = 'constructor';
+  });
+  expect(configContract(pack).ok).toBe(true);
+  expectMapsFaithfully(pack);
+});
+
+test('country-packs R2.1: a helpline name or number that is blank or not text is refused; emoji, long and hostile text map faithfully', () => {
+  for (const field of ['name', 'value']) {
+    expectRefused(field, ['', '   ', ...EDGE_NUMBERS], (v) =>
+      edgePack((p) => {
+        edgeContact(p, 0)[field] = v;
+      }),
+    );
+    for (const ok of [EDGE_EMOJI, EDGE_LONG, '__proto__', 'constructor']) {
+      const pack = edgePack((p) => {
+        edgeContact(p, 0)[field] = ok;
+      });
+      expect(configContract(pack).ok, `${field} ${edgeShow(ok)}`).toBe(true);
+      expectMapsFaithfully(pack);
+    }
+  }
+});
+
+test('country-packs R2.1: a helpline asOf that is empty, emoji, long, month 13, month 0, day 32 or not text is refused', () => {
+  expectRefused('asOf', [...EDGE_BAD_TEXT, '2026-13-01', '2026-00-10', '2026-01-32'], (v) =>
+    edgePack((p) => {
+      (edgeContact(p, 0)['source'] as Json)['asOf'] = v;
+    }),
+  );
+});
+
+test('country-packs R2.1: a helpline url that is empty, bare https://, upper-case scheme, http, emoji, long or not text is refused', () => {
+  expectRefused(
+    'url',
+    [...EDGE_BAD_TEXT, 'https://', 'HTTPS://www.pib.gov.in/x', 'http://www.pib.gov.in/x'],
+    (v) =>
+      edgePack((p) => {
+        (edgeContact(p, 0)['source'] as Json)['url'] = v;
+      }),
+  );
+});
+
+test('country-packs R2.1: a helpline contact that is not a phone is refused, whatever its type text', () => {
+  expectRefused('type', [...EDGE_BAD_TEXT, 'constructor', 'url', 'instruction', 'Phone'], (v) =>
+    edgePack((p) => {
+      edgeContact(p, 0)['type'] = v;
+    }),
+  );
+});
+
+test('country-packs R2.1: a pack that is not ready is refused, whatever its status text', () => {
+  expectRefused('status', [...EDGE_BAD_TEXT, 'draft', 'constructor', 'Ready'], (v) =>
+    edgePack((p) => {
+      edgeMeta(p)['status'] = v;
+    }),
+  );
+});
+
+test('country-packs R2.2: steps that core refuses (none, bad id, bad flag, unknown or cyclic requires, duplicate id, no critical step) are PACK-META-5', () => {
+  expectRefused('no steps', [undefined], () =>
+    edgePack((p) => {
+      p['steps'] = [];
+    }),
+  );
+  expectRefused('step id', [...EDGE_BAD_TEXT, 'A', 'a b'], (v) =>
+    edgePack((p) => {
+      edgeStep(p, 0)['id'] = v;
+    }),
+  );
+  expectRefused('critical', ['', ...EDGE_NUMBERS], (v) =>
+    edgePack((p) => {
+      edgeStep(p, 0)['critical'] = v;
+    }),
+  );
+  expectRefused('requires', ['__proto__', 'constructor', '', EDGE_EMOJI, EDGE_LONG], (v) =>
+    edgePack((p) => {
+      edgeStep(p, 1)['requires'] = [v];
+    }),
+  );
+  expectRefused('self cycle', ['constructor', 'toString', 'a'], (v) =>
+    edgePack((p) => {
+      edgeStep(p, 2)['id'] = v;
+      edgeStep(p, 2)['requires'] = [v];
+    }),
+  );
+  expectRefused('duplicate id', [undefined], () =>
+    edgePack((p) => {
+      edgeStep(p, 1)['id'] = edgeStep(p, 0)['id'];
+    }),
+  );
+  expectRefused('no critical step', [undefined], () =>
+    edgePack((p) => {
+      for (const s of p['steps'] as Json[]) s['critical'] = false;
+    }),
+  );
+});
+
+test('country-packs R2.2: a step named "constructor" and a step with no requires are accepted and keep their order', () => {
+  const named = edgePack((p) => {
+    edgeStep(p, 2)['id'] = 'constructor';
+  });
+  expect(configContract(named).ok).toBe(true);
+  expectMapsFaithfully(named);
+  const free = edgePack((p) => {
+    edgeStep(p, 1)['requires'] = [];
+  });
+  expect(configContract(free).ok).toBe(true);
+  expectMapsFaithfully(free);
+});

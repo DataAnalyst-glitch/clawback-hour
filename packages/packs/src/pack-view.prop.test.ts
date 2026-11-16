@@ -247,3 +247,161 @@ test('country-packs R1.3: every registered ready pack gives clean views in each 
     }
   }
 });
+
+// ---------- Edge values (D105, factory-line gate 2) ----------
+// Expected results are read from pack-view.ts: a template is found only as an OWN key of the locale table,
+// a missing or non-text template is PACK-MSG-1 at messages.<locale>.<key>, and the views copy name, value
+// and rule as they are. The fill() oracle above does the placeholder work, not the code under test.
+const EDGE_LONG = 'Lng\u{1F383}'.repeat(25_000);
+const EDGE_EMOJI = '\u{1F383}\u{1F987}';
+const EDGE_NUMBERS: readonly number[] = [
+  -0,
+  Number.NaN,
+  Number.POSITIVE_INFINITY,
+  Number.NEGATIVE_INFINITY,
+];
+const EDGE_KEYS = ['__proto__', 'constructor', 'toString', 'hasOwnProperty', ''] as const;
+
+function edgeNested(depth: number): unknown {
+  let v: unknown = [];
+  for (let i = 0; i < depth; i++) v = [v];
+  return v;
+}
+function edgeSetOwn(o: object, k: string, v: unknown): void {
+  Object.defineProperty(o, k, { value: v, enumerable: true, writable: true, configurable: true });
+}
+function edgeIssue(rule: string, path: string): { code: 'GATE-PACK'; rule: string; path: string } {
+  return { code: 'GATE-PACK', rule, path };
+}
+function expectIssueShape(issues: readonly { code: string; rule: string; path: string }[]): void {
+  for (const i of issues) {
+    expect(Object.keys(i).sort()).toEqual(['code', 'path', 'rule']);
+    expect(i.code).toBe('GATE-PACK');
+  }
+}
+/** The contract: no throw, pack unchanged, same result twice, exact issue shape. */
+function contactsContract(pack: Pack, locale: Locale) {
+  const copy = structuredClone(pack);
+  const a = contactViews(pack, locale);
+  const b = contactViews(pack, locale);
+  expect(pack).toEqual(copy);
+  expect(a).toEqual(b);
+  if (!a.ok) expectIssueShape(a.error);
+  return a;
+}
+function deadlinesContract(pack: Pack, locale: Locale) {
+  const copy = structuredClone(pack);
+  const a = deadlineViews(pack, locale);
+  const b = deadlineViews(pack, locale);
+  expect(pack).toEqual(copy);
+  expect(a).toEqual(b);
+  if (!a.ok) expectIssueShape(a.error);
+  return a;
+}
+
+test('country-packs R5.2: a contact name or value that is empty, emoji, very long, hostile or holds braces is copied, and the purpose equals the reference fill', () => {
+  const values = ['', EDGE_EMOJI, EDGE_LONG, '__proto__', 'constructor', '{value}', '{x}', '$&'];
+  for (const locale of LOCALES) {
+    for (const v of values) {
+      const j = fresh();
+      const c = must((j['contacts'] as Json[])[0]);
+      c['name'] = v;
+      c['value'] = v;
+      const r = contactsContract(asPack(j), locale);
+      if (!r.ok) throw new Error('expected views');
+      const view = must(r.value[0]);
+      const template = messages(j, locale)[c['purposeKey'] as string] as string;
+      expect(view.name).toBe(v);
+      expect(view.value).toBe(v);
+      expect(view.purpose).toBe(fill(template, 'value', v));
+    }
+  }
+});
+
+test('country-packs R12.1: a purposeKey that is missing from the table is PACK-MSG-1 at that key, whatever the key looks like', () => {
+  const keys = [...EDGE_KEYS, EDGE_EMOJI, EDGE_LONG];
+  for (const locale of LOCALES) {
+    for (const key of keys) {
+      const j = fresh();
+      must((j['contacts'] as Json[])[0])['purposeKey'] = key;
+      expect(contactsContract(asPack(j), locale), key.slice(0, 12)).toEqual({
+        ok: false,
+        error: [edgeIssue('PACK-MSG-1', `messages.${locale}.${key}`)],
+      });
+    }
+  }
+});
+
+test('country-packs R12.1: a table entry that is not text is PACK-MSG-1, and an own __proto__ entry is a normal template', () => {
+  for (const locale of LOCALES) {
+    for (const v of [...EDGE_NUMBERS, [], edgeNested(200), {}, null]) {
+      const j = fresh();
+      Reflect.set(messages(j, locale), 'contact.helpline-main.purpose', v);
+      expect(contactsContract(asPack(j), locale)).toEqual({
+        ok: false,
+        error: [edgeIssue('PACK-MSG-1', `messages.${locale}.contact.helpline-main.purpose`)],
+      });
+    }
+    const withOwnProto = fresh();
+    const first = must((withOwnProto['contacts'] as Json[])[0]);
+    first['purposeKey'] = '__proto__';
+    edgeSetOwn(messages(withOwnProto, locale), '__proto__', 'Call {value} now.');
+    const own = contactsContract(asPack(withOwnProto), locale);
+    if (!own.ok) throw new Error('expected views');
+    expect(must(own.value[0]).purpose).toBe(
+      fill('Call {value} now.', 'value', first['value'] as string),
+    );
+  }
+});
+
+test('country-packs R12.1: a locale that is __proto__, constructor, toString or empty finds no table, so every view is PACK-MSG-1', () => {
+  for (const name of EDGE_KEYS) {
+    const locale = name as unknown as Locale;
+    const pack = validPack();
+    expect(contactsContract(pack, locale), name).toEqual({
+      ok: false,
+      error: pack.contacts.map((c) => edgeIssue('PACK-MSG-1', `messages.${name}.${c.purposeKey}`)),
+    });
+    expect(deadlinesContract(pack, locale), name).toEqual({
+      ok: false,
+      error: pack.deadlines.map((d) => edgeIssue('PACK-MSG-1', `messages.${name}.${d.messageKey}`)),
+    });
+  }
+});
+
+test('country-packs R1.3: a pack with no contacts or no deadlines gives an empty list of views', () => {
+  for (const locale of LOCALES) {
+    const noContacts = fresh();
+    noContacts['contacts'] = [];
+    expect(contactsContract(asPack(noContacts), locale)).toEqual({ ok: true, value: [] });
+    const noDeadlines = fresh();
+    noDeadlines['deadlines'] = [];
+    expect(deadlinesContract(asPack(noDeadlines), locale)).toEqual({ ok: true, value: [] });
+  }
+});
+
+test('country-packs R5.2: a deadline rule without a count is PACK-MSG-2 at the message, never the text undefined', () => {
+  for (const locale of LOCALES) {
+    const j = fresh();
+    must((j['deadlines'] as Json[])[0])['rule'] = {};
+    expect(deadlinesContract(asPack(j), locale)).toEqual({
+      ok: false,
+      error: [edgeIssue('PACK-MSG-2', `messages.${locale}.deadline.bank-window.message`)],
+    });
+  }
+});
+
+test('country-packs R5.2: views trust a validated pack and print String(count) for -0, NaN and the infinities', () => {
+  for (const locale of LOCALES) {
+    for (const n of EDGE_NUMBERS) {
+      const j = fresh();
+      const d = must((j['deadlines'] as Json[])[0]);
+      d['rule'] = { workingDays: n };
+      const r = deadlinesContract(asPack(j), locale);
+      if (!r.ok) throw new Error('expected views');
+      const template = messages(j, locale)[d['messageKey'] as string] as string;
+      expect(must(r.value[0]).message).toBe(fill(template, 'count', String(n)));
+      expect(must(r.value[0]).rule).toEqual({ workingDays: n });
+    }
+  }
+});

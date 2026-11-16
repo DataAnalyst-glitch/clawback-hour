@@ -8,7 +8,7 @@
 import fc from 'fast-check';
 import { expect, test } from 'vitest';
 import { fcConfig } from '../../../test/fc';
-import { formatMessage } from './format-message';
+import { formatMessage, hasStrayBrace } from './format-message';
 
 const NAMES = ['value', 'count', 'a', 'name', 'x1'] as const;
 const noBraces = fc.string({ maxLength: 12 }).filter((s) => !s.includes('{') && !s.includes('}'));
@@ -111,4 +111,130 @@ test('country-packs R12.1: the result never has an unreplaced placeholder and ne
     ),
     fcConfig(),
   );
+});
+
+// ---------- Edge values (D105, factory-line gate 2) ----------
+// Expected results are read from format-message.ts: a placeholder needs an OWN param, a numeric param
+// is printed with String(), and a `{` that does not start `{name}` is PACK-MSG-2.
+const EDGE_LONG = 'Lng\u{1F383}'.repeat(25_000);
+const EDGE_EMOJI = '\u{1F383}\u{1F987}';
+const BAD_RESULT = {
+  ok: false,
+  error: { code: 'GATE-PACK', rule: 'PACK-MSG-2', path: '' },
+} as const;
+const PROTOTYPE_NAMES = [
+  '__proto__',
+  'constructor',
+  'toString',
+  'valueOf',
+  'hasOwnProperty',
+  'isPrototypeOf',
+] as const;
+
+function edgeSetOwn(o: object, k: string, v: unknown): void {
+  Object.defineProperty(o, k, { value: v, enumerable: true, writable: true, configurable: true });
+}
+
+/** The contract: no throw, params unchanged, same result twice, and an error has the exact shape. */
+function expectFormatContract(
+  template: string,
+  params: Readonly<Record<string, string | number>>,
+): ReturnType<typeof formatMessage> {
+  const paramsCopy = structuredClone(params);
+  const a = formatMessage(template, params);
+  const b = formatMessage(template, params);
+  expect(params).toEqual(paramsCopy);
+  expect(a).toEqual(b);
+  if (!a.ok) expect(a).toEqual(BAD_RESULT);
+  return a;
+}
+
+test('country-packs R5.2: {__proto__}, {constructor} and other Object.prototype names are unknown placeholders unless the params own them', () => {
+  for (const name of PROTOTYPE_NAMES) {
+    const inherited = Object.create({ inheritedOnly: 'x' }) as Record<string, string>;
+    for (const params of [{}, { other: 'x' }, inherited]) {
+      const r = expectFormatContract(`Say {${name}} now.`, params);
+      expect(r.ok, name).toBe(false);
+    }
+  }
+  // A value that only the prototype chain holds is not a param.
+  const withInheritedCount = Object.create({ count: 5 }) as Record<string, number>;
+  expect(expectFormatContract('Limit {count}.', withInheritedCount).ok).toBe(false);
+});
+
+test('country-packs R5.2: a param that the object owns is used, even when its name is __proto__ or constructor', () => {
+  for (const name of ['__proto__', 'constructor', 'toString']) {
+    const params: Record<string, string> = {};
+    edgeSetOwn(params, name, 'safe');
+    expect(okText(expectFormatContract(`Say {${name}}.`, params)), name).toBe('Say safe.');
+  }
+});
+
+test('country-packs R5.2: a numeric param is printed as String(param), including -0, NaN and the infinities', () => {
+  const cases: readonly (readonly [number, string])[] = [
+    [-0, '0'],
+    [0, '0'],
+    [Number.NaN, 'NaN'],
+    [Number.POSITIVE_INFINITY, 'Infinity'],
+    [Number.NEGATIVE_INFINITY, '-Infinity'],
+  ];
+  for (const [n, text] of cases) {
+    expect(okText(expectFormatContract('Limit of {count} days.', { count: n })), text).toBe(
+      `Limit of ${text} days.`,
+    );
+  }
+});
+
+test('country-packs R5.2: for any double, including -0, NaN and the infinities, {count} becomes String(count)', () => {
+  fc.assert(
+    fc.property(fc.double(), (n) => {
+      expect(okText(expectFormatContract('Limit of {count} days.', { count: n }))).toBe(
+        `Limit of ${String(n)} days.`,
+      );
+    }),
+    fcConfig(),
+  );
+});
+
+test('country-packs R5.2: empty, emoji and very long templates and params keep their text exactly', () => {
+  expect(okText(expectFormatContract('', {}))).toBe('');
+  expect(okText(expectFormatContract('{a}', { a: '' }))).toBe('');
+  expect(okText(expectFormatContract('{a}', { a: EDGE_EMOJI }))).toBe(EDGE_EMOJI);
+  expect(okText(expectFormatContract(EDGE_LONG, {}))).toBe(EDGE_LONG);
+  expect(okText(expectFormatContract('[{a}]', { a: EDGE_LONG }))).toBe(`[${EDGE_LONG}]`);
+  expect(okText(expectFormatContract('{a}'.repeat(10_000), { a: '\u{1F383}' }))).toBe(
+    '\u{1F383}'.repeat(10_000),
+  );
+  expect(okText(expectFormatContract('}'.repeat(100_000), {}))).toBe('}'.repeat(100_000));
+});
+
+test('country-packs R5.2: a brace that does not start {name} is PACK-MSG-2, for empty, emoji, unicode and very long names', () => {
+  const templates = [
+    '{}',
+    '{ }',
+    '{\u00E9}',
+    `{${EDGE_EMOJI}}`,
+    '{a-b}',
+    `{${'a'.repeat(100_000)}`,
+    '{'.repeat(100_000),
+    `${EDGE_LONG}{`,
+  ];
+  for (const t of templates) {
+    expect(expectFormatContract(t, { a: 'x' }).ok, t.slice(0, 12)).toBe(false);
+  }
+  // A long, complete placeholder name that has no param is an unknown placeholder, not a throw.
+  expect(expectFormatContract(`{${'a'.repeat(100_000)}}`, { a: 'x' }).ok).toBe(false);
+});
+
+test('country-packs R5.2: hasStrayBrace agrees with the formatter on edge templates', () => {
+  expect(hasStrayBrace('')).toBe(false);
+  expect(hasStrayBrace('{__proto__}')).toBe(false);
+  expect(hasStrayBrace('{constructor}')).toBe(false);
+  expect(hasStrayBrace(EDGE_LONG)).toBe(false);
+  expect(hasStrayBrace(EDGE_EMOJI)).toBe(false);
+  expect(hasStrayBrace('}'.repeat(1000))).toBe(false);
+  expect(hasStrayBrace('{}')).toBe(true);
+  expect(hasStrayBrace('{constructor')).toBe(true);
+  expect(hasStrayBrace('{'.repeat(1000))).toBe(true);
+  expect(hasStrayBrace(`${EDGE_LONG}{`)).toBe(true);
 });

@@ -622,3 +622,464 @@ describe('issue shape', () => {
     expect(JSON.stringify(all)).not.toContain(marker);
   });
 });
+
+// ---------------- edge values (D105, factory-line gate 2) ----------------
+// Fixed examples. Every expected issue list below is read from validate-steps.ts: a value that fails a
+// check gives exactly the issue at that path, nothing else. No test searches issue text for a value.
+describe('validate-steps: edge values (fixed examples)', () => {
+  const LONG = 'Lng\u{1F383}'.repeat(25_000);
+  const EMOJI = '\u{1F383}\u{1F987}';
+  const NUMBERS: readonly number[] = [
+    -0,
+    Number.NaN,
+    Number.POSITIVE_INFINITY,
+    Number.NEGATIVE_INFINITY,
+  ];
+  /** Text and number values that are never a valid slug, a non-empty key, a date or a boolean. */
+  const BAD_VALUES: readonly unknown[] = ['', EMOJI, LONG, '__proto__', ...NUMBERS];
+  const HOSTILE_KEYS = ['__proto__', 'constructor', 'toString', 'hasOwnProperty', ''] as const;
+
+  const nested = (depth: number): unknown => {
+    let v: unknown = [];
+    for (let i = 0; i < depth; i++) v = [v];
+    return v;
+  };
+  const setOwn = (o: object, k: string, v: unknown): void => {
+    Object.defineProperty(o, k, { value: v, enumerable: true, writable: true, configurable: true });
+  };
+  const exact = (rule: string, path: string): Issue => ({ code: 'GATE-PACK', rule, path });
+  const show = (v: unknown): string => {
+    if (typeof v === 'string') return JSON.stringify(v.slice(0, 12));
+    if (typeof v === 'number') return Object.is(v, -0) ? '-0' : String(v);
+    return Array.isArray(v) ? 'array' : typeof v;
+  };
+
+  type Run = (p: unknown) => readonly Issue[];
+  const runSteps: Run = (p) => validateSteps(p, { mode: 'build' });
+  const runContacts: Run = (p) => validateContacts(p, { mode: 'build' });
+  const runDeadlines: Run = (p) => validateDeadlines(p, { mode: 'build' });
+  const runHolidays: Run = (p) => validateHolidays(p, { mode: 'build' });
+
+  /** The contract: no throw, no mutation, same result twice, exact issue shape. */
+  function contract(run: Run, input: unknown): readonly Issue[] {
+    const copy = structuredClone(input);
+    const a = run(input);
+    const b = run(input);
+    expect(input).toEqual(copy);
+    expect(a).toEqual(b);
+    for (const i of a) {
+      expect(Object.keys(i).sort()).toEqual(['code', 'path', 'rule']);
+      expect(i.code).toBe('GATE-PACK');
+      expect(typeof i.rule).toBe('string');
+      expect(typeof i.path).toBe('string');
+    }
+    return a;
+  }
+
+  function expectEach(
+    label: string,
+    run: Run,
+    values: readonly unknown[],
+    build: (v: unknown) => Json,
+    expected: readonly Issue[],
+  ): void {
+    for (const v of values) {
+      expect(contract(run, build(v)), `${label} ${show(v)}`).toEqual(expected);
+    }
+  }
+
+  const holidaySource = (): unknown => cloneJson(el(pack(), 'contacts', 0)['source']);
+
+  test('country-packs R2.2 R4.1: an own __proto__, constructor, toString, hasOwnProperty or empty key on a step, contact or deadline is an unknown key', () => {
+    const runners = { steps: runSteps, contacts: runContacts, deadlines: runDeadlines } as const;
+    const sizes = { steps: 3, contacts: 2, deadlines: 2 } as const;
+    fc.assert(
+      fc.property(
+        fc.constantFrom<'steps' | 'contacts' | 'deadlines'>('steps', 'contacts', 'deadlines'),
+        fc.nat(),
+        fc.constantFrom(...HOSTILE_KEYS),
+        fc.oneof(fc.string(), fc.integer(), fc.boolean()),
+        (section, n, key, value) => {
+          const p = pack();
+          const i = n % sizes[section];
+          setOwn(el(p, section, i), key, value);
+          expect(contract(runners[section], p)).toEqual([
+            exact('PACK-SHAPE-1', `${section}[${String(i)}]`),
+          ]);
+        },
+      ),
+      fcConfig(),
+    );
+  });
+
+  test('country-packs R2.2: hostile own keys on a step, contact and deadline, as fixed examples', () => {
+    for (const key of HOSTILE_KEYS) {
+      for (const [section, run] of [
+        ['steps', runSteps],
+        ['contacts', runContacts],
+        ['deadlines', runDeadlines],
+      ] as const) {
+        const p = pack();
+        setOwn(el(p, section, 0), key, 'x');
+        expect(contract(run, p), `${section} ${key}`).toEqual([
+          exact('PACK-SHAPE-1', `${section}[0]`),
+        ]);
+      }
+    }
+  });
+
+  test('country-packs R2.2: an invalid step id (empty, emoji, 125,000 characters, __proto__, -0, NaN, infinities) is PACK-STEP-1 at the id', () => {
+    expectEach(
+      'step id',
+      runSteps,
+      BAD_VALUES,
+      (v) => {
+        const p = pack();
+        el(p, 'steps', 2)['id'] = v;
+        return p;
+      },
+      [exact('PACK-STEP-1', 'steps[2].id')],
+    );
+  });
+
+  test('country-packs R2.2: "constructor" is a valid slug, so a step, contact and deadline may use it as an id', () => {
+    const s = pack();
+    el(s, 'steps', 2)['id'] = 'constructor';
+    expect(contract(runSteps, s)).toEqual([]);
+    const c = pack();
+    el(c, 'contacts', 1)['id'] = 'constructor';
+    expect(contract(runContacts, c)).toEqual([]);
+    const d = pack();
+    el(d, 'deadlines', 1)['id'] = 'constructor';
+    expect(contract(runDeadlines, d)).toEqual([]);
+  });
+
+  test('country-packs R2.2: a requires entry that is empty, hostile, long, emoji, a number or an array is PACK-STEP-1 at that entry; an empty requires is fine', () => {
+    expectEach(
+      'requires',
+      runSteps,
+      [...BAD_VALUES, 'constructor', nested(200)],
+      (v) => {
+        const p = pack();
+        el(p, 'steps', 1)['requires'] = [v];
+        return p;
+      },
+      [exact('PACK-STEP-1', 'steps[1].requires[0]')],
+    );
+    const empty = pack();
+    el(empty, 'steps', 1)['requires'] = [];
+    expect(contract(runSteps, empty)).toEqual([]);
+  });
+
+  test('country-packs R2.2: a contactRef that names no contact, or is not text, is PACK-STEP-1 at the contactRef', () => {
+    expectEach(
+      'contactRef',
+      runSteps,
+      [...BAD_VALUES, 'constructor', 'toString'],
+      (v) => {
+        const p = pack();
+        el(p, 'steps', 0)['contactRef'] = v;
+        return p;
+      },
+      [exact('PACK-STEP-1', 'steps[0].contactRef')],
+    );
+  });
+
+  test('country-packs R2.2: an empty or numeric titleKey is PACK-SHAPE-1; emoji and very long keys are accepted', () => {
+    expectEach(
+      'titleKey',
+      runSteps,
+      ['', ...NUMBERS],
+      (v) => {
+        const p = pack();
+        el(p, 'steps', 0)['titleKey'] = v;
+        return p;
+      },
+      [exact('PACK-SHAPE-1', 'steps[0].titleKey')],
+    );
+    for (const ok of [EMOJI, LONG]) {
+      const p = pack();
+      el(p, 'steps', 0)['titleKey'] = ok;
+      expect(contract(runSteps, p)).toEqual([]);
+    }
+  });
+
+  test('country-packs R2.3: -0, NaN and the infinities as critical are PACK-SHAPE-1 at the flag', () => {
+    expectEach(
+      'critical',
+      runSteps,
+      NUMBERS,
+      (v) => {
+        const p = pack();
+        el(p, 'steps', 0)['critical'] = v;
+        return p;
+      },
+      [exact('PACK-SHAPE-1', 'steps[0].critical')],
+    );
+  });
+
+  test('country-packs R2.2: steps that are empty, not a list, or a list holding an array', () => {
+    const empty = pack();
+    empty['steps'] = [];
+    expect(contract(runSteps, empty)).toEqual([exact('PACK-STEP-1', 'steps')]);
+    expectEach(
+      'steps value',
+      runSteps,
+      [...NUMBERS, '', LONG, {}],
+      (v) => {
+        const p = pack();
+        p['steps'] = v;
+        return p;
+      },
+      [exact('PACK-STEP-1', 'steps')],
+    );
+    const deep = pack();
+    deep['steps'] = [nested(200)];
+    expect(contract(runSteps, deep)).toEqual([
+      exact('PACK-SHAPE-1', 'steps[0]'),
+      exact('PACK-STEP-1', 'steps'),
+    ]);
+  });
+
+  test('country-packs R2.2: an invalid contact id, or an empty or numeric name, value or purposeKey, is PACK-SHAPE-1 at that field', () => {
+    expectEach(
+      'contact id',
+      runContacts,
+      BAD_VALUES,
+      (v) => {
+        const p = pack();
+        el(p, 'contacts', 1)['id'] = v;
+        return p;
+      },
+      [exact('PACK-SHAPE-1', 'contacts[1].id')],
+    );
+    for (const field of ['name', 'value', 'purposeKey']) {
+      expectEach(
+        `contact ${field}`,
+        runContacts,
+        ['', ...NUMBERS],
+        (v) => {
+          const p = pack();
+          el(p, 'contacts', 0)[field] = v;
+          return p;
+        },
+        [exact('PACK-SHAPE-1', `contacts[0].${field}`)],
+      );
+      for (const ok of [EMOJI, LONG]) {
+        const p = pack();
+        el(p, 'contacts', 0)[field] = ok;
+        expect(contract(runContacts, p), `${field} ${show(ok)}`).toEqual([]);
+      }
+    }
+  });
+
+  test('country-packs R2.2: a contact type that is empty, hostile, long, emoji, numeric or another word is PACK-SHAPE-1 at the type', () => {
+    expectEach(
+      'contact type',
+      runContacts,
+      [...BAD_VALUES, 'constructor', 'Phone'],
+      (v) => {
+        const p = pack();
+        el(p, 'contacts', 0)['type'] = v;
+        return p;
+      },
+      [exact('PACK-SHAPE-1', 'contacts[0].type')],
+    );
+  });
+
+  test('country-packs R4.1: -0, NaN, the infinities, hostile keys and non-record values as a deadline rule are PACK-DL-1 at the rule', () => {
+    for (const key of ['workingDays', 'months']) {
+      expectEach(
+        `${key} count`,
+        runDeadlines,
+        NUMBERS,
+        (v) => {
+          const p = pack();
+          el(p, 'deadlines', 0)['rule'] = { [key]: v };
+          return p;
+        },
+        [exact('PACK-DL-1', 'deadlines[0].rule')],
+      );
+    }
+    for (const key of HOSTILE_KEYS) {
+      const rule = {};
+      setOwn(rule, key, 3);
+      const p = pack();
+      el(p, 'deadlines', 0)['rule'] = rule;
+      expect(contract(runDeadlines, p), `rule key ${key}`).toEqual([
+        exact('PACK-DL-1', 'deadlines[0].rule'),
+      ]);
+    }
+    expectEach(
+      'rule value',
+      runDeadlines,
+      [...BAD_VALUES, 'constructor', [], nested(200), {}],
+      (v) => {
+        const p = pack();
+        el(p, 'deadlines', 0)['rule'] = v;
+        return p;
+      },
+      [exact('PACK-DL-1', 'deadlines[0].rule')],
+    );
+  });
+
+  test('country-packs R4.1: an invalid deadline id, anchor, messageKey or effectiveFrom is PACK-DL-1 at that field', () => {
+    expectEach(
+      'deadline id',
+      runDeadlines,
+      BAD_VALUES,
+      (v) => {
+        const p = pack();
+        el(p, 'deadlines', 1)['id'] = v;
+        return p;
+      },
+      [exact('PACK-DL-1', 'deadlines[1].id')],
+    );
+    expectEach(
+      'anchor',
+      runDeadlines,
+      [...BAD_VALUES, 'constructor'],
+      (v) => {
+        const p = pack();
+        el(p, 'deadlines', 0)['anchor'] = v;
+        return p;
+      },
+      [exact('PACK-DL-1', 'deadlines[0].anchor')],
+    );
+    expectEach(
+      'messageKey',
+      runDeadlines,
+      ['', ...NUMBERS],
+      (v) => {
+        const p = pack();
+        el(p, 'deadlines', 0)['messageKey'] = v;
+        return p;
+      },
+      [exact('PACK-DL-1', 'deadlines[0].messageKey')],
+    );
+    expectEach(
+      'effectiveFrom',
+      runDeadlines,
+      [...BAD_VALUES, 'constructor'],
+      (v) => {
+        const p = pack();
+        el(p, 'deadlines', 0)['effectiveFrom'] = v;
+        return p;
+      },
+      [exact('PACK-DL-1', 'deadlines[0].effectiveFrom')],
+    );
+  });
+
+  test('country-packs R4.1: contacts and deadlines that are empty or not a list', () => {
+    const emptyContacts = pack();
+    emptyContacts['contacts'] = [];
+    expect(contract(runContacts, emptyContacts)).toEqual([]);
+    const emptyDeadlines = pack();
+    emptyDeadlines['deadlines'] = [];
+    expect(contract(runDeadlines, emptyDeadlines)).toEqual([]);
+    for (const [key, run, rule] of [
+      ['contacts', runContacts, 'PACK-SHAPE-1'],
+      ['deadlines', runDeadlines, 'PACK-SHAPE-1'],
+    ] as const) {
+      expectEach(
+        `${key} value`,
+        run,
+        [...NUMBERS, '', LONG, {}],
+        (v) => {
+          const p = pack();
+          p[key] = v;
+          return p;
+        },
+        [exact(rule, key)],
+      );
+    }
+  });
+
+  test('country-packs R2.2 R4.1: a pack that is not a record gives one issue per section and never throws', () => {
+    const inputs: readonly unknown[] = [
+      ...NUMBERS,
+      '',
+      EMOJI,
+      LONG,
+      [],
+      nested(200),
+      null,
+      undefined,
+      {},
+    ];
+    for (const v of inputs) {
+      expect(contract(runSteps, v), `steps ${show(v)}`).toEqual([exact('PACK-STEP-1', 'steps')]);
+      expect(contract(runContacts, v), `contacts ${show(v)}`).toEqual([
+        exact('PACK-SHAPE-1', 'contacts'),
+      ]);
+      expect(contract(runDeadlines, v), `deadlines ${show(v)}`).toEqual([
+        exact('PACK-SHAPE-1', 'deadlines'),
+      ]);
+    }
+  });
+
+  test('country-packs R4.1: a holiday date that is empty, hostile, long, emoji, numeric or an array is PACK-HOL-1 at that date', () => {
+    expectEach(
+      'holiday date',
+      runHolidays,
+      [...BAD_VALUES, 'constructor', nested(200)],
+      (v) => {
+        const p = pack();
+        p['holidays'] = { dates: [v], source: holidaySource() };
+        return p;
+      },
+      [exact('PACK-HOL-1', 'holidays.dates[0]')],
+    );
+  });
+
+  test('country-packs R4.1: holiday dates that are not a list, a source that is not a record, and hostile keys', () => {
+    expectEach(
+      'dates value',
+      runHolidays,
+      [...NUMBERS, '', LONG, {}],
+      (v) => {
+        const p = pack();
+        p['holidays'] = { dates: v, source: holidaySource() };
+        return p;
+      },
+      [exact('PACK-HOL-1', 'holidays.dates')],
+    );
+    expectEach(
+      'holiday source',
+      runHolidays,
+      [...NUMBERS, '', LONG, [], nested(200), null],
+      (v) => {
+        const p = pack();
+        p['holidays'] = { dates: [], source: v };
+        return p;
+      },
+      [exact('PACK-SRC-1', 'holidays.source')],
+    );
+    for (const key of HOSTILE_KEYS) {
+      const holidays = { dates: [] };
+      setOwn(holidays, key, 'x');
+      const p = pack();
+      p['holidays'] = holidays;
+      expect(contract(runHolidays, p), `holidays key ${key}`).toEqual([
+        exact('PACK-HOL-1', 'holidays'),
+      ]);
+    }
+    const noDates = pack();
+    noDates['holidays'] = { dates: [] };
+    expect(contract(runHolidays, noDates)).toEqual([]);
+  });
+
+  test('country-packs R4.1: a holidays section that is not a record is PACK-HOL-1, and a pack that is not a record too', () => {
+    const inputs: readonly unknown[] = [...NUMBERS, '', LONG, [], nested(200), null, undefined];
+    for (const v of inputs) {
+      const p = pack();
+      p['holidays'] = v;
+      expect(contract(runHolidays, p), `section ${show(v)}`).toEqual([
+        exact('PACK-HOL-1', 'holidays'),
+      ]);
+      expect(contract(runHolidays, v), `pack ${show(v)}`).toEqual([
+        exact('PACK-HOL-1', 'holidays'),
+      ]);
+    }
+  });
+});

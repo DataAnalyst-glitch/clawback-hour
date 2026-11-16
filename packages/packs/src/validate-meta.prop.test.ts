@@ -433,3 +433,180 @@ describe('country-packs R9.3: meta issues never hold a pack value', () => {
     );
   });
 });
+
+// ---------- Edge values (D105, factory-line gate 2) ----------
+// Fixed examples. Expected issue lists are read from validate-meta.ts and pack-freshness.ts: a bad field gives
+// exactly the issue at its path. No test searches issue text for a value.
+describe('country-packs edge values: meta (fixed examples)', () => {
+  const LONG = 'Lng\u{1F383}'.repeat(25_000);
+  const EMOJI = '\u{1F383}\u{1F987}';
+  const NUMBERS: readonly number[] = [
+    -0,
+    Number.NaN,
+    Number.POSITIVE_INFINITY,
+    Number.NEGATIVE_INFINITY,
+  ];
+  /** Values that are not usable as a country, a date, a locale or a contact id. */
+  const BAD_VALUES: readonly unknown[] = ['', EMOJI, LONG, '__proto__', 'constructor', ...NUMBERS];
+  const HOSTILE_KEYS = ['__proto__', 'constructor', 'toString', 'hasOwnProperty', ''] as const;
+
+  const nested = (depth: number): unknown => {
+    let v: unknown = [];
+    for (let i = 0; i < depth; i++) v = [v];
+    return v;
+  };
+  const setOwn = (o: object, k: string, v: unknown): void => {
+    Object.defineProperty(o, k, { value: v, enumerable: true, writable: true, configurable: true });
+  };
+  const exact = (rule: string, path: string): PackIssue => ({ code: 'GATE-PACK', rule, path });
+  const show = (v: unknown): string => {
+    if (typeof v === 'string') return JSON.stringify(v.slice(0, 12));
+    if (typeof v === 'number') return Object.is(v, -0) ? '-0' : String(v);
+    return Array.isArray(v) ? 'array' : typeof v;
+  };
+
+  /** The contract: no throw, meta and pack unchanged, same result twice, exact issue shape. */
+  function metaContract(
+    pack: Pack,
+    meta: unknown,
+    opts?: Parameters<typeof validateMeta>[2],
+  ): readonly PackIssue[] {
+    const metaCopy = structuredClone(meta);
+    const packCopy = structuredClone(pack);
+    const a = validateMeta(meta, pack, opts);
+    const b = validateMeta(meta, pack, opts);
+    expect(meta).toEqual(metaCopy);
+    expect(pack).toEqual(packCopy);
+    expect(a).toEqual(b);
+    expectShape(a);
+    return a;
+  }
+
+  /** Build mode on validPack with one meta field replaced. */
+  function withField(field: string, value: unknown): readonly PackIssue[] {
+    const { pack, meta } = withMeta({});
+    meta[field] = value;
+    return metaContract(pack, meta, { mode: 'build' });
+  }
+  function expectField(
+    field: string,
+    values: readonly unknown[],
+    expected: readonly PackIssue[],
+  ): void {
+    for (const v of values) {
+      expect(withField(field, v), `${field} ${show(v)}`).toEqual(expected);
+    }
+  }
+
+  test('country-packs R1.2: a meta that is not a record (number, text, list, null, undefined) is PACK-SHAPE-1 at meta, in both modes', () => {
+    const inputs: readonly unknown[] = [
+      ...NUMBERS,
+      '',
+      EMOJI,
+      LONG,
+      [],
+      nested(200),
+      null,
+      undefined,
+    ];
+    for (const mode of ['build', 'release'] as const) {
+      for (const v of inputs) {
+        const issues = metaContract(validPack(), v, { mode, now: RELEASE_NOW });
+        expect(issues, `${mode} ${show(v)}`).toEqual([exact('PACK-SHAPE-1', 'meta')]);
+      }
+    }
+  });
+
+  test('country-packs R1.2: __proto__, constructor and other hostile keys on a valid meta are unknown keys', () => {
+    for (const key of HOSTILE_KEYS) {
+      const { pack, meta } = withMeta({});
+      setOwn(meta, key, 'x');
+      expect(metaContract(pack, meta, { mode: 'build' }), key).toEqual([
+        exact('PACK-SHAPE-1', 'meta'),
+      ]);
+    }
+  });
+
+  test('country-packs R6.1: a country that is empty, emoji, long, hostile or a number is PACK-META-1 at the country', () => {
+    expectField('country', BAD_VALUES, [exact('PACK-META-1', 'meta.country')]);
+  });
+
+  test('country-packs R1.2: a version that is empty, very long or a number is PACK-META-2; emoji and hostile words that fit are accepted', () => {
+    expectField('version', ['', LONG, ...NUMBERS], [exact('PACK-META-2', 'meta.version')]);
+    for (const ok of ['\u{1F383}'.repeat(3), '__proto__', 'constructor']) {
+      expect(withField('version', ok), show(ok)).toEqual([]);
+    }
+  });
+
+  test('country-packs R1.2: a lastVerified that is empty, emoji, long, hostile or a number is PACK-META-3 at the date', () => {
+    expectField('lastVerified', BAD_VALUES, [exact('PACK-META-3', 'meta.lastVerified')]);
+  });
+
+  test('country-packs R5.1: locales that are not a list, or a list with an empty, emoji, long, hostile, numeric or array entry, are PACK-META-4', () => {
+    const expected = [exact('PACK-META-4', 'meta.locales')];
+    expectField('locales', [...BAD_VALUES, {}], expected);
+    expectField('locales', [[], nested(200)], expected);
+    for (const v of BAD_VALUES) {
+      expect(withField('locales', ['en', 'te', v]), `entry ${show(v)}`).toEqual(expected);
+    }
+  });
+
+  test('country-packs R5.1: a helplineContact that names no contact (empty, emoji, long, hostile or a number) is PACK-META-5 on a ready pack, and fine on a draft', () => {
+    expectField('helplineContact', BAD_VALUES, [exact('PACK-META-5', 'meta.helplineContact')]);
+    for (const v of BAD_VALUES) {
+      const { pack, meta } = withMeta({ status: 'draft' });
+      meta['helplineContact'] = v;
+      expect(metaContract(pack, meta, { mode: 'build' }), `draft ${show(v)}`).toEqual([]);
+    }
+  });
+
+  test('country-packs R9.2: NaN and the infinities as the UTC offset are PACK-META-6; -0 is an integer inside the range and is accepted', () => {
+    expectField(
+      'utcOffsetMinutes',
+      [Number.NaN, Number.POSITIVE_INFINITY, Number.NEGATIVE_INFINITY, '', EMOJI, LONG],
+      [exact('PACK-META-6', 'meta.utcOffsetMinutes')],
+    );
+    expect(withField('utcOffsetMinutes', -0)).toEqual([]);
+    expect(withField('utcOffsetMinutes', -0)).toEqual(withField('utcOffsetMinutes', 0));
+  });
+
+  test('country-packs R1.2: a status or schemaVersion that is empty, emoji, long, hostile or a number is PACK-SHAPE-1 at that field', () => {
+    expectField('status', BAD_VALUES, [exact('PACK-SHAPE-1', 'meta.status')]);
+    expectField(
+      'schemaVersion',
+      [...BAD_VALUES, '1'],
+      [exact('PACK-SHAPE-1', 'meta.schemaVersion')],
+    );
+  });
+
+  test('country-packs R1.2: a note that is not text is PACK-SHAPE-1; an empty, emoji or very long note is accepted', () => {
+    expectField('note', NUMBERS, [exact('PACK-SHAPE-1', 'meta.note')]);
+    for (const ok of ['', EMOJI, LONG]) {
+      expect(withField('note', ok), show(ok)).toEqual([]);
+    }
+  });
+
+  test('country-packs R10.4: in release mode, a now that is NaN or infinite gives PACK-META-8; -0 is finite and a 1970 now is not stale for a later date', () => {
+    const base = cloneJson(releaseReadyPack());
+    for (const now of [Number.NaN, Number.POSITIVE_INFINITY, Number.NEGATIVE_INFINITY]) {
+      expect(metaContract(base, base.meta, { mode: 'release', now }), show(now)).toEqual([
+        exact('PACK-META-8', 'meta.lastVerified'),
+      ]);
+    }
+    expect(metaContract(base, base.meta, { mode: 'release', now: -0 })).toEqual([]);
+  });
+
+  test('country-packs R10.4: isPackStale treats a bad date, or a now that is NaN or infinite, as stale, and -0 as the year 1970', () => {
+    const cases: readonly string[] = ['', EMOJI, LONG, '__proto__', 'constructor'];
+    for (const bad of cases) expect(isPackStale(bad, RELEASE_NOW), show(bad)).toBe(true);
+    for (const n of NUMBERS) {
+      expect(isPackStale(n as unknown as string, RELEASE_NOW), show(n)).toBe(true);
+    }
+    for (const now of [Number.NaN, Number.POSITIVE_INFINITY, Number.NEGATIVE_INFINITY]) {
+      expect(isPackStale('2026-11-13', now), show(now)).toBe(true);
+    }
+    expect(isPackStale('2026-11-13', -0)).toBe(false);
+    expect(isPackStale('1970-01-01', -0)).toBe(false);
+    expect(isPackStale('1970-01-01', -0)).toBe(isPackStale('1970-01-01', 0));
+  });
+});
