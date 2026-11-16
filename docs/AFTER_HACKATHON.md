@@ -22,3 +22,7 @@ Ideas that arrive after the FINAL LOCK (D102) go here, not into the build.
   - Hallucination guard: every claim must quote the institution's own data (cite-or-drop, D48); AI proposes, validators decide.
   - Data protection: what the institution may send, what stays on the device, and what is never stored on a server.
   - A fake institution registers: how it is detected, how its content is revoked, and what a victim sees meanwhile.
+- (Owner decision, 16 Nov 2026, deferred, not claimed) Voice input for "tell what happened" (golden-hour-ritual R2.1). Tier 1 is typed input only, because the Permissions-Policy turns the microphone off and `security.md` wins. Open points:
+  - Whether the Permissions-Policy may allow the microphone for the app's own origin, and what that does to the strict policy in `tech.md` and `security.md`.
+  - Speech recognition on the device for English and Telugu: which engine, and what happens when the device has no voice or no network.
+  - The spoken words must pass `maskSensitive` before anything is stored or logged, in the same way as typed text.
