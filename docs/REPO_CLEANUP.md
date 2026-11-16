@@ -17,7 +17,7 @@ Rule: the files that help us build (guides, prompt packs, to-do lists, process n
 ## Archive-then-clean steps (in this order)
 1. Create branch `archive/build-guide` from the last pre-clean `main` (keeps everything, private).
 2. Remove scaffolding from `main` in one PR "chore: remove build scaffolding".
-3. Scrub wording: first-person notes, "Ram" mentions, personal email addresses, names of other projects (the owner does not want other projects named), local Windows paths. Run `grep -rIniE "Ram|gmail|sqlcollection|OpsGuard|Really Us|C:\\\\Users" --exclude-dir=.git .` and fix every hit.
+3. Scrub wording: first-person notes, first-name mentions of the owner, personal email addresses, names of other projects (the owner does not want other projects named), local Windows paths. Run `grep -rIniE "gmail|C:\\\\Users" --exclude-dir=.git .` and fix every hit. The owner also searches locally for the owner's first name and for the names of other projects; those names are not written in the repo. `npm run hygiene` checks planning wording about other entries and reviews (GATE-WORDS).
 4. Run `npm run check:ci`, the secret scan and the link check (D67) on the cleaned branch.
 5. Make the repo public only after step 4 passes (T-030).
 

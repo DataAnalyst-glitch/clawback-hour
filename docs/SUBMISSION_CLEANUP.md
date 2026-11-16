@@ -43,7 +43,7 @@ Rules wording below is the owner's list. The owner re-reads the official rules i
 - [ ] Copy-lint pass for over-claims in the app, README, Devpost text and video script: no "guaranteed", "fraud-proof", "100% recovery", "risk-free" or any recovery promise (T-160, D114, legal-safety.md rule 3).
 - [ ] Footer notice: "Clawback Hour is not a law firm or a bank. This is not legal advice."
 - [ ] Disclosure of work done before 30 Oct 2026 is in the submission text (T-135, T-081).
-- [ ] Blog post and Social Blitz post are public, with their links in the form (T-036, T-093 (b)).
+- [ ] Blog post and social post are public, with their links in the form (T-036, T-093 (b)).
 
 ## Final check
 

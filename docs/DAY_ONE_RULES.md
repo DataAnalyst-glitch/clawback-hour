@@ -34,4 +34,4 @@ Each line names its decision so the reason is one click away in `docs/DECISIONS.
 
 ## 4. Kiro setup (Week 1, once)
 - [ ] Local sandbox on; `permissions.yaml` deny rules (D53-D59 tooling notes, webinar).
-- [ ] Steering reviewed and refined by Kiro; hooks H1-H6; agent team; critic-judge (Week 1 prompts).
+- [ ] Steering reviewed and refined by Kiro; hooks H1-H6; agent team; self-review agent (not built; grim-judge covers this).

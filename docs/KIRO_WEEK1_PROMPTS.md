@@ -47,8 +47,8 @@ Then **Run all tasks**. When Kiro asks whether to run the optional tests, say ye
 > - H6 File Saved on `.kiro/specs/**/requirements.md`: check every requirement has a testable acceptance
 >   criterion and an ID.
 
-## 5. Custom agent: critic-judge (Agents panel)
-> Create a read-only custom agent `critic-judge`: no write tools. It scores the repo on the five official
+## 5. Self-review agent (not built; grim-judge covers this)
+> Create a read-only self-review agent: no write tools. It scores the repo on the five official
 > Kiroween criteria (Potential Impact, Technological Implementation, Design, Innovation, Presentation),
 > each 0-10, with evidence links to files, tests or PRs, and lists the top three weaknesses with the fix
 > that would raise the score most. It never edits files.
@@ -69,5 +69,5 @@ Do not run these tasks yet; foundation must pass first.
 ## 7. Checks before calling Week 1 done
 - `npm run check` passes locally and in CI on a PR.
 - Hooks fire once each (screenshot for KIRO_USAGE.md).
-- critic-judge has run once; its scores are pasted into the journal.
+- The self-review agent (not built; grim-judge covers this) has run once; its scores are pasted into the journal.
 - Facts with status `needs-official-url` in `docs/facts.json` are either verified or not quoted anywhere.
