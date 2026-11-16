@@ -207,3 +207,41 @@ textarea {
 .helpline-call {
   flex-shrink: 0;
 }
+
+/* hero-path: Gate, Check, picker and Preview. Tap targets stay at 48 px or more. */
+.picker {
+  margin: 1rem 0;
+}
+
+.picker .button {
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.picker-note {
+  font-size: 1rem;
+  color: #8c90b3;
+}
+
+/* The chosen country has a Flame background, so its note takes the Ink text colour (Mist on Flame is 1.74:1). */
+.picker .button[aria-pressed='true'] .picker-note {
+  color: #0e1021;
+}
+
+.check-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 48px;
+  margin: 0.5rem 0;
+}
+
+.check-row input {
+  width: 1.5rem;
+  height: 1.5rem;
+  flex: none;
+}
+
+.card {
+  margin: 1rem 0;
+}

@@ -5,7 +5,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { CATALOGS } from './i18n/catalogs';
 import { APP_LOCALES, createTranslator, type AppLocale } from './i18n/translate';
 import { buildContext } from './ritual/ritual-context';
-import { RitualApp } from './ritual/ritual-app';
+import { HeroApp } from './hero-app';
 
 export const PRODUCT_NAME = 'Clawback Hour';
 
@@ -44,7 +44,7 @@ export function App() {
         ))}
       </div>
       {context.ok ? (
-        <RitualApp t={t} locale={locale} context={context.value} />
+        <HeroApp t={t} locale={locale} context={context.value} />
       ) : (
         <p>{t('ritual.error.generic')}</p>
       )}
