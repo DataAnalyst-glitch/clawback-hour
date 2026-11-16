@@ -482,7 +482,9 @@ function secretWordPass(text: string): MaskResult {
   const digits = digitCounts(d);
   const holdsDigit = (a: number, b: number): boolean => at(digits, b) - at(digits, a) > 0;
   const diff = new Int32Array(d.n + 1);
-  for (const kw of keywords) {
+  for (let k = 0; k < keywords.length; k += 1) {
+    const kw = keywords[k];
+    if (kw === undefined) continue;
     const p = secretStart(d, kw.end);
     if (p < 0) continue;
     let end = at(tokEnd, p);
@@ -503,6 +505,18 @@ function secretWordPass(text: string): MaskResult {
         end = next;
         tokens += 1;
       }
+    }
+    // A region never covers a code point of another secret word found in this pass (for example the
+    // words of "one-time password"): it ends just before that word. Otherwise a second pass would see
+    // the rest of the word alone, for example "password", and mask more. Keywords do not overlap and
+    // are in text order, and the region starts at or before the next one, so only that one can overlap.
+    const following = keywords[k + 1];
+    if (following !== undefined && following.start < end) {
+      end = following.start;
+      if (end <= p) continue;
+      // A cut region that is only a mask token, or a numeric region left with no digit, is not masked.
+      if (isMaskTokenAt(d, p, end)) continue;
+      if (kw.numeric && !holdsDigit(p, end)) continue;
     }
     mark(diff, p, end);
   }

@@ -1222,6 +1222,24 @@ describe('maskSensitive: fixed examples and edge values (D105)', () => {
     }
   });
 
+  // Regression for a CI failure (fast-check seed 1992016089, path "65:1:1:1:3:3:3:3"): a region masked after
+  // one secret word used to swallow the "one-time" part of "one-time password", so a second pass saw
+  // "PASSWORD" alone and masked more. The exact first-pass text is not pinned on purpose.
+  test('golden-hour-ritual R2.4: CI counterexamples with "one-time password" after a secret word stay idempotent and digit-free', () => {
+    const inputs = [
+      'OTP0ONE-TIME PASSWORD\u2012',
+      'OTP1-ONE-TIME PASSWORD\u2012',
+      'PWD 9\u{1D7D1}\u06F1-ONE-TIME PASSWORD\u2012',
+      'OTP 9\u{1D7D1}\u06F1-ONE-TIME PASSWORD\u2012',
+    ];
+    for (const input of inputs) {
+      const first = maskSensitive(input);
+      const second = maskSensitive(first.text);
+      expect(second, input).toEqual({ text: first.text, maskedCount: 0 });
+      expect(/\p{Nd}/u.test(first.text), input).toBe(false);
+    }
+  });
+
   test('golden-hour-ritual R2.4: V4 a run of digit tokens after a numeric secret word leaves no digit behind (OTP 12 34 56)', () => {
     for (const input of ['OTP 12 34 56', 'otp 12-34-56', 'pin 1 2 3 4']) {
       const r = maskSensitive(input);
