@@ -407,6 +407,8 @@ Recorded by ghost-scribe. D1 to D107 are unchanged.
 (c) `npm run check`, `npm install` and every git command stay with the owner.
 (d) Reading note, 16 Nov 2026: both agent files already hold a shell allow with the patterns `npm test*` and `npm run test*`, so no permission was added for this decision. The pumpkin-smith file also already allows `npm run check`, `npm run lint`, `npm run typecheck`, `npm run build`, `git status`, `git diff*` and `git log*`. That conflicts with (c) for `npm run check`. Both lines are left as they are; the owner decides whether to remove that allow (T-152).
 
+Amended 16 Nov 2026 (owner statement; process only; the D108 text above is kept as written): the proof attempt for (a) failed. An agent's `npm run test` was BLOCKED in the Kiro sandbox: PowerShell PSSecurityException "AuthorizationManager check failed", exit code 1. The owner's CurrentUser execution policy is RemoteSigned, so the cause is the sandbox. `npm.cmd run test` then ran about 4 minutes with no output and the owner cancelled it. No screenshot of the blocked run was saved. Decision: agents never run tests (`npm run test`, `npm test`, `npx vitest`) and never run `npm run check`; the OWNER runs `npm run test` and `npm run check`. This replaces (a) for now; (b) and (c) stay. Still open: the shell allows `npm test*` and `npm run test*` in `pumpkin-smith.json` and `web-weaver.json`, and the allow for `npm run check` in `pumpkin-smith.json`, are still in the agent files; the `npm run check` allow stays unresolved (T-152). D109 level 1 and the autonomy ladder in `docs/TODO.md` still list `npm run test` as a step of the spec-run prompt; read it as an owner step. Recorded by ghost-scribe from the owner's statement; not seen by Kiro (F-026).
+
 ## D109 Supervised autopilot ladder (owner approved 16 Nov 2026; process only)
 
 Recorded by ghost-scribe. D1 to D108 are unchanged. The ladder is in `docs/TODO.md`, section "Autonomy ladder (owner approved 16 Nov 2026)".
@@ -415,3 +417,22 @@ Recorded by ghost-scribe. D1 to D108 are unchanged. The ladder is in `docs/TODO.
 - Level 2 (only after T-107 is proven): Kiro CLI `/autonomous` with the sandbox on, a Kiro Web schedule job for docs drift (T-106) and a Crew watcher (D84).
 - Always the owner's decisions: commit and push; scope changes; new dependencies; edits to steering, agents or hooks; and "approve for me" before the hooks are proven.
 - Open question: `/autonomous` switches to the Default agent, so how the custom agents behave must be tested on 17 Nov (T-154).
+
+## D110 Prompt standard v2 (owner approved 16 Nov 2026; process only)
+
+Recorded by ghost-scribe from the owner's statement of 16 Nov 2026 (not seen by Kiro). It adds no feature and no scope; D1 to D109 are unchanged and the scope lock D102 stays.
+(a) The standard is written in `docs/PROMPT_STANDARD.md` and is checked before every Kiro prompt, together with `docs/TODO.md` and `docs/DECISIONS.md`.
+(b) Every Kiro prompt is in English, is labelled "Kiro chat", and has the sections Role, Context, Task, Rules and Output. One prompt at a time; the next prompt only after the owner pastes the result.
+(c) Every prompt names the files to read first and the tools allowed (edit tools only unless stated). It forbids git, commits and pushes by agents and forbids a shell batch replace (F-024). It never weakens an assertion, never lowers `numRuns`, and requires the 8-line Gate check block and the line "STOP: owner runs npm run check".
+(d) Agents do not run tests (the D108 amendment of 16 Nov 2026). The owner runs `npm run test` and `npm run check`.
+(e) Commit and PR rules from the CI lessons of PR 39 are in `docs/PROMPT_STANDARD.md` (f): first line at most 72 characters; the task id in "(spec <slug>, task <id>)" comes from that spec's `tasks.md`, never a TODO id; the PR title is set before the first push; `&&` works in the owner's cmd window and `;` does not (PowerShell is the opposite) (F-028).
+(f) Claims are "as read" or "as run", only for what was actually seen. New ideas go to `docs/AFTER_HACKATHON.md` (D102).
+Note: the owner's statement said "Prompt standard v2 (below)", but no text followed it. The structure above and in the file follows the section list given in the task of 16 Nov 2026; the owner confirms it matches v2.
+
+## D111 Time rule for process work (owner approved 16 Nov 2026; process only)
+
+Recorded by ghost-scribe from the owner's statement of 16 Nov 2026 (not seen by Kiro). It adds no feature and no scope; D1 to D110 are unchanged and the scope lock D102 stays.
+(a) Process and test-hardening work gets at most about 20% of a working day. Building the app (UI, AI adapter, deploy, specs) comes first.
+(b) The remaining edge-value gaps in the core event-log test files (gap 1 of `docs/evidence/reviews/edge-value-audit-2026-11-16.md`) wait until after the 24 Nov Go/No-Go (T-086), except for core parts that the spec being built uses.
+(c) The Kiro setup day C2 on 17 Nov is cut to what building the app needs (see the note in `docs/TODO.md`).
+Reading note, not an owner statement: this rule moves the retrofit of old core tests only. It does not change the D105 gate for tests written for a spec; the owner confirms or corrects this reading.
