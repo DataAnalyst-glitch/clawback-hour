@@ -101,29 +101,29 @@ owner approves. Tasks 6 to 8 are for the next run.
 
 ### 6. Case card (R3) - next run
 
-- [ ] 6.1 `deadlineRows` and `cardView` (pure). Requirements: R3.2 to R3.6; property P3. Files:
+- [x] 6.1 (built, awaiting owner run) `deadlineRows` and `cardView` (pure). Requirements: R3.2 to R3.6; property P3. Files:
   `apps/web/src/case/deadline-rows.ts`, `case-card.ts`, tests. Tests: day-count oracle written in the test; missing
   incident date never gives a date; `bank-notice` and `claim` anchors give "unknown"; `asap` gives the pack message;
   a rule `months` and `workingDays` example with a holiday; edge values for the date string.
-- [ ] 6.2 Case card screen and the "Case card" button under the finale. Requirements: R3.1, R3.4, R3.5. Files:
+- [x] 6.2 (built, awaiting owner run; the component is `case-card-screen.tsx`, `case-card.ts` re-exports it) Case card screen and the "Case card" button under the finale. Requirements: R3.1, R3.4, R3.5. Files:
   `apps/web/src/case/case-card.tsx`, keys `card.*`, the finale in `ritual-app.tsx`. Tests: markup shows the check
   sentence beside every date and a source link per deadline that has a URL; no countdown, no "overdue".
 
 ### 7. Complaint Packet (R4) - next run
 
-- [ ] 7.1 `packetRows` and `copyText` (pure). Requirements: R4.1 to R4.4; property P4. Files:
+- [x] 7.1 (built, awaiting owner run) `packetRows` and `copyText` (pure). Requirements: R4.1 to R4.4; property P4. Files:
   `apps/web/src/case/packet-rows.ts`, `copy-port.ts`, tests. Tests: entry count equals `packetFields.length`; value
   iff `portalValues` has one; a sensitive value never appears; a rejecting clipboard gives E-COPY-FAILED; a missing
   clipboard gives E-COPY-FAILED. Adds the E-COPY-FAILED row to `docs/RELIABILITY.md`.
-- [ ] 7.2 Packet screen. Requirements: R4.2, R4.3, R4.5, R4.6. Files: `apps/web/src/case/packet-screen.tsx`, keys
+- [x] 7.2 (built, awaiting owner run) Packet screen. Requirements: R4.2, R4.3, R4.5, R4.6. Files: `apps/web/src/case/packet-screen.tsx`, keys
   `packet.*`. Tests: "To fill" has no button; one button per value; the portal link is a plain link; no submit.
 
 ### 8. Case Seal verify (R5) - next run
 
-- [ ] 8.1 `sealView` and the screen. Requirements: R5.1, R5.2, R5.5. Files: `apps/web/src/case/seal-view.ts`,
+- [x] 8.1 (built, awaiting owner run) `sealView` and the screen. Requirements: R5.1, R5.2, R5.5. Files: `apps/web/src/case/seal-view.ts`,
   `seal-screen.tsx`, keys `seal.*`, tests. Tests: head is 64 hex characters or the genesis value; a valid log checks
   OK; a broken log shows the code and not the contents.
-- [ ] 8.2 `tamperCopy` and the demo (Tier 1.5, open question 4). Requirements: R5.3, R5.4; property P5. Files:
+- [x] 8.2 (built, awaiting owner run; promoted to Tier 1 by the owner note under D115) `tamperCopy` and the demo (Tier 1.5, open question 4). Requirements: R5.3, R5.4; property P5. Files:
   `apps/web/src/case/tamper-copy.ts`, test, the demo button in `seal-screen.tsx`. Tests: for any non-empty valid log
   `verifyChain(tamperCopy(log))` fails; the original equals a `structuredClone` taken before; storage spy sees no
   write; two taps give the same result; the empty log leaves the button off.

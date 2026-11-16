@@ -450,3 +450,11 @@ Master plan note (16 Nov 2026, owner statement, not seen by Kiro): the work plan
 | T-188 | README screenshots table, desktop and mobile, after the live deploy (T-019) | D117 | Open |
 | T-189 | Production smoke test against the live site, after T-019 | D117 | Open |
 | T-190 | A small spec for the MCP server `clawback-pack-validator` (D114) | D117, D114 | Open |
+
+## Added 16 Nov 2026 (hero-path tasks 6.1 to 8.2, records)
+
+| ID | Item | Source | Status |
+| --- | --- | --- | --- |
+| T-191 | OWNER STEPS for hero-path 6.1 to 8.2: (1) `npm run format && npm run check`; (2) `npm run check:ci` for the new tests in `e2e/hero-path.spec.ts`; (3) paste each failing title. Closed 16 Nov 2026 (by reading, awaiting owner run): the empty `case-card.tsx` placeholder was deleted and `case-card.test.tsx` renamed to `case-card-screen.test.tsx` (file-name clash fixed; see F-040). Known doubts: the `HeroApp` click state has only e2e coverage; a `useEffect`-free promise callback in `hero-app.tsx` may set state after unmount | hero-path | Open |
+| T-192 | Telugu strings for `card.`, `packet.`, `seal.` and `read.card` are AI drafts: add them to the native review (T-020, T-162, T-179). Pack field names on the packet show in the pack's language (English), so a Telugu page shows English field names | i18n.md, T-162 | Open |
+| T-193 | Safety review of 6.1 to 8.2 (D112) found one item: a computed date was shown for a deadline without an official source link. Fixed in `deadline-rows.ts` with a test; the reviewer was not re-run. Hygiene notes: `localeOf` in `read-aloud/what-to-read.ts` guesses the locale from one catalog string | D112, hero-path R3.4 | Open |

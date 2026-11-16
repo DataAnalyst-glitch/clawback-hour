@@ -14,7 +14,10 @@ export type ReadScreen =
   | { readonly id: 'preview-error' }
   | { readonly id: 'ritual-start' }
   | { readonly id: 'step'; readonly stepId: string }
-  | { readonly id: 'finale' };
+  | { readonly id: 'finale' }
+  | { readonly id: 'card' }
+  | { readonly id: 'packet' }
+  | { readonly id: 'seal' };
 
 export interface Script {
   readonly title: string;
@@ -36,6 +39,9 @@ const FIXED: Readonly<
   'preview-error': ['preview.error.title', 'preview.error.next', 'preview.back'],
   'ritual-start': ['ritual.start.title', 'ritual.start.body', 'ritual.start.cta'],
   finale: ['ritual.finale.title', 'ritual.finale.body', 'ritual.finale.done'],
+  card: ['card.title', 'read.card.instruction', 'card.packet.cta'],
+  packet: ['packet.title', 'packet.hint', 'card.back'],
+  seal: ['seal.title', 'seal.body', 'seal.check.cta'],
 };
 
 /**

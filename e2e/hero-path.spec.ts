@@ -222,3 +222,251 @@ test.describe('Hero path: Pause Gate, Check and country preview', () => {
     expect(await overflow()).toBeLessThanOrEqual(0);
   });
 });
+
+// Hero path tasks 6.1 to 8.2: case card, complaint packet and case seal (R3.1 to R3.5, R4.1 to R4.6, R5.1 to R5.4,
+// R6.4). Fictional data only. Written, not run: the owner runs `npm run check:ci`.
+// The clipboard is replaced by a small stand-in before the page loads, so the test needs no browser permission.
+// The stand-in records what the app copies in `window.__copied`.
+const CASE_REFERENCE = '123456789012';
+const CASE_ACK = 'ACK-77-AB';
+type TextSize = 'normal' | 'large' | 'largest';
+const SIZE_BUTTON: Readonly<Record<Exclude<TextSize, 'normal'>, string>> = {
+  large: 'A+, Large text size',
+  largest: 'A++, Largest text size',
+};
+
+async function stubClipboard(page: Page, mode: 'works' | 'rejects'): Promise<void> {
+  await page.addInitScript((m: 'works' | 'rejects') => {
+    const bag = window as unknown as { __copied?: string[] };
+    bag.__copied = [];
+    Object.defineProperty(navigator, 'clipboard', {
+      configurable: true,
+      value: {
+        writeText: (text: string): Promise<void> => {
+          if (m === 'rejects') return Promise.reject(new Error('blocked'));
+          (bag.__copied ??= []).push(text);
+          return Promise.resolve();
+        },
+      },
+    });
+  }, mode);
+}
+
+async function copiedTexts(page: Page): Promise<string[]> {
+  return page.evaluate(() => (window as unknown as { __copied?: string[] }).__copied ?? []);
+}
+
+async function setTextSize(page: Page, size: TextSize): Promise<void> {
+  if (size !== 'normal') {
+    await page
+      .getByRole('group', { name: 'Text size' })
+      .getByRole('button', { name: SIZE_BUTTON[size], exact: true })
+      .click();
+  }
+  await expect(page.locator('html')).toHaveAttribute('data-text-size', size);
+}
+
+async function horizontalOverflow(page: Page): Promise<number> {
+  return page.evaluate(
+    () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+  );
+}
+
+// The same path as e2e/ritual.spec.ts, to the finale (every critical step done).
+async function reachFinale(page: Page): Promise<void> {
+  const next = () => page.getByRole('button', { name: 'Done, next step' }).click();
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Yes, I have' }).click();
+  await page.getByRole('button', { name: 'I lost money' }).click();
+  await next();
+  await page.locator('#field-paymentMode').fill('upi');
+  await page.locator('#field-reference').fill(CASE_REFERENCE);
+  await page.locator('#field-amount').fill('5,000');
+  await next();
+  for (const label of ['How you paid', 'Reference number', 'Amount']) {
+    await page.getByRole('button', { name: new RegExp(`This is correct: ${label}`) }).click();
+  }
+  await next();
+  await next();
+  await page.locator('#ack').fill(CASE_ACK);
+  await page.getByRole('button', { name: 'Save this number' }).click();
+  await next();
+  await next();
+  await expect(page.getByRole('heading', { name: 'The first steps are done.' })).toBeVisible();
+}
+
+async function openCard(page: Page): Promise<void> {
+  await page.getByRole('button', { name: 'See your case card' }).click();
+  await expect(page.getByRole('heading', { name: 'Your case card' })).toBeVisible();
+}
+
+async function openPacket(page: Page): Promise<void> {
+  await page.getByRole('button', { name: 'Open the complaint packet' }).click();
+  await expect(page.getByRole('heading', { name: 'Complaint packet' })).toBeVisible();
+}
+
+async function openSeal(page: Page): Promise<void> {
+  await page.getByRole('button', { name: 'Open the case seal' }).click();
+  await expect(page.getByRole('heading', { name: 'Case seal' })).toBeVisible();
+}
+
+async function backToCard(page: Page): Promise<void> {
+  await page.getByRole('button', { name: 'Back to your case card' }).click();
+  await expect(page.getByRole('heading', { name: 'Your case card' })).toBeVisible();
+}
+
+async function sealCode(page: Page): Promise<string> {
+  const text = await page.locator('main').innerText();
+  const match = /[0-9a-f]{64}/.exec(text);
+  expect(match).not.toBeNull();
+  return match?.[0] ?? '';
+}
+
+test.describe('Hero path: case card, complaint packet and case seal', () => {
+  test('hero-path R3.1: before the case is bound there is no case card button', async ({
+    page,
+  }) => {
+    await page.goto('/');
+    await page.getByRole('button', { name: 'Yes, I have' }).click();
+    await page.getByRole('button', { name: 'I lost money' }).click();
+    await expect(page.getByRole('button', { name: 'See your case card' })).toHaveCount(0);
+  });
+
+  test('hero-path R3.1 R3.4 R3.5: the finale opens a case card with dates, the check sentence and no countdown', async ({
+    page,
+  }) => {
+    await reachFinale(page);
+    await openCard(page);
+    await expectIndiaHelpline(page);
+    await expect(page.locator('summary', { hasText: 'Cannot call? Report online' })).toBeVisible();
+    await expect(page.getByText('Dates to know')).toBeVisible();
+    await expect(page.getByText('Not known yet.').first()).toBeVisible();
+    await expect(page.getByText('Check with your bank or the official page.')).toHaveCount(2);
+    await expect(page.getByRole('button', { name: 'Open the complaint packet' })).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Open the case seal' })).toBeVisible();
+    await expect(page.getByText(/overdue|missed|countdown/i)).toHaveCount(0);
+    await expect(page.getByText(/\bsafe\b/i)).toHaveCount(0);
+    await expectNoAxeViolations(page);
+  });
+
+  test('hero-path R4.1 R4.3 R4.5: the packet shows the confirmed values and copies one', async ({
+    page,
+  }) => {
+    await stubClipboard(page, 'works');
+    await reachFinale(page);
+    await openCard(page);
+    await openPacket(page);
+    await expectIndiaHelpline(page);
+    await expect(page.getByText(CASE_REFERENCE, { exact: true }).first()).toBeVisible();
+    await expect(page.getByText(CASE_ACK, { exact: true }).first()).toBeVisible();
+    await expect(page.getByText('To fill').first()).toBeVisible();
+    const copyButtons = page.getByRole('button', { name: /^Copy / });
+    expect(await copyButtons.count()).toBeGreaterThanOrEqual(3);
+    await copyButtons.first().click();
+    await expect(page.getByText('Copied')).toBeVisible();
+    const copied = await copiedTexts(page);
+    expect(copied).toHaveLength(1);
+    expect([CASE_REFERENCE, CASE_ACK, '5,000', 'upi']).toContain(copied[0]);
+    await expect(page.getByRole('link', { name: 'Open the official portal' })).toHaveAttribute(
+      'href',
+      /cybercrime\.gov\.in/,
+    );
+    await expect(page.getByRole('button', { name: /submit|send/i })).toHaveCount(0);
+    await expectNoAxeViolations(page);
+  });
+
+  test('hero-path R4.3: when copying fails the calm message and the code show and the value stays', async ({
+    page,
+  }) => {
+    await stubClipboard(page, 'rejects');
+    await reachFinale(page);
+    await openCard(page);
+    await openPacket(page);
+    await page
+      .getByRole('button', { name: /^Copy / })
+      .first()
+      .click();
+    await expect(
+      page.getByText('Copying did not work. Select the text and copy it yourself.'),
+    ).toBeVisible();
+    await expect(page.getByText('E-COPY-FAILED')).toBeVisible();
+    await expect(page.getByText(CASE_REFERENCE, { exact: true }).first()).toBeVisible();
+    await expect(page.getByText('Copied')).toHaveCount(0);
+    await expectIndiaHelpline(page);
+    await expectNoAxeViolations(page);
+  });
+
+  test('hero-path R5.1 R5.2: the seal shows the code and the check passes', async ({ page }) => {
+    await reachFinale(page);
+    await openCard(page);
+    await openSeal(page);
+    await expectIndiaHelpline(page);
+    expect(await sealCode(page)).toMatch(/^[0-9a-f]{64}$/);
+    await page.getByRole('button', { name: 'Check the seal' }).click();
+    await expect(page.getByText('The seal matches. The case has not been changed.')).toBeVisible();
+    await expect(page.getByText(/\bsafe\b/i)).toHaveCount(0);
+    await expectNoAxeViolations(page);
+  });
+
+  test('hero-path R5.3 R5.4: the tamper demo fails on the copy, the original still passes, nothing is saved', async ({
+    page,
+  }) => {
+    await reachFinale(page);
+    await openCard(page);
+    await openSeal(page);
+    const before = await sealCode(page);
+    const storageBefore = await page.evaluate(() => JSON.stringify(Object.entries(localStorage)));
+    const demo = page.getByRole('button', { name: 'Try to change the case (demo)' });
+    await demo.click();
+    const result =
+      'We changed a copy. The seal check on the copy fails, as it should. Your real case is untouched.';
+    await expect(page.getByText(result)).toBeVisible();
+    await expect(page.getByText('Your real case still checks out.')).toBeVisible();
+    // A second tap gives the same result and no second copy.
+    await demo.click();
+    await expect(page.getByText(result)).toHaveCount(1);
+    await page.getByRole('button', { name: 'Check the seal' }).click();
+    await expect(page.getByText('The seal matches. The case has not been changed.')).toBeVisible();
+    expect(await sealCode(page)).toBe(before);
+    expect(await page.evaluate(() => JSON.stringify(Object.entries(localStorage)))).toBe(
+      storageBefore,
+    );
+    // After a reload the saved case is the same case.
+    await page.reload();
+    await openCard(page);
+    await openSeal(page);
+    expect(await sealCode(page)).toBe(before);
+    await expectNoAxeViolations(page);
+  });
+
+  test('hero-path R6.4: the way back from the packet and the seal returns to the case card', async ({
+    page,
+  }) => {
+    await reachFinale(page);
+    await openCard(page);
+    await openPacket(page);
+    await backToCard(page);
+    await openSeal(page);
+    await backToCard(page);
+  });
+
+  for (const size of ['normal', 'largest'] as const) {
+    test(`hero-path R6.4: the card, packet and seal pass axe with no sideways scroll at ${size} text size`, async ({
+      page,
+    }) => {
+      await reachFinale(page);
+      await setTextSize(page, size);
+      await openCard(page);
+      expect(await horizontalOverflow(page)).toBeLessThanOrEqual(0);
+      await expectNoAxeViolations(page);
+      await openPacket(page);
+      expect(await horizontalOverflow(page)).toBeLessThanOrEqual(0);
+      await expectNoAxeViolations(page);
+      await backToCard(page);
+      await openSeal(page);
+      expect(await horizontalOverflow(page)).toBeLessThanOrEqual(0);
+      await expectNoAxeViolations(page);
+      await expectIndiaHelpline(page);
+    });
+  }
+});
