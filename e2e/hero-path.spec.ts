@@ -338,7 +338,7 @@ test.describe('Hero path: case card, complaint packet and case seal', () => {
     await reachFinale(page);
     await openCard(page);
     await expectIndiaHelpline(page);
-    await expect(page.getByText('Cannot call? Report online')).toBeVisible();
+    await expect(page.locator('summary', { hasText: 'Cannot call? Report online' })).toBeVisible();
     await expect(page.getByText('Dates to know')).toBeVisible();
     await expect(page.getByText('Not known yet.').first()).toBeVisible();
     await expect(page.getByText('Check with your bank or the official page.')).toHaveCount(2);
