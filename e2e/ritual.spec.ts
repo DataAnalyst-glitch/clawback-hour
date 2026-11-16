@@ -10,7 +10,9 @@ const ACK = 'ACK-77-AB';
 
 async function expectHelpline(page: Page): Promise<void> {
   await expect(page.getByTestId('helpline')).toBeVisible();
-  await expect(page.getByRole('link', { name: 'Call 1930' })).toHaveAttribute('href', 'tel:1930');
+  const dial = page.getByTestId('helpline').locator('a[href="tel:1930"]');
+  await expect(dial).toBeVisible();
+  await expect(dial).toHaveAttribute('href', 'tel:1930');
 }
 
 async function expectStep(page: Page, current: number, total = 7): Promise<void> {
@@ -26,6 +28,7 @@ async function done(page: Page): Promise<void> {
 
 async function start(page: Page): Promise<void> {
   await page.goto('/');
+  await expect(page.getByRole('link', { name: 'Call 1930' })).toBeVisible();
   await expectHelpline(page);
   await page.getByRole('button', { name: 'I lost money' }).click();
 }
