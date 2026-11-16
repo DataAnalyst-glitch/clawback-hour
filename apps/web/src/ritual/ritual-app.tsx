@@ -1,54 +1,47 @@
 // golden-hour-ritual R1.1 to R1.3, R6.1, R6.2 (tasks 3.2, 3.3): the ritual flow. One calm screen at a time.
 // The helpline button is on every screen. A failure shows a calm message with a next action, never a raw error.
 // The finale is plain words: the Halloween theme stays off victim screens (safety rule 3, owner decision D-1).
-import { useMemo } from 'react';
+// hero-path task 3.2: the session is held by HeroApp and passed in, and `preOpen` draws what shows before the
+// case is opened (the Gate, the Check or the start screen).
+import { Notice } from '@clawback/ui-kit';
+import type { ReactNode } from 'react';
 import type { AppLocale, Translate } from '../i18n/translate';
-import { browserStorage } from './browser-storage';
 import { errorMessageKey } from './error-text';
 import { HelplineBar } from './helpline-bar';
 import type { RitualContext } from './ritual-context';
 import { ScreenBoundary } from './screen-boundary';
-import { StartScreen } from './start-screen';
+import type { Command } from './session';
 import { StepScreen } from './step-screen';
-import { useSession } from './use-session';
+import type { RitualController } from './use-session';
 
 export function RitualApp({
   t,
   locale,
   context,
+  controller,
+  preOpen,
 }: {
   readonly t: Translate;
   readonly locale: AppLocale;
   readonly context: RitualContext;
+  readonly controller: RitualController;
+  readonly preOpen: (send: (command: Command) => void) => ReactNode;
 }) {
-  // The browser storage is reached only when it is used, so rendering never touches `window`.
-  const storage = useMemo(
-    () =>
-      browserStorage({
-        get localStorage() {
-          return window.localStorage;
-        },
-      }),
-    [],
-  );
-  const { session, view, storageIssue, restoreFailed, send, startNew } = useSession(
-    context.init,
-    storage,
-  );
+  const { session, view, storageIssue, restoreFailed, send, startNew } = controller;
 
   return (
     <div lang={locale}>
       {restoreFailed && (
-        <section className="notice-box" aria-labelledby="restore-title">
+        <Notice>
           <h2 id="restore-title">{t('ritual.restore.title')}</h2>
           <p>{t('ritual.restore.body')}</p>
           <button type="button" className="button button-secondary" onClick={startNew}>
             {t('ritual.restore.cta')}
           </button>
-        </section>
+        </Notice>
       )}
       {session.error !== undefined && (
-        <div className="notice-box" role="status">
+        <Notice>
           <p>{t(errorMessageKey(session.error.code))}</p>
           <button
             type="button"
@@ -59,24 +52,19 @@ export function RitualApp({
           >
             {t('ritual.error.dismiss')}
           </button>
-        </div>
+        </Notice>
       )}
       {storageIssue && (
-        <div className="notice-box" role="status">
+        <Notice>
           <p>{t('ritual.error.E-STORAGE')}</p>
-        </div>
+        </Notice>
       )}
       <ScreenBoundary
         message={t('ritual.error.boundary')}
         continueLabel={t('ritual.error.continue')}
       >
         {!view.opened ? (
-          <StartScreen
-            t={t}
-            onStart={() => {
-              send({ type: 'open' });
-            }}
-          />
+          preOpen(send)
         ) : (
           <>
             {view.bound && (

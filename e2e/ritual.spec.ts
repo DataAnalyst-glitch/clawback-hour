@@ -30,6 +30,7 @@ async function start(page: Page): Promise<void> {
   await page.goto('/');
   await expect(page.getByRole('link', { name: 'Call 1930' })).toBeVisible();
   await expectHelpline(page);
+  await page.getByRole('button', { name: 'Yes, I have' }).click();
   await page.getByRole('button', { name: 'I lost money' }).click();
 }
 
@@ -43,6 +44,12 @@ test.describe('Golden hour ritual: hero flow', () => {
     await expect(
       page.getByText('Clawback Hour is not a law firm or a bank. This is not legal advice.'),
     ).toBeVisible();
+    // hero-path R1.1: the first screen is now the Pause Gate. The start screen shows after "Yes, I have".
+    await expect(page.getByText('Have you already sent money, an OTP or a code?')).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Yes, I have' })).toBeVisible();
+    await page.getByRole('button', { name: 'Yes, I have' }).click();
+    await expectHelpline(page);
+    await expect(page.getByText('We never ask for your OTP, PIN or password.')).toBeVisible();
     await expect(page.getByRole('button', { name: 'I lost money' })).toBeVisible();
     await expect(page.getByTestId('ritual-progress')).toHaveCount(0);
     await expectNoAxeViolations(page);
@@ -179,6 +186,7 @@ test.describe('Golden hour ritual: hero flow', () => {
     await context.setOffline(true);
     await page.reload();
     await expectHelpline(page);
+    await page.getByRole('button', { name: 'Yes, I have' }).click();
     await page.getByRole('button', { name: 'I lost money' }).click();
     await expectStep(page, 1);
     await done(page);

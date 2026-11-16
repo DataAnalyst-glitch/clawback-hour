@@ -19,10 +19,17 @@ test('golden-hour-ritual R1.3: the first screen has a one-tap helpline link to 1
   expect(markup).toContain('data-testid="helpline"');
 });
 
-test('golden-hour-ritual R1.1: the first screen has the start button and the OTP notice, and the footer notice', () => {
-  expect(markup).toContain(CATALOGS.en['ritual.start.cta']);
+// Flagged change, not a weakening (hero-path owner decision 5): the first screen is now the Pause Gate, so the
+// expectation for the ritual start button moves to the Gate's yes button. The OTP and footer expectations stay.
+test('hero-path R1.1: the first screen is the Pause Gate with its yes button, the OTP notice and the footer notice', () => {
+  expect(markup).toContain(CATALOGS.en['gate.answer.yes']);
   expect(markup).toContain(CATALOGS.en['ritual.notice.otp']);
   expect(markup).toContain(CATALOGS.en['ritual.notice.footer']);
+});
+
+test('hero-path R1.1: the first screen shows the Gate question and not the ritual start button', () => {
+  expect(markup).toContain(CATALOGS.en['gate.question.title']);
+  expect(markup).not.toContain(CATALOGS.en['ritual.start.cta']);
 });
 
 test('golden-hour-ritual R1.4: the first screen has no progress counter, timer, candle or countdown', () => {

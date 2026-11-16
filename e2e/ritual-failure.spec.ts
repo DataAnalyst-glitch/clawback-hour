@@ -12,6 +12,7 @@ async function expectHelpline(page: Page): Promise<void> {
 
 async function openDetails(page: Page, path: string): Promise<void> {
   await page.goto(path);
+  await page.getByRole('button', { name: 'Yes, I have' }).click();
   await page.getByRole('button', { name: 'I lost money' }).click();
   await page.getByRole('button', { name: 'Done, next step' }).click();
   await expect(page.locator('#describe')).toBeVisible();
@@ -82,6 +83,7 @@ test.describe('Golden hour ritual: Failure Drill', () => {
     await page.waitForFunction(() => navigator.serviceWorker.controller !== null);
     await context.setOffline(true);
     await page.reload();
+    await page.getByRole('button', { name: 'Yes, I have' }).click();
     await page.getByRole('button', { name: 'I lost money' }).click();
     await page.getByRole('button', { name: 'Done, next step' }).click();
     await askHelper(page);
@@ -98,6 +100,7 @@ test.describe('Golden hour ritual: Failure Drill', () => {
       };
     });
     await page.goto('/');
+    await page.getByRole('button', { name: 'Yes, I have' }).click();
     await page.getByRole('button', { name: 'I lost money' }).click();
     await expect(
       page.getByText('Saving is limited here. Please keep this page open.'),
@@ -121,6 +124,7 @@ test.describe('Golden hour ritual: Failure Drill', () => {
     const kept = await page.evaluate(() => window.localStorage.getItem('clawback.case.v1'));
     expect(kept).toBe('[{"broken":true}]');
     await page.getByRole('button', { name: 'Start a new case' }).click();
+    await page.getByRole('button', { name: 'Yes, I have' }).click();
     await page.getByRole('button', { name: 'I lost money' }).click();
     await expect(page.getByTestId('ritual-progress')).toHaveText('Step 1 of 7');
   });

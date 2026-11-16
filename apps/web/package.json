@@ -13,6 +13,7 @@
   "dependencies": {
     "@clawback/core": "0.0.0",
     "@clawback/packs": "0.0.0",
+    "@clawback/ui-kit": "0.0.0",
     "react": "19.3.1",
     "react-dom": "19.3.1"
   },
