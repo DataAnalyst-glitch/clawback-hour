@@ -28,6 +28,7 @@
     "size": "node scripts/size.mjs",
     "check": "node scripts/check.mjs check",
     "hygiene": "node scripts/hygiene.mjs",
+    "judge-demo": "node scripts/judge-demo.mjs",
     "transcripts": "node scripts/transcripts.mjs",
     "check:ci": "node scripts/check.mjs check:ci",
     "dev": "npm run dev -w @clawback/web",

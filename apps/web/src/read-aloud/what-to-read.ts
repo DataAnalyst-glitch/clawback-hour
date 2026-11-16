@@ -17,7 +17,8 @@ export type ReadScreen =
   | { readonly id: 'finale' }
   | { readonly id: 'card' }
   | { readonly id: 'packet' }
-  | { readonly id: 'seal' };
+  | { readonly id: 'seal' }
+  | { readonly id: 'judge' };
 
 export interface Script {
   readonly title: string;
@@ -42,6 +43,7 @@ const FIXED: Readonly<
   card: ['card.title', 'read.card.instruction', 'card.packet.cta'],
   packet: ['packet.title', 'packet.hint', 'card.back'],
   seal: ['seal.title', 'seal.body', 'seal.check.cta'],
+  judge: ['judge.title', 'judge.read.instruction', 'judge.back'],
 };
 
 /**

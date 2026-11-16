@@ -2,3 +2,10 @@
 # and are written to dist/_headers at build time.
 [build]
   publish = "apps/web/dist"
+
+# judge-board R1.7: any path that is not a file gets index.html, so a reload on /judge works.
+# Not forced, so real files such as /sw.js and /icons/* are served as they are.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
