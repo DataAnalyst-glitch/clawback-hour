@@ -31,3 +31,179 @@ h1 {
   font-size: 2rem;
   line-height: 1.2;
 }
+
+/* Golden-hour screens. Calm: no animation, no countdown, no candle. Tokens: Flame #F2B84B, Mist #8C90B3, Calm #6FCF97. */
+main {
+  padding-bottom: 7rem;
+}
+
+h2 {
+  margin: 1rem 0 0.5rem;
+  font-size: 1.5rem;
+  line-height: 1.3;
+}
+
+h3 {
+  margin: 1rem 0 0.5rem;
+  font-size: 1.125rem;
+}
+
+p {
+  margin: 0.5rem 0;
+}
+
+.hint {
+  color: #8c90b3;
+}
+
+.progress {
+  color: #8c90b3;
+  margin: 1rem 0 0;
+}
+
+.lang {
+  display: flex;
+  gap: 0.5rem;
+  margin: 0.75rem 0;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0.5rem 1rem;
+  border: 2px solid #f2b84b;
+  border-radius: 0.5rem;
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.button-primary {
+  background: #f2b84b;
+  color: #0e1021;
+}
+
+.button-secondary {
+  background: transparent;
+  color: #f2b84b;
+}
+
+.button[aria-pressed='true'] {
+  background: #f2b84b;
+  color: #0e1021;
+}
+
+.button:disabled {
+  border-color: #8c90b3;
+  color: #8c90b3;
+  cursor: not-allowed;
+}
+
+section > .button,
+.field > .button,
+.notice-box > .button,
+.contact > .button {
+  display: flex;
+  width: 100%;
+  margin: 0.75rem 0;
+}
+
+.lang .button {
+  flex: 1;
+  margin: 0;
+}
+
+:focus-visible {
+  outline: 3px solid #e8e6f2;
+  outline-offset: 2px;
+}
+
+.field {
+  margin: 1rem 0;
+}
+
+label {
+  display: block;
+  margin-bottom: 0.25rem;
+  font-weight: 600;
+}
+
+input[type='text'],
+textarea {
+  display: block;
+  width: 100%;
+  min-height: 48px;
+  padding: 0.5rem 0.75rem;
+  border: 2px solid #8c90b3;
+  border-radius: 0.5rem;
+  background: #1a1d36;
+  color: #e8e6f2;
+  font: inherit;
+}
+
+.notice-box {
+  margin: 1rem 0;
+  padding: 0.75rem 1rem;
+  border: 2px solid #e07a3f;
+  border-radius: 0.5rem;
+}
+
+.confirmed {
+  color: #6fcf97;
+}
+
+.finale {
+  margin: 1rem 0;
+  padding: 0.75rem 1rem;
+  border: 2px solid #6fcf97;
+  border-radius: 0.5rem;
+}
+
+.teleprompter {
+  padding-left: 1.5rem;
+  font-size: 1.125rem;
+}
+
+.teleprompter li {
+  margin: 0.5rem 0;
+}
+
+.portal-fields dt {
+  color: #8c90b3;
+}
+
+.portal-fields dd {
+  margin: 0 0 0.75rem;
+  font-weight: 600;
+}
+
+.footer-notice {
+  margin-top: 2rem;
+}
+
+.helpline {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.5rem 1rem;
+  border-top: 2px solid #f2b84b;
+  background: #0e1021;
+}
+
+.helpline-name {
+  margin: 0;
+  font-size: 0.875rem;
+  color: #e8e6f2;
+}
+
+.helpline-call {
+  flex-shrink: 0;
+}

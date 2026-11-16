@@ -26,32 +26,32 @@ Status (16 Nov 2026): written, not reviewed. Nothing was run; no box is ticked. 
 
 ### 1. Core (`packages/core/src`)
 
-- [ ] 1.1 `maskSensitive` (Tier 1). Requirements: R2.4. Files: `mask-sensitive.ts`, `mask-sensitive.prop.test.ts`, `index.ts`. Tests: P4 with the rules M1 to M4 in `design.md`, edge values, a 100,000-character input finishes, idempotence, a fixed examples list (UTR kept, card masked, "OTP 123456", "123456 is your OTP", "account 1234567890").
-- [ ] 1.2 `nextStep`, `isBound`, `ritualProgress` (Tier 1). Requirements: R1.2, R6.1, R6.2, R6.3. Files: `next-step.ts`, `is-bound.ts`, `ritual-progress.ts` and their `*.prop.test.ts`, `index.ts`. Tests: P1, including `__proto__` and `constructor` step ids, empty config steps, unknown ids in `completed`, a reference model written in the test.
-- [ ] 1.3 `ritualTimer` (Tier 1). Requirements: R1.1, R1.4. Files: `ritual-timer.ts`, `ritual-timer.prop.test.ts`, `index.ts`. Tests: P7, with -0, NaN, infinities, a clock that goes backwards, the exact boundary at 900,000 ms.
+- [x] 1.1 `maskSensitive` (Tier 1). Requirements: R2.4. Files: `mask-sensitive.ts`, `mask-sensitive.prop.test.ts`, `index.ts`. Tests: P4 with the rules M1 to M4 in `design.md`, edge values, a 100,000-character input finishes, idempotence, a fixed examples list (UTR kept, card masked, "OTP 123456", "123456 is your OTP", "account 1234567890").
+- [x] 1.2 `nextStep`, `isBound`, `ritualProgress` (Tier 1). Requirements: R1.2, R6.1, R6.2, R6.3. Files: `next-step.ts`, `is-bound.ts`, `ritual-progress.ts` and their `*.prop.test.ts`, `index.ts`. Tests: P1, including `__proto__` and `constructor` step ids, empty config steps, unknown ids in `completed`, a reference model written in the test.
+- [x] 1.3 `ritualTimer` (Tier 1). Requirements: R1.1, R1.4. Files: `ritual-timer.ts`, `ritual-timer.prop.test.ts`, `index.ts`. Tests: P7, with -0, NaN, infinities, a clock that goes backwards, the exact boundary at 900,000 ms.
 
 ### 2. Ritual logic (`apps/web/src/ritual`, pure TypeScript)
 
-- [ ] 2.1 `toAmountRange` (Tier 1). Requirements: R3.4. Files: `amount-range.ts`, `amount-range.test.ts`. Tests: P11, Indian and western grouping, edge values.
-- [ ] 2.2 Details lifecycle and `confirmField` (Tier 1). Requirements: R2.2, R3.2, R3.3. Files: `details.ts`, `confirm-field.ts`, tests. Tests: P2, P3 with the IN pack formats, no mutation, a bad key (`__proto__`) is refused.
-- [ ] 2.3 `factDrafts` (Tier 1). Requirements: R3.3, R3.4, R6.4. Files: `fact-drafts.ts`, test. Tests: P8, P12; the output drafts pass `validateDraft`.
-- [ ] 2.4 AI port, fake and `runExtraction` (Tier 1). Requirements: R2.1, R2.2, R2.3, R2.4, R3.1. Files: `extraction-port.ts`, test. Tests: P9 with a fake scheduler; the text sent to the port is masked; manual fallback for timeout, error and invalid answer.
-- [ ] 2.5 Teleprompter (Tier 1). Requirements: R4.1, R4.2. Files: `teleprompter.ts`, test. Tests: P5 with inline test catalogs for `en` and `te`; values with braces, emoji and `$&` stay unchanged.
-- [ ] 2.6 `contactAction` and `portalFields` (Tier 1). Requirements: R1.3, R4.3, R7.2. Files: `contact-action.ts`, test. Tests: P13, P14, hostile values (`javascript:`, `tel:` injection, spaces, emoji).
-- [ ] 2.7 Case store (Tier 1). Requirements: R6.1. Files: `case-store.ts`, test. Tests: P15 with a fake `KeyValueStorage` that throws.
-- [ ] 2.8 Session reducer (Tier 1). Requirements: R1.1, R1.2, R1.3, R6.1, R6.2, R6.3. Files: `session.ts`, `session.model.prop.test.ts`. Tests: P10 model-based (fast-check commands) against a reference model.
+- [x] 2.1 `toAmountRange` (Tier 1). Requirements: R3.4. Files: `amount-range.ts`, `amount-range.test.ts`. Tests: P11, Indian and western grouping, edge values.
+- [x] 2.2 Details lifecycle and `confirmField` (Tier 1). Requirements: R2.2, R3.2, R3.3. Files: `details.ts`, `confirm-field.ts`, tests. Tests: P2, P3 with the IN pack formats, no mutation, a bad key (`__proto__`) is refused.
+- [x] 2.3 `factDrafts` (Tier 1). Requirements: R3.3, R3.4, R6.4. Files: `fact-drafts.ts`, test. Tests: P8, P12; the output drafts pass `validateDraft`.
+- [x] 2.4 AI port, fake and `runExtraction` (Tier 1). Requirements: R2.1, R2.2, R2.3, R2.4, R3.1. Files: `extraction-port.ts`, test. Tests: P9 with a fake scheduler; the text sent to the port is masked; manual fallback for timeout, error and invalid answer.
+- [x] 2.5 Teleprompter (Tier 1). Requirements: R4.1, R4.2. Files: `teleprompter.ts`, test. Tests: P5 with inline test catalogs for `en` and `te`; values with braces, emoji and `$&` stay unchanged.
+- [x] 2.6 `contactAction` and `portalFields` (Tier 1). Requirements: R1.3, R4.3, R7.2. Files: `contact-action.ts`, test. Tests: P13, P14, hostile values (`javascript:`, `tel:` injection, spaces, emoji).
+- [x] 2.7 Case store (Tier 1). Requirements: R6.1. Files: `case-store.ts`, test. Tests: P15 with a fake `KeyValueStorage` that throws.
+- [x] 2.8 Session reducer (Tier 1). Requirements: R1.1, R1.2, R1.3, R6.1, R6.2, R6.3. Files: `session.ts`, `session.model.prop.test.ts`. Tests: P10 model-based (fast-check commands) against a reference model.
 
 ### 3. Text and screens (`apps/web`)
 
-- [ ] 3.1 Locale catalogs and translator (Tier 1). Requirements: R1.4, R6.2. Files: `apps/web/locales/en.json`, `te.json`, `src/i18n/translate.ts`, tests. Tests: P16 (same keys, copy-lint, spooky words), no hard-coded text in the ritual screens. Telugu text is an AI draft (T-020).
-- [ ] 3.2 React screens (Tier 1). Requirements: R1.1 to R1.4, R4.3, R6.1, R6.2. Files: `apps/web/src/ritual/*.tsx`, `app.tsx`. Tests: none at component level (O-7); covered by 4.2.
-- [ ] 3.3 Wiring: storage, timer tick, error boundary, language switch that keeps state (Tier 1). Requirements: R1.4, R6.1. Files: `apps/web/src/ritual/use-session.ts`. Tests: covered by 4.2 and 4.3.
+- [x] 3.1 Locale catalogs and translator (Tier 1). Requirements: R1.4, R6.2. Files: `apps/web/locales/en.json`, `te.json`, `src/i18n/translate.ts`, tests. Tests: P16 (same keys, copy-lint, spooky words), no hard-coded text in the ritual screens. Telugu text is an AI draft (T-020).
+- [x] 3.2 React screens (Tier 1). Requirements: R1.1 to R1.4, R4.3, R6.1, R6.2. Files: `apps/web/src/ritual/*.tsx`, `app.tsx`. Tests: none at component level (O-7); covered by 4.2.
+- [x] 3.3 Wiring: storage, timer tick, error boundary, language switch that keeps state (Tier 1). Requirements: R1.4, R6.1. Files: `apps/web/src/ritual/use-session.ts`. Tests: covered by 4.2 and 4.3.
 
 ### 4. Static and end-to-end
 
-- [ ] 4.1 No submit scan (Tier 1). Requirements: R7.1. Files: `apps/web/src/ritual/no-submit.test.ts`. Tests: P6 (reads files with `node:fs`; hosts from `OFFICIAL_DOMAINS`; a fixture that does post must be caught).
-- [ ] 4.2 Hero flow e2e (Tier 1). Requirements: R1.1 to R1.3, R6.1, R6.2. Files: `e2e/ritual.spec.ts`. Tests: IN pack flow to bound at 360 px, helpline on every screen, offline helpline, axe.
-- [ ] 4.3 Failure Drill e2e (Tier 1). Requirements: R2.3, R1.3. Files: `e2e/ritual-failure.spec.ts`. Tests: AI down and offline each show the manual path with the helpline visible.
+- [x] 4.1 No submit scan (Tier 1). Requirements: R7.1. Files: `apps/web/src/ritual/no-submit.test.ts`. Tests: P6 (reads files with `node:fs`; hosts from `OFFICIAL_DOMAINS`; a fixture that does post must be caught).
+- [x] 4.2 Hero flow e2e (Tier 1). Requirements: R1.1 to R1.3, R6.1, R6.2. Files: `e2e/ritual.spec.ts`. Tests: IN pack flow to bound at 360 px, helpline on every screen, offline helpline, axe.
+- [x] 4.3 Failure Drill e2e (Tier 1). Requirements: R2.3, R1.3. Files: `e2e/ritual-failure.spec.ts`. Tests: AI down and offline each show the manual path with the helpline visible.
 
 ### 5. Family link (R5)
 
@@ -65,12 +65,12 @@ Status (16 Nov 2026): written, not reviewed. Nothing was run; no box is ticked. 
 
 ### 7. Fix wave after the 16 Nov review (Tier 1; web-weaver tests first, then pumpkin-smith code)
 
-- [ ] 7.1 Masking gaps (Tier 1, waits for owner decision D-3). Requirements: R2.4. Files: `mask-sensitive.ts`, `mask-sensitive.prop.test.ts`. Tests: natural phrasing ("the OTP code is 481516", "OTP was 123456", "PIN number 4821", `mpin`), other separators (" - ", double space, dot, U+00A0, newline), a UTR followed by digits or after "account", an oracle that does not copy the code's separator rule, an input cap.
-- [ ] 7.2 Validate persisted facts (Tier 1). Requirements: R3.3, R3.4, R6.4. Files: `fact-drafts.ts`, `confirm-field.ts`, tests. Tests: `reference`, `incidentTime` and `ackRef` are refused when `maskSensitive` would change them or a Luhn-valid 13 to 19 digit run is found; a date shape check for `incidentTime`.
-- [ ] 7.3 Contact actions (Tier 1). Requirements: R1.3, R4.3. Files: `contact-action.ts`, test. Tests: a formatted phone value keeps its text and dials the digits and a leading plus; a link host check.
-- [ ] 7.4 Teleprompter fallback (Tier 1). Requirements: R4.1. Files: `teleprompter.ts`, test. Tests: the fallback lines on E-CONFIG-INVALID.
-- [ ] 7.5 Test hygiene (Tier 1). Files: the nine test files named in the verdict (stale "does not exist yet" headers, the "(see the report)" title, the Telugu "AI draft" marker, no-submit scan scope and header).
-- [ ] 7.6 Web tsconfig Node types (Tier 1, owner decision D-2). Files: `apps/web/tsconfig.json`.
+- [x] 7.1 Masking gaps (Tier 1, waits for owner decision D-3). Requirements: R2.4. Files: `mask-sensitive.ts`, `mask-sensitive.prop.test.ts`. Tests: natural phrasing ("the OTP code is 481516", "OTP was 123456", "PIN number 4821", `mpin`), other separators (" - ", double space, dot, U+00A0, newline), a UTR followed by digits or after "account", an oracle that does not copy the code's separator rule, an input cap.
+- [x] 7.2 Validate persisted facts (Tier 1). Requirements: R3.3, R3.4, R6.4. Files: `fact-drafts.ts`, `confirm-field.ts`, tests. Tests: `reference`, `incidentTime` and `ackRef` are refused when `maskSensitive` would change them or a Luhn-valid 13 to 19 digit run is found; a date shape check for `incidentTime`.
+- [x] 7.3 Contact actions (Tier 1). Requirements: R1.3, R4.3. Files: `contact-action.ts`, test. Tests: a formatted phone value keeps its text and dials the digits and a leading plus; a link host check.
+- [x] 7.4 Teleprompter fallback (Tier 1). Requirements: R4.1. Files: `teleprompter.ts`, test. Tests: the fallback lines on E-CONFIG-INVALID.
+- [x] 7.5 Test hygiene (Tier 1). Files: the nine test files named in the verdict (stale "does not exist yet" headers, the "(see the report)" title, the Telugu "AI draft" marker, no-submit scan scope and header).
+- [x] 7.6 Web tsconfig Node types (Tier 1, owner decision D-2). Files: `apps/web/tsconfig.json`.
 
 ## Task counts
 

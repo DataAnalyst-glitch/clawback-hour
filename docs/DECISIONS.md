@@ -436,3 +436,51 @@ Recorded by ghost-scribe from the owner's statement of 16 Nov 2026 (not seen by 
 (b) The remaining edge-value gaps in the core event-log test files (gap 1 of `docs/evidence/reviews/edge-value-audit-2026-11-16.md`) wait until after the 24 Nov Go/No-Go (T-086), except for core parts that the spec being built uses.
 (c) The Kiro setup day C2 on 17 Nov is cut to what building the app needs (see the note in `docs/TODO.md`).
 Reading note, not an owner statement: this rule moves the retrofit of old core tests only. It does not change the D105 gate for tests written for a spec; the owner confirms or corrects this reading.
+
+## D112 Independent reviews run once after the 22 Nov integration (owner approved 16 Nov 2026; process only)
+
+Recorded by ghost-scribe from the owner's statement of 16 Nov 2026 (not seen by Kiro). It adds no feature and no scope; D1 to D111 are unchanged and the scope lock D102 stays.
+(a) The independent reviews (night-watch, count-architect, then grim-judge) run once, after the 22 Nov integration, and not once per spec. This amends D103(a), step 5 of the factory line, and the level-1 wording of D109, which both list the review agents inside each spec run.
+(b) Never reduced: the `safety-review` skill, the masking code and tests, and the contact details (helplines, numbers, portals) in packs and screens. These keep their review before merge (commit-pr-hygiene).
+(c) CI and `npm run check` stay mandatory for every spec. The owner still runs `npm run check`, commits and pushes (D103).
+(d) The steering file `.kiro/steering/factory-line.md` is NOT edited here. The owner edits it later to match this decision (tracked in `docs/TODO.md`, T-158).
+Reading note: D112 follows the time rule D111 (process work at most about 20% of a day; the app comes first).
+
+## D113 golden-hour-ritual owner decisions D-1 to D-7 and related rules (owner approved 16 Nov 2026)
+
+Recorded by ghost-scribe from the owner's statements of 16 Nov 2026 and from the reconcile rows C19 to C25 in `.kiro/specs/golden-hour-ritual/requirements.md` (section "Repair wave 16 Nov 2026"). I copied the meaning of the rows and added nothing. D1 to D112 are unchanged. Nothing here was run by Kiro. The code that follows these decisions is in main at fa305cd (PR #40); `npm run check` passed on the owner's PC and the CI run `ci` passed (owner reports, not seen by Kiro).
+(a) D-1 (C19): victim screens show no countdown. They show a calm static count "<done> of <total> done" and one candle per completed step, lit and kept lit. The Halloween theme stays outside the victim step texts (landing, demo mode, finale visuals, branding).
+(b) D-2 (C24): the root cause of the unresolved imports in `apps/web` was that `packages/packs/package.json` had no `exports`, so `@clawback/packs` had no entry point, and `apps/web` declared no workspace package and no Node types. The config changes were made by the orchestrator, not by a test or source agent.
+(c) D-3 (C20): masking covers English, Telugu and Hindi OTP, PIN, CVV and password phrasing and all Unicode decimal digits. A bare account number with no marker word cannot be told from a 12-digit UTR, so free text with a bare 9 to 11 digit number is not masked; persisted fields are protected by validation instead (D-4). The Telugu and Hindi terms are AI drafts that need native review (T-020).
+(d) D-4 (C21): a card-like number entered as a reference or acknowledgement number is refused with a correct-it message. `reference`, `incidentTime` and `ackRef` are refused when they are card-like or when masking would change them.
+(e) D-5 (C22): cite-or-drop lives in the AI adapter (`apps/web/src/ai`, 19 Nov). An AI-proposed value without evidence is dropped before it becomes a draft.
+(f) D-6 (C23): fact ids use a per-case counter (`fact-<n>`), not random hex. The session skips a fact whose value is already in the state.
+(g) D-7 (C25): building this spec on 16 Nov, two days before its calendar day, is approved.
+Related owner decisions of 16 Nov 2026:
+(h) Voice input is deferred (C3). It is recorded in `docs/AFTER_HACKATHON.md`. Tier 1 is typed input only.
+(i) R5 (the family link) is design-only (C6): R5.1 to R5.4 are designed in `design.md` and nothing is built.
+(j) No visible countdown on victim screens. `ritualTimer` (task 1.3) stays built and tested but unused by the victim UI. Open point for the owner: C19 keeps one lit candle per completed step, while the owner's statement says "no visible countdown or candle on victim screens". Read here as "no countdown candle and no timer"; the owner confirms whether the static lit candle per completed step stays.
+(k) The Halloween theme appears only outside victim screens (`safety.md` rule 3).
+Tracked in `docs/TODO.md` under T-008 and the masking v2 open points (T-159).
+
+## D114 A real custom MCP server in this project (owner approved 16 Nov 2026; development tooling only)
+
+Recorded by ghost-scribe from the owner's statement of 16 Nov 2026 (not seen by Kiro). It builds on D104 and D90(d). It adds no user-facing feature and no product scope; D1 to D113 are unchanged and the scope lock D102 stays. Nothing here is built or verified yet.
+Why: the Kiro status bar shows "MCP off", and MCP is a judged Kiro feature, so the project needs at least one real MCP server that Kiro actually calls.
+(a) Server 1 is `clawback-pack-validator`. Tools: `validate_pack` (pack schema v1), `lint_copy` (banned over-claims such as "guaranteed", "fraud-proof", "100% recovery" and "risk-free") and `check_deadlines`. It reuses `packages/core` and `packages/packs`; no logic is duplicated.
+(b) It is registered in `.kiro/settings/mcp.json` with `autoApprove` listing only named read-only tools, never `"*"` (D104(c)).
+(c) Agents must actually call it: pumpkin-smith calls `validate_pack` after every pack edit; night-watch calls `lint_copy` on user-facing copy. Screenshot evidence of real calls is saved under `docs/evidence/kiro-usage/`.
+(d) Server 2 is `clawback-chain-verify` (the event-log hash-chain check). It is built only if time remains after server 1.
+(e) Schedule: 17 Nov, small, inside the D111 limit of about 20% of a day. T-126 in `docs/TODO.md` is updated from "cut by D111" wording to "restored by D114, small, 17 Nov".
+(f) The `lint_copy` banned list also feeds the copy-lint stage planned in T-117 (T-160 in `docs/TODO.md`).
+Reading note: the D104 server was named `pack-validator`; D114 names it `clawback-pack-validator` and lists its tools. The owner confirms the new name replaces the old one.
+
+## D115 Tier 1 = what the Kiroween video shows (owner approved 16 Nov 2026)
+
+Recorded by ghost-scribe from the owner's statement of 16 Nov 2026 (not seen by Kiro). This narrows Tier 1; it adds no feature. D1 to D114 are unchanged and the scope lock D102 stays. Nothing here is built or verified yet.
+(a) Hero path (Tier 1): Pause Gate (D78); golden-hour ritual (helpline, teleprompter, details); AI extract with manual fallback; case card with next step and deadlines (Case Board lite); Complaint Packet (D45); Case Seal verify UI; country picker with the IN full flow, and UK and US labelled "official sources, data-only preview" showing verified facts only (in the video the picker shows all three and UK is tapped). Also: `npm run judge-demo`, the offline helpline, and a Halloween judge board (never on victim screens).
+(b) Everything else moves to Tier 1.5 or `docs/AFTER_HACKATHON.md`: D87, D98, D99, D77, D101, Narrator D49, Reply Decoder D50, Spirit Pages, A6, Stitch View, family mode, safe-word, recovery-shield and the aftercare build.
+(c) The Kiro Crew app (D84) is built only if the 25 to 26 Nov buffer is free. Otherwise the write-up states honestly why Crew was not used.
+(d) `netlify/functions` is removed (no server, D100). `packages/ui-kit` is kept and filled with real UI components in the UI work.
+(e) Every Kiro surface (IDE, CLI, Web, and Crew if built) is used at least once for real, for the write-up.
+Tracked in `docs/TODO.md` (note under the master cut order; T-166 to T-168).
