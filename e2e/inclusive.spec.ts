@@ -9,8 +9,8 @@ import { expect, expectNoAxeViolations, test } from './fixtures';
 type Size = 'normal' | 'large' | 'largest';
 
 const SIZE_BUTTON: Readonly<Record<Exclude<Size, 'normal'>, string>> = {
-  large: 'Large text size',
-  largest: 'Largest text size',
+  large: 'A+, Large text size',
+  largest: 'A++, Largest text size',
 };
 
 const NCRP = 'https://cybercrime.gov.in';

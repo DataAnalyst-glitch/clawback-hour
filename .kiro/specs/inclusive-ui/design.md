@@ -321,9 +321,9 @@ a static offline link `tel:1930` built from a constant in `ritual-context.ts` fa
 | Key | English | Telugu (draft) |
 | --- | --- | --- |
 | `text.size.label` | Text size | అక్షరాల పరిమాణం |
-| `text.size.normal` | Normal text size | సాధారణ పరిమాణం |
-| `text.size.large` | Large text size | పెద్ద పరిమాణం |
-| `text.size.largest` | Largest text size | అతి పెద్ద పరిమాణం |
+| `text.size.normal` | A, Normal text size | A, సాధారణ పరిమాణం |
+| `text.size.large` | A+, Large text size | A+, పెద్ద పరిమాణం |
+| `text.size.largest` | A++, Largest text size | A++, అతి పెద్ద పరిమాణం |
 | `read.button` | Read aloud | గట్టిగా చదవండి |
 | `read.stop` | Stop reading | చదవడం ఆపండి |
 | `read.reading` | Reading now. | ఇప్పుడు చదువుతోంది. |
