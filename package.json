@@ -12,13 +12,11 @@
   "workspaces": [
     "packages/*",
     "apps/*",
-    "netlify/functions",
-    "mcp/*",
-    "integrations/*"
+    "mcp/*"
   ],
   "scripts": {
-    "format": "prettier --write packages apps netlify scripts test e2e demo .github *.ts *.mjs *.json --no-error-on-unmatched-pattern",
-    "format:check": "prettier --check packages apps netlify scripts test e2e demo .github *.ts *.mjs *.json --no-error-on-unmatched-pattern",
+    "format": "prettier --write packages apps mcp scripts test e2e demo .github *.ts *.mjs *.json --no-error-on-unmatched-pattern",
+    "format:check": "prettier --check packages apps mcp scripts test e2e demo .github *.ts *.mjs *.json --no-error-on-unmatched-pattern",
     "lint": "eslint . --max-warnings 0",
     "typecheck": "tsc --noEmit -p tsconfig.json && npm run typecheck --workspaces --if-present",
     "test": "vitest run --configLoader native --coverage",

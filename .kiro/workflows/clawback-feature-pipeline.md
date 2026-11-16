@@ -1,4 +1,4 @@
-Status: written, NOT machine-validated. Converting to a Kiro Crew workflow is tracked in T-128.
+Status: validated by scripts/kiro-config.test.ts in npm run check (structure and paths only; no run of the recipe yet). Converting to a Kiro Crew workflow is tracked in T-128.
 
 # Workflow recipe: clawback-feature-pipeline
 
@@ -6,7 +6,9 @@ Written 16 Nov 2026 (T-128, extends T-054; D104, D103, D108, D109). This is a pl
 
 ## Purpose
 
-Run one task of one feature spec through five roles, each in a fresh context, so the agent that wrote a change never approves it (two-key rule, `.kiro/steering/agent-team.md`). Then draft the records. The recipe adds no feature and no scope. It writes down the factory line (`.kiro/steering/factory-line.md`) in a form that can later become a Crew workflow.
+Run one task of one feature spec through five roles, each in a fresh context, so the agent that wrote a change never approves it (two-key rule, `.kiro/steering/agent-team.md`). Then draft the records.
+
+Review timing (D112, owner approved 16 Nov 2026): the independent review steps (3 to 5) run once after the 22 Nov integration, not once per spec. The `safety-review` skill, the masking code and tests, and pack contact details keep their review before merge. CI and `npm run check` stay mandatory for every spec. Until the owner edits `.kiro/steering/factory-line.md` (T-158), read the per-spec review wording in that file with this paragraph in mind. The recipe adds no feature and no scope. It writes down the factory line (`.kiro/steering/factory-line.md`) in a form that can later become a Crew workflow.
 
 ## Inputs
 
@@ -34,7 +36,7 @@ Step order note: the owner's list named pumpkin-smith first. The steps below put
 ### Step 2. pumpkin-smith (implementer)
 
 - Reads: the failing tests, the task, `design.md`, steering.
-- Writes: the minimum source to pass the tests, only in `packages/`, `apps/`, `netlify/`, `scripts/`, `mcp/`, `power/`, `integrations/`, `demo/`. It never touches a test file, `.kiro/**` or `.env`.
+- Writes: the minimum source to pass the tests, only in `packages/`, `apps/`, `scripts/`, `mcp/`, `power/`, `demo/` (its agent file also lists netlify and integrations, which are not workspaces any more). It never touches a test file, `.kiro/**` or `.env`.
 - Rules: `packages/core` stays free of I/O. It runs `npm run test` only (D108). Its agent file also allows `npm run check`; under D108(c) it does not use that allow, and T-152 asks the owner whether to remove it.
 - Hands over: a short change note and the changed file list. It never approves its own change.
 - Evidence: the source diff, plus a short note in `docs/kiro-journal.md` written by the owner or taken from ghost-scribe (step 6).
@@ -96,7 +98,7 @@ File names are proposed. New evidence files record date, command, result and com
 
 ## Known gaps
 
-- Not a Kiro Crew workflow. It has no step runner, no stop conditions and no validation.
+- Not a Kiro Crew workflow. It has no step runner and no stop conditions. Only its structure is checked (`scripts/kiro-config.test.ts`).
 - The reviewers cannot write files, so a person or the orchestrating session must save their replies.
 - The hooks H1 to H7 and the agent permissions are as in `.kiro/`; this file does not change them.
 - Custom agents run in the IDE or CLI, not in Kiro Web (D56).

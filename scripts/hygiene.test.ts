@@ -1,7 +1,7 @@
 import fc from 'fast-check';
 import { describe, expect, test } from 'vitest';
 import { fcConfig } from '../test/fc';
-import { checkFileNames, checkPins, isKebabCase, isSourceFile } from './hygiene.mjs';
+import { checkFileNames, checkPins, isKebabCase, isSourceFile, keepExisting } from './hygiene.mjs';
 
 const exactVersion = fc
   .tuple(fc.nat(30), fc.nat(30), fc.nat(30))
@@ -97,5 +97,28 @@ describe('hygiene: kebab-case names', () => {
       'GATE-NAME packages/core/src/BadName.ts: use kebab-case',
       'GATE-NAME apps/web/src/App.tsx: use kebab-case',
     ]);
+  });
+});
+
+describe('hygiene: deleted files', () => {
+  test('foundation R1.5: a tracked file that is gone from disk is not read', () => {
+    const listed = [
+      'package.json',
+      'netlify/functions/package.json',
+      'mcp/pack-validator/package.json',
+    ];
+    const onDisk = new Set(['package.json', 'mcp/pack-validator/package.json']);
+    const kept = keepExisting(listed, (p) => onDisk.has(p));
+    expect(kept).toEqual(['package.json', 'mcp/pack-validator/package.json']);
+  });
+
+  test('foundation R1.5: keepExisting keeps exactly the paths that exist, in order (property)', () => {
+    fc.assert(
+      fc.property(fc.array(fc.string()), fc.array(fc.string()), (paths, present) => {
+        const set = new Set(present);
+        expect(keepExisting(paths, (p) => set.has(p))).toEqual(paths.filter((p) => set.has(p)));
+      }),
+      fcConfig(),
+    );
   });
 });

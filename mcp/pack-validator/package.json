@@ -1,9 +1,13 @@
 {
-  "name": "@clawback/functions",
+  "name": "@clawback/mcp-pack-validator",
   "version": "0.0.0",
   "private": true,
   "type": "module",
   "scripts": {
     "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "dependencies": {
+    "@clawback/core": "0.0.0",
+    "@clawback/packs": "0.0.0"
   }
 }

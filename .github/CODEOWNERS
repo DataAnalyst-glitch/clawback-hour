@@ -3,7 +3,6 @@
 
 /packages/core/                  @DataAnalyst-glitch
 /packages/packs/                 @DataAnalyst-glitch
-/netlify/functions/              @DataAnalyst-glitch
 /apps/web/security-headers.mjs   @DataAnalyst-glitch
 /.kiro/steering/                 @DataAnalyst-glitch
 /.kiro/agents/                   @DataAnalyst-glitch

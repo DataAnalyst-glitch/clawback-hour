@@ -96,7 +96,7 @@ Independent project; not affiliated with any government, bank or police body. No
 recovery. We never ask for your OTP, PIN or password, and never submit anything on your behalf.
 
 ## How Kiro is used
-Specs in `.kiro/specs`, steering in `.kiro/steering`, hooks in `.kiro/hooks`, custom agents in `.kiro/agents`, workflow recipes in `.kiro/workflows` (Planned: the folder does not exist yet, T-128), a dev-time MCP server in `mcp/` (Planned: not built yet, T-126), and a Kiro Power in `power/clawback-pack-builder` that lets anyone add their country's pack (Partial: a legacy `POWER.md` draft exists and is not yet proven; the plugin-format Power is Planned, T-127). Judge-facing summary: `docs/KIRO_USAGE.md`. Daily notes: `docs/kiro-journal.md`.
+Specs in `.kiro/specs`, steering in `.kiro/steering`, hooks in `.kiro/hooks`, custom agents in `.kiro/agents`, workflow recipes in `.kiro/workflows` (the folder exists and its structure is checked by `scripts/kiro-config.test.ts`; the recipe has not been run yet, T-128), a dev-time MCP server `clawback-pack-validator` in `mcp/pack-validator` (built; verification pending until a real Kiro tool call is captured, T-126), and a Kiro Power in `power/clawback-pack-builder` that lets anyone add their country's pack (Partial: a legacy `POWER.md` draft exists and is not yet proven; the plugin-format Power is Planned, T-127). Judge-facing summary: `docs/KIRO_USAGE.md`. Daily notes: `docs/kiro-journal.md`.
 Friction we hit: `docs/FRICTION_LOG.md`. Files drafted outside Kiro are listed in the journal.
 
 ## Architecture

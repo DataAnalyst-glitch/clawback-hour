@@ -25,7 +25,7 @@ When the user asks to add or update a pack (for example "add a Kenya pack"):
 2. Use `packages/packs/in.json` as the shape to copy.
 3. Research official sources only; record `source.url` and `source.asOf` for every contact, step and deadline.
 4. Write the pack to `packages/packs/<country-code>.json` (state packs: `<country-code>-<state-code>.json`).
-5. Run the pack validator and fix every error.
+5. Run the pack validator (the `validate_pack` tool of the `clawback-pack-validator` MCP server, `mcp/pack-validator`) and fix every error.
 6. Ask the `safety-reviewer` agent to review; merge only on PASS.
 7. Add one line to `docs/kiro-journal.md` saying the pack was built with this power.
 
