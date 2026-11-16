@@ -1,4 +1,7 @@
-/* Shell styles. Tokens: Ink #0E1021, Moon #E8E6F2 (design-system.md). No inline styles (CSP style-src 'self'). */
+/* Shell styles. Colours, type, spacing, focus and motion come from the tokens (inclusive-ui R5.1).
+   No inline styles (CSP style-src 'self'). */
+@import '../../../packages/ui-kit/src/tokens.css';
+
 *,
 *::before,
 *::after {
@@ -12,93 +15,111 @@ html {
 body {
   margin: 0;
   min-height: 100vh;
-  background: #0e1021;
-  color: #e8e6f2;
+  background: var(--color-ink);
+  color: var(--color-moon);
   font-family: 'Noto Sans', system-ui, sans-serif;
-  font-size: 16px;
-  line-height: 1.5;
+  font-size: var(--font-body);
+  line-height: var(--line-body);
   overflow-wrap: anywhere;
 }
 
+img,
+svg {
+  max-width: 100%;
+}
+
+/* The fixed helpline bar must never hide content (design 2.5). */
 main {
   max-width: 40rem;
   margin: 0 auto;
-  padding: 1.5rem 1rem;
+  padding: var(--space-5) var(--space-4) calc(var(--tap-min) * 3 + var(--space-6));
 }
 
 h1 {
   margin: 0;
-  font-size: 2rem;
+  font-size: var(--font-h1);
   line-height: 1.2;
 }
 
-/* Golden-hour screens. Calm: no animation, no countdown, no candle. Tokens: Flame #F2B84B, Mist #8C90B3, Calm #6FCF97. */
-main {
-  padding-bottom: 7rem;
-}
-
+/* Golden-hour screens. Calm: no animation, no countdown. */
 h2 {
-  margin: 1rem 0 0.5rem;
-  font-size: 1.5rem;
+  margin: var(--space-4) 0 var(--space-2);
+  font-size: var(--font-h2);
   line-height: 1.3;
 }
 
 h3 {
-  margin: 1rem 0 0.5rem;
-  font-size: 1.125rem;
+  margin: var(--space-4) 0 var(--space-2);
+  font-size: var(--font-h3);
 }
 
 p {
-  margin: 0.5rem 0;
+  margin: var(--space-2) 0;
 }
 
 .hint {
-  color: #8c90b3;
+  color: var(--color-mist);
 }
 
 .progress {
-  color: #8c90b3;
-  margin: 1rem 0 0;
+  color: var(--color-mist);
+  margin: var(--space-4) 0 0;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
 }
 
 .lang {
   display: flex;
-  gap: 0.5rem;
-  margin: 0.75rem 0;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: var(--space-3) 0;
 }
 
 .button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 48px;
-  padding: 0.5rem 1rem;
-  border: 2px solid #f2b84b;
-  border-radius: 0.5rem;
+  gap: var(--space-2);
+  min-height: var(--tap-min);
+  min-width: var(--tap-min);
+  padding: var(--space-2) var(--space-4);
+  border: 2px solid var(--color-flame);
+  border-radius: var(--radius-1);
   font: inherit;
   font-weight: 600;
   text-decoration: none;
   cursor: pointer;
+  transition: background-color var(--motion-fast);
 }
 
 .button-primary {
-  background: #f2b84b;
-  color: #0e1021;
+  background: var(--color-flame);
+  color: var(--color-ink);
 }
 
 .button-secondary {
   background: transparent;
-  color: #f2b84b;
+  color: var(--color-flame);
 }
 
 .button[aria-pressed='true'] {
-  background: #f2b84b;
-  color: #0e1021;
+  background: var(--color-flame);
+  color: var(--color-ink);
 }
 
 .button:disabled {
-  border-color: #8c90b3;
-  color: #8c90b3;
+  border-color: var(--color-mist);
+  color: var(--color-mist);
   cursor: not-allowed;
 }
 
@@ -108,7 +129,7 @@ section > .button,
 .contact > .button {
   display: flex;
   width: 100%;
-  margin: 0.75rem 0;
+  margin: var(--space-3) 0;
 }
 
 .lang .button {
@@ -117,17 +138,17 @@ section > .button,
 }
 
 :focus-visible {
-  outline: 3px solid #e8e6f2;
-  outline-offset: 2px;
+  outline: var(--focus-width) solid var(--focus-color);
+  outline-offset: var(--focus-offset);
 }
 
 .field {
-  margin: 1rem 0;
+  margin: var(--space-4) 0;
 }
 
 label {
   display: block;
-  margin-bottom: 0.25rem;
+  margin-bottom: var(--space-1);
   font-weight: 600;
 }
 
@@ -135,53 +156,53 @@ input[type='text'],
 textarea {
   display: block;
   width: 100%;
-  min-height: 48px;
-  padding: 0.5rem 0.75rem;
-  border: 2px solid #8c90b3;
-  border-radius: 0.5rem;
-  background: #1a1d36;
-  color: #e8e6f2;
+  min-height: var(--tap-min);
+  padding: var(--space-2) var(--space-3);
+  border: 2px solid var(--color-mist);
+  border-radius: var(--radius-1);
+  background: var(--color-panel);
+  color: var(--color-moon);
   font: inherit;
 }
 
 .notice-box {
-  margin: 1rem 0;
-  padding: 0.75rem 1rem;
-  border: 2px solid #e07a3f;
-  border-radius: 0.5rem;
+  margin: var(--space-4) 0;
+  padding: var(--space-3) var(--space-4);
+  border: 2px solid var(--color-ember);
+  border-radius: var(--radius-1);
 }
 
 .confirmed {
-  color: #6fcf97;
+  color: var(--color-calm);
 }
 
 .finale {
-  margin: 1rem 0;
-  padding: 0.75rem 1rem;
-  border: 2px solid #6fcf97;
-  border-radius: 0.5rem;
+  margin: var(--space-4) 0;
+  padding: var(--space-3) var(--space-4);
+  border: 2px solid var(--color-calm);
+  border-radius: var(--radius-1);
 }
 
 .teleprompter {
-  padding-left: 1.5rem;
-  font-size: 1.125rem;
+  padding-left: var(--space-5);
+  font-size: var(--font-h3);
 }
 
 .teleprompter li {
-  margin: 0.5rem 0;
+  margin: var(--space-2) 0;
 }
 
 .portal-fields dt {
-  color: #8c90b3;
+  color: var(--color-mist);
 }
 
 .portal-fields dd {
-  margin: 0 0 0.75rem;
+  margin: 0 0 var(--space-3);
   font-weight: 600;
 }
 
 .footer-notice {
-  margin-top: 2rem;
+  margin-top: var(--space-6);
 }
 
 .helpline {
@@ -190,58 +211,88 @@ textarea {
   bottom: 0;
   left: 0;
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 0.75rem;
-  padding: 0.5rem 1rem;
-  border-top: 2px solid #f2b84b;
-  background: #0e1021;
+  gap: var(--space-3);
+  padding: var(--space-2) var(--space-4);
+  border-top: 2px solid var(--color-flame);
+  background: var(--color-ink);
 }
 
 .helpline-name {
   margin: 0;
-  font-size: 0.875rem;
-  color: #e8e6f2;
+  font-size: var(--font-small);
+  color: var(--color-moon);
 }
 
 .helpline-call {
   flex-shrink: 0;
 }
 
-/* hero-path: Gate, Check, picker and Preview. Tap targets stay at 48 px or more. */
+.helpline-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.help-details {
+  margin: var(--space-4) 0;
+}
+
+.help-details summary {
+  min-height: var(--tap-min);
+  display: flex;
+  align-items: center;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.family-message {
+  padding: var(--space-3);
+  border: 2px solid var(--color-mist);
+  border-radius: var(--radius-1);
+  background: var(--color-panel);
+}
+
+.read-aloud {
+  margin: var(--space-2) 0;
+}
+
+/* hero-path: Gate, Check, picker and Preview. Tap targets stay at the tap token or more. */
 .picker {
-  margin: 1rem 0;
+  margin: var(--space-4) 0;
 }
 
 .picker .button {
   flex-direction: column;
-  gap: 0.25rem;
+  gap: var(--space-1);
 }
 
 .picker-note {
-  font-size: 1rem;
-  color: #8c90b3;
+  font-size: var(--font-body);
+  color: var(--color-mist);
 }
 
 /* The chosen country has a Flame background, so its note takes the Ink text colour (Mist on Flame is 1.74:1). */
 .picker .button[aria-pressed='true'] .picker-note {
-  color: #0e1021;
+  color: var(--color-ink);
 }
 
 .check-row {
   display: flex;
   align-items: center;
-  gap: 0.75rem;
-  min-height: 48px;
-  margin: 0.5rem 0;
+  gap: var(--space-3);
+  min-height: var(--tap-min);
+  margin: var(--space-2) 0;
 }
 
 .check-row input {
-  width: 1.5rem;
-  height: 1.5rem;
+  width: var(--space-5);
+  height: var(--space-5);
   flex: none;
 }
 
 .card {
-  margin: 1rem 0;
+  margin: var(--space-4) 0;
 }

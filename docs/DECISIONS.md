@@ -485,3 +485,16 @@ Recorded by ghost-scribe from the owner's statement of 16 Nov 2026 (not seen by 
 (e) Every Kiro surface (IDE, CLI, Web, and Crew if built) is used at least once for real, for the write-up.
 Tracked in `docs/TODO.md` (note under the master cut order; T-166 to T-168).
 Owner note (16 Nov 2026, dated; recorded from the owner's chat message of the hero-path run, not seen by Kiro as a file; D115 text above is not edited): the Case Seal "Try to tamper" demo (D63, `.kiro/specs/hero-path/` task 8.2, requirement R5.3) is promoted from Tier 1.5 to Tier 1 for the video. D63 and `product.md` still carry the old tier wording. The same owner message approved: the picker on the first screen with UK and US as "official sources, data-only preview" (the UK verified Report Fraud phone in the helpline bar; the US verified IC3 link plus the plain text "Call your bank on the number printed on your card"; 1930 only for India); `packages/ui-kit` with `react` as an exact-pinned peerDependency; a small "English only" label on GB and US Preview text in Telugu; no bank block request draft now (Tier 1.5); industry-body sources never shown in the Preview. Details: `.kiro/specs/hero-path/requirements.md`, "Owner decisions".
+
+## D116 Inclusive by default (owner approved 16 Nov 2026)
+
+Recorded from the owner's run prompt of 16 Nov 2026 (spec `inclusive-ui`). It is Tier 1 because the video shows it (D115). D1 to D115 are unchanged and the scope lock D102 stays. Nothing here is verified yet (written, awaiting owner run).
+Decision: "Inclusive by default. The victim app must be usable by an older adult, a person who cannot read, a blind person using a screen reader or braille display, and a deaf person."
+(a) Older adults: text size control (A, A+, A++), tap targets of at least 48 px, axe colour contrast passing at every size, one primary action per screen, plain words, no time pressure.
+(b) Cannot read: a "Read aloud" button on every victim screen using the browser `speechSynthesis` on the device only (local voices only; no network, no AI, no cloud voice). It never starts by itself. If no local voice exists for the language, the screen says so and offers English. Simple original icons beside main actions.
+(c) Blind: semantic HTML, labels, focus to the new screen heading, a polite live region. Braille displays are supported through the screen reader; the app does not render braille.
+(d) Deaf or cannot speak: wherever a call action shows, "Cannot call? Report online" with the official portal from the pack and a ready family message the person sends themselves (D35).
+(e) Sign-language videos are NOT built (they need certified ISL interpreters; AI-generated signing could be wrong). See `docs/AFTER_HACKATHON.md`.
+(f) Victim screens stay calm (D74, D88): night-sky palette, no spooky elements, reduced motion respected. The full Halloween experience lives only on `/judge` (D97h), built in a later run.
+(g) Safety fix from hero-path: the country preview error screen now carries the India helpline bar and one calm next action.
+Spec: `.kiro/specs/inclusive-ui/`. Reading note: language is now saved with the text size (one `localStorage` key); the owner confirms (requirements open question 2).
