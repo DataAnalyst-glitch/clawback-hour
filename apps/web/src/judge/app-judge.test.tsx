@@ -1,11 +1,13 @@
 // judge-board R1.1 to R1.4: the App shell chooses the board or the hero path by the page path.
 // Contract assumed: App takes an optional `pathname?: string` (default: window.location.pathname when there is a
-// window, else "/"). Rendered statically like app.test.ts.
+// window, else "/"). Rendered statically like app.test.ts. The board is a lazy chunk (calm loading line first).
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { expect, test } from 'vitest';
 import { App, PRODUCT_NAME } from '../app';
 import { CATALOGS } from '../i18n/catalogs';
+import { createTranslator } from '../i18n/translate';
+import { JudgeBoard } from './judge-board';
 
 const EN = CATALOGS.en;
 
@@ -56,14 +58,22 @@ test('judge-board R1.1: at "/judge" there is one main and one h1 with the produc
   expect(judge).toContain(`<h1>${PRODUCT_NAME}</h1>`);
 });
 
-test('judge-board R1.1: at "/judge" the five section titles are on the page', () => {
-  const text = strip(judge);
+// The board is a lazy chunk (it is not in the first bundle), so a static render of App at /judge shows the calm
+// loading line. The five section titles are checked on the board itself, rendered directly.
+test('judge-board R1.1: at "/judge" the board is chosen and shows its loading line, not the hero path', () => {
+  expect(strip(judge)).toContain(esc(EN['judge.loading'] ?? ''));
+  expect(judge).not.toContain(esc(EN['gate.question.title'] ?? ''));
+});
+
+test('judge-board R1.1: the five section titles are on the board itself', () => {
+  const t = createTranslator(CATALOGS, 'en');
+  const text = strip(renderToStaticMarkup(createElement(JudgeBoard, { t })));
   for (const key of TITLE_KEYS) expect(text, key).toContain(esc(EN[key] ?? ''));
 });
 
-test('judge-board R1.1: "/judge/" shows the same board as "/judge"', () => {
-  const text = strip(judgeSlash);
-  for (const key of TITLE_KEYS) expect(text, key).toContain(esc(EN[key] ?? ''));
+test('judge-board R1.1: "/judge/" chooses the board like "/judge"', () => {
+  expect(strip(judgeSlash)).toContain(esc(EN['judge.loading'] ?? ''));
+  expect(judgeSlash).not.toContain(esc(EN['gate.question.title'] ?? ''));
   expect(judgeSlash.match(/<h1[ >]/g)).toHaveLength(1);
 });
 

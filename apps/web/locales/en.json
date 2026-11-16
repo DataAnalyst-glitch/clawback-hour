@@ -165,6 +165,7 @@
   "judge.title": "For judges",
   "judge.intro": "Try the checks yourself. Nothing leaves this page.",
   "judge.back": "Back to the app",
+  "judge.loading": "Opening the judge page. One moment.",
   "judge.read.instruction": "You can test the app here. Pick a section, then press a button.",
   "judge.lab.title": "The Lab (try to break it)",
   "judge.lab.intro": "Pick a made-up message. We hide the secret in it.",

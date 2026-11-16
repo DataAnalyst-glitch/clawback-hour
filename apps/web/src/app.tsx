@@ -4,7 +4,7 @@
 // inclusive-ui R1.1, R1.3, R3.6: the text size control sits above the screen, language and text size are saved
 // together, and one polite live region lives here.
 import { TextSizeControl } from '@clawback/ui-kit/text-size-control';
-import { useEffect, useMemo } from 'react';
+import { lazy, Suspense, useEffect, useMemo } from 'react';
 import { AnnouncerProvider } from './a11y/announcer';
 import { CATALOGS } from './i18n/catalogs';
 import { APP_LOCALES, createTranslator, type AppLocale } from './i18n/translate';
@@ -12,9 +12,14 @@ import { usePreferences } from './preferences/use-preferences';
 import { buildContext, FALLBACK_HELPLINE } from './ritual/ritual-context';
 import { HeroApp } from './hero-app';
 import { isJudgePath } from './judge/judge-route';
-import { JudgeBoard } from './judge/judge-board';
 
 export const PRODUCT_NAME = 'Clawback Hour';
+
+// judge-board R1.1: the board is a separate chunk, loaded only on /judge, so victims never download it
+// (tech.md mobile budgets). Only the tiny route check above is in the first bundle.
+const JudgeBoard = lazy(() =>
+  import('./judge/judge-board').then((module) => ({ default: module.JudgeBoard })),
+);
 
 /** Language names are shown in their own language and are not translated. */
 const LANGUAGE_NAMES: Readonly<Record<AppLocale, string>> = {
@@ -72,7 +77,9 @@ export function App({ pathname = currentPath() }: AppProps) {
           ))}
         </div>
         {isJudgePath(pathname) ? (
-          <JudgeBoard t={t} />
+          <Suspense fallback={<p role="status">{t('judge.loading')}</p>}>
+            <JudgeBoard t={t} />
+          </Suspense>
         ) : context.ok ? (
           <HeroApp t={t} locale={locale} context={context.value} />
         ) : (
