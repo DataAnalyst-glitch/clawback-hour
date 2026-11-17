@@ -461,3 +461,14 @@ Master plan note (16 Nov 2026, owner statement, not seen by Kiro): the work plan
 
 ## Added 16 Nov 2026 (judge-board spec run, records only)
 Note (D115a, T-187): the judge board `/judge` and `npm run judge-demo` are written (spec `.kiro/specs/judge-board/`, tasks 1.1 to 6.2 "built, awaiting owner run"). Nothing was run. Owner runs `npm run format && npm run check`, then `npm run check:ci` (e2e `e2e/judge.spec.ts`), then `npm run judge-demo`. Open points: Telugu `judge.*` strings need a native reader (T-020); the Coven SVG `?url` imports and the demo JSON import are unproven under tsc and Vite; the README proof-table row for `npm run judge-demo` stays Planned until a pasted run; add `/judge` to the live smoke test (T-189) and the screenshots table (T-188). No new decision and no new scope.
+
+## Added 16 Nov 2026 (evidence-extractor spec run, records only)
+Notes (no new decision, no new scope; the spec `.kiro/specs/evidence-extractor/` was built on 16 Nov, ahead of its 19 Nov calendar day, at the owner's request; nothing was run):
+- T-073: still open. No Firebase project, App Check token or package exists. This run added only `apps/web/src/ai/firebase-port.ts` (placeholder, not wired).
+- T-074: partly done. The pure pipeline (mask, request builder, schema validator, cite-or-drop, ports, eval runner) is built "awaiting owner run". Open for 19 Nov: the real model port, inference-source badge, cloud fallback.
+- T-076: partly done. Masking runs first in `buildRequest`, but the cut-then-mask order leaves up to 12 digits of a secret that straddles the 2000-character cut (F-043). Owner decision: mask first, then cut, in `runExtraction` and `buildRequest`, with tests changed by web-weaver.
+- T-161: built "awaiting owner run": Requirement 8 and four injection fixtures in `apps/web/src/ai/evals/evals.test.ts`. Residual risk in F-043 item 2.
+- T-172: decided in `design.md` ("T-172: env names"): `VITE_FIREBASE_API_KEY`, `VITE_FIREBASE_AUTH_DOMAIN`, `VITE_FIREBASE_PROJECT_ID`, `VITE_FIREBASE_APP_ID`, `VITE_FIREBASE_APPCHECK_SITE_KEY`, added to `.env.example` on 19 Nov as empty `NAME=` lines; foundation R6.2 text unchanged.
+- Owner runs `npm run format && npm run check`, then `npm run check:ci`.
+
+Note (16 Nov 2026, evidence-extractor follow-up, records only): T-076 masking order fixed in code and tests, awaiting owner run (F-043 item 1, F-044): mask the full paste first, then cut to 2000; helper `apps/web/src/ritual/cut-masked.ts`; tests `apps/web/src/ai/mask-before-cut.test.ts`. Still open for the owner: edit Requirement 5.1 in `.kiro/specs/evidence-extractor/requirements.md` and the pipeline line in `design.md` to say "mask, then cut".
