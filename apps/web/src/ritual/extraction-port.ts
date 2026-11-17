@@ -1,11 +1,12 @@
 // golden-hour-ritual R2.1 to R2.4, R3.1 (task 2.4): the port the AI adapter will implement, a fake for tests,
 // and runExtraction. No AI call is made here (D100b: the real adapter lives in apps/web/src/ai/).
-// The text is cut to 2000 characters and masked before it reaches the port. Whatever the port answers is
+// The text is masked first, then cut to 2000 characters, before it reaches the port. Whatever the port answers is
 // untrusted: parseProposal accepts only a plain object of known keys with one-line values, else the whole answer
 // is dropped and the manual path is used. A proposed value is never confirmed here (R2.2, R3.3).
 import { err, maskSensitive, ok, type Result } from '@clawback/core';
 import type { Locale } from '@clawback/packs';
 import { isCardLike } from './card-like';
+import { cutMasked } from './cut-masked';
 import { isDetailKey, proposeFields, type DetailKey, type Details } from './details';
 import { validationError, type ValidationError } from './ritual-error';
 
@@ -42,21 +43,13 @@ export type ExtractionOutcome =
   | { readonly kind: 'proposed'; readonly fields: Details }
   | { readonly kind: 'manual'; readonly code: ManualCode };
 
-function capText(text: string): string {
-  if (text.length <= MAX_TEXT_LENGTH) return text;
-  const cut = text.slice(0, MAX_TEXT_LENGTH);
-  const last = cut.charCodeAt(cut.length - 1);
-  // Do not leave half of an emoji at the end.
-  return last >= 0xd800 && last <= 0xdbff ? cut.slice(0, -1) : cut;
-}
-
 function isPlainObject(value: unknown): value is Record<string, unknown> {
   if (typeof value !== 'object' || value === null || Array.isArray(value)) return false;
   const proto: unknown = Object.getPrototypeOf(value);
   return proto === Object.prototype || proto === null;
 }
 
-function isProposable(value: unknown): value is string {
+export function isProposable(value: unknown): value is string {
   if (typeof value !== 'string') return false;
   if (value.length < 1 || value.length > MAX_VALUE_LENGTH || LINE_BREAK.test(value)) return false;
   return !isCardLike(value) && maskSensitive(value).maskedCount === 0;
@@ -110,7 +103,10 @@ export function runExtraction(
   deps: { readonly scheduler: Scheduler; readonly timeoutMs?: number },
 ): Promise<ExtractionOutcome> {
   const timeoutMs = deps.timeoutMs ?? EXTRACTION_TIMEOUT_MS;
-  const request: ExtractionRequest = { text: maskSensitive(capText(text)).text, locale };
+  const request: ExtractionRequest = {
+    text: cutMasked(maskSensitive(text).text, MAX_TEXT_LENGTH),
+    locale,
+  };
   return new Promise<ExtractionOutcome>((resolve) => {
     const controller = new AbortController();
     let settled = false;
