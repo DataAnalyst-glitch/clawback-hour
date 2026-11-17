@@ -61,8 +61,9 @@ cite-or-drop (D48) decides. Hindi input is allowed, but only `en` and `te` outpu
 
 ### Requirement 5: Mask first, ask second, data never instructions (D100k, T-161)
 
-1. WHEN the pipeline receives a paste, THE pipeline SHALL cut it to 2000 characters and run `maskSensitive` on it
-   before it builds a model request, logs anything or hands text to any other code.
+1. WHEN the pipeline receives a paste, THE pipeline SHALL run `maskSensitive` on the whole paste first and then cut
+   it to 2000 characters, before it builds a model request, logs anything or hands text to any other code.
+   Amended 18 Nov 2026 (F-043, F-044): order is mask first, then cut; the code and tests already follow it.
 2. THE model request SHALL be a constant system instruction plus the masked paste encoded as one JSON string
    inside a labelled data block. THE system instruction SHALL NOT contain any text of the paste.
 3. FOR ANY paste, including one that holds quotes, line breaks, braces, the data-block label or the words

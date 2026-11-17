@@ -303,8 +303,9 @@ documentation items; code and test fixes are tasks 7.1 to 7.6 in `tasks.md`; own
   means "the rules M1 to M4 hold for ASCII digits and English keywords". Free text in Telugu or Hindi has no keyword masking and
   no non-ASCII digit masking. Therefore a value that is stored in the case log is never taken from free text: `reference`,
   `incidentTime` and `ackRef` are validated by shape and refused if `maskSensitive` would change them or a Luhn-valid 13 to 19
-  digit run is found (task 7.2). The text sent to the AI port is cut to at most 2,000 characters before masking (proposed cap, O-8
+  digit run is found (task 7.2). The text sent to the AI port is masked in full first and then cut to at most 2,000 characters (proposed cap, O-8
   style owner choice) so that memory use stays bounded.
+  Amended 18 Nov 2026 (F-043, F-044): order is mask first, then cut; the code and tests already follow it.
 - Persisted facts (finding 7, 8): P12 is decided in the design (refuse a card-like `reference` and `ackRef`); the requirements list
   it as O-2. Until the owner answers, the refusal stays in the design and the test, and R6.4 reads: "stored exactly as entered when
   it is one line of 1 to 64 characters and is not card-like".

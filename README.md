@@ -22,7 +22,7 @@ _(Statistics are added only from `docs/facts.json` entries marked verified-offic
 1. **Tell us what happened** (three taps). It is not your fault; scammers are professionals.
 2. **Do the next right thing now:** call 1930 with a ready script, block the money at the bank, stop further loss.
 3. **Keep a case card** that says who to contact, how, and what to say at each step, with deadlines, for weeks.
-4. **Family mode:** a son or daughter can follow and guide a parent's case from their own phone (read-only link).
+4. **Family mode (planned, not built yet):** a son or daughter can follow and guide a parent's case from their own phone (read-only link).
 
 ## What we do differently
 A case that stays with you for weeks, rules that are proven, and AI that must show its source. India has the full flow; the US and UK have data-only packs with official sources.

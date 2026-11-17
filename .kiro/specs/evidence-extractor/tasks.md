@@ -29,25 +29,25 @@ owner run" until the owner runs the checks. Nothing was run by Kiro. Read with `
 
 ### 1. Pure parts (R5 to R7)
 
-- [x] 1.1 (built, awaiting owner run) `normalise` and `isCited`. Requirements: R7.1 (P4). Files: `apps/web/src/ai/normalise.ts`, `cite.ts`, tests.
-- [x] 1.2 (built, awaiting owner run) `schema` and `validateAnswer`. Requirements: R6.1 to R6.4 (P3, P5). Files: `apps/web/src/ai/schema.ts`,
+- [x] 1.1 (built; owner check passed 17 Nov 2026; CI on PR #48 pending) `normalise` and `isCited`. Requirements: R7.1 (P4). Files: `apps/web/src/ai/normalise.ts`, `cite.ts`, tests.
+- [x] 1.2 (built; owner check passed 17 Nov 2026; CI on PR #48 pending) `schema` and `validateAnswer`. Requirements: R6.1 to R6.4 (P3, P5). Files: `apps/web/src/ai/schema.ts`,
   `validate-answer.ts`, tests.
-- [x] 1.3 (built, awaiting owner run) `buildRequest` and `readData`. Requirements: R5.1 to R5.4 (P1, P2). Files: `apps/web/src/ai/build-request.ts`,
+- [x] 1.3 (built; owner check passed 17 Nov 2026; CI on PR #48 pending) `buildRequest` and `readData`. Requirements: R5.1 to R5.4 (P1, P2). Files: `apps/web/src/ai/build-request.ts`,
   `model-port.ts` (types and `ModelError`), tests.
 
 ### 2. Pipeline and ports (R7 to R9)
 
-- [x] 2.1 (built, awaiting owner run) `runPipeline` and `createPipelinePort`. Requirements: R7.2 to R7.5, R8.1, R8.2, R9.2, R9.5 (P4 to P7). Files:
+- [x] 2.1 (built; owner check passed 17 Nov 2026; CI on PR #48 pending) `runPipeline` and `createPipelinePort`. Requirements: R7.2 to R7.5, R8.1, R8.2, R9.2, R9.5 (P4 to P7). Files:
   `apps/web/src/ai/pipeline.ts`, `pipeline-port.ts`, `apps/web/src/ritual/extraction-port.ts` (export
   `isProposable` only), tests.
-- [x] 2.2 (built, awaiting owner run) Model ports and the placeholder. Requirements: R9.1, R9.3, R9.4. Files: `apps/web/src/ai/model-ports.ts`,
+- [x] 2.2 (built; owner check passed 17 Nov 2026; CI on PR #48 pending) Model ports and the placeholder. Requirements: R9.1, R9.3, R9.4. Files: `apps/web/src/ai/model-ports.ts`,
   `firebase-port.ts`, tests.
 
 ### 3. Wiring, evals, hygiene (R8, R9, R10)
 
-- [x] 3.1 (built, awaiting owner run) Wiring: `portFor` builds the pipeline port over the active model. Requirements: R9.2, R9.3. Files:
+- [x] 3.1 (built; owner check passed 17 Nov 2026; CI on PR #48 pending) Wiring: `portFor` builds the pipeline port over the active model. Requirements: R9.2, R9.3. Files:
   `apps/web/src/ritual/ai-ports.ts`, `apps/web/src/ai/ai-wiring.test.ts`. The existing `ai-ports.test.ts` stays unchanged and green.
-- [x] 3.2 (built, awaiting owner run) Eval suite and hygiene. Requirements: R8.3, R10.1 to R10.4, R9.4. Files: `apps/web/src/ai/evals/evals.test.ts`
+- [x] 3.2 (built; owner check passed 17 Nov 2026; CI on PR #48 pending) Eval suite and hygiene. Requirements: R8.3, R10.1 to R10.4, R9.4. Files: `apps/web/src/ai/evals/evals.test.ts`
   (table), `evals/run-evals.ts`, `apps/web/src/ai/ai-hygiene.test.ts`.
 
 ## Left for 19 Nov (T-073, T-074, T-076, T-172; needs the owner task T-108)
