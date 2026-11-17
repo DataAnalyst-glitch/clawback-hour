@@ -4,9 +4,11 @@ import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { expect, test } from 'vitest';
+import { settingsBlockedBySandbox } from '../../../../scripts/list-files.mjs';
 import { COVEN, KIRO_FACTS } from './coven';
 
 const ROOT = fileURLToPath(new URL('../../../../', import.meta.url));
+const SETTINGS_BLOCKED = settingsBlockedBySandbox();
 
 const IDS: readonly string[] = [
   'pumpkin-smith',
@@ -92,6 +94,11 @@ test('judge-board R5.4: each path label key is judge.coven.how.<name>', () => {
 
 test('judge-board R5.4: every listed path exists in the repo', () => {
   for (const fact of KIRO_FACTS) {
+    // Same rule as hygiene: only paths under .kiro/settings, only when the sandbox blocks reading it.
+    if (SETTINGS_BLOCKED && fact.path.startsWith('.kiro/settings/')) {
+      console.log(`skipped: sandbox blocks .kiro/settings (${fact.path})`);
+      continue;
+    }
     expect(existsSync(join(ROOT, ...fact.path.split('/'))), fact.path).toBe(true);
   }
 });

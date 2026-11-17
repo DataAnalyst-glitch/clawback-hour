@@ -1,0 +1,16 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "H9 Block bare npm and npx in the Windows sandbox",
+      "trigger": "PreToolUse",
+      "description": "Blocks a shell command that runs bare npm or npx, because in the Kiro sandbox on Windows those start PowerShell .ps1 shims that the sandbox blocks (use npm.cmd and npx.cmd). The logic is the tested script scripts/hooks/block-bare-npm.mjs. It fails open: if the payload cannot be read, the command is allowed and a one-line note goes to stderr.",
+      "matcher": "^(execute_pwsh|execute_bash|executeBash|executePwsh|shell|bash|powershell)$",
+      "action": {
+        "type": "command",
+        "command": "node scripts/hooks/block-bare-npm.mjs",
+        "timeout": 10
+      }
+    }
+  ]
+}

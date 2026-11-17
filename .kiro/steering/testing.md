@@ -27,3 +27,8 @@ inclusion: always
 
 ## Tools
 - Vitest + fast-check (core, packs), Playwright (E2E, mobile viewport), axe-core (a11y).
+
+## Sandbox commands (Windows)
+- Use `npm.cmd` and `npx.cmd`. Bare `npm` and `npx` start PowerShell `.ps1` shims that the sandbox blocks. Hook H9 blocks them.
+- Run the full gate as `$env:CLAWBACK_HYGIENE_NO_GIT='1'; npm.cmd run check`. The value `1` makes the hygiene step read the file list from disk using the `.gitignore` rules.
+- Git cannot start in the sandbox (it cannot open the NUL device). Agents never run git. The owner commits and pushes.
