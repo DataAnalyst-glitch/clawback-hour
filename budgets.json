@@ -4,7 +4,9 @@
   "lighthouse": {
     "performance": 0.9,
     "accessibility": 0.9,
-    "interactiveMs": 5000
+    "lcpMs": 2500,
+    "tbtMs": 200,
+    "cls": 0.1
   },
   "slow3g": {
     "downKbps": 500,

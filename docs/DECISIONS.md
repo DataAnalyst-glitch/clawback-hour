@@ -524,3 +524,11 @@ Tracked as T-195 to T-200 in `docs/TODO.md`.
 Recorded from the owner's statement of 18 Nov 2026, after the owner walked the hero path on the live site on 18 Nov 2026 (not seen by Kiro).
 (a) UI and UX polish (T-205 to T-213, P2) happens after the Firebase hybrid AI work.
 (b) Exception: the data-flow break (confirmed amount, time, reference and UPI do not reach the 1930 script or the Complaint Packet) is a P1 bug. It is fixed together with the hybrid AI work (T-201 to T-204, P1).
+
+## D120 Lighthouse gate uses current metrics, not TTI (owner decision, 18 Nov 2026)
+
+Recorded from the owner's statement of 18 Nov 2026. It changes one gate threshold only; it adds no feature and no scope (D102 stays).
+(a) Decision: `lighthouserc.json` keeps performance and accessibility at least 0.9 as errors and adds `largest-contentful-paint` at most 2,500 ms, `total-blocking-time` at most 200 ms and `cumulative-layout-shift` at most 0.1 as errors. `interactive` at most 5,000 ms becomes a warning. `budgets.json` replaces `lighthouse.interactiveMs` with `lcpMs` 2500, `tbtMs` 200 and `cls` 0.1. Collect settings, throttling (500 Kbps, 400 ms RTT, 4x CPU) and three runs are unchanged. Foundation R13.5 (e2e LCP at most 5,000 ms) is unchanged.
+(b) Reason: Lighthouse 10 removed Time to Interactive from the performance score (deprecated since Lighthouse 8) because it is overly sensitive to outlier network requests and long tasks; LCP, Speed Index and TBT replace it. Source: https://developer.chrome.com/blog/lighthouse-10-0 (content rephrased). The project uses Lighthouse 13.6.
+(c) Owner measurements on the PR #48 build (same build, 3 runs each; owner report, not seen by Kiro): TTI 4983 to 5362 ms (noise up to about 350 ms); LCP 2015 to 2033 ms; TBT 53 to 88 ms; CLS 0; Speed Index 2015 to 2033 ms; performance 0.97 to 0.98; accessibility 1.
+(d) Two earlier code fixes aimed at TTI did not move it reliably (AI-port lazy load; after-gate split). The after-gate split stays. Spec notes: foundation R13.3 and R13.6 and the design "Budgets" line carry dated notes. A test (`scripts/budgets-parity.test.ts`) keeps the two files in step.
