@@ -40,12 +40,17 @@ const h = vi.hoisted(() => {
     getBoolean: vi.fn(),
     getString: vi.fn(),
     getAI: vi.fn(),
+    getApps: vi.fn(),
+    getToken: vi.fn(),
     getGenerativeModel: vi.fn(),
   };
 });
 
-vi.mock('firebase/app', () => ({ initializeApp: h.initializeApp }));
+// 19 Nov 2026: the runtime now reuses an app that was already started (getApps) and reads one App Check token
+// before a cloud call (getToken), so the fakes have both.
+vi.mock('firebase/app', () => ({ initializeApp: h.initializeApp, getApps: h.getApps }));
 vi.mock('firebase/app-check', () => ({
+  getToken: h.getToken,
   initializeAppCheck: h.initializeAppCheck,
   ReCaptchaEnterpriseProvider: h.FakeProvider,
 }));
@@ -84,6 +89,7 @@ function arrange(fetch: 'reject' | { killSwitch: unknown; modelName: unknown }):
   remote = { settings: undefined, defaultConfig: {} };
   activated = null;
   h.initializeApp.mockReturnValue(FAKE_APP);
+  h.getApps.mockReturnValue([]);
   h.getRemoteConfig.mockReturnValue(remote);
   h.getAI.mockReturnValue({ name: 'fake-ai' });
   h.fetchAndActivate.mockImplementation(() => {
@@ -294,10 +300,15 @@ describe('evidence-extractor R9.1, R9.2: Remote Config settings', () => {
     expect(h.fetchAndActivate).toHaveBeenCalledTimes(1);
   });
 
-  test('evidence-extractor R9.1: nothing is fetched until settings() is called', () => {
+  // 19 Nov 2026 (live test finding 5): the read now starts at runtime start, once; settings() returns it.
+  test('evidence-extractor R9.1: the Remote Config read starts at runtime start, once', async () => {
     arrange('reject');
-    startRuntime(CONFIG, null);
-    expect(h.fetchAndActivate).not.toHaveBeenCalled();
+    const runtime = startRuntime(CONFIG, null);
+    await Promise.resolve();
+    expect(h.getRemoteConfig).toHaveBeenCalledTimes(1);
+    await runtime.settings();
+    await runtime.settings();
+    expect(h.fetchAndActivate).toHaveBeenCalledTimes(1);
   });
 });
 

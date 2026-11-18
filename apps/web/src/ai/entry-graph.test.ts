@@ -6,7 +6,7 @@
 //  - an inline `import { type X } from` is treated as a value import (the conservative choice);
 //  - style and asset files (.css, .json, .svg, .png) are not followed;
 //  - a workspace subpath that cannot be resolved is recorded and still checked by name.
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, test } from 'vitest';
@@ -202,5 +202,41 @@ describe('evidence-extractor R9.5: the entry chunk has no Firebase SDK (D120)', 
   test('evidence-extractor R9.5: no unresolved import is a relative code file (no blind spot)', () => {
     // Workspace subpaths that are not code files (for example a .css export) are recorded, not failed.
     expect(graph.unresolved.filter((note) => note.includes(' -> '))).toEqual([]);
+  });
+});
+
+// T-074 (19 Nov 2026, live test finding 2): the Trusted Types policy for reCAPTCHA is created by the lazy Firebase
+// chunk only, so a page that never uses the helper never has it, and the entry chunk stays small.
+describe('evidence-extractor R9.5: the reCAPTCHA Trusted Types policy is not in the entry chunk', () => {
+  const graph = walkGraph(ENTRY);
+  const policyFile = join(SRC, 'recaptcha-trusted-types.ts');
+
+  test('evidence-extractor R9.5: the policy file exists, so the checks below name a real file', () => {
+    expect(existsSync(policyFile)).toBe(true);
+  });
+
+  test('evidence-extractor R9.5: recaptcha-trusted-types is not reachable from main.tsx through static imports', () => {
+    const names = [...graph.files].map(slash);
+    expect(names.filter((n) => n.endsWith('recaptcha-trusted-types.ts'))).toEqual([]);
+    expect([...graph.specifiers].filter((s) => /recaptcha-trusted-types/.test(s))).toEqual([]);
+  });
+
+  test('evidence-extractor R9.5: only firebase-runtime.ts imports it, so it travels with the lazy chunk', () => {
+    const importers: string[] = [];
+    for (const entry of readdirSync(SRC, { recursive: true, encoding: 'utf8' })) {
+      const file = join(SRC, entry);
+      if (!/\.(ts|tsx)$/.test(file) || /\.test\.(ts|tsx)$/.test(file)) continue;
+      if (statSync(file).isDirectory()) continue;
+      const specifiers = staticValueSpecifiers(readFileSync(file, 'utf8'));
+      if (specifiers.some((s) => /recaptcha-trusted-types/.test(s))) importers.push(slash(file));
+    }
+    expect(importers).toHaveLength(1);
+    expect(importers[0]?.endsWith('ai/firebase-runtime.ts')).toBe(true);
+  });
+
+  test('evidence-extractor R9.5: the Firebase files are still reached only through import()', () => {
+    const names = [...graph.files].map(slash);
+    expect(names.filter((n) => /ai\/firebase-(runtime|port)\.ts$/.test(n))).toEqual([]);
+    expect([...graph.specifiers].filter((s) => /firebase/.test(s))).toEqual([]);
   });
 });

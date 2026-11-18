@@ -24,6 +24,7 @@ import {
 } from './firebase-config';
 import { createFirebaseModel, type AnswerMeta, type FirebaseDeps } from './firebase-port';
 import type {
+  DeviceAvailability,
   FirebaseRuntime,
   RuntimeAnswer,
   RuntimeSettings,
@@ -63,6 +64,8 @@ type RuntimeModule = Awaited<ReturnType<FirebaseDeps['loadRuntime']>>;
 
 interface Script {
   settings: () => Promise<RuntimeSettings>;
+  availability: () => Promise<DeviceAvailability>;
+  appCheck: () => Promise<void>;
   prepare: (call: number) => Promise<void>;
   generate: (call: number) => Promise<RuntimeAnswer>;
 }
@@ -84,6 +87,17 @@ function makeRuntime(script: Partial<Script> = {}) {
     settings() {
       settingsCalls += 1;
       return script.settings === undefined ? Promise.resolve(OK_SETTINGS) : script.settings();
+    },
+    // 19 Nov 2026 (T-074 live-test fixes): the runtime now also reports on-device readiness and App Check.
+    // The default fake has the on-device model ready, so the cases above keep their meaning; the readiness
+    // gate itself is in the web-weaver list.
+    deviceAvailability() {
+      return script.availability === undefined
+        ? Promise.resolve('available')
+        : script.availability();
+    },
+    appCheckReady() {
+      return script.appCheck === undefined ? Promise.resolve() : script.appCheck();
     },
     prepareDeviceModel(mode, modelName) {
       prepareCalls.push({ mode, modelName });
