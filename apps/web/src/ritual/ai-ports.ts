@@ -1,14 +1,14 @@
 // golden-hour-ritual R2.3, R1.3 and evidence-extractor R9.3 (tasks 3.3, 4.3, 3.1): which extraction port the app
 // uses until the real adapter exists. No AI call is made here and no network is used (D100b: the model ports
 // live in apps/web/src/ai/; the real one is wired on 19 Nov). This is the only file outside that folder that
-// imports from it.
+// imports from it, and it does so only with `import type` and import(), so the AI code is a lazy chunk (F-046).
 // - portFor builds the pipeline port over a model. The default model is "unavailable": it refuses with the
 //   kill-switch code, so the manual entry path is always offered (E-KILL-SWITCH, reliability steering).
 // - `?drill=ai-down` and `?drill=slow` pick a drill model for the Failure Drill (judge mode, task 4.3). This is a
 //   visible reliability switch, not a hidden one.
 import type { ModelPort } from '../ai/model-port';
-import { createDrillModel, createUnavailableModel } from '../ai/model-ports';
-import { createPipelinePort } from '../ai/pipeline-port';
+import type { createDrillModel, createUnavailableModel } from '../ai/model-ports';
+import type { createPipelinePort } from '../ai/pipeline-port';
 import type { ExtractionPort, ManualCode } from './extraction-port';
 
 export type Drill = 'ai-down' | 'slow';
@@ -43,10 +43,51 @@ export function createDrillPort(drill: Drill): ExtractionPort {
   return { extract: () => new Promise<unknown>(() => undefined) };
 }
 
-function modelFor(drill: Drill | null): ModelPort {
-  return drill === null ? createUnavailableModel() : createDrillModel(drill);
+/** The AI code, loaded with import() on first use so it stays out of the initial JS (F-046). */
+export interface AiModules {
+  readonly createPipelinePort: typeof createPipelinePort;
+  readonly createDrillModel: typeof createDrillModel;
+  readonly createUnavailableModel: typeof createUnavailableModel;
 }
 
-export function portFor(search: string): ExtractionPort {
-  return createPipelinePort(modelFor(parseDrill(search)));
+export type AiLoader = () => Promise<AiModules>;
+
+async function loadAiModules(): Promise<AiModules> {
+  const [pipeline, models] = await Promise.all([
+    import('../ai/pipeline-port'),
+    import('../ai/model-ports'),
+  ]);
+  return {
+    createPipelinePort: pipeline.createPipelinePort,
+    createDrillModel: models.createDrillModel,
+    createUnavailableModel: models.createUnavailableModel,
+  };
+}
+
+function modelFor(ai: AiModules, drill: Drill | null): ModelPort {
+  return drill === null ? ai.createUnavailableModel() : ai.createDrillModel(drill);
+}
+
+/**
+ * The pipeline port over the active model. The AI code loads on the first extract call. If loading fails
+ * (for example offline before the chunk was cached), extract rejects with E-KILL-SWITCH so the manual path
+ * shows; the next call tries to load again.
+ */
+export function portFor(search: string, load: AiLoader = loadAiModules): ExtractionPort {
+  const drill = parseDrill(search);
+  let port: ExtractionPort | null = null;
+  return {
+    async extract(request, signal) {
+      if (port === null) {
+        let ai: AiModules;
+        try {
+          ai = await load();
+        } catch {
+          throw new PortError('E-KILL-SWITCH');
+        }
+        port = ai.createPipelinePort(modelFor(ai, drill));
+      }
+      return port.extract(request, signal);
+    },
+  };
 }

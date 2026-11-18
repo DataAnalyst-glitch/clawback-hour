@@ -60,6 +60,8 @@ owner run" until the owner runs the checks. Nothing was run by Kiro. Read with `
 4. Inference-source badge on AI output (D100l), after checking the SDK field name.
 5. Hybrid chaos drills (T-090).
 
+The Firebase SDK is loaded only by import() inside apps/web/src/ai/, never in the initial JS; the budgets.json initial JS limit and the Lighthouse 5000 ms limit stay as they are.
+
 ## Owner commands (agents cannot run them)
 
 1. `npm run format && npm run check`
