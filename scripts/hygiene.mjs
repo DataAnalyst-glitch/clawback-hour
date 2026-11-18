@@ -6,6 +6,7 @@ import { basename } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { runEnvGuard } from './env-guard.mjs';
 import { gitOutput } from './git-output.mjs';
+import { listFilesFromDisk } from './list-files.mjs';
 
 const DEP_FIELDS = ['dependencies', 'devDependencies', 'peerDependencies', 'optionalDependencies'];
 const EXACT = /^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?(?:\+[0-9A-Za-z.-]+)?$/;
@@ -280,15 +281,62 @@ export function keepExisting(paths, exists) {
   return paths.filter((p) => exists(p));
 }
 
-/** @returns {string[]} tracked and untracked (not ignored) files that exist on disk */
-function listFiles() {
-  const listed = gitOutput(
-    ['ls-files', '--cached', '--others', '--exclude-standard', '-z'],
-    'GATE-HYGIENE',
-  )
-    .split('\0')
-    .filter((p) => p !== '');
-  return keepExisting(listed, existsSync);
+export const NO_GIT_NOTICE =
+  'hygiene: file list read from disk using .gitignore rules; git not used (CLAWBACK_HYGIENE_NO_GIT=1)';
+
+/**
+ * @param {string} folder
+ * @returns {string}
+ */
+export function skippedNotice(folder) {
+  return `hygiene: skipped ${folder} (the Kiro sandbox does not allow reading it; CI and the owner's terminal check it in full)`;
+}
+
+/**
+ * @param {boolean} diskMode
+ * @param {number} skippedCount
+ * @returns {string}
+ */
+export function okMessage(diskMode, skippedCount) {
+  return diskMode
+    ? `hygiene ok (sandbox mode, ${String(skippedCount)} folder(s) skipped)`
+    : 'hygiene ok';
+}
+
+/**
+ * Tracked and untracked (not ignored) files that exist on disk. Only the exact value "1" in
+ * CLAWBACK_HYGIENE_NO_GIT reads the disk instead of git.
+ * @param {Record<string, string | undefined>} env
+ * @param {{
+ *   fromDisk?: (onSkip: (folder: string) => void) => string[],
+ *   fromGit?: () => string[],
+ *   exists?: (path: string) => boolean,
+ *   log?: (line: string) => void,
+ *   onSkip?: (folder: string) => void,
+ * }} [readers]
+ * @returns {string[]}
+ */
+export function listFiles(env, readers = {}) {
+  const {
+    fromDisk = (onSkip) => listFilesFromDisk('.', { onSkip }),
+    fromGit = () =>
+      gitOutput(['ls-files', '--cached', '--others', '--exclude-standard', '-z'], 'GATE-HYGIENE')
+        .split('\0')
+        .filter((p) => p !== ''),
+    exists = existsSync,
+    log = (line) => process.stdout.write(`${line}\n`),
+  } = readers;
+  if (env.CLAWBACK_HYGIENE_NO_GIT === '1') {
+    log(NO_GIT_NOTICE);
+    return keepExisting(
+      fromDisk((folder) => {
+        log(skippedNotice(folder));
+        readers.onSkip?.(folder);
+      }),
+      exists,
+    );
+  }
+  return keepExisting(fromGit(), exists);
 }
 
 /**
@@ -314,7 +362,9 @@ function checkAllPins(files) {
 
 /** @returns {number} exit code */
 export function main() {
-  const files = listFiles();
+  /** @type {string[]} */
+  const skipped = [];
+  const files = listFiles(process.env, { onSkip: (folder) => skipped.push(folder) });
   const problems = [
     ...checkAllPins(files),
     ...checkFileNames(files),
@@ -324,7 +374,10 @@ export function main() {
     ...checkAllDiagrams(),
   ];
   for (const p of problems) process.stderr.write(`${p}\n`);
-  if (problems.length === 0) process.stdout.write('hygiene ok\n');
+  if (problems.length === 0) {
+    const diskMode = process.env.CLAWBACK_HYGIENE_NO_GIT === '1';
+    process.stdout.write(`${okMessage(diskMode, skipped.length)}\n`);
+  }
   return problems.length === 0 ? 0 : 1;
 }
 

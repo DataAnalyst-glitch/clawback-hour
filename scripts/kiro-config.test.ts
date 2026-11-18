@@ -5,6 +5,7 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, test } from 'vitest';
+import { settingsBlockedBySandbox } from './list-files.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const RECIPE = '.kiro/workflows/clawback-feature-pipeline.md';
@@ -27,6 +28,19 @@ function jsonFiles(dir: string): string[] {
     .map((name) => `${dir}/${name}`);
 }
 
+function expectJsonParses(dir: string): void {
+  const files = jsonFiles(dir);
+  expect(files.length).toBeGreaterThan(0);
+  for (const file of files) {
+    expect(() => JSON.parse(read(file)) as unknown, file).not.toThrow();
+  }
+}
+
+// The Kiro sandbox on Windows denies reading .kiro/settings. Same rule as hygiene: skip only when
+// CLAWBACK_HYGIENE_NO_GIT is "1" and the read fails with EPERM or EACCES. CI checks it in full.
+const SETTINGS_BLOCKED = settingsBlockedBySandbox();
+if (SETTINGS_BLOCKED) console.log('skipped: sandbox blocks .kiro/settings');
+
 /** Backticked tokens that look like a repo path: no spaces, no placeholders, no globs, at least one slash. */
 function repoPaths(text: string): string[] {
   const token = /^[A-Za-z0-9_.-]+(?:\/[A-Za-z0-9_.-]*)+$/;
@@ -39,16 +53,16 @@ function repoPaths(text: string): string[] {
 }
 
 describe('kiro config', () => {
-  test.each(['.kiro/agents', '.kiro/hooks', '.kiro/settings'])(
+  test.each(['.kiro/agents', '.kiro/hooks'])(
     'foundation R1.5: every JSON file in %s parses',
     (dir) => {
-      const files = jsonFiles(dir);
-      expect(files.length).toBeGreaterThan(0);
-      for (const file of files) {
-        expect(() => JSON.parse(read(file)) as unknown, file).not.toThrow();
-      }
+      expectJsonParses(dir);
     },
   );
+
+  test.skipIf(SETTINGS_BLOCKED)('foundation R1.5: every JSON file in .kiro/settings parses', () => {
+    expectJsonParses('.kiro/settings');
+  });
 
   test('foundation R1.5: the recipe lists the roles in the agreed order', () => {
     const steps = [...read(RECIPE).matchAll(/^### Step \d+\. ([a-z-]+) /gm)].map((m) => m[1] ?? '');
@@ -81,20 +95,23 @@ describe('kiro config', () => {
     expect(first).not.toContain('NOT machine-validated');
   });
 
-  test('foundation R1.5: mcp.json registers clawback-pack-validator with a server file that exists', () => {
-    const config = JSON.parse(read('.kiro/settings/mcp.json')) as {
-      mcpServers?: Record<
-        string,
-        { command?: string; args?: string[]; disabled?: boolean; autoApprove?: string[] }
-      >;
-    };
-    const server = config.mcpServers?.['clawback-pack-validator'];
-    expect(server).toBeDefined();
-    expect(server?.command).toBe('node');
-    expect(server?.disabled).toBe(false);
-    const script = (server?.args ?? []).find((a) => a.endsWith('.ts'));
-    expect(script).toBeDefined();
-    expect(existsSync(join(ROOT, script ?? 'missing'))).toBe(true);
-    expect(server?.autoApprove).toEqual(['lint_copy', 'validate_pack', 'check_deadlines']);
-  });
+  test.skipIf(SETTINGS_BLOCKED)(
+    'foundation R1.5: mcp.json registers clawback-pack-validator with a server file that exists',
+    () => {
+      const config = JSON.parse(read('.kiro/settings/mcp.json')) as {
+        mcpServers?: Record<
+          string,
+          { command?: string; args?: string[]; disabled?: boolean; autoApprove?: string[] }
+        >;
+      };
+      const server = config.mcpServers?.['clawback-pack-validator'];
+      expect(server).toBeDefined();
+      expect(server?.command).toBe('node');
+      expect(server?.disabled).toBe(false);
+      const script = (server?.args ?? []).find((a) => a.endsWith('.ts'));
+      expect(script).toBeDefined();
+      expect(existsSync(join(ROOT, script ?? 'missing'))).toBe(true);
+      expect(server?.autoApprove).toEqual(['lint_copy', 'validate_pack', 'check_deadlines']);
+    },
+  );
 });

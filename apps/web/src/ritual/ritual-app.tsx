@@ -13,8 +13,9 @@ import { HelplineBar } from './helpline-bar';
 import type { RitualContext } from './ritual-context';
 import { ScreenBoundary } from './screen-boundary';
 import type { Command } from './session';
-import { StepScreen } from './step-screen';
+import type { StepScreen } from './step-screen';
 import type { RitualController } from './use-session';
+import { ScreenLoading } from '../lazy-screens';
 
 export function RitualApp({
   t,
@@ -23,6 +24,8 @@ export function RitualApp({
   controller,
   preOpen,
   onOpenCard,
+  StepView,
+  stepPending,
 }: {
   readonly t: Translate;
   readonly locale: AppLocale;
@@ -30,6 +33,12 @@ export function RitualApp({
   readonly controller: RitualController;
   readonly preOpen: (send: (command: Command) => void) => ReactNode;
   readonly onOpenCard?: () => void;
+  /**
+   * F-046 (tech.md mobile budgets): the step screen comes from the after-gate chunk, so it is not in the
+   * entry chunk. Until it is there, `stepPending` is drawn (default: the loading view with the 1930 link).
+   */
+  readonly StepView?: typeof StepScreen;
+  readonly stepPending?: ReactNode;
 }) {
   const { session, view, storageIssue, restoreFailed, send, startNew } = controller;
 
@@ -88,17 +97,20 @@ export function RitualApp({
                 )}
               </section>
             )}
-            {view.next !== null && (
-              <StepScreen
-                key={view.next.id}
-                t={t}
-                locale={locale}
-                pack={context.pack}
-                view={view}
-                send={send}
-                step={view.next}
-              />
-            )}
+            {view.next !== null &&
+              (StepView === undefined ? (
+                (stepPending ?? <ScreenLoading t={t} />)
+              ) : (
+                <StepView
+                  key={view.next.id}
+                  t={t}
+                  locale={locale}
+                  pack={context.pack}
+                  view={view}
+                  send={send}
+                  step={view.next}
+                />
+              ))}
           </>
         )}
       </ScreenBoundary>

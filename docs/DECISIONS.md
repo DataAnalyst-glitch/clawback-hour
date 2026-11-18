@@ -511,3 +511,24 @@ Recorded by ghost-scribe from the owner's statement of 16 Nov 2026 (not seen by 
 Engineering practices adopted: the README opens with a cover image and Live, Video and Crew links (T-186); themed labels always show the plain meaning beside them on the judge board (T-187); a screenshots table, desktop and mobile, after deploy (T-188); a production smoke test against the live site (T-189); a small spec for the MCP server (T-190).
 Rule: Tier 1.5 work stays in Tier 1.5 and Tier 2 work stays in Tier 2.
 Wording cleanup (owner approved 16 Nov 2026): the owner gave full permission to change the wording of any line in any doc, including D1 to D116 in this file, the journal, TODO and steering files, only to remove planning wording about other entries, past winners, scored reviews by a critic and prize hunting, and to use "the owner" in place of the owner's first name. The meaning of every decision is unchanged. Planning notes were removed from the repo (owner decision, 16 Nov 2026), and `npm run hygiene` now has a GATE-WORDS check for the generic phrases. Official-rule notes in `docs/evidence/rules/` are not reworded.
+
+## D118 Engineering depth is visible in the presentation (owner decision, 18 Nov 2026; docs and presentation only)
+Recorded from the owner's statement of 18 Nov 2026 (not seen by Kiro). It adds no product feature for a victim.
+(a) The README gets an "Engineering depth" table with the columns Claim | Risk it guards | Test or proof that catches it (link) | Status. The full detail lives in `docs/evidence/README.md`, which marks every item as Configured, Executed or Verified.
+(b) Later, `/judge` gets a live "Under the hood" panel: the AI pipeline steps, the seal tamper demo, the measured seconds to 1930 and the judge-demo scorecard, with matching video shots.
+(c) Numbers and statuses are written only after the Firebase hybrid AI work. A final truth pass runs after all tests pass, just before submission. Only true, dated statements; nothing is back-dated.
+(d) The README also gets: goals and non-goals (we never file a complaint for the user, never hold money and never give legal advice), known limitations, an architecture diagram with the input, output and failure of each part, and metrics with how each was measured.
+Tracked as T-195 to T-200 in `docs/TODO.md`.
+
+## D119 UI and UX polish comes last, after the Firebase hybrid AI work (owner decision, 18 Nov 2026)
+Recorded from the owner's statement of 18 Nov 2026, after the owner walked the hero path on the live site on 18 Nov 2026 (not seen by Kiro).
+(a) UI and UX polish (T-205 to T-213, P2) happens after the Firebase hybrid AI work.
+(b) Exception: the data-flow break (confirmed amount, time, reference and UPI do not reach the 1930 script or the Complaint Packet) is a P1 bug. It is fixed together with the hybrid AI work (T-201 to T-204, P1).
+
+## D120 Lighthouse gate uses current metrics, not TTI (owner decision, 18 Nov 2026)
+
+Recorded from the owner's statement of 18 Nov 2026. It changes one gate threshold only; it adds no feature and no scope (D102 stays).
+(a) Decision: `lighthouserc.json` keeps performance and accessibility at least 0.9 as errors and adds `largest-contentful-paint` at most 2,500 ms, `total-blocking-time` at most 200 ms and `cumulative-layout-shift` at most 0.1 as errors. `interactive` at most 5,000 ms becomes a warning. `budgets.json` replaces `lighthouse.interactiveMs` with `lcpMs` 2500, `tbtMs` 200 and `cls` 0.1. Collect settings, throttling (500 Kbps, 400 ms RTT, 4x CPU) and three runs are unchanged. Foundation R13.5 (e2e LCP at most 5,000 ms) is unchanged.
+(b) Reason: Lighthouse 10 removed Time to Interactive from the performance score (deprecated since Lighthouse 8) because it is overly sensitive to outlier network requests and long tasks; LCP, Speed Index and TBT replace it. Source: https://developer.chrome.com/blog/lighthouse-10-0 (content rephrased). The project uses Lighthouse 13.6.
+(c) Owner measurements on the PR #48 build (same build, 3 runs each; owner report, not seen by Kiro): TTI 4983 to 5362 ms (noise up to about 350 ms); LCP 2015 to 2033 ms; TBT 53 to 88 ms; CLS 0; Speed Index 2015 to 2033 ms; performance 0.97 to 0.98; accessibility 1.
+(d) Two earlier code fixes aimed at TTI did not move it reliably (AI-port lazy load; after-gate split). The after-gate split stays. Spec notes: foundation R13.3 and R13.6 and the design "Budgets" line carry dated notes. A test (`scripts/budgets-parity.test.ts`) keeps the two files in step.

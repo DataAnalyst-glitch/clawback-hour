@@ -3,6 +3,9 @@
 // created once here and handed to RitualApp. It adds no main and no h1 (the shell has them, foundation R13.1).
 // inclusive-ui R3.3, R6.1 to R6.4 (tasks 6.1, 6.2): focus moves to the new screen heading, and the preview error
 // screen keeps the India helpline, Read aloud and one way back.
+// F-046 (tech.md mobile budgets, judge-board R1.1 pattern): the screens after the Pause Gate come from a separate
+// chunk (lazy-screens.tsx). Until it is ready the screen id is "loading", so focus moves to the real heading
+// when it arrives; the 1930 call link is shown meanwhile, and a failed load shows the calm error with 1930.
 import { getPack, type CountryCode, type Pack } from '@clawback/packs';
 import type { Helpline } from '@clawback/core';
 import { Button } from '@clawback/ui-kit';
@@ -11,19 +14,12 @@ import { useMemo, useState, type ReactNode } from 'react';
 import { HeadingRefProvider, ScreenHeading } from './a11y/screen-heading';
 import { useScreenFocus } from './a11y/use-screen-focus';
 import { chooseScreen, type Route } from './app-screen';
-import { CaseCard, incidentDateOf } from './case/case-card';
-import { copyToBrowserClipboard } from './case/copy-port';
-import { packetRows } from './case/packet-rows';
-import { PacketScreen } from './case/packet-screen';
-import { SealScreen } from './case/seal-screen';
-import { sealView } from './case/seal-view';
-import { runTamperDemo, type TamperDemo } from './case/tamper-copy';
+import type { TamperDemo } from './case/tamper-copy';
 import { countryOptions } from './country/country-list';
-import { CountryPreview } from './country/country-preview';
 import { PauseGate } from './gate/pause-gate';
-import { pauseVerdict, type PauseRuleId, type PauseVerdict } from './gate/pause-check';
-import { PauseCheck } from './gate/pause-check-screen';
+import type { PauseRuleId, PauseVerdict } from './gate/pause-check';
 import type { AppLocale, Translate } from './i18n/translate';
+import { notReady, useAfterGate } from './lazy-screens';
 import { ReadAloud } from './read-aloud/read-aloud';
 import { browserStorage } from './ritual/browser-storage';
 import { HelplineBar } from './ritual/helpline-bar';
@@ -97,20 +93,33 @@ export function HeroApp({
     route,
   });
   const previewPack = useMemo(() => (fullFlow ? null : getPack(country)), [fullFlow, country]);
+  const after = useAfterGate();
+  const screens = after.state.status === 'ready' ? after.state.screens : null;
+  const needsAfterGate =
+    screen === 'preview'
+      ? previewPack?.ok === true
+      : screen === 'card' || screen === 'packet' || screen === 'seal'
+        ? true
+        : controller.view.opened
+          ? controller.view.next !== null
+          : route === 'check';
+  const pending = notReady(after.state, t, after.retry);
 
   // One id per victim screen. A change moves focus to the new heading (the Check result keeps its screen id).
   const screenId =
-    screen === 'preview'
-      ? previewPack?.ok === true
-        ? 'preview'
-        : 'preview-error'
-      : screen === 'card' || screen === 'packet' || screen === 'seal'
-        ? screen
-        : controller.view.opened
-          ? controller.view.next === null
-            ? 'finale'
-            : `step:${controller.view.next.id}`
-          : route;
+    needsAfterGate && screens === null
+      ? after.state.status
+      : screen === 'preview'
+        ? previewPack?.ok === true
+          ? 'preview'
+          : 'preview-error'
+        : screen === 'card' || screen === 'packet' || screen === 'seal'
+          ? screen
+          : controller.view.opened
+            ? controller.view.next === null
+              ? 'finale'
+              : `step:${controller.view.next.id}`
+            : route;
   const headingRef = useScreenFocus(screenId, t);
 
   const backToIndia = () => {
@@ -122,15 +131,19 @@ export function HeroApp({
   if (screen === 'preview') {
     content =
       previewPack?.ok === true ? (
-        <CountryPreview
-          t={t}
-          locale={locale}
-          pack={previewPack.value}
-          country={country}
-          options={options}
-          onCountry={setCountry}
-          onBack={backToIndia}
-        />
+        screens === null ? (
+          pending
+        ) : (
+          <screens.CountryPreview
+            t={t}
+            locale={locale}
+            pack={previewPack.value}
+            country={country}
+            options={options}
+            onCountry={setCountry}
+            onBack={backToIndia}
+          />
+        )
       ) : (
         <PreviewError
           t={t}
@@ -140,69 +153,72 @@ export function HeroApp({
         />
       );
   } else if (screen === 'card') {
-    content = (
-      <CaseCard
-        t={t}
-        locale={locale}
-        pack={context.pack}
-        helpline={controller.view.helpline}
-        nextStepId={controller.view.next?.id ?? null}
-        incidentDate={incidentDateOf(controller.view.details)}
-        onOpenPacket={() => {
-          setCopied(null);
-          setFailed(null);
-          setRoute('packet');
-        }}
-        onOpenSeal={() => {
-          setChecked(false);
-          setDemo(null);
-          setRoute('seal');
-        }}
-      />
-    );
+    content =
+      screens === null ? (
+        pending
+      ) : (
+        <screens.CardRoute
+          t={t}
+          locale={locale}
+          pack={context.pack}
+          helpline={controller.view.helpline}
+          nextStepId={controller.view.next?.id ?? null}
+          details={controller.view.details}
+          onOpenPacket={() => {
+            setCopied(null);
+            setFailed(null);
+            setRoute('packet');
+          }}
+          onOpenSeal={() => {
+            setChecked(false);
+            setDemo(null);
+            setRoute('seal');
+          }}
+        />
+      );
   } else if (screen === 'packet') {
-    const rows = packetRows(context.pack, controller.view.details, controller.view.ackRef);
-    content = (
-      <PacketScreen
-        t={t}
-        pack={context.pack}
-        helpline={controller.view.helpline}
-        rows={rows}
-        copied={copied}
-        failed={failed}
-        onCopy={(caseField) => {
-          const row = rows.find((entry) => entry.caseField === caseField);
-          if (row === undefined || row.value === null) return;
-          void copyToBrowserClipboard(row.value).then((result) => {
-            setCopied(result.ok ? caseField : null);
-            setFailed(result.ok ? null : caseField);
-          });
-        }}
-        onBack={() => {
-          setRoute('card');
-        }}
-      />
-    );
+    content =
+      screens === null ? (
+        pending
+      ) : (
+        <screens.PacketRoute
+          t={t}
+          pack={context.pack}
+          helpline={controller.view.helpline}
+          details={controller.view.details}
+          ackRef={controller.view.ackRef}
+          copied={copied}
+          failed={failed}
+          onCopied={(copiedField, failedField) => {
+            setCopied(copiedField);
+            setFailed(failedField);
+          }}
+          onBack={() => {
+            setRoute('card');
+          }}
+        />
+      );
   } else if (screen === 'seal') {
-    content = (
-      <SealScreen
-        t={t}
-        pack={context.pack}
-        helpline={controller.view.helpline}
-        view={sealView(controller.session.log)}
-        checked={checked}
-        demo={demo}
-        onCheck={() => {
-          setChecked(true);
-        }}
-        onDemo={() => {
-          setDemo(runTamperDemo(controller.session.log));
-        }}
-        onBack={() => {
-          setRoute('card');
-        }}
-      />
-    );
+    content =
+      screens === null ? (
+        pending
+      ) : (
+        <screens.SealRoute
+          t={t}
+          pack={context.pack}
+          helpline={controller.view.helpline}
+          log={controller.session.log}
+          checked={checked}
+          demo={demo}
+          onCheck={() => {
+            setChecked(true);
+          }}
+          onDemoResult={setDemo}
+          onBack={() => {
+            setRoute('card');
+          }}
+        />
+      );
   } else {
     content = (
       <RitualApp
@@ -210,13 +226,17 @@ export function HeroApp({
         locale={locale}
         context={context}
         controller={controller}
+        {...(screens === null ? {} : { StepView: screens.StepScreen })}
+        stepPending={pending}
         onOpenCard={() => {
           setRoute('card');
         }}
         preOpen={(send) => {
           if (route === 'check') {
-            return (
-              <PauseCheck
+            return screens === null ? (
+              pending
+            ) : (
+              <screens.CheckRoute
                 t={t}
                 ticked={ticked}
                 onToggle={(id) => {
@@ -228,9 +248,7 @@ export function HeroApp({
                   );
                 }}
                 result={result}
-                onCheck={() => {
-                  setResult(pauseVerdict(ticked));
-                }}
+                onResult={setResult}
                 onBack={() => {
                   setResult(null);
                   setRoute('gate');

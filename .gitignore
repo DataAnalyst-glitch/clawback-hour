@@ -28,3 +28,6 @@ docs/evidence/transcripts/raw/*
 
 # Lighthouse raw reports stay local; numbers live in docs/evidence
 .lighthouseci/
+
+# Local gate output from the owner's terminal
+check-out.txt

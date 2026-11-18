@@ -461,3 +461,51 @@ Master plan note (16 Nov 2026, owner statement, not seen by Kiro): the work plan
 
 ## Added 16 Nov 2026 (judge-board spec run, records only)
 Note (D115a, T-187): the judge board `/judge` and `npm run judge-demo` are written (spec `.kiro/specs/judge-board/`, tasks 1.1 to 6.2 "built, awaiting owner run"). Nothing was run. Owner runs `npm run format && npm run check`, then `npm run check:ci` (e2e `e2e/judge.spec.ts`), then `npm run judge-demo`. Open points: Telugu `judge.*` strings need a native reader (T-020); the Coven SVG `?url` imports and the demo JSON import are unproven under tsc and Vite; the README proof-table row for `npm run judge-demo` stays Planned until a pasted run; add `/judge` to the live smoke test (T-189) and the screenshots table (T-188). No new decision and no new scope.
+
+## Added 16 Nov 2026 (evidence-extractor spec run, records only)
+Notes (no new decision, no new scope; the spec `.kiro/specs/evidence-extractor/` was built on 16 Nov, ahead of its 19 Nov calendar day, at the owner's request; nothing was run):
+- T-073: still open. No Firebase project, App Check token or package exists. This run added only `apps/web/src/ai/firebase-port.ts` (placeholder, not wired).
+- T-074: partly done. The pure pipeline (mask, request builder, schema validator, cite-or-drop, ports, eval runner) is built "awaiting owner run". Open for 19 Nov: the real model port, inference-source badge, cloud fallback.
+- T-076: partly done. Masking runs first in `buildRequest`, but the cut-then-mask order leaves up to 12 digits of a secret that straddles the 2000-character cut (F-043). Owner decision: mask first, then cut, in `runExtraction` and `buildRequest`, with tests changed by web-weaver.
+- T-161: built "awaiting owner run": Requirement 8 and four injection fixtures in `apps/web/src/ai/evals/evals.test.ts`. Residual risk in F-043 item 2.
+- T-172: decided in `design.md` ("T-172: env names"): `VITE_FIREBASE_API_KEY`, `VITE_FIREBASE_AUTH_DOMAIN`, `VITE_FIREBASE_PROJECT_ID`, `VITE_FIREBASE_APP_ID`, `VITE_FIREBASE_APPCHECK_SITE_KEY`, added to `.env.example` on 19 Nov as empty `NAME=` lines; foundation R6.2 text unchanged.
+- Owner runs `npm run format && npm run check`, then `npm run check:ci`.
+
+Note (16 Nov 2026, evidence-extractor follow-up, records only): T-076 masking order fixed in code and tests, awaiting owner run (F-043 item 1, F-044): mask the full paste first, then cut to 2000; helper `apps/web/src/ritual/cut-masked.ts`; tests `apps/web/src/ai/mask-before-cut.test.ts`. Still open for the owner: edit Requirement 5.1 in `.kiro/specs/evidence-extractor/requirements.md` and the pipeline line in `design.md` to say "mask, then cut".
+
+## Added 18 Nov 2026 (F-046 Lighthouse fix, records)
+
+| ID | Item | Source | Status |
+| --- | --- | --- | --- |
+| T-194 | Lighthouse TTI 5024 ms on PR #48 (limit 5000 ms): the AI pipeline and every screen after the Pause Gate move out of the entry chunk (`apps/web/src/ritual/ai-ports.ts`, `apps/web/src/after-gate-screens.tsx`, `apps/web/src/lazy-screens.tsx`); no budget changed. OWNER: `npm run check`, `npm run build`, `npm run lhci`, and confirm `sw.js` precaches the new chunks. The move of build and budgets into `npm run check` waits for an owner decision on foundation R4.2 | F-046, tech.md mobile budgets | (built; owner check pending) |
+
+## Added 18 Nov 2026 (owner decisions D118 and D119, records only)
+
+Engineering depth (D118). Statuses and numbers are written only after the hybrid AI work, and only when true and dated.
+
+| ID | Item | Source | Status |
+| --- | --- | --- | --- |
+| T-195 | README "Engineering depth" table skeleton (Claim, Risk it guards, Test or proof that catches it (link), Status), at the README rewrite after the hybrid AI work | D118(a) | Open |
+| T-196 | `docs/evidence/README.md`: three-state index (Configured, Executed, Verified) for every item in the table | D118(a) | Open |
+| T-197 | Hygiene test: every ticked row in the README engineering-depth table links to a file that exists | D118(a) | Open |
+| T-198 | `/judge` "Under the hood" panel (AI pipeline steps, seal tamper demo, measured seconds to 1930, judge-demo scorecard) in the UI window, with matching video shots | D118(b), D119 | Open |
+| T-199 | Final truth pass of README, evidence and video text after all tests pass, just before submission; dated, never back-dated | D118(c) | Open |
+| T-200 | README sections: goals and non-goals (we never file a complaint for the user, never hold money, never give legal advice), known limitations, architecture diagram with input, output and failure per part, metrics with how they were measured | D118(d) | Open |
+
+From the owner's walk of the live hero path on 18 Nov 2026. P1 is fixed with the hybrid AI work; P2 comes after it (D119).
+
+| ID | Item | Source | Status |
+| --- | --- | --- | --- |
+| T-201 | P1 data-flow break: the confirmed amount, time, reference and UPI do not reach the 1930 script or the Complaint Packet (the packet shows every field as "to fill"). Add an e2e test that types a value in a step and finds it in the script and in the packet | D119(b), owner walk | Open |
+| T-202 | P1: the 1930 script is generic and has the line "I am calling 1930" | D119(b), owner walk | Open |
+| T-203 | P1: the A++ bottom bar takes half the screen, its label wraps, it covers content and rides above the keyboard | D119(b), owner walk | Open |
+| T-204 | P1: browser autofill (password, card, address) appears on case fields; set `autocomplete` and `inputmode` | D119(b), owner walk | Open |
+| T-205 | P2: one primary button per screen, with a progress indicator | D119(a), owner walk | Open |
+| T-206 | P2: scam type as tap chips | D119(a), owner walk | Open |
+| T-207 | P2: Telugu mode still shows English field names, placeholders and the helpline name | D119(a), owner walk | Open |
+| T-208 | P2: Telugu read-aloud label wording | D119(a), owner walk | Open |
+| T-209 | P2: "Checked 6 Jul 2017" must show the circular date and our verified date separately | D119(a), owner walk | Open |
+| T-210 | P2: "Not known yet" should ask for the date of the bank message | D119(a), owner walk | Open |
+| T-211 | P2, check first: a white circle on `/judge` | D119(a), owner walk | Open |
+| T-212 | P2, check first: a masked reference ending 497 was shown when the pasted reference ended 901. Find out whether this is display or data before it is treated as polish | D119(a), owner walk | Open |
+| T-213 | P2: an e2e test for the A++ text size | D119(a), owner walk | Open |

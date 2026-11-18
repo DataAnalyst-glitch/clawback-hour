@@ -60,7 +60,7 @@ Status (16 Nov 2026): written, not reviewed. Nothing was run; no box is ticked. 
 
 ### 6. After Tier 1
 
-- [ ] 6.1 Read aloud in English and Telugu (Tier 1.5, D86c). Requirements: R1.2. Not started.
+- [ ] 6.1 Read aloud in English and Telugu (Tier 1.5, D86c). Requirements: R1.2. Not started. Built under inclusive-ui wave 3 (task 3.4); to be confirmed in the spec-to-code review.
 - [ ] 6.2 Voice input (Deferred, `docs/AFTER_HACKATHON.md`). Requirement: R2.1.
 
 ### 7. Fix wave after the 16 Nov review (Tier 1; web-weaver tests first, then pumpkin-smith code)
