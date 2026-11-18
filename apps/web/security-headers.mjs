@@ -30,6 +30,12 @@ const FIREBASE_CONNECT = [
  * name the SDK cannot load reCAPTCHA under require-trusted-types-for 'script'.
  */
 const FIREBASE_TT_POLICY = 'firebase-js-sdk-policy';
+/**
+ * T-074 (19 Nov 2026 live test): enterprise.js itself assigns a plain string to a script src, which only a policy
+ * named "default" can accept. Our default policy (src/recaptcha-trusted-types.ts) accepts only the two
+ * reCAPTCHA script prefixes and refuses HTML and script from strings.
+ */
+const DEFAULT_TT_POLICY = 'default';
 
 const CSP = [
   "default-src 'none'",
@@ -47,7 +53,7 @@ const CSP = [
   "object-src 'none'",
   'upgrade-insecure-requests',
   "require-trusted-types-for 'script'",
-  `trusted-types clawback ${FIREBASE_TT_POLICY}`,
+  `trusted-types clawback ${FIREBASE_TT_POLICY} ${DEFAULT_TT_POLICY}`,
 ].join('; ');
 
 /** @type {Readonly<Record<string, string>>} */
