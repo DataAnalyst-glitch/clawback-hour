@@ -76,5 +76,6 @@ Agents cannot run the gates (D108). Read every change against this list before h
 - A new React package needs `@types/react` and the node types.
 - axe: colour contrast and label-in-name.
 - A test with a 100,000-character input gets a 60_000 ms timeout.
+- Targeted sandbox runs miss repo-wide guard tests. Whenever a screen, locale or `app.css` file changes, the targeted run also includes `apps/web/src/i18n/catalogs.test.ts` and `apps/web/src/ritual/screens-hygiene.test.ts`. They scan every `.tsx` file in `apps/web/src/ritual/`, test files included.
 
 Commit subject lines are counted by a tool before they are given, at most 72 characters.
