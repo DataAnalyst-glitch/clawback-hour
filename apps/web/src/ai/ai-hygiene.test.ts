@@ -5,7 +5,7 @@
 //  - test files (*.test.ts, *.test.tsx, *.spec.ts, *.spec.tsx) are not scanned as sources;
 //  - the repo's package.json files are the root, apps/*, packages/* and mcp/* (the workspaces).
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { expect, test } from 'vitest';
 
@@ -96,18 +96,56 @@ const FORBIDDEN_IN_AI: readonly [string, RegExp][] = [
   ['dangerouslySetInnerHTML', /dangerouslySetInnerHTML/],
 ];
 
+// T-074 (19 Nov 2026, D100(b)): the real adapter needs two narrow exceptions, each limited to one file.
+// - firebase-runtime.ts is the only file that imports the Firebase SDK, and only these four entry points. It is
+//   loaded with import() (firebase-port.ts), so the SDK is a lazy chunk.
+// - appcheck-debug.ts is the only file that touches localStorage, and only to read the App Check debug token
+//   the owner sets by hand (docs/RUNBOOK.md). Nothing in apps/web/src/ai writes to storage.
+const SDK_FILE = 'ai/firebase-runtime.ts';
+const SDK_SPECIFIERS = [
+  'firebase/ai',
+  'firebase/app',
+  'firebase/app-check',
+  'firebase/remote-config',
+];
+const DEBUG_TOKEN_FILE = 'ai/appcheck-debug.ts';
+
 test('evidence-extractor R9.4: no source in apps/web/src/ai calls the network, storage, a log or eval', () => {
   for (const [name, pattern] of FORBIDDEN_IN_AI) {
-    const offenders = aiSources().filter((file) => pattern.test(code(file)));
+    const offenders = aiSources().filter((file) => {
+      const text = code(file);
+      if (name === 'localStorage' && slash(file).endsWith(DEBUG_TOKEN_FILE)) {
+        // Only a read is allowed here: every use is localStorage.getItem.
+        return text.replaceAll(/localStorage\.getItem\(/g, '').includes('localStorage');
+      }
+      return pattern.test(text);
+    });
     expect(offenders.map(slash), name).toEqual([]);
   }
 });
 
-test('evidence-extractor R9.5: no source in apps/web/src/ai imports an AI or Firebase package', () => {
+test('evidence-extractor R9.5: only firebase-runtime.ts imports the Firebase SDK, and only four entry points', () => {
+  const sdkFiles: string[] = [];
   for (const file of aiSources()) {
-    for (const specifier of specifiers(code(file))) {
-      expect(isAiPackage(specifier), `${slash(file)} ${specifier}`).toBe(false);
-    }
+    const found = specifiers(code(file)).filter(isAiPackage);
+    if (found.length === 0) continue;
+    sdkFiles.push(slash(file));
+    expect(slash(file).endsWith(SDK_FILE), slash(file)).toBe(true);
+    for (const specifier of found) expect(SDK_SPECIFIERS, specifier).toContain(specifier);
+  }
+  expect(sdkFiles.filter((f) => f.endsWith(SDK_FILE))).toHaveLength(1);
+});
+
+test('evidence-extractor R9.5: firebase-runtime.ts is reached only through import()', () => {
+  for (const file of [...aiSources(), ...otherSources()]) {
+    const text = code(file);
+    const staticImports = [
+      ...text.matchAll(/\b(?:import|export)\s+(?!type\s)[^'";]*?\s*from\s*['"]([^'"]+)['"]/g),
+    ].map((m) => m[1] ?? '');
+    expect(
+      staticImports.filter((s) => /(^|\/)firebase-runtime$/.test(s)),
+      slash(file),
+    ).toEqual([]);
   }
 });
 
@@ -155,26 +193,47 @@ function packageFiles(): string[] {
   return files;
 }
 
-test('evidence-extractor R9.4: no package.json lists a Firebase or generative AI package', () => {
+// T-074 (19 Nov 2026): exactly one AI package is allowed: `firebase` 13.4.0 (exact pin) in the web app's
+// dependencies. Any other Firebase, genai or generative-ai package, or firebase anywhere else, fails.
+test('evidence-extractor R9.4: the only AI package is firebase 13.4.0 in the web app dependencies', () => {
   const files = packageFiles();
   expect(files.length).toBeGreaterThanOrEqual(5);
   const sections = ['dependencies', 'devDependencies', 'peerDependencies', 'optionalDependencies'];
+  const found: string[] = [];
   for (const file of files) {
     const parsed = JSON.parse(readFileSync(file, 'utf8')) as Record<string, unknown>;
+    const where = slash(relative(ROOT, file));
     for (const section of sections) {
-      const names = Object.keys(parsed[section] ?? {});
-      for (const name of names) {
-        expect(/firebase|genai|generative-ai/i.test(name), `${slash(file)} ${name}`).toBe(false);
+      const table: unknown = parsed[section] ?? {};
+      if (typeof table !== 'object' || table === null) continue;
+      for (const name of Object.keys(table)) {
+        if (/firebase|genai|generative-ai/i.test(name)) {
+          found.push(`${where} ${section} ${name} ${String(Reflect.get(table, name))}`);
+        }
       }
     }
   }
+  expect(found).toEqual(['apps/web/package.json dependencies firebase 13.4.0']);
 });
 
 // ---- (d) .env.example (R9.4) ----
 
-test('evidence-extractor R9.4: .env.example has no Firebase client name yet and no key value', () => {
+// T-074, T-172 (19 Nov 2026): the five public names and the debug token name are listed, all with empty values.
+test('evidence-extractor R9.4: .env.example lists the Firebase client names and the debug token, all empty', () => {
   const text = readFileSync(join(ROOT, '.env.example'), 'utf8');
-  expect(text.includes('VITE_FIREBASE')).toBe(false);
+  for (const name of [
+    'VITE_FIREBASE_API_KEY',
+    'VITE_FIREBASE_AUTH_DOMAIN',
+    'VITE_FIREBASE_PROJECT_ID',
+    'VITE_FIREBASE_APP_ID',
+    'VITE_FIREBASE_APPCHECK_SITE_KEY',
+    'VITE_APPCHECK_DEBUG_TOKEN',
+  ]) {
+    expect(
+      text.split(/\r?\n/).map((l) => l.trim()),
+      name,
+    ).toContain(`${name}=`);
+  }
   expect(/AIza[0-9A-Za-z_-]{10,}/.test(text)).toBe(false);
   for (const line of text.split(/\r?\n/)) {
     const match = /^([A-Z0-9_]+)\s*=(.*)$/.exec(line);

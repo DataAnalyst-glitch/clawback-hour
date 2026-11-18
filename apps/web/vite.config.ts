@@ -25,11 +25,22 @@ function securityHeadersPlugin(): Plugin {
   };
 }
 
+// T-074, F26: the App Check debug token may be read only by the development server. In every build its name is
+// replaced with undefined, so a token in apps/web/.env.local can never be compiled into a bundle.
+function noDebugTokenInBuild(): Plugin {
+  return {
+    name: 'clawback-no-debug-token-in-build',
+    apply: 'build',
+    config: () => ({ define: { 'import.meta.env.VITE_APPCHECK_DEBUG_TOKEN': 'undefined' } }),
+  };
+}
+
 export default defineConfig({
   build: { target: 'es2022', manifest: true },
   preview: { port: 4173, strictPort: true },
   plugins: [
     securityHeadersPlugin(),
+    noDebugTokenInBuild(),
     VitePWA({
       registerType: 'prompt',
       injectRegister: false,
