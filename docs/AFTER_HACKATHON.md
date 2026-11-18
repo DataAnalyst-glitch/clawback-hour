@@ -31,3 +31,17 @@ Ideas that arrive after the FINAL LOCK (D102) go here, not into the build.
   - Where the videos are hosted without third-party scripts (tech.md), and how they work offline.
   - UK and US need their own sign languages (BSL, ASL), each with its own interpreters.
   - Until then, the Deaf path is text: the "Cannot call? Report online" link and the family message (inclusive-ui R4).
+
+## Moved out by D121 (owner decision, 18 Nov 2026)
+
+The D115(b) list minus the two items D121 keeps (Reply Decoder D50 on-device, Incident Narrator D49 in the cloud on masked text). Not built and not claimed. The reason for each is the same D121 rule, with the extra point noted.
+- Scam Alert Cards (D87): no hackathon rule or video shot needs them; each card would also need its own official-source check.
+- Aftercare build (D98, D99): no rule or video shot needs it; D98 and D99 ship together or not at all.
+- Link and APK check (D77): no rule or video shot needs it.
+- Curated alert feed (D101): no rule or video shot needs it; it is first in the cut order of row 5.
+- Spirit Pages (low-bandwidth text pages): no rule or video shot needs them.
+- A6 card: no rule or video shot needs it.
+- Stitch View (one case shown five ways): no rule or video shot needs it.
+- Family mode (guardian link): no rule or video shot needs it.
+- Safe-word spec: no rule or video shot needs it.
+- Recovery-shield spec: no rule or video shot needs it.

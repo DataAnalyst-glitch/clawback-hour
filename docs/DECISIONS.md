@@ -532,3 +532,53 @@ Recorded from the owner's statement of 18 Nov 2026. It changes one gate threshol
 (b) Reason: Lighthouse 10 removed Time to Interactive from the performance score (deprecated since Lighthouse 8) because it is overly sensitive to outlier network requests and long tasks; LCP, Speed Index and TBT replace it. Source: https://developer.chrome.com/blog/lighthouse-10-0 (content rephrased). The project uses Lighthouse 13.6.
 (c) Owner measurements on the PR #48 build (same build, 3 runs each; owner report, not seen by Kiro): TTI 4983 to 5362 ms (noise up to about 350 ms); LCP 2015 to 2033 ms; TBT 53 to 88 ms; CLS 0; Speed Index 2015 to 2033 ms; performance 0.97 to 0.98; accessibility 1.
 (d) Two earlier code fixes aimed at TTI did not move it reliably (AI-port lazy load; after-gate split). The after-gate split stays. Spec notes: foundation R13.3 and R13.6 and the design "Budgets" line carry dated notes. A test (`scripts/budgets-parity.test.ts`) keeps the two files in step.
+
+## D121 Scope and category (owner decision, 18 Nov 2026)
+
+Recorded from the owner's chat of 18 Nov 2026 (not seen by Kiro). It narrows scope; D102 stays.
+(a) Scope is Tier 1 plus only the Tier 1.5 items that a hackathon rule or the video needs: Reply Decoder on-device (D50), Incident Narrator in the cloud on masked text (D49), the P1 data-flow fix (T-201) and visible Kiro depth.
+(b) Everything else in D115(b) stays in `docs/AFTER_HACKATHON.md`, each with a one-line reason.
+(c) Kiroween category: Frankenstein. The parts stitched together: on-device AI, cloud AI on masked text, verified pack data, the hash-chained Case Seal, an offline PWA, read-aloud, and the MCP server and Power. This answers T-092.
+
+## D122 Release train (owner decision, 18 Nov 2026)
+
+Recorded from the owner's chat of 18 Nov 2026 (not seen by Kiro). Process only.
+(a) `main` is production (the live site); `dev` is integration. Every pull request targets `dev`.
+(b) Production merges happen only twice: 24 Nov (Go/No-Go, after hybrid AI and the P1 fix) and 29 Nov (final, after the video and the truth pass; tagged `v1.0.0` with a GitHub Release and a CHANGELOG).
+(c) Deploy previews and branch deploys cost no Netlify credits; production deploys do.
+(d) Written rollback plan: redeploy the previous Netlify production deploy.
+
+## D123 Verified Helpline MCP (owner decision, 18 Nov 2026)
+
+Recorded from the owner's chat of 18 Nov 2026 (not seen by Kiro). Extends D114.
+(a) The existing pack-validator MCP server gains `get_official_helpline(country)` (official scam-reporting channel, source URL, verified date) and `verify_contact(number or URL, country)`, which returns "verified" or "not in official sources", never "scam".
+(b) Read-only, no personal data, local stdio; shipped as the Kiro Power and as a standard MCP server. Scope: official scam-reporting channels for IN, UK and US only; a hosted version is roadmap.
+(c) The app's AI outputs pass the same verifier before display (links T-090(c)).
+(d) Why: public reports of AI answers that showed fake support numbers (to verify into facts.json before any public use).
+
+## D124 Hybrid AI proof for judges (owner decision, 18 Nov 2026)
+
+Recorded from the owner's chat of 18 Nov 2026 (not seen by Kiro). Builds on D100 and D120.
+(a) One-sentence reason for hybrid: bank details stay on the device, it works with weak or no network, and the cloud sees only masked text after consent.
+(b) Every AI output shows a source badge with measured latency. A consent screen shows the exact masked text before any cloud call.
+(c) Remote Config is the kill switch and the source of the model name. App Check is enforced.
+(d) Failure drills (offline, on-device model missing or downloading, App Check failure, quota) each end in a working path with the right badge, and are runnable from `/judge`.
+(e) The Firebase SDK and the AI code load lazily, never in the entry chunk (D120 budgets). The hybrid API is taken from the official Firebase docs at T-074, not from memory.
+
+## D125 Presentation and launch kit (owner decision, 18 Nov 2026)
+
+Recorded from the owner's chat of 18 Nov 2026 (not seen by Kiro). Documents and video only.
+(a) One working-backwards PR/FAQ is the single source for the README top, the Devpost stories, the startup page and the blog outline.
+(b) README first screen: logo, one-line value, badges, Live, Video, a "For judges (3 minutes)" box where every step has "You should see", and a GIF. Exactly four tables: rules to where to see it (both hackathons), feature status (works / data-only preview / roadmap), hybrid AI behaviour per condition, engineering depth (D118). A five-question judge FAQ and Devpost testing instructions (browser version, on-device model setup, what happens without it; no keys or personal data).
+(c) Video: one footage, two cuts (Kiroween, #BuildHybridAI), under 3 minutes, keynote order (problem moment, live demo, how it works, impact, call to action), no third-party trademarks, English subtitles.
+(d) `ROADMAP.md` with Now / Next / Later and no promised dates. An embeddable widget for banks and fintechs is "Next", built only if the 25 to 26 Nov buffer is free; its demo page uses an invented bank name only.
+(e) Startup page hosted free (for example GitHub Pages); the startup framing is pending the owner.
+
+## D126 Engineering practice gaps closed (owner decision, 18 Nov 2026)
+
+Recorded from the owner's chat of 18 Nov 2026 (not seen by Kiro). Process and tests only.
+(a) A user-journey e2e test types values and asserts them in the 1930 script and the Complaint Packet (with T-201).
+(b) Two-key rule: tests are written by web-weaver, not by the code author, and a different agent does a read-only review before every merge into `dev`.
+(c) A blameless postmortem for the empty Complaint Packet.
+(d) A production readiness review (PRR) document, a release checklist and a rollback plan exist before the 24 Nov merge.
+(e) Keep docs lean: no doc that does not change a decision, a test or what judges see.

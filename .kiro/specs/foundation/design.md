@@ -234,6 +234,8 @@ and "state as of step n" are `reduceCase(log.slice(0, n), config)`.
 
 ### CI workflow
 
+Note (18 Nov 2026, owner decision D122, T-214): the trigger below is now `branches: [main, dev]`, because every pull request targets `dev`. The rest of the line is unchanged.
+
 `.github/workflows/ci.yml`: `on: pull_request: branches: [main]`; `permissions: contents: read`;
 `concurrency: group: ci-${{ github.ref }}, cancel-in-progress: true`; one job, `timeout-minutes: 25`, `ubuntu-latest`;
 steps: checkout (`fetch-depth: 0`, `persist-credentials: false`), setup-node 24 with npm cache, `npm ci`,
