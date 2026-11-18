@@ -2,10 +2,12 @@
 // uses until the real adapter exists. No AI call is made here and no network is used (D100b: the model ports
 // live in apps/web/src/ai/; the real one is wired on 19 Nov). This is the only file outside that folder that
 // imports from it, and it does so only with `import type` and import(), so the AI code is a lazy chunk (F-046).
-// - portFor builds the pipeline port over a model. The default model is "unavailable": it refuses with the
-//   kill-switch code, so the manual entry path is always offered (E-KILL-SWITCH, reliability steering).
+// - portFor builds the pipeline port over a model. The default model is the Firebase model (T-074, 19 Nov 2026),
+//   which is the "unavailable" model when its config is missing; it refuses with the kill-switch code, so the
+//   manual entry path is always offered (E-KILL-SWITCH, reliability steering).
 // - `?drill=ai-down` and `?drill=slow` pick a drill model for the Failure Drill (judge mode, task 4.3). This is a
 //   visible reliability switch, not a hidden one.
+import type { createFirebaseModel } from '../ai/firebase-port';
 import type { ModelPort } from '../ai/model-port';
 import type { createDrillModel, createUnavailableModel } from '../ai/model-ports';
 import type { createPipelinePort } from '../ai/pipeline-port';
@@ -48,24 +50,33 @@ export interface AiModules {
   readonly createPipelinePort: typeof createPipelinePort;
   readonly createDrillModel: typeof createDrillModel;
   readonly createUnavailableModel: typeof createUnavailableModel;
+  /** Optional so an injected loader may leave it out; then the unavailable model is used. */
+  readonly createFirebaseModel?: typeof createFirebaseModel;
 }
 
 export type AiLoader = () => Promise<AiModules>;
 
 async function loadAiModules(): Promise<AiModules> {
-  const [pipeline, models] = await Promise.all([
+  const [pipeline, models, firebase] = await Promise.all([
     import('../ai/pipeline-port'),
     import('../ai/model-ports'),
+    import('../ai/firebase-port'),
   ]);
   return {
     createPipelinePort: pipeline.createPipelinePort,
     createDrillModel: models.createDrillModel,
     createUnavailableModel: models.createUnavailableModel,
+    createFirebaseModel: firebase.createFirebaseModel,
   };
 }
 
+// T-074: with no drill, the Firebase model is used. It is itself the unavailable model when the config is
+// missing, there is no browser document, or the Remote Config kill switch is on (manual path).
 function modelFor(ai: AiModules, drill: Drill | null): ModelPort {
-  return drill === null ? ai.createUnavailableModel() : ai.createDrillModel(drill);
+  if (drill !== null) return ai.createDrillModel(drill);
+  return ai.createFirebaseModel === undefined
+    ? ai.createUnavailableModel()
+    : ai.createFirebaseModel();
 }
 
 /**
