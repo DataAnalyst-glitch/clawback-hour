@@ -39,7 +39,7 @@ const REQUIRED: Record<string, string[]> = {
   'object-src': ["'none'"],
   'upgrade-insecure-requests': [],
   'require-trusted-types-for': ["'script'"],
-  'trusted-types': ['clawback', 'firebase-js-sdk-policy'],
+  'trusted-types': ['clawback', 'firebase-js-sdk-policy', 'default'],
 };
 
 describe('security headers', () => {
@@ -70,10 +70,12 @@ describe('security headers', () => {
     }
   });
 
-  test('foundation R12.3: CSP requires Trusted Types with the clawback and Firebase SDK policies only', () => {
+  // T-074 (19 Nov 2026): plus "default", for the reCAPTCHA-only default policy. Never '*' or 'allow-duplicates'.
+  test('foundation R12.3: CSP requires Trusted Types with the clawback, Firebase SDK and default policies only', () => {
     const d = cspDirectives();
     expect(d.get('require-trusted-types-for')).toEqual(["'script'"]);
-    expect(d.get('trusted-types')).toEqual(['clawback', 'firebase-js-sdk-policy']);
+    expect(d.get('trusted-types')).toEqual(['clawback', 'firebase-js-sdk-policy', 'default']);
+    expect(d.get('trusted-types')).not.toContain("'allow-duplicates'");
   });
 
   test('foundation R12.5: Permissions-Policy disables camera, microphone and geolocation', () => {

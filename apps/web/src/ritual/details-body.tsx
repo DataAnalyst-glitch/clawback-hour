@@ -3,33 +3,88 @@
 // slow or refuses, the person sees a calm message and the fields below stay open for manual entry (R2.3).
 // Mode 'confirm': each value has a "This is correct" button; a reference that fails its format cannot be confirmed.
 // The typed message is held in this screen only and is cleared after reading. It is never stored (safety rule 1).
-import { useState } from 'react';
+// D124 (T-218, T-220, 19 Nov 2026): when the helper on this device is not ready, or its answer could not be used,
+// and the person has not agreed to cloud help yet, a calm panel shows the exact masked text that would be sent
+// (the same string the helper sends) with two choices. Only "Use cloud help for this message" records consent
+// and tries again with that same text. After an answer, one line says where it was made and how long it took.
+import { useEffect, useRef, useState } from 'react';
 import { DETAIL_KEYS, type DetailKey } from './details';
 import { errorMessageKey } from './error-text';
-import { runExtraction, type ManualCode } from './extraction-port';
-import { portFor } from './ai-ports';
+import { runExtraction, textForHelper, type ManualCode } from './extraction-port';
+import { grantCloudConsent, portFor, type HelperAnswer } from './ai-ports';
 import { browserScheduler } from './scheduler';
 import type { ScreenProps } from './screen-props';
+
+const BADGE_KEY: Readonly<Record<HelperAnswer['source'], string>> = {
+  device: 'ritual.details.badge.device',
+  cloud: 'ritual.details.badge.cloud',
+  unknown: 'ritual.details.badge.unknown',
+};
+
+function seconds(latencyMs: number, locale: string): string {
+  return new Intl.NumberFormat(`${locale}-IN`, {
+    minimumFractionDigits: 1,
+    maximumFractionDigits: 1,
+  }).format(latencyMs / 1000);
+}
 
 export function DetailsBody(props: ScreenProps & { readonly mode: 'details' | 'confirm' }) {
   const { t, locale, view, send, mode } = props;
   const [text, setText] = useState('');
   const [busy, setBusy] = useState(false);
   const [manual, setManual] = useState<ManualCode | null>(null);
+  const [declined, setDeclined] = useState(false);
+  /** The exact masked text the cloud would get, while the consent panel is open. */
+  const [offer, setOffer] = useState<string | null>(null);
+  const [cloudAgreed, setCloudAgreed] = useState(false);
+  const [badge, setBadge] = useState<HelperAnswer | null>(null);
+  const offerHeading = useRef<HTMLHeadingElement>(null);
 
-  const extract = async (): Promise<void> => {
+  useEffect(() => {
+    if (offer !== null) offerHeading.current?.focus();
+  }, [offer]);
+
+  const extract = async (source: string, agreed: boolean): Promise<void> => {
     setBusy(true);
     setManual(null);
-    const outcome = await runExtraction(portFor(window.location.search), text, locale, {
-      scheduler: browserScheduler,
+    setDeclined(false);
+    setBadge(null);
+    const heard: { meta: HelperAnswer | null } = { meta: null };
+    const port = portFor(window.location.search, undefined, {
+      onAnswer: (meta) => {
+        heard.meta = meta;
+      },
     });
+    const outcome = await runExtraction(port, source, locale, { scheduler: browserScheduler });
     setBusy(false);
     if (outcome.kind === 'proposed') {
       setText('');
+      setOffer(null);
+      setBadge(heard.meta);
       send({ type: 'proposeFields', fields: outcome.fields });
+      return;
+    }
+    const deviceUnusable =
+      outcome.code === 'E-AI-NO-DEVICE' ||
+      (outcome.code === 'E-AI-INVALID' && heard.meta?.source === 'device');
+    if (!agreed && deviceUnusable) {
+      setOffer(textForHelper(source));
     } else {
       setManual(outcome.code);
     }
+  };
+
+  const acceptCloud = async (masked: string): Promise<void> => {
+    setOffer(null);
+    try {
+      await grantCloudConsent();
+    } catch {
+      // The consent code could not load (offline before it was cached): manual path, nothing was sent.
+      setManual('E-KILL-SWITCH');
+      return;
+    }
+    setCloudAgreed(true);
+    await extract(masked, true);
   };
 
   const shown: readonly DetailKey[] =
@@ -57,16 +112,55 @@ export function DetailsBody(props: ScreenProps & { readonly mode: 'details' | 'c
           <button
             type="button"
             className="button button-secondary"
-            disabled={busy || text.trim() === ''}
+            disabled={busy || offer !== null || text.trim() === ''}
             onClick={() => {
-              void extract();
+              void extract(text, cloudAgreed);
             }}
           >
             {t('ritual.details.extract')}
           </button>
           {busy && <p role="status">{t('ritual.details.extracting')}</p>}
           {manual !== null && <p role="status">{t(errorMessageKey(manual))}</p>}
+          {declined && <p role="status">{t('ritual.details.manual')}</p>}
+          {offer !== null && (
+            <section className="notice-box" aria-labelledby="cloud-offer-title">
+              <h3 id="cloud-offer-title" ref={offerHeading} tabIndex={-1}>
+                {t('ritual.cloud.title')}
+              </h3>
+              <p>{t('ritual.cloud.body')}</p>
+              <p className="hint">{t('ritual.cloud.preview')}</p>
+              <pre className="cloud-preview" data-testid="cloud-preview">
+                {offer}
+              </pre>
+              <button
+                type="button"
+                className="button button-primary"
+                disabled={busy}
+                onClick={() => {
+                  void acceptCloud(offer);
+                }}
+              >
+                {t('ritual.cloud.use')}
+              </button>
+              <button
+                type="button"
+                className="button button-secondary"
+                disabled={busy}
+                onClick={() => {
+                  setOffer(null);
+                  setDeclined(true);
+                }}
+              >
+                {t('ritual.cloud.decline')}
+              </button>
+            </section>
+          )}
         </div>
+      )}
+      {badge !== null && (
+        <p className="hint" data-testid="ai-source">
+          {t(BADGE_KEY[badge.source], { seconds: seconds(badge.latencyMs, locale) })}
+        </p>
       )}
       {mode === 'confirm' && shown.length === 0 && <p>{t('ritual.confirm.empty')}</p>}
       {shown.map((key) => {

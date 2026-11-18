@@ -7,7 +7,7 @@
 //   manual entry path is always offered (E-KILL-SWITCH, reliability steering).
 // - `?drill=ai-down` and `?drill=slow` pick a drill model for the Failure Drill (judge mode, task 4.3). This is a
 //   visible reliability switch, not a hidden one.
-import type { createFirebaseModel } from '../ai/firebase-port';
+import type { AnswerMeta, createFirebaseModel } from '../ai/firebase-port';
 import type { ModelPort } from '../ai/model-port';
 import type { createDrillModel, createUnavailableModel } from '../ai/model-ports';
 import type { createPipelinePort } from '../ai/pipeline-port';
@@ -70,25 +70,55 @@ async function loadAiModules(): Promise<AiModules> {
   };
 }
 
+/** Where an answer was made and how long it took, as the screen sees it (D124, T-220 source badge). */
+export type HelperAnswer = AnswerMeta;
+
+/** What the screen hears about an answer: where it ran and how long it took (D124, T-220 source badge). */
+export interface PortHooks {
+  readonly onAnswer?: (meta: AnswerMeta) => void;
+}
+
+// T-074 (19 Nov 2026): one Firebase model per page. A second port (the next tap, or the retry after consent)
+// reuses it, so the Firebase app, App Check and the Remote Config read are started only once.
+let sharedFirebaseModel: ModelPort | null = null;
+let answerListener: PortHooks['onAnswer'];
+
 // T-074: with no drill, the Firebase model is used. It is itself the unavailable model when the config is
 // missing, there is no browser document, or the Remote Config kill switch is on (manual path).
 function modelFor(ai: AiModules, drill: Drill | null): ModelPort {
   if (drill !== null) return ai.createDrillModel(drill);
-  return ai.createFirebaseModel === undefined
-    ? ai.createUnavailableModel()
-    : ai.createFirebaseModel();
+  if (ai.createFirebaseModel === undefined) return ai.createUnavailableModel();
+  sharedFirebaseModel ??= ai.createFirebaseModel({
+    onAnswer: (meta) => {
+      answerListener?.(meta);
+    },
+  });
+  return sharedFirebaseModel;
+}
+
+/** Records the person's consent to cloud help for this page (D124, T-218). Loads the tiny consent module. */
+export async function grantCloudConsent(
+  load: () => Promise<{ readonly recordCloudConsent: () => void }> = () => import('../ai/consent'),
+): Promise<void> {
+  const consent = await load();
+  consent.recordCloudConsent();
 }
 
 /**
  * The pipeline port over the active model. The AI code loads on the first extract call. If loading fails
  * (for example offline before the chunk was cached), extract rejects with E-KILL-SWITCH so the manual path
- * shows; the next call tries to load again.
+ * shows; the next call tries to load again. `hooks.onAnswer` hears where each answer ran and how long it took.
  */
-export function portFor(search: string, load: AiLoader = loadAiModules): ExtractionPort {
+export function portFor(
+  search: string,
+  load: AiLoader = loadAiModules,
+  hooks: PortHooks = {},
+): ExtractionPort {
   const drill = parseDrill(search);
   let port: ExtractionPort | null = null;
   return {
     async extract(request, signal) {
+      answerListener = hooks.onAnswer;
       if (port === null) {
         let ai: AiModules;
         try {

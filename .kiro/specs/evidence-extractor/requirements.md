@@ -129,3 +129,125 @@ cite-or-drop (D48) decides. Hindi input is allowed, but only `en` and `te` outpu
 3. THE runner SHALL compute field accuracy, groundedness (kept fields that pass the cite check) and injection
    resistance from the fixtures at run time. No figure SHALL be typed in as a claim.
 4. FOR EVERY fixture, every kept value SHALL be cited, and no fixture SHALL yield an OTP-like or card-like value.
+
+## Added 19 Nov 2026 (D124, built on dev and feat/hybrid-consent; Requirements 1 to 10 above are unchanged)
+
+Status: built and unit-tested with fakes. Not yet verified in a browser (T-240). Requirements 11 to 18 describe the
+real Firebase AI Logic hybrid port (D100, D124) and the screens around it. Tests cite the old IDs R9.1, R9.2, R9.4
+and R9.5; the mapping and the titles that now point at the wrong requirement are in `design.md`, section
+"Test-title mapping (19 Nov 2026)".
+
+Dated note on R9 (19 Nov 2026, D124): R9.1 says the third port "is not wired and imports no Firebase package", and
+R9.4 says no file in this build imports a Firebase package. Both were true on 16 Nov 2026 and are kept as written.
+Today `firebase-port.ts` is wired (`FIREBASE_PORT_WIRED` is true) and imports no Firebase package itself;
+`firebase-runtime.ts` is the only file that imports the SDK (`firebase` 13.4.0), and it is reached only through
+`import()`. Requirement 17 states the current rule.
+
+### Requirement 11: On-device availability gate, English in and out (D124, T-074)
+
+1. WHEN a request starts, THE port SHALL read the on-device model state (`available`, `downloadable`,
+   `downloading`, `unavailable` or `missing`) before any model call, and SHALL read it again on every request.
+2. THE availability check and the on-device model SHALL both declare English (`en`) as the only expected input and
+   output language. Reason (owner's live test, 19 Nov 2026): the on-device model's output languages are de, en, es,
+   fr and ja, with no Telugu. The answer is JSON with values copied from the paste, so English output is right.
+3. IF the state is not `available` and the person has not agreed to cloud help, THEN THE port SHALL reject with
+   `E-AI-NO-DEVICE` and SHALL make no model call.
+4. IF the state value is unknown, the API is absent or throws, THEN THE port SHALL treat it as not ready
+   (`unavailable` or `missing`), and SHALL NOT throw out of the check.
+5. WHEN the state is `downloadable` or `downloading` and the page has had a user interaction, THE port SHALL start
+   the on-device download once, SHALL NOT wait for it, and SHALL NOT start it without a user interaction.
+
+### Requirement 12: Consent gate before any cloud call (D124, D100 k, T-218)
+
+1. UNTIL the person agrees, THE inference mode SHALL be `only_on_device`; AFTER the person agrees, it SHALL be
+   `prefer_on_device` (the device first, the cloud as fallback). Consent lives in memory for the page only.
+2. WHEN the device helper is not ready (`E-AI-NO-DEVICE`) or its answer fails the checks (`E-AI-INVALID` from the
+   device), THE screen SHALL show a consent panel with the exact masked, cut text the helper would send.
+3. THE preview SHALL equal `textForHelper(paste)` for any paste, and SHALL NOT hold a 13-digit number.
+4. THE system SHALL make no cloud request before the person taps "Use cloud help for this message"; declining
+   SHALL keep manual entry and send nothing.
+5. WHEN the person agrees, THE retry SHALL send the same text the panel showed, and a later extract SHALL skip the
+   panel.
+6. IF the consent code cannot load, THEN THE screen SHALL show `E-KILL-SWITCH` and send nothing.
+7. WHEN the person taps the cloud button twice, THE system SHALL record one consent and send one request.
+8. FOR any other failure code (`E-AI-TIMEOUT`, `E-OFFLINE`, `E-RATE-LIMIT`, `E-KILL-SWITCH`), or a cloud
+   `E-AI-INVALID`, THE screen SHALL show that code's calm message and SHALL NOT open the panel.
+9. WHEN the person has agreed and the device is not ready, THE port SHALL obtain an App Check token before the
+   cloud request; IF that fails, THEN THE port SHALL end with a manual code and send nothing.
+10. THE panel SHALL move focus to its heading when it opens, and no panel or badge text in `en` or `te` SHALL match
+    the banned-word list `safe`, `guarantee`, `recover`, `100%` (whole words, case-insensitive; the list used by
+    `error-labels.test.ts`).
+
+### Requirement 13: Source badge with measured time (D124, T-220)
+
+1. WHEN a proposed answer is shown, THE screen SHALL show one line that says where it was made (on-device, cloud
+   with masked text, or plain "AI" when the SDK does not say) and the seconds taken, with one decimal.
+2. THE source SHALL come from the SDK's `inferenceSource` and the seconds from the difference of two `now()` values,
+   never below 0.
+3. THE badge SHALL be cleared when a new extract starts, and SHALL NOT show after a failed extract.
+4. THE badge text SHALL exist in `en` and `te` with one `{seconds}` placeholder each.
+
+### Requirement 14: Remote Config kill switch and model name (D100 m, D124, T-219)
+
+1. WHEN the Firebase runtime starts, THE runtime SHALL begin one Remote Config read, bounded to 3 seconds in total,
+   and SHALL use that one result for the life of the runtime.
+2. IF the read fails, is blocked or times out, THEN THE runtime SHALL use the defaults in code: kill switch off and
+   model name `gemini-3.8-flash`.
+3. IF the kill switch is on, THEN THE port SHALL reject with `E-KILL-SWITCH` and SHALL call no model, no download
+   and no App Check step; this SHALL win over `E-AI-NO-DEVICE` and over being offline.
+4. THE model name SHALL be used only when it starts with `gemini-`, holds only a-z, 0-9, dots and dashes, and does
+   not end in `-latest`; any other value SHALL give the default.
+5. EACH setup step (runtime load, settings, App Check) SHALL end within 3.5 seconds with `E-KILL-SWITCH`, so only
+   a real model wait can end in `E-AI-TIMEOUT`.
+
+### Requirement 15: App Check and the debug token (D100 a, T-074, T-108)
+
+1. WHEN the runtime starts, THE runtime SHALL start App Check with the reCAPTCHA Enterprise provider, the public
+   site key and automatic token refresh, once per app.
+2. THE runtime SHALL start the Firebase app from four public values only (API key, auth domain, project id, app id).
+   IF any of the five public client values is missing or blank, THEN THE port SHALL be the unavailable port.
+3. WHERE a debug token is given, THE runtime SHALL set it on the SDK's global before App Check starts; WHERE none is
+   given, THE runtime SHALL leave that global untouched.
+4. THE debug token name SHALL appear (outside comments) only in `dev-debug-token.ts`, which SHALL be reached only
+   through `import()` behind `import.meta.env.DEV`, and a build-only Vite plugin SHALL define the name as
+   `undefined`, so the token never reaches a build.
+
+### Requirement 16: Trusted Types for reCAPTCHA (T-074, D89e)
+
+1. THE Content-Security-Policy `trusted-types` list SHALL be exactly `clawback`, `firebase-js-sdk-policy` and
+   `default`, SHALL hold no `*` and no `allow-duplicates`, and `require-trusted-types-for 'script'` SHALL stay on.
+2. THE default policy SHALL accept a script URL only when it starts with `https://www.google.com/recaptcha/` or
+   `https://www.gstatic.com/recaptcha/` (checked on the text and on the parsed URL), and SHALL make `createHTML`
+   and `createScript` throw for every input.
+3. THE default policy SHALL be created once, before App Check starts, only when the browser has Trusted Types and
+   no default policy exists; it SHALL do nothing and not throw when `trustedTypes` is absent or unusable.
+4. THE two script prefixes in the policy SHALL equal the two reCAPTCHA hosts in `script-src`.
+
+### Requirement 17: Lazy SDK, one door (D124 e, D120)
+
+1. THE Firebase SDK (`firebase` 13.4.0, exact pin, in the web app's dependencies) SHALL be imported only by
+   `apps/web/src/ai/firebase-runtime.ts`, which SHALL be reached only through `import()` on the first request.
+2. `firebase-port.ts` and `ai-ports.ts` SHALL import no Firebase package (checked by reading source).
+   Browser check, not yet verified (T-240): the entry chunk holds no Firebase code, and the SDK chunk loads only
+   after the person taps the helper button.
+3. IF the AI code or the runtime fails to load, THEN THE screen SHALL show the manual path with `E-KILL-SWITCH`, and
+   the next request SHALL try to load again.
+
+### Requirement 18: Calm messages for the new codes (D68, D124)
+
+1. THE code `E-AI-NO-DEVICE` SHALL have its own message key in `en` and `te`, different from the `E-KILL-SWITCH`
+   and `E-AI-TIMEOUT` messages. The English `E-AI-NO-DEVICE` and `E-KILL-SWITCH` messages SHALL contain the
+   phrase "fill these fields yourself" (the next action), and the three texts SHALL differ from each other in `en`
+   and in `te`.
+2. THE consent panel and the badge keys SHALL exist in `en` and `te`.
+3. THE system SHALL map every Firebase failure to one of the existing manual codes and SHALL NOT throw an unmapped
+   value; WHEN the device is offline, THE code SHALL be `E-OFFLINE`.
+
+## Correctness properties added 19 Nov 2026
+
+- P8 (R12.3): for any message with a 13-digit number, the consent preview holds no 13-digit run.
+- P9 (R13.2): for any two clock values, the latency is the difference or 0, and the shown seconds have one decimal.
+- P10 (R14.4): a name that does not start with `gemini-`, or holds a character outside a-z 0-9 . -, gives the default.
+- P11 (R16.2): any string that does not start with an allowed prefix is refused by the default policy, and
+  `createHTML` and `createScript` throw for any string.
+- P12 (R18.3): for any rejection value, `mapFirebaseError` gives exactly one manual code.
