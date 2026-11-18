@@ -23,10 +23,11 @@ function topBlock(text: string, key: string): string[] {
 }
 
 describe('CI workflow: trigger and runner (R5.1)', () => {
-  test('foundation R5.1: runs on pull_request to main', () => {
+  // D122 (18 Nov 2026): every pull request targets dev, and production merges go from dev into main.
+  test('foundation R5.1: runs on pull_request to main and dev', () => {
     const on = topBlock(ci, 'on').join('\n');
     expect(on).toMatch(/pull_request:/);
-    expect(on).toMatch(/branches:\s*(\[\s*main\s*\]|\n\s*-\s*main\b)/);
+    expect(on).toMatch(/branches:\s*\[\s*main\s*,\s*dev\s*\]/);
   });
 
   test('foundation R5.1: runs npm ci and npm run check:ci on ubuntu-latest with Node 24', () => {

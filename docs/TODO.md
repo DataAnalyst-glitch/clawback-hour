@@ -134,7 +134,7 @@ These tasks prove what is already built or locked. Only measured numbers may app
 | T-089 | README "Proof" section (test counts, coverage, evaluation numbers, guard-drill results, all measured and linked to files or CI runs) and README "Inspired by real cases" section linking the sources of F19 and F20 as illustrative news reports (no victim names or villages; demo data is synthetic only). Done when no figure is hand-typed and both sections are in the SUBMISSION_QA check | D65, D80, D100 | Open |
 | T-090 | Guard drills and harness. (a) AI-off drill: with AI fully disabled every step, phone number and link still shows. (b) Hybrid chaos drills: offline, Nano still downloading, Nano missing, App Check failure, quota exhausted; each ends in a working cloud, fixture or offline path with the correct badge. (c) Output claim-verifier: every phone number, URL, amount and date in an AI output exists in the verified packs or the user's own input, otherwise the output is blocked. (d) Prompt-injection drill: a scam message that instructs the AI cannot change the output rules. (e) Kiro hooks run the guard tests on file save (hook logic in scripts/hooks, D62). (f) Results saved under docs/evidence/. Done when each drill has a test and a dated result file; builds on T-046, T-047, T-077 | D92, D95, D100 d | Open |
 | T-092 | OWNER TASK: after Tier 1 is live, decide the Kiroween category (Frankenstein or Costume Contest) with an honest theme-fit story, using the T-018 stranger test. Done when the choice and its reason are written in docs/DECISIONS.md or the journal; T-018 keeps its id | T-018, D44 | Open |
-| T-093 | Rules verification on the official pages, each result saved as a dated note: (a) the Kiroween Kiro credit request deadline (listed as 1 Dec 2026); (b) CORRECTED 15 Nov 2026: the 2026 blog post rule on the official Devpost page says a public post on ANY third-party blog platform that states it was written for the Kiroween 2026 hackathon, published inside the submission period, with its URL added to the submission form. The earlier dev.to and `#kiro` tag assumption is not a rule. The social post rule: a post that starts with #KiroweenHackathon26, published inside the submission period, link in the form. Both: read on the official page on 15 Nov 2026; owner to re-read in a browser. Then ghost-scribe drafts the post; (c) Kiroween judging runs 16 Dec to 29 Jan, so the tagged commit stays untouched; (d) the Firebase Grand prize amount (the Devpost page says 10,000 USD; one third-party site said 30,000 USD, probably the total); (e) the Firebase branding clause. Model names are not hard-coded: use Remote Config (one fallback default for when Remote Config is unreachable is allowed, D100(m)) and verify the current Gemini model id at build time (facts F28 and F29 apply). Done when each of (a) to (e) says confirmed or unverified with a source URL; OWNER TASK for the Devpost form steps | D100 g, j, D97, D80g | Open |
+| T-093 | Rules verification on the official pages, each result saved as a dated note: (a) the Kiroween Kiro credit request deadline (listed as 1 Dec 2026); (b) CORRECTED 15 Nov 2026: the 2026 blog post rule on the official Devpost page says a public post on ANY third-party blog platform that states it was written for the Kiroween 2026 hackathon, published inside the submission period, with its URL added to the submission form. The earlier dev.to and `#kiro` tag assumption is not a rule. The social post rule: a post that starts with #KiroweenHackathon26, published inside the submission period, link in the form. Both: read on the official page on 15 Nov 2026; owner to re-read in a browser. Then ghost-scribe drafts the post; (c) Kiroween judging runs 16 Dec to 29 Jan, so the tagged commit stays untouched; (d) the Firebase Grand prize amount (the Devpost page says 10,000 USD; one third-party site said 30,000 USD, probably the total) (18 Nov 2026) the owner pasted the official rules text; the Grand prize amount is listed there; browser re-read still due; (e) the Firebase branding clause. Model names are not hard-coded: use Remote Config (one fallback default for when Remote Config is unreachable is allowed, D100(m)) and verify the current Gemini model id at build time (facts F28 and F29 apply). Done when each of (a) to (e) says confirmed or unverified with a source URL; OWNER TASK for the Devpost form steps | D100 g, j, D97, D80g | Open |
 | T-094 | UK and US official-source research: crystal-ball writes docs/evidence/research/DATE-uk.md (police fraud reporting, 159, bank reimbursement rules) and docs/evidence/research/DATE-us.md (FTC ReportFraud, FBI IC3, CFPB unauthorised-transfer rules, wire recall). Every contact, step and deadline carries source.url and source.asOf; unverified items are listed, not guessed. Verified items then go into docs/facts.json with new F-ids and later into the packs. Done when both notes exist and the facts are added; feeds T-065 and T-066 | D9, D99, D35 | Open |
 
 ## Added 15 Nov 2026 (records pass: owner decisions D101 and D102, schedule and production readiness)
@@ -154,7 +154,7 @@ Scope lock returns at D102. These items come from owner decisions of 15 Nov 2026
 | T-105 | Kiro CLI v3 real use: run the small safe-word spec with `/spec run` in the CLI on 20 Nov and write the IDE-versus-CLI differences in `docs/kiro-journal.md` | D90c, D97 | Open |
 | T-106 | Kiro Web Schedule job for the weekly guard drill and pack-freshness check that opens a dated PR (the implementation method for D95c). Only after guard drills exist; planned 22 Nov | D95c, D96e | Open |
 | T-107 | "Approve for me": turn it on 17 Nov only after the hooks are proven and only with the sandbox on. The H1 hook (block writes to `.env*`) must be active first. Caveat (wave 13, 15 Nov 2026): H1 matches only `fs_write`, `str_replace` and `fs_append`, so it does NOT cover shell writes, and it was not re-tested live after the F1 rewrite. The T-113 H1 re-test is a precondition for this task | D14, D75 sandbox note, wave 13 N-02, NW12-01 | Open |
-| T-108 | OWNER TASK: create the Firebase project and the App Check debug token (never committed). The Nano check is T-085 and the first Netlify deploy is in T-019 | D100 a, T-073 | Open |
+| T-108 | OWNER TASK: create the Firebase project and the App Check debug token (never committed). The Nano check is T-085 and the first Netlify deploy is in T-019. (18 Nov 2026, owner report) Firebase project, web app, AI Logic with the Gemini Developer API, and App Check enforced with a reCAPTCHA Enterprise key for the production domain are done; the App Check debug token is still open. | D100 a, T-073 | Open |
 
 ## Locked calendar (owner approved 15 Nov 2026)
 | Date | Plan |
@@ -186,13 +186,18 @@ Recorded from the owner's chat approval of 16 Nov 2026 (D104 and the dated notes
 | --- | --- | --- |
 | 16 Nov | Finish country-packs: independent review 7.3, PR, CI green, merge. This records pass. Owner tasks the same day | T-108, T-085, T-019, T-104; T-084 (ask the Firebase organisers); T-116 (read the first PR run's CI logs) (16 Nov 2026, owner report: country-packs merged to main as b0149dc on 16 Nov 2026 via PR #37; CI run 43769760984 green for ci and CodeRabbit; the CodeQL analyze failure is the known private-repo limit, T-119; not seen by Kiro) |
 | 17 Nov | C2 setup: workflows, dev-time MCP, Firebase/Netlify MCP or Power; the pack-validator MCP server, then the Power packaged from it; the workflow recipe. The T-113 H1 re-test comes before T-107 ("Approve for me") | T-016, T-054, T-126, T-127, T-128, T-133 (H1 part), T-113, T-107, T-058 (16 Nov 2026, D105: also T-136, T-137) (16 Nov 2026, D107 to D109: also T-151 to T-155; the first spec-run prompt is level 1 of the autonomy ladder below) |
-| 18 to 21 Nov | Specs per the Locked calendar. First real run of the workflow recipe on 18 Nov | T-128, T-129, T-131; specs per the calendar (T-073, T-074, T-076 on 19 Nov; T-105 on 20 Nov) |
-| 22 Nov | Integration, e2e, failure drills, judge-demo, live deploy, Web Schedule job, first user drill (D73, only once the app works end to end) | T-019, T-106 |
-| 23 Nov | Buffer and the Firebase hybrid proof | T-087, T-077 |
-| 24 Nov | Go/No-Go gate and the Tier 1.5 / Tier 2 review | T-086, T-027 |
-| 25 to 29 Nov | Proof screenshots by 29 Nov; repo public with an OSI licence; one video per hackathon; blog post; social post | T-113, T-133, T-030, T-035, T-082, T-036, T-093 |
-| 30 Nov | Tag `firebase-submission` and submit to Firebase (deadline 1 Dec 03:30 IST) | T-083, T-135 |
-| 30 Nov to 3 Dec | Repo cleanup and the final check; Kiroween submit on 3 Dec (deadline 5 Dec 03:30 IST) | T-068, T-034, T-038, T-135 |
+| 18 Nov | Specs per the Locked calendar. First real run of the workflow recipe on 18 Nov | T-128, T-129, T-131 |
+| 19 to 21 Nov | Hybrid AI and the P1 fix with its e2e test; afternoons: Verified Helpline tools and the Power | T-074, T-073, T-201, T-216, T-127 |
+| 22 Nov | Integration, Kiro depth items, judge demo | T-221, T-223, T-229 |
+| 23 Nov | Design, samples first (D119) | D119 |
+| 24 Nov | Go/No-Go and the first production merge (D122) | T-086, T-227 |
+| 25 to 27 Nov | Video, README, Devpost drafts | T-231, T-224, T-225 |
+| 28 Nov | Blog, social post, startup page, testing instructions | T-035, T-036, T-232, T-224 |
+| 29 Nov | Freeze, truth pass, repo public (owner approval), `v1.0.0` merge | T-199, T-030, T-226 |
+| 30 Nov | #BuildHybridAI submit and tag | T-083 |
+| 3 Dec | Kiroween submit | T-038 |
+
+Note (18 Nov 2026, owner decisions D121 to D126): the rows from 19 Nov to 3 Dec above replace the earlier rows (18 to 21 Nov specs per the calendar; 22 Nov integration and live deploy; 23 Nov buffer and hybrid proof; 24 Nov Go/No-Go and the Tier 1.5 / Tier 2 review; 25 to 29 Nov proof, repo public, videos, blog and social post; 30 Nov Firebase submit; 30 Nov to 3 Dec cleanup and Kiroween submit). The earlier rows are in git history. Production merges follow D122.
 
 Per spec: one prompt (two if the spec is large), then `npm run check` run by the owner, then independent review, then one commit and one push; edge-value test rule and standing compliance gates (D105). A final full check (`npm run check:ci`, a full independent review, proof screenshots, repo cleanup) runs at the end. Kiro never runs `git commit` or `git push` (D103).
 
@@ -509,3 +514,32 @@ From the owner's walk of the live hero path on 18 Nov 2026. P1 is fixed with the
 | T-211 | P2, check first: a white circle on `/judge` | D119(a), owner walk | Open |
 | T-212 | P2, check first: a masked reference ending 497 was shown when the pasted reference ended 901. Find out whether this is display or data before it is treated as polish | D119(a), owner walk | Open |
 | T-213 | P2: an e2e test for the A++ text size | D119(a), owner walk | Open |
+
+## Added 18 Nov 2026 (owner decisions D121 to D126, records only)
+
+From the owner's chat of 18 Nov 2026 (not seen by Kiro). Rows link to existing tasks instead of duplicating them. Tasks marked OWNER are done by the owner.
+| ID | Item | Source | Status |
+| --- | --- | --- | --- |
+| T-214 | CI also runs on pull requests to `dev` (this PR, `.github/workflows/ci.yml`) | D122 | Written, awaiting owner check |
+| T-215 | OWNER: Netlify branch deploy for `dev` and deploy previews for pull requests into `dev` | D122, T-019 | Open |
+| T-216 | Verified Helpline tools `get_official_helpline` and `verify_contact` in the pack-validator MCP server and the Power | D123, T-127 | Open |
+| T-217 | App AI outputs pass the same verifier before display | D123, T-090 (c) | Open |
+| T-218 | Consent screen that shows the exact masked text before any cloud call | D124, T-074 | Open |
+| T-219 | Remote Config kill switch and model name | D124, D100 (m), T-074 | Open |
+| T-220 | Source badge with measured latency on every AI output (feeds T-198) | D124, T-198 | Open |
+| T-221 | One-tap "Judge demo" synthetic case | D125, D79 (a) | Open |
+| T-222 | Playwright measurement of seconds to the 1930 call button | D125, T-198 | Open |
+| T-223 | Script that generates the requirement to test to CI table from test titles | D126, D90 (b) | Open |
+| T-224 | README judge box, the four tables, the judge FAQ and the Devpost testing instructions (with T-195 to T-200) | D125, T-195 to T-200 | Open |
+| T-225 | PR/FAQ one-pager | D125 (a) | Open |
+| T-226 | `ROADMAP.md`, `CHANGELOG.md` and the `v1.0.0` release notes on 29 Nov | D125 (d), D122 (b) | Open |
+| T-227 | PRR document, release checklist and rollback plan before 24 Nov | D126 (d), D122 (d), T-086 | Open |
+| T-228 | Postmortem file `docs/postmortems/2026-11-18-empty-packet.md`, template now: what happened, impact, why 113 tests missed it, fix and test links "pending T-201" | D126 (c), T-201 | Open |
+| T-229 | Two-key rule written into `AGENTS.md` and the relevant steering file (steering and agents are owner edits, D103) | D126 (b) | Open |
+| T-230 | `docs/COMPLIANCE.md`: rule, where to see it, status, for both hackathons; statuses honest, "not yet" where not done (with T-093) | D125 (b), T-093 | Open |
+| T-231 | Two video cuts | D125 (c), T-035, T-082 | Open |
+| T-232 | Startup page and press kit. OWNER: LinkedIn and the framing | D125 (e) | Open |
+| T-233 | Embeddable widget, only if the 25 to 26 Nov buffer is free | D125 (d) | Open |
+| T-234 | Note on T-074: the Firebase SDK loads lazily; verify the hybrid API in the official docs first; extra entry-size cuts (the shared hashing and masking chunk, the UK and US packs) only if a D120 budget is threatened | D124 (e), D120, T-074, T-087 | Open |
+| T-235 | Dated D120 note on the stale "5000 ms" line in `.kiro/specs/evidence-extractor/tasks.md` | D120 | Open |
+| T-236 | `docs/PRIVACY.md`: state how the cloud model's free tier may use prompts (verify on the provider's terms page) and the mitigation (mask first, ask before the cloud) | D124 (a), D100 (k), T-077 | Open |
