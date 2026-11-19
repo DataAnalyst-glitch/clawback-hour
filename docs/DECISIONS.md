@@ -590,3 +590,11 @@ D127 Cloud model default is `gemini-3.5-flash-lite`. Evidence (owner's live test
 D128 Kiro-native workflow from 19 Nov 2026: the spec comes first in Kiro (requirements, then design, then tasks). Tasks start from `tasks.md`, or from one line to the chosen agent. The two-key rule stays. A separate AI assistant was used only for planning and review; this is disclosed in `docs/KIRO_USAGE.md`.
 D129 Kiro Crew is deferred. The Kiroween 2026 rules list it as an allowed surface, not as a write-up topic. MCP and Powers (T-216) come first. A small release-readiness trial may follow only after 24 Nov.
 D130 Requirement R22 stays: an on-device keyword mapper that uses India pack words only. It is visible proof that the AI never decides which field a word fills. No new word lists of our own. Spec: evidence-extractor R22.
+
+## D131 Handover: delivery order, outside review and public-safe steering (owner decision, 19 Nov 2026; process only)
+
+Process only. It adds no feature, no product scope and no new fact. D1 to D130 are unchanged. Nothing here is run or verified.
+(a) Kiro builds from the specs in the order set in `.kiro/steering/delivery-plan.md`.
+(b) An outside reviewer checks each pull request and runs live tests on the dev deploy.
+(c) Steering is written public-safe from the start: no names, no secrets and no internal strategy.
+(d) The credit plan is the one in `.kiro/steering/credits-budget.md`, section "From 19 Nov 2026".
