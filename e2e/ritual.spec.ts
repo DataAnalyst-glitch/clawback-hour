@@ -72,9 +72,7 @@ test.describe('Golden hour ritual: hero flow', () => {
     await done(page);
 
     await expectStep(page, 3);
-    for (const label of ['How you paid', 'Reference number', 'Amount']) {
-      await page.getByRole('button', { name: new RegExp(`This is correct: ${label}`) }).click();
-    }
+    // confirm-flow-silent-drop R1.1 (D132): typed values are confirmed on entry; no "This is correct" tap.
     await expect(page.getByText('Confirmed')).toHaveCount(3);
     await done(page);
 
@@ -127,7 +125,10 @@ test.describe('Golden hour ritual: hero flow', () => {
     await expect(
       page.getByText('This does not look right. Please check it and try again.'),
     ).toBeVisible();
-    await expect(page.getByText('Confirmed')).toHaveCount(0);
+    // Scoped to the reference field group: the other typed value (how you paid) is confirmed on entry.
+    await expect(
+      page.getByRole('group', { name: 'Reference number', exact: true }).getByText('Confirmed'),
+    ).toHaveCount(0);
     await expectHelpline(page);
   });
 
