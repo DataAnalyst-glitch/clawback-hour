@@ -28,6 +28,17 @@ function seconds(latencyMs: number, locale: string): string {
   }).format(latencyMs / 1000);
 }
 
+/** The typed amount as rupees (for example ₹4,500), or null when the text is not a plain number. */
+function inRupees(value: string | undefined, locale: string): string | null {
+  const digits = (value ?? '').replaceAll(',', '').replaceAll(' ', '');
+  if (!/^\d{1,15}(\.\d{1,2})?$/.test(digits)) return null;
+  return new Intl.NumberFormat(`${locale}-IN`, {
+    style: 'currency',
+    currency: 'INR',
+    maximumFractionDigits: 0,
+  }).format(Number(digits));
+}
+
 export function DetailsBody(props: ScreenProps & { readonly mode: 'details' | 'confirm' }) {
   const { t, locale, view, send, mode } = props;
   const [text, setText] = useState('');
@@ -167,7 +178,9 @@ export function DetailsBody(props: ScreenProps & { readonly mode: 'details' | 'c
         const field = view.details[key];
         const label = t(`ritual.details.field.${key}`);
         return (
-          <div className="field" key={key}>
+          // The group is named by the label text through `title`, not aria-labelledby: a Playwright getByLabel
+          // would match both the group and the input if the group pointed at the label.
+          <div className="field" key={key} role="group" title={label}>
             <label htmlFor={`field-${key}`}>{label}</label>
             <input
               id={`field-${key}`}
@@ -175,9 +188,12 @@ export function DetailsBody(props: ScreenProps & { readonly mode: 'details' | 'c
               autoComplete="off"
               value={field?.value ?? ''}
               onChange={(event) => {
-                send({ type: 'editField', key, value: event.target.value });
+                send({ type: 'enterField', key, value: event.target.value });
               }}
             />
+            {mode === 'confirm' && key === 'amount' && inRupees(field?.value, locale) !== null && (
+              <p className="hint">{inRupees(field?.value, locale)}</p>
+            )}
             {field?.status === 'proposed' && <p className="hint">{t('ritual.details.proposed')}</p>}
             {field?.unverified === true && <p className="hint">{t('ritual.details.unverified')}</p>}
             {mode === 'confirm' && field !== undefined && field.status !== 'confirmed' && (
