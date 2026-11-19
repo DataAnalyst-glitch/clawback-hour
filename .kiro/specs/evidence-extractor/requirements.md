@@ -251,3 +251,218 @@ Today `firebase-port.ts` is wired (`FIREBASE_PORT_WIRED` is true) and imports no
 - P11 (R16.2): any string that does not start with an allowed prefix is refused by the default policy, and
   `createHTML` and `createScript` throw for any string.
 - P12 (R18.3): for any rejection value, `mapFirebaseError` gives exactly one manual code.
+
+## Added 19 Nov 2026 (owner's live test on the dev deploy, 05:20 IST; Requirements 1 to 18 above are unchanged)
+
+Status: written, not built. Nothing here was run by Kiro. Requirements 19 to 22 come from the owner's live test.
+New task IDs: T-242 (R19), T-243 (R20), T-244 (R21), T-245 (R22). Each still needs a row in `docs/TODO.md`; the
+owner or ghost-scribe adds them, and this change does not edit that file. Test titles start with
+`evidence-extractor R<x.y>:`. Property tests follow D105 (edge values, a fixed examples list, no hard-coded seed,
+`numRuns` never lowered, references written in the test). Every new English string goes through `lint_copy`, then
+the `safety-review` skill, and every new key is added to `en` and `te` in the same change (i18n steering).
+
+Facts from the live test (19 Nov 2026, owner's browser): the model `gemini-3.8-flash` did not answer within the
+8 second limit, twice. The model `gemini-3.5-flash-lite` answered in 2.6 seconds with status 200. Remote Config
+`ai_model_name` is now `gemini-3.5-flash-lite`. These are the owner's observations and are not re-measured here.
+
+### Requirement 19: Cloud model default that answers in time (D100 m, D124 c, T-242)
+
+Status: written, not built.
+
+1. THE runtime SHALL hold the in-code default model name in one exported constant, `DEFAULT_MODEL_NAME`, and SHALL
+   use that constant everywhere a default is needed.
+2. THE value of `DEFAULT_MODEL_NAME` SHALL be `gemini-3.5-flash-lite`, the same value as Remote Config
+   `ai_model_name`.
+3. WHEN Remote Config cannot be read (first visit, offline, blocked or slow), THE runtime SHALL use
+   `DEFAULT_MODEL_NAME` as the model name.
+4. WHEN a model name fails the R14.4 rule, THE runtime SHALL return `DEFAULT_MODEL_NAME`.
+5. THE test suite SHALL compare `DEFAULT_MODEL_NAME` with the value written in the documentation
+   (D127 in `docs/DECISIONS.md`; `docs/facts.json` holds statistics only), so a change to one without the other fails a test.
+6. WHEN the cloud model does not answer within 8 seconds, THE screen SHALL show the existing `E-AI-TIMEOUT` calm
+   message and the manual path.
+
+Dated note (19 Nov 2026, D124 c, T-242): this requirement supersedes the default model name `gemini-3.8-flash` in
+R14.2 and in `design.md` (the Remote Config row and the "Parts" table). The old text is kept as the record of
+what was true earlier on 19 Nov. R14.4 (which names are accepted) and R14.1 to R14.3 and R14.5 are unchanged.
+`design.md` is not edited in this call; a later change updates it.
+
+### Requirement 20: Trusted Types for reCAPTCHA Enterprise, narrowest safe rule (D89e, D124, T-074, T-243)
+
+Status: written, not built. Open research step first.
+
+Problem (owner's live test): reCAPTCHA Enterprise calls `createHTML`. The default policy of R16.2 makes `createHTML`
+throw, and the browser reports "HTML from strings is not allowed". App Check without a debug token (the production
+case) is therefore at risk. A debug token hides the problem on the dev machine.
+
+Research step (open, T-243). Before any code, `crystal-ball` SHALL read the official reCAPTCHA Enterprise and
+Firebase App Check documents and the Trusted Types specification, and SHALL draft its findings in
+`docs/evidence/research/` only, with source URLs and the date read. The fix is chosen from those findings, not
+from memory or from a forum answer. The owner picks the option.
+
+Candidate options, with trade-offs:
+
+| Option | What it does | Gain | Risk |
+| --- | --- | --- | --- |
+| A. Keep throwing | `createHTML` and `createScript` throw as today | Smallest attack surface | App Check may fail in production; the app falls to the manual path |
+| B. Inert HTML for the exact call | `createHTML` returns an empty string, only for the exact input reCAPTCHA is shown to send (an exact match found by research), and throws for every other input | Narrow; no caller markup passes | Relies on the research finding the exact input; a vendor change can break it |
+| C. Inert HTML for any input | `createHTML` returns an empty string whatever the input | Simple | Caller markup is dropped, not passed, but the policy then hides failures; weaker than B |
+| D. Pass the string through | `createHTML` returns its input | Works with the widest set of vendor changes | Rejected: passes caller-supplied markup into the DOM |
+| E. Add a new policy name to the CSP list | A named policy owned by us | Clear audit trail | Changes the CSP list; needs the owner's yes (security steering) |
+
+Requirements:
+
+1. THE default policy SHALL NOT return caller-supplied markup from `createHTML` for any input. Option D is not
+   allowed.
+2. THE default policy SHALL make `createScript` throw for every input.
+3. THE default policy SHALL keep the script URL prefixes `https://www.google.com/recaptcha/` and
+   `https://www.gstatic.com/recaptcha/` unchanged (R16.2, R16.4).
+4. THE Content-Security-Policy `trusted-types` list SHALL hold no `*` and no `allow-duplicates`, and SHALL stay
+   exactly as R16.1 states unless the owner says yes in writing to a change.
+5. WHERE the chosen option lets `createHTML` return a value, THE value SHALL be a constant string that holds no
+   character of the input, and THE option SHALL be the narrowest one the research supports.
+6. IF the research finds no narrow safe rule, THEN THE policy SHALL keep throwing (option A), THE port SHALL map
+   the App Check failure to `E-KILL-SWITCH` and the manual path, and THE finding SHALL be recorded in
+   `docs/FRICTION_LOG.md` and `docs/evidence/research/`.
+7. WHEN the owner runs the browser check (T-240) in a build with no debug token, THE check SHALL show an App Check
+   token issued and no Trusted Types error in the console. Until the owner shows that, this requirement is
+   "implemented, awaiting owner check" and never "verified" (factory-line steering).
+
+Dated note (19 Nov 2026, D89e, D124, T-243): R16.2 says `createHTML` and `createScript` throw for every input.
+If the owner chooses option B, this requirement changes the `createHTML` half of R16.2 and nothing else. R16.2
+stays as written until then. R16.1 (the CSP list) is not changed by this requirement.
+
+### Requirement 21: Calm update prompt for a waiting service worker (D88a, T-244)
+
+Status: written, not built.
+
+Problem (owner's live test): after a new deploy, the new worker stays "waiting" and the open tab keeps the old
+version, so a returning person could see an old build. D88a asks for an update prompt, never a silent reload.
+`apps/web/vite.config.ts` sets `registerType: 'prompt'`, `skipWaiting: false` and `clientsClaim: false`; these
+settings stay as they are.
+
+1. WHEN a new worker is waiting, THE app SHALL show one calm update prompt in `en` or `te`, with a button to
+   update and a way to dismiss it.
+2. WHEN the person taps the update button, THE app SHALL tell the waiting worker to skip waiting, and SHALL reload
+   the page once after the new worker takes control.
+3. WHEN the person taps the update button more than once, THE app SHALL reload once only (idempotency, D79).
+4. THE app SHALL NOT reload without the person's tap.
+5. THE app SHALL save the case to device storage before the reload starts (reliability steering, autosave first),
+   and the reload SHALL NOT lose any saved case data or text typed into a form.
+6. WHILE a golden-hour step is open, THE app SHALL NOT reload without the tap, and SHALL show the prompt as a
+   one-line notice that does not move focus and does not overlap the 1930 call button (the notice's box and the
+   button's box do not intersect at a 360 px width).
+7. THE 1930 call button and the first golden-hour steps SHALL stay reachable from the offline cache during and
+   after the update.
+8. WHEN the page loads, and WHEN the tab becomes visible again, THE app SHALL check for an update.
+9. IF the update check fails or the device is offline, THEN THE app SHALL show nothing and keep the old version
+   working. The failure SHALL write no raw error on screen and no log of text (reliability steering).
+10. THE prompt, the update button and the dismiss button SHALL have keys in `en` and `te`. Each English sentence
+    SHALL hold at most 10 words, and no text SHALL match the banned-word list `safe`, `guarantee`, `recover`,
+    `100%` (whole words, case-insensitive, as in `error-labels.test.ts`), `urgent` or `hurry`. The prompt SHALL
+    carry no Halloween-theme word or asset.
+11. THE prompt SHALL NOT move focus unless the current screen is not a golden-hour step, and SHALL be exposed as a
+    polite live region (`aria-live="polite"`) for screen readers.
+
+Dated note (19 Nov 2026, D88a, T-244): R17 describes the SDK chunk and does not touch the worker. This requirement
+adds no change to R17. The worker settings (`skipWaiting: false`, `clientsClaim: false`) stay; the skip-waiting
+message is sent only after the tap. Where the app lives (a new screen file or an existing shell) is a design
+choice for a later change.
+
+### Requirement 22: On-device keyword mapping for "How you paid" and "Kind of scam" (golden-hour-ritual, T-245)
+
+Status: written, not built.
+
+Problem (owner's live test): the word "UPI" went into "Bank or app" instead of "How you paid", and "fake parcel
+fee" left "Kind of scam" empty. R5 (16 Nov note) keeps `paymentMode` and `scamType` out of the model's six keys,
+so the model cannot fill them. The fix is a deterministic mapper in the ritual, not in `apps/web/src/ai/` and not
+in `packages/core`.
+
+What the code shows (read 19 Nov 2026, files not changed): the ritual detail keys are `amount`, `incidentTime`,
+`paymentMode`, `bankOrApp`, `beneficiary`, `scamType` and `reference` (`apps/web/src/ritual/details.ts`). The
+English labels are "How you paid (for example UPI)", "Bank or app" and "Kind of scam"
+(`apps/web/locales/en.json`). `paymentMode` and `scamType` are free-text fields today with no fixed option list.
+`session.ts` lowercases `paymentMode` and passes it to `validateRef` as the `mode`, and `validateRef` finds the
+reference format by an equal `mode` string from the pack. So the canonical `paymentMode` values are the `mode`
+strings of the pack's reference formats. The design step SHALL read the India pack (`packages/packs`) and the
+Telugu catalog to list the real values before any table is written; this requirement does not invent them.
+
+1. THE mapper SHALL be a pure function in `apps/web/src/ritual/`. It SHALL take the masked text and the locale, and
+   SHALL return proposals for `paymentMode` and `scamType` only. It SHALL do no I/O, read no clock and call no
+   model.
+2. THE mapper SHALL use a bounded, fixed table of words per language (`en` and `te`). The payment-mode words SHALL
+   cover UPI, card, net banking, wallet, cash and bank transfer. The scam-type words SHALL cover parcel, courier,
+   fake parcel fee, digital arrest, APK, KYC, job, loan and investment. The final list SHALL come from the pack and
+   the catalog, and each entry SHALL have an official source or SHALL be dropped (cite-or-drop, legal-safety).
+3. WHEN a table word occurs in the masked text, THE mapper SHALL propose the matching value, and the matched word
+   SHALL be present in the masked text after the same normalising as R7.1 (cite-or-drop, D48).
+4. WHEN the mapper proposes a value, THE ritual SHALL mark the field "proposed", and THE person SHALL confirm it.
+   THE mapper SHALL NOT confirm a field and SHALL NOT overwrite a confirmed field (golden-hour-ritual R2.2, R3.1).
+5. THE word "UPI" and every other payment-mode word SHALL NOT fill `bankOrApp`. THE field `bankOrApp` SHALL hold
+   names of banks or apps only.
+6. IF no table word occurs, or two words point to different values with no clear winner, THEN THE mapper SHALL
+   leave the field empty and SHALL NOT guess.
+7. THE mapper SHALL match whole words only, so that a word inside a longer word does not match. Matching SHALL
+   ignore case and white space differences, and SHALL work on Telugu text.
+8. THE mapper SHALL read the masked text only. It SHALL return no part of the text beyond a table value, and SHALL
+   log and store nothing (safety steering rule 1).
+9. THE mapper SHALL be idempotent (D79): the same text gives the same proposals every time.
+10. WHEN the AI helper also proposes `bankOrApp`, THE mapper SHALL leave that proposal alone and SHALL NOT change
+    it.
+11. THE labels, the "proposed" wording and any new message SHALL have keys in `en` and `te`, and SHALL follow the
+    tone steering (plain words, a next action, no blame).
+
+Dated note (19 Nov 2026, T-245): R5 and R1.1 say `paymentMode` and `scamType` stay manual for the model. That
+stays true. This requirement adds a rule-based path owned by the ritual, so "manual" now means "no model; the
+person decides, and a keyword proposal may help". R5 is not changed. Because this touches
+`apps/web/src/ritual/` and the golden-hour-ritual spec, the ritual spec needs a cross-reference line; this call
+does not edit that spec.
+
+## Correctness properties added 19 Nov 2026 (live test)
+
+- P13 (R19.2, R19.5): `DEFAULT_MODEL_NAME` equals the documented value, and equals `gemini-3.5-flash-lite`.
+- P14 (R19.3, R19.4): for any string as a model name or any failed Remote Config read (negative zero, NaN,
+  Infinity, the empty string, `__proto__`, `constructor`, very long strings, unicode, emoji, empty and nested
+  arrays as the raw value), the name in use is either an R14.4-valid name or `DEFAULT_MODEL_NAME`, and never
+  another value.
+- P15 (R20.1, R20.5): for any string given to the default policy's `createHTML`, the result is never equal to
+  the input, never contains the input as a substring when the input is not empty, and never contains markup from
+  the input (includes `<script>`, `__proto__`, very long strings, unicode and emoji). A test compares with a
+  reference written in the test.
+- P16 (R20.2): for any string, `createScript` throws.
+- P17 (R20.3): for any string that does not start with an allowed script URL prefix, `createScriptURL` refuses it;
+  this repeats P11 after the change, so the prefixes stay as they are.
+- P18 (R20.4): the CSP `trusted-types` list parsed from the header equals the list in R16.1, with no `*` and no
+  `allow-duplicates`.
+- P19 (R21.3, D79): for any number of taps from 1 to 50 on the update button, the page reloads once.
+- P20 (R21.4, R21.6): for any sequence of events with no tap, the number of reloads is 0.
+- P21 (R21.5): for any saved case and any form text, the case read after the reload equals the case before it
+  (model-based test with a fake storage; compare with `structuredClone`, not a JSON round trip).
+- P22 (R21.9): for any failure of the update check, the screen shows nothing and the old version keeps working.
+- P23 (R22.3, R22.8): for any text, every value the mapper proposes comes with a table word that occurs in the
+  normalised text, and the proposals hold no part of the text beyond table values.
+- P24 (R22.5): for any text, `bankOrApp` is never among the mapper's output keys, and no payment-mode word
+  fills `bankOrApp`.
+- P25 (R22.6): for any text with no table word, the mapper returns no proposal. For a text that holds a word for
+  two different values, it returns no proposal for that field.
+- P26 (R22.7, R22.9): for any text, the result is the same when computed twice, and a table word inside a longer
+  word does not match. Inputs include negative zero as text, the empty string, very long strings, unicode, emoji
+  and Telugu digits.
+- P27 (R22.4): for any session with a confirmed value in a field, the mapper's proposal does not change that
+  field.
+
+Fixed examples (D105, so a past counterexample cannot return): "I paid by UPI" gives `paymentMode` and nothing in
+`bankOrApp`; "fake parcel fee" gives a parcel `scamType`; the empty string gives nothing; "upiX" does not match
+"UPI".
+
+## Records and owner commands for Requirements 19 to 22
+
+- Evidence this spec step produced: this file (`.kiro/specs/evidence-extractor/requirements.md`). No hook, agent,
+  MCP or property test was added or run.
+- Needed in `docs/TODO.md` (owner or ghost-scribe): rows T-242, T-243, T-244, T-245 (T-241 is the last one used).
+- Needed in docs: a dated line in `docs/kiro-journal.md` and `docs/FRICTION_LOG.md` for the live-test findings;
+  D127 in `docs/DECISIONS.md` as the documented default model name (R19.5).
+- Open owner decisions: which Trusted Types option after the `crystal-ball` research (R20); whether the CSP list
+  may change (R20.4, security steering); where the update prompt sits (R21).
+- Next steps in order: `design.md` update (not in this call), `web-weaver` tests, `pumpkin-smith` code, owner runs
+  `npm.cmd run format` and `$env:CLAWBACK_HYGIENE_NO_GIT='1'; npm.cmd run check`, then the independent review and the
+  browser check T-240.

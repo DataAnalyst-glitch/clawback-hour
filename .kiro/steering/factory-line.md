@@ -61,7 +61,7 @@ Every final answer of every agent ends with this block, filled with real values.
 Gate check
 - Calendar day and master-plan step: <date, step>
 - T-IDs: <list>
-- Decisions checked (D1-D109 and scope lock D102): <ok, or the conflict>
+- Decisions checked (latest D in docs/DECISIONS.md and scope lock D102): <ok, or the conflict>
 - Kiroween requirement and criterion helped: <text>
 - Hybrid AI track link: <T-ID, or "none">
 - Master cut order: <ok, or the conflict>
