@@ -582,3 +582,11 @@ Recorded from the owner's chat of 18 Nov 2026 (not seen by Kiro). Process and te
 (c) A blameless postmortem for the empty Complaint Packet.
 (d) A production readiness review (PRR) document, a release checklist and a rollback plan exist before the 24 Nov merge.
 (e) Keep docs lean: no doc that does not change a decision, a test or what judges see.
+
+## D127 to D130 Live-test follow-ups and workflow (owner decision, 19 Nov 2026)
+
+Recorded from the owner's live test and chat of 19 Nov 2026 (not seen by Kiro). Process and small fixes only; no new feature.
+D127 Cloud model default is `gemini-3.5-flash-lite`. Evidence (owner's live test on the dev deploy, 19 Nov 2026, 05:05 to 05:20 IST, Chrome 158, synthetic text only): with `gemini-3.8-flash` the generateContent request was sent and no answer came within the 8 s limit, twice, and the screen showed "The helper is slow". With Remote Config `ai_model_name` set to `gemini-3.5-flash-lite`: the fetch returned 200, generateContent returned 200 in 2.6 s, the badge read "Filled by cloud AI (masked text) in 2.6 s", and 5 fields were suggested. Sources: https://firebase.google.com/docs/ai-logic/models and https://firebase.google.com/docs/ai-logic/thinking (3.8-flash defaults to MEDIUM thinking, Flash-Lite to MINIMAL). Spec: evidence-extractor R19.
+D128 Kiro-native workflow from 19 Nov 2026: the spec comes first in Kiro (requirements, then design, then tasks). Tasks start from `tasks.md`, or from one line to the chosen agent. The two-key rule stays. A separate AI assistant was used only for planning and review; this is disclosed in `docs/KIRO_USAGE.md`.
+D129 Kiro Crew is deferred. The Kiroween 2026 rules list it as an allowed surface, not as a write-up topic. MCP and Powers (T-216) come first. A small release-readiness trial may follow only after 24 Nov.
+D130 Requirement R22 stays: an on-device keyword mapper that uses India pack words only. It is visible proof that the AI never decides which field a word fills. No new word lists of our own. Spec: evidence-extractor R22.

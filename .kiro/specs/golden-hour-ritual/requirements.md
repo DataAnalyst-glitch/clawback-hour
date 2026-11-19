@@ -202,3 +202,5 @@ O-1 R5 serverless snapshot link (C6). O-2 whether a 13 to 19 digit reference tha
 | C25 | [owner D-7] Building this spec on 16 Nov, two days early, is approved. | none | Decided |
 
 Pressure-word list for the copy-lint (English; Telugu list needs native review, T-020): urgent, hurry, "too late", "last chance", "running out", "time is running", "act now", "countdown", "deadline". Promise-word list: safe, secured, protected, recovered, guarantee, "money back". Spooky-word list as before.
+
+Cross-reference (19 Nov 2026): the on-device keyword mapper for evidence fields is evidence-extractor R22 (D130); this spec does not build it.

@@ -111,3 +111,173 @@ The Firebase SDK is loaded only by import() inside apps/web/src/ai/, never in th
 
 1. `npm run format && npm run check`
 2. `npm run check:ci` (existing e2e, including the ritual failure drill, must stay green)
+
+## Added 19 Nov 2026 (owner's live test, R19 to R22)
+
+Status: written, not built; nothing run. Nothing below is implemented, and no command was run by Kiro. Requirements
+19 to 22 and properties P13 to P27 are in `requirements.md`. Task IDs T-242 to T-245 still need rows in
+`docs/TODO.md` (owner or ghost-scribe). Existing text above is unchanged. `design.md` is not updated by this
+section; a later change does that.
+
+Common rules for tasks 5.1 to 5.4:
+
+- Order per task: web-weaver writes the failing tests first, then pumpkin-smith writes the minimum code.
+  pumpkin-smith never edits a test (no-spec-gaming). Agents run no command (D108 amendment, factory-line gate 3).
+- Test titles start `evidence-extractor R<x.y>:`. Property tests follow D105: edge values (negative zero, NaN,
+  Infinity, the empty string, `__proto__`, `constructor`, very long strings, unicode and emoji, empty and nested
+  arrays), a fixed examples list, no hard-coded seed, `numRuns` never lowered, `structuredClone` not a JSON round
+  trip, comparison with a reference written in the test. A test with a 100,000-character input has a 60_000 ms
+  timeout. Never weaken or delete a test to make code pass; if a requirement cannot be met, say so in the task
+  notes.
+- No new dependency, no change to steering, agents, packs, `packages/core` or D1 to D124 text. New dependency or
+  decision change: stop and ask the owner.
+- Every new English string goes through the MCP tool `lint_copy`, then the `safety-review` skill (D112). Every new
+  key is added to `apps/web/locales/en.json` and `te.json` in the same change (i18n steering).
+- Commit form (owner): `feat(ai): <subject> (spec evidence-extractor, task <id>)`, 72 characters at most.
+- Tier 1 (D115a). Hybrid AI track link: 5.1 and 5.2 (T-242, T-243, T-074); 5.3 and 5.4 none.
+- Final answers of every agent end with the Gate check block (factory-line, D107), with real values.
+
+### Wave table for section 5
+
+| Wave | Tasks | Needs |
+| --- | --- | --- |
+| 1 | 5.1, 5.3, 5.4 | none (independent; different files) |
+| 1 (research only) | 5.2 step 1 | none |
+| 2 | 5.2 steps 2 to 4 | research file written, then the OWNER's pick of option A to E |
+
+### 5. Live-test fixes (R19 to R22)
+
+- [ ] 5.1 Default model constant that answers in time (D100 m, D124 c, T-242). Written, not built; nothing run.
+  - Requirements: R19.1 to R19.6. Properties: P13, P14.
+  - Files likely touched (read 19 Nov 2026; `DEFAULT_MODEL_NAME` already exists as an exported constant, now
+    `gemini-3.8-flash`, used by `DEFAULT_SETTINGS` and `usableModelName`): `apps/web/src/ai/firebase-runtime.ts`
+    (change the value to `gemini-3.5-flash-lite` and its comment); tests `apps/web/src/ai/firebase-runtime.test.ts`,
+    `apps/web/src/ai/firebase-runtime-start.test.ts`, a new documented-value test (for example
+    `apps/web/src/ai/default-model.test.ts`); `docs/facts.json` or the file the owner names (owner adds the entry,
+    R19.5).
+  - Steps: (a) web-weaver: property test for P14 (any raw Remote Config value or failed read gives an R14.4-valid
+    name or `DEFAULT_MODEL_NAME`) and an example test that the constant equals `gemini-3.5-flash-lite` and the
+    documented value (P13); a test that an 8 s timeout still maps to `E-AI-TIMEOUT` and the manual path (R19.6, the
+    existing mapping stays). (b) pumpkin-smith: change the constant only; no second copy of the name anywhere.
+  - Existing tests that name `gemini-3.8-flash` are not weakened. If one fails because the old value is asserted,
+    stop and tell the owner which test and why (dated-note rule: the old text is the record); do not edit it
+    silently.
+  - Copy: none new.
+
+- [ ] 5.2 Trusted Types for reCAPTCHA Enterprise, narrowest safe rule (D89e, D124, T-074, T-243). Written, not
+  built; nothing run. One task, four steps, in this order.
+  - Requirements: R20.1 to R20.7. Properties: P15, P16, P17, P18.
+  - Files likely touched (read 19 Nov 2026; `createHTML` and `createScript` throw today in `defaultPolicyRules`):
+    research `docs/evidence/research/<date>-recaptcha-trusted-types.md` (new, step 1 only);
+    `apps/web/src/recaptcha-trusted-types.ts`; tests `apps/web/src/recaptcha-trusted-types.test.ts`,
+    `apps/web/trusted-types-csp.test.ts`; `apps/web/security-headers.mjs` only if the owner says yes in writing to a
+    CSP list change (R20.4); `docs/FRICTION_LOG.md` only if option A is kept (R20.6).
+  - Step 1 (research, wave 1): `crystal-ball` reads the official reCAPTCHA Enterprise, Firebase App Check and
+    Trusted Types specification pages and writes findings to `docs/evidence/research/` only, with source URLs and
+    the date read. It writes no code and no other file. It lists the exact input reCAPTCHA sends to `createHTML`
+    if the documents show one, and says "not found" if they do not.
+  - Step 2 (OWNER): the owner reads the research and picks option A, B, C or E from `requirements.md` (option D is
+    not allowed, R20.1). The pick is written in the task notes. No test or code starts before this. If the research
+    finds no narrow safe rule, option A stays (R20.6).
+  - Step 3 (web-weaver, after the pick): failing tests. P15 (`createHTML` never returns the input, never contains
+    a non-empty input, returns a constant string if it returns a value, or throws under option A); P16
+    (`createScript` throws for every string); P17 (`createScriptURL` refuses every string without an allowed
+    prefix, prefixes unchanged); P18 (the CSP `trusted-types` list equals the R16.1 list, no `*`, no
+    `allow-duplicates`). Fixed examples include `<script>`, `__proto__`, a very long string, unicode and emoji.
+  - Step 4 (pumpkin-smith): the minimum change in `recaptcha-trusted-types.ts` for the chosen option. The
+    `createHTML` half of R16.2 changes only if the owner chose B or C; nothing else in R16 changes.
+  - Verify: "implemented, awaiting owner check" until the owner's browser check T-240 shows an App Check token issued
+    and no Trusted Types error in a build with no debug token (R20.7). Never "verified" before that.
+  - Copy: none new unless option A needs a message; then `E-KILL-SWITCH` text already exists and is reused.
+
+- [ ] 5.3 Calm update prompt for a waiting service worker (D88a, T-244). Written, not built; nothing run.
+  - Requirements: R21.1 to R21.11. Properties: P19, P20, P21, P22.
+  - Files likely touched (read 19 Nov 2026; `registerType: 'prompt'`, `skipWaiting: false` and `clientsClaim: false`
+    in `apps/web/vite.config.ts` stay as they are; the worker is registered by `apps/web/src/register-worker.ts`,
+    called from `apps/web/src/main.tsx`): `apps/web/src/register-worker.ts` (waiting-worker detection, skip-waiting
+    message after the tap, one reload on `controllerchange`, update check on load and on visibility change);
+    a new prompt component and its hook under `apps/web/src/` (location is a design choice for the owner, R21);
+    `apps/web/src/app.tsx` or `apps/web/src/ritual/ritual-app.tsx` to mount it; `apps/web/src/app.css`;
+    `apps/web/locales/en.json`, `te.json`; tests `apps/web/src/main.test.ts` (existing, stays green),
+    new `register-worker.test.ts` or the existing one if present, a prompt test (DOM stand-in, F-051), and a
+    model-based test with a fake storage for P21.
+  - Steps: (a) web-weaver: P19 (1 to 50 taps, one reload), P20 (no tap, zero reloads), P21 (case equal before and
+    after reload, `structuredClone`), P22 (update check failure shows nothing), plus examples for R21.6 (one-line
+    notice, no focus move, box does not meet the 1930 button box at 360 px), R21.10 (at most 10 words per English
+    sentence, banned words `safe`, `guarantee`, `recover`, `100%`, `urgent`, `hurry`; no Halloween word or asset)
+    and R21.11 (`aria-live="polite"`). (b) pumpkin-smith: the minimum code. Save the case before the reload
+    starts (R21.5).
+  - Copy: prompt, update button, dismiss button. `lint_copy`, then `safety-review`; keys in `en` and `te`.
+  - Not covered by agents: the real service worker lifecycle in a browser. That is part of T-240 (owner).
+
+- [ ] 5.4 Keyword mapper for `paymentMode` and `scamType` (golden-hour-ritual, T-245). Written, not built; nothing
+  run.
+  - Requirements: R22.1 to R22.11. Properties: P23, P24, P25, P26, P27.
+  - Files likely touched (read 19 Nov 2026; ritual detail keys are in `apps/web/src/ritual/details.ts`;
+    `session.ts` lowercases `paymentMode` and passes it to `validateRef`; proposals flow through
+    `extraction-port.ts`, `fact-drafts.ts`, `confirm-field.ts` and `details-body.tsx`): new pure file
+    `apps/web/src/ritual/keyword-map.ts` (one exported concept, no I/O, no clock, no model); tests
+    `keyword-map.test.ts` and `keyword-map.prop.test.ts` beside it; a small wiring change in `fact-drafts.ts` or
+    `details-body.tsx` that marks the proposal "proposed" and never overwrites a confirmed field;
+    `apps/web/locales/en.json`, `te.json` for any new label. Nothing in `apps/web/src/ai/` and nothing in
+    `packages/core`.
+  - Before any table is written: web-weaver and pumpkin-smith read `packages/packs/in.json` (the `mode` strings of
+    the reference formats) and the Telugu catalog, and list the real values. Each table entry has an official
+    source or is dropped (cite-or-drop). Entries are not invented. If the pack gives no source for a scam-type
+    word, that word is dropped and the gap is noted in the task notes.
+  - Steps: (a) web-weaver: P23 (every proposal has a table word present in the normalised text; no other text
+    returned), P24 (`bankOrApp` never in the output), P25 (no table word or two conflicting words gives no
+    proposal), P26 (same result twice; whole words only; Telugu digits and edge values), P27 (a confirmed field
+    never changes). Fixed examples from `requirements.md`: "I paid by UPI" gives `paymentMode` and nothing in
+    `bankOrApp`; "fake parcel fee" gives a parcel `scamType`; the empty string gives nothing; "upiX" does not match
+    "UPI". Also an example that an AI proposal for `bankOrApp` is left alone (R22.10). (b) pumpkin-smith: the
+    minimum code; normalising reuses `normalise` from `apps/web/src/ai/normalise.ts` only if the import rule in
+    `ai-hygiene.test.ts` allows it, otherwise a ritual-local copy, with the reason noted.
+  - Copy: field labels, the "proposed" wording and any new message. `lint_copy`, then `safety-review`; keys in `en`
+    and `te`; tone steering applies.
+  - Cross-reference: the golden-hour-ritual spec needs one line pointing here. This section does not edit that
+    spec; the owner decides.
+
+### Records after section 5 (gate 4, before STOP)
+
+- Update `docs/kiro-journal.md`, `docs/FRICTION_LOG.md` (live-test findings), `docs/KIRO_USAGE.md` with Est.
+  Credits Used or "pending", and the `docs/TODO.md` rows T-242 to T-245. Add the `docs/facts.json` entry for the
+  default model name (R19.5). Each line carries the "Model: ..." field.
+- Kiroween evidence this section would produce: spec (`requirements.md`, this file), property tests P13 to P27,
+  a research note from `crystal-ball`, steering use (tone, safety, legal-safety), the `lint_copy` MCP tool and the
+  `safety-review` skill. File paths are listed in the final write-up only after the owner's runs show them.
+- Never claim any of this is implemented without a run or a CI result.
+
+### Owner commands for section 5 (agents cannot run them)
+
+1. `npm.cmd run format`
+2. `$env:CLAWBACK_HYGIENE_NO_GIT='1'; npm.cmd run check`
+3. Owner browser check T-240 on the dev deploy: App Check token with no debug token and no Trusted Types error
+   (R20.7), update prompt after a new deploy (R21), keyword proposals in `en` and `te` at 360 px (R22), and the
+   cloud answer inside 8 seconds with `gemini-3.5-flash-lite` (R19).
+4. Then one commit and push (owner): `feat(ai): <subject> (spec evidence-extractor, task 5.x)`.
+
+Gate check
+- Calendar day and master-plan step: 19 Nov 2026, unknown (docs/TODO.md not read in this run)
+- T-IDs: T-242, T-243, T-244, T-245, T-240, T-074
+- Decisions checked (D1-D109 and scope lock D102): not checked against DECISIONS.md in this run; text uses D88a, D89e, D100 m, D105, D112, D124 as written in requirements.md
+- Kiroween requirement and criterion helped: spec-driven development evidence (specs and property tests)
+- Hybrid AI track link: T-074 (5.1, 5.2)
+- Master cut order: unknown (not read)
+- Files touched: .kiro/specs/evidence-extractor/tasks.md
+- Sources read this session: .kiro/specs/evidence-extractor/tasks.md, .kiro/specs/evidence-extractor/requirements.md (from line 253); read-only greps of apps/web/src/ai/firebase-runtime.ts, apps/web/src/recaptcha-trusted-types.ts, apps/web/vite.config.ts, apps/web/src/ritual/, apps/web/src/register-worker.ts search results
+
+## Task Dependency Graph
+
+```json
+{
+  "waves": [
+    { "id": 0, "tasks": ["4.8", "4.11", "5.1", "5.3", "5.4"] },
+    { "id": 1, "tasks": ["5.2"] },
+    { "id": 2, "tasks": ["4.9", "4.10", "4.12"] }
+  ]
+}
+```
+
+Notes: 5.2 is one task with four steps. Step 1 (research) can start in wave 0; steps 2 to 4 wait for the owner's pick.
+Tasks 4.9, 4.10 and 4.12 are owner or review tasks and come last.
