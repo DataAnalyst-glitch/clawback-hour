@@ -118,7 +118,7 @@ afterEach(() => {
 
 describe('evidence-extractor R9.1: usableModelName (D100 m)', () => {
   test('evidence-extractor R9.1: the default is an explicit gemini name', () => {
-    expect(DEFAULT_MODEL_NAME).toBe('gemini-3.8-flash');
+    expect(DEFAULT_MODEL_NAME).toBe('gemini-3.5-flash-lite');
   });
 
   test('evidence-extractor R9.1: explicit gemini names are kept', () => {

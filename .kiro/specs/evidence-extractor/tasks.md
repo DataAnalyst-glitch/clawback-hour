@@ -147,7 +147,7 @@ Common rules for tasks 5.1 to 5.4:
 
 ### 5. Live-test fixes (R19 to R22)
 
-- [ ] 5.1 Default model constant that answers in time (D100 m, D124 c, T-242). Written, not built; nothing run.
+- [x] 5.1 Default model constant that answers in time (D100 m, D124 c, T-242). Built; owner run pending (19 Nov 2026: step (a) tests in `default-model.test.ts` and `firebase-runtime.test.ts`; step (b) constant now `gemini-3.5-flash-lite`, D127).
   - Requirements: R19.1 to R19.6. Properties: P13, P14.
   - Files likely touched (read 19 Nov 2026; `DEFAULT_MODEL_NAME` already exists as an exported constant, now
     `gemini-3.8-flash`, used by `DEFAULT_SETTINGS` and `usableModelName`): `apps/web/src/ai/firebase-runtime.ts`
