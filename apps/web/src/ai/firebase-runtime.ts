@@ -37,8 +37,8 @@ import { installRecaptchaDefaultPolicy } from '../recaptcha-trusted-types';
 
 /** Remote Config keys and their defaults in code (D100(m): one default model name). */
 export const REMOTE_KEYS = { killSwitch: 'ai_kill_switch', modelName: 'ai_model_name' } as const;
-/** Stable model on the Gemini Developer API (Firebase AI Logic models page, read 19 Nov 2026; F29). */
-export const DEFAULT_MODEL_NAME = 'gemini-3.8-flash';
+/** Default chosen from the owner's live test, 8 s limit, D127; Flash-Lite answered in 2.6 s. */
+export const DEFAULT_MODEL_NAME = 'gemini-3.5-flash-lite';
 /** The whole Remote Config read (storage, Installations and fetch) must finish within this time. */
 export const REMOTE_READ_TIMEOUT_MS = 3000;
 const REMOTE_MIN_FETCH_INTERVAL_MS = 60 * 60 * 1000;
