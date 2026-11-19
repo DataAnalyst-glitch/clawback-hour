@@ -42,6 +42,25 @@ Status: written, not built. Nothing below has run. Kiro runs no tests and no git
     - Verify: the owner runs `$env:CLAWBACK_HYGIENE_NO_GIT='1'; npm.cmd run check` and `npx.cmd vitest run apps/web/src/ritual/session.model.prop.test.ts`.
     - _Requirements: confirm-flow-silent-drop R1.1; golden-hour-ritual R1.2, R1.3, R6.1, R6.2, R6.3_
 
+- [ ] 3. Update old e2e tests to the D132 behaviour. Agent: web-weaver (test files only). (Written 20 Nov 2026, awaiting owner run of `npm.cmd run check:ci`.)
+  - CI failed 10 old e2e tests because they tap "This is correct" on typed values. Per D132 a typed value is confirmed on entry (R1.1), so that tap no longer exists for typed values. The tap stays only for suggested values and for a typed value that failed its check.
+  - `e2e/hero-path.spec.ts`, `reachFinale`: the loop of three "This is correct" taps is removed. The page now checks that "Confirmed" shows 3 times, so the removed step still has a check.
+  - `e2e/ritual.spec.ts`, test "every step shows once, in order, to the finale": the same loop is removed. The existing `Confirmed` count of 3 stays.
+  - `e2e/ritual.spec.ts`, test "golden-hour-ritual R3.2 R3.3": the tap on the failed reference stays. The "not confirmed" check is now scoped to the reference field group, because the typed "How you paid" value is confirmed on entry and made the page-wide count wrong.
+  - No assertion is weakened or deleted. No source file is touched.
+  - Expected result: the 10 listed e2e tests pass. Nothing has run.
+  - Verify: the owner runs `$env:CLAWBACK_HYGIENE_NO_GIT='1'; npm.cmd run check:ci`.
+  - _Requirements: confirm-flow-silent-drop R1.1, R2.1; golden-hour-ritual R3.2, R3.3_
+
+- [ ] 4. Blank the Firebase build variables in the e2e web server. Agent: web-weaver was asked but is blocked from non-test files, so the parent chat applied the edit. (Written 20 Nov 2026, awaiting owner run of the e2e script.)
+  - Found by the blast-radius check: `apps/web/.env.local` holds `VITE_FIREBASE_*`, and the e2e `webServer` build inlines them. Locally, 2 tests in `e2e/ritual-failure.spec.ts` therefore ran with the AI configured. CI has no such file.
+  - In `playwright.config.ts`, `webServer.env` sets every `VITE_FIREBASE_*` and `VITE_APPCHECK_*` name from `.env.example` to `""`. `firebase-config.ts` treats an empty value as not configured, and process env wins over `.env.local` in Vite.
+  - Unit tests already inject their own env, so none of them change.
+  - Never read or print `.env.local`. No test is weakened.
+  - Expected result: the 2 tests pass locally with `.env.local` present, and CI is unchanged.
+  - Verify: the owner runs the e2e script, then `$env:CLAWBACK_HYGIENE_NO_GIT='1'; npm.cmd run check:ci`.
+  - _Requirements: golden-hour-ritual R6.2 (failure paths); no new requirement_
+
 ## Task Dependency Graph
 
 - Task 1 (red test) comes first.
@@ -53,7 +72,9 @@ Status: written, not built. Nothing below has run. Kiro runs no tests and no git
   "waves": [
     { "wave": 1, "tasks": ["1"] },
     { "wave": 2, "tasks": ["2"], "dependsOn": ["1"] },
-    { "wave": 3, "tasks": ["2.1"], "dependsOn": ["2"] }
+    { "wave": 3, "tasks": ["2.1"], "dependsOn": ["2"] },
+    { "wave": 4, "tasks": ["3"], "dependsOn": ["2"] },
+    { "wave": 5, "tasks": ["4"] }
   ]
 }
 ```
