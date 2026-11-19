@@ -40,3 +40,10 @@ The agent cannot see the credit counter or switch models. The human does both.
 | Week 3 | 1,200 |
 | Week 4 | 400 |
 | Reserve | 400 |
+
+## From 19 Nov 2026
+- About 850 credits are left for this project.
+- Use Haiku for records, journal and steering. Use Auto for code and tests.
+- The owner runs the tests.
+- Use one task per session.
+- Record each task's credits in `docs/kiro-journal.md`.
