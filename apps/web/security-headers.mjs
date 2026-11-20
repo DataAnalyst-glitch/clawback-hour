@@ -36,6 +36,11 @@ const FIREBASE_TT_POLICY = 'firebase-js-sdk-policy';
  * reCAPTCHA script prefixes and refuses HTML and script from strings.
  */
 const DEFAULT_TT_POLICY = 'default';
+/**
+ * T-240 (21 Nov 2026, owner's written yes, R20.4 option E1): reCAPTCHA creates a policy named
+ * 'goog#html'. Without the name the browser blocks that policy. It adds no `*` and no `allow-duplicates`.
+ */
+const GOOG_HTML_TT_POLICY = 'goog#html';
 
 const CSP = [
   "default-src 'none'",
@@ -53,7 +58,7 @@ const CSP = [
   "object-src 'none'",
   'upgrade-insecure-requests',
   "require-trusted-types-for 'script'",
-  `trusted-types clawback ${FIREBASE_TT_POLICY} ${DEFAULT_TT_POLICY}`,
+  `trusted-types clawback ${FIREBASE_TT_POLICY} ${DEFAULT_TT_POLICY} ${GOOG_HTML_TT_POLICY}`,
 ].join('; ');
 
 /** @type {Readonly<Record<string, string>>} */

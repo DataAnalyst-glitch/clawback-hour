@@ -284,3 +284,173 @@ describe('evidence-extractor R9.1: installRecaptchaDefaultPolicy', () => {
     expect(Reflect.get(globalThis, 'trustedTypes')).toBeUndefined();
   });
 });
+
+// ---- task 5.2, option A (owner pick, 19 Nov 2026): createHTML and createScript keep throwing -------------------
+// P15 to P17. Reference written here from the requirement, not copied from the code: under option A the
+// outcome for createHTML and createScript is "throws a TypeError, whatever the input"; for createScriptURL it is
+// "refused when the value does not start with one of the two exact prefixes". The fixed examples keep past
+// counterexamples from returning silently. Seeds are not hard-coded (FC_SEED can replay a failure).
+
+const FIXED_EXAMPLES: readonly string[] = [
+  '',
+  ' ',
+  '<script>alert(1)</script>',
+  '<script>',
+  '__proto__',
+  'constructor',
+  '-0',
+  'NaN',
+  'Infinity',
+  '-Infinity',
+  '\u0000',
+  'caf\u00e9 \u0c24\u0c46\u0c32\u0c41\u0c17\u0c41 \u0939\u093f\u0928\u094d\u0926\u0940',
+  '\u{1F47B}\u{1F383}\u{1F600}',
+  'a'.repeat(200_000),
+];
+
+// Values that are not strings at run time (the browser should never send them, but the policy must still refuse).
+const NON_STRING_VALUES: readonly unknown[] = [
+  -0,
+  Number.NaN,
+  Number.POSITIVE_INFINITY,
+  Number.NEGATIVE_INFINITY,
+  [],
+  [[]],
+  [[[['']]]],
+  { ['__proto__']: 'x' },
+  { constructor: 'x' },
+  { '': '' },
+  Object.create(null) as object,
+  null,
+  undefined,
+];
+
+const edgeString = fc.oneof(
+  fc.string(),
+  fc.string({ unit: 'binary' }),
+  fc.string({ unit: 'grapheme' }),
+  fc.constantFrom(...FIXED_EXAMPLES.slice(0, -1)),
+  fc.integer({ min: 50_000, max: 200_000 }).map((n) => 'x'.repeat(n)),
+);
+
+describe('evidence-extractor R20.1: createHTML throws for every string (P15, option A)', () => {
+  test('evidence-extractor R20.1: fixed examples all throw a TypeError', () => {
+    const rules = defaultPolicyRules();
+    for (const input of FIXED_EXAMPLES) {
+      expect(() => rules.createHTML(input), JSON.stringify(input.slice(0, 40))).toThrow(TypeError);
+    }
+  });
+
+  test('evidence-extractor R20.1: non-string values throw too', () => {
+    const rules = defaultPolicyRules();
+    for (const input of NON_STRING_VALUES) {
+      expect(() => rules.createHTML(input as string)).toThrow();
+    }
+  });
+
+  test('evidence-extractor R20.1: property: for any string createHTML throws and returns nothing', () => {
+    const rules = defaultPolicyRules();
+    fc.assert(
+      fc.property(edgeString, (input) => {
+        let returned: unknown = 'did not throw';
+        let thrown: unknown;
+        try {
+          returned = rules.createHTML(input);
+        } catch (error) {
+          thrown = error;
+        }
+        expect(thrown).toBeInstanceOf(TypeError);
+        expect(returned).toBe('did not throw');
+      }),
+      fcConfig(),
+    );
+  }, 60_000);
+});
+
+describe('evidence-extractor R20.2: createScript throws for every string (P16)', () => {
+  test('evidence-extractor R20.2: fixed examples all throw a TypeError', () => {
+    const rules = defaultPolicyRules();
+    for (const input of FIXED_EXAMPLES) {
+      expect(() => rules.createScript(input), JSON.stringify(input.slice(0, 40))).toThrow(
+        TypeError,
+      );
+    }
+  });
+
+  test('evidence-extractor R20.2: non-string values throw too', () => {
+    const rules = defaultPolicyRules();
+    for (const input of NON_STRING_VALUES) {
+      expect(() => rules.createScript(input as string)).toThrow();
+    }
+  });
+
+  test('evidence-extractor R20.2: property: for any string createScript throws and returns nothing', () => {
+    const rules = defaultPolicyRules();
+    fc.assert(
+      fc.property(edgeString, (input) => {
+        let returned: unknown = 'did not throw';
+        let thrown: unknown;
+        try {
+          returned = rules.createScript(input);
+        } catch (error) {
+          thrown = error;
+        }
+        expect(thrown).toBeInstanceOf(TypeError);
+        expect(returned).toBe('did not throw');
+      }),
+      fcConfig(),
+    );
+  }, 60_000);
+});
+
+describe('evidence-extractor R20.3: createScriptURL refuses what lacks an allowed prefix (P17)', () => {
+  const withoutPrefix = (s: string): boolean => !s.startsWith(GOOGLE) && !s.startsWith(GSTATIC);
+
+  test('evidence-extractor R20.3: the two prefixes are unchanged', () => {
+    expect([...RECAPTCHA_SCRIPT_PREFIXES]).toEqual([
+      'https://www.google.com/recaptcha/',
+      'https://www.gstatic.com/recaptcha/',
+    ]);
+  });
+
+  test('evidence-extractor R20.3: fixed examples without a prefix are refused with a TypeError', () => {
+    const rules = defaultPolicyRules();
+    for (const input of FIXED_EXAMPLES.filter(withoutPrefix)) {
+      expect(() => rules.createScriptURL(input), JSON.stringify(input.slice(0, 40))).toThrow(
+        TypeError,
+      );
+    }
+  });
+
+  test('evidence-extractor R20.3: non-string values are refused', () => {
+    const rules = defaultPolicyRules();
+    for (const input of NON_STRING_VALUES) {
+      expect(() => rules.createScriptURL(input as string)).toThrow();
+    }
+  });
+
+  test('evidence-extractor R20.3: property: any string without an allowed prefix is refused and never returned', () => {
+    const rules = defaultPolicyRules();
+    fc.assert(
+      fc.property(edgeString.filter(withoutPrefix), (input) => {
+        let returned: unknown = 'did not throw';
+        let thrown: unknown;
+        try {
+          returned = rules.createScriptURL(input);
+        } catch (error) {
+          thrown = error;
+        }
+        expect(thrown).toBeInstanceOf(TypeError);
+        expect(returned).toBe('did not throw');
+      }),
+      fcConfig(),
+    );
+  }, 60_000);
+
+  test('evidence-extractor R20.3: a plain script path under each allowed prefix still passes', () => {
+    const rules = defaultPolicyRules();
+    for (const prefix of RECAPTCHA_SCRIPT_PREFIXES) {
+      expect(rules.createScriptURL(`${prefix}enterprise.js`)).toBe(`${prefix}enterprise.js`);
+    }
+  });
+});

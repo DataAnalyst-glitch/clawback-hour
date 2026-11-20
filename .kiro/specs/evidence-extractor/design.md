@@ -222,8 +222,9 @@ tap "fill with AI" -> details-body.tsx -> runExtraction -> pipeline-port -> crea
 
 ### Trusted Types in the Content-Security-Policy
 
-The header holds `require-trusted-types-for 'script'` and `trusted-types clawback firebase-js-sdk-policy default`.
-`firebase-js-sdk-policy` is the name the Firebase app package uses for its reCAPTCHA script URL. `default` is needed
+The header holds `require-trusted-types-for 'script'` and `trusted-types clawback firebase-js-sdk-policy default goog#html`.
+`goog#html` is the name reCAPTCHA gives its own policy; the owner added it on 19 Nov 2026 (R20.4, console evidence in
+requirements.md R20) and the default policy stays strict. `firebase-js-sdk-policy` is the name the Firebase app package uses for its reCAPTCHA script URL. `default` is needed
 because reCAPTCHA's `enterprise.js` assigns a plain string to a script `src`, which only a policy named `default`
 can accept (owner's live test, 19 Nov 2026). The list never holds `*` or `allow-duplicates`. The default policy
 passes only `https://www.google.com/recaptcha/` and `https://www.gstatic.com/recaptcha/`, the same hosts as

@@ -13,7 +13,7 @@ Scope: technical controls. Victim-facing behaviour: safety.md. Legal limits: leg
   in `apps/web/src/ai/dev-debug-token.ts`, which is loaded with `import()` behind `import.meta.env.DEV`, and a
   build-only Vite plugin defines the token name as `undefined` (tests: `apps/web/vite-plugins.test.ts`).
 - Trusted Types (dated note, 19 Nov 2026, D89e, D124): the CSP carries `require-trusted-types-for 'script'` and
-  `trusted-types clawback firebase-js-sdk-policy default`. The list never holds `*` or `allow-duplicates`. The policy
+  `trusted-types clawback firebase-js-sdk-policy default goog#html`. The list never holds `*` or `allow-duplicates`. The policy
   named `default` (`apps/web/src/recaptcha-trusted-types.ts`) accepts a script URL only under
   `https://www.google.com/recaptcha/` or `https://www.gstatic.com/recaptcha/`, and its `createHTML` and
   `createScript` throw. Any new name in the list needs the owner's yes. Tests: `apps/web/trusted-types-csp.test.ts`,
