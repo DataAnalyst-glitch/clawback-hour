@@ -61,6 +61,17 @@ Status: written, not built. Nothing below has run. Kiro runs no tests and no git
   - Verify: the owner runs the e2e script, then `$env:CLAWBACK_HYGIENE_NO_GIT='1'; npm.cmd run check:ci`.
   - _Requirements: golden-hour-ritual R6.2 (failure paths); no new requirement_
 
+- [ ] 5. Model fix and pinned regression for the CI counterexample (seed 5253034). Agent: web-weaver (test files only); the parent chat added this entry because web-weaver cannot write under `.kiro/**`. (Written 20 Nov 2026, awaiting owner run.)
+  - CI failed `apps/web/src/ritual/session.model.prop.test.ts`. Counterexample: open, then enterField incidentTime "OTP 481516". The model expected 1 event and the code gave 2.
+  - Diagnosis: the model was wrong. `enterField` masks the typed text first (`editField`, `maskSensitive`). The check in `confirm-field.ts` then sees `OTP ••••`, which masking does not change. golden-hour-ritual C21 (owner D-4) refuses a value only when it is card-like or masking would change it. The model's extra rule "a value holding the mask token is never confirmed" is in no spec. The raw digits are never stored.
+  - Change: `isSensitiveForEnter` in the model drops the mask-token clause. New `apps/web/src/ritual/session.enter-field.test.ts` pins the counterexample as an example test and checks that `481516` is in neither the log nor the view.
+  - No assertion is weakened, `numRuns` is unchanged, no seed is hard-coded, and no source file is touched.
+  - Open question for the owner: should a masked placeholder such as `OTP ••••` be confirmable as an incident time? If not, that is a new requirement plus a source change (pumpkin-smith), written test-first.
+  - Expected result: the model test and the new example test pass.
+  - Verify: the owner runs `npx.cmd vitest run apps/web/src/ritual/session.model.prop.test.ts apps/web/src/ritual/session.enter-field.test.ts`, then `$env:CLAWBACK_HYGIENE_NO_GIT='1'; npm.cmd run check`.
+  - Kiro features used: spec task with requirement IDs; steering testing.md, no-spec-gaming.md, safety.md, factory-line.md; fast-check model-based property test with a pinned example; custom agent web-weaver.
+  - _Requirements: confirm-flow-silent-drop R1.1; golden-hour-ritual R2.4, R3.2, R3.4, R6.4 (C21)_
+
 ## Task Dependency Graph
 
 - Task 1 (red test) comes first.
@@ -74,7 +85,8 @@ Status: written, not built. Nothing below has run. Kiro runs no tests and no git
     { "wave": 2, "tasks": ["2"], "dependsOn": ["1"] },
     { "wave": 3, "tasks": ["2.1"], "dependsOn": ["2"] },
     { "wave": 4, "tasks": ["3"], "dependsOn": ["2"] },
-    { "wave": 5, "tasks": ["4"] }
+    { "wave": 5, "tasks": ["4"] },
+    { "wave": 6, "tasks": ["5"], "dependsOn": ["2.1"] }
   ]
 }
 ```

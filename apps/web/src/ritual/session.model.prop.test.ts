@@ -220,9 +220,13 @@ function isOneLineOf1To64(value: string): boolean {
   return value.length >= 1 && value.length <= 64 && !/[\r\n]/.test(value);
 }
 
-/** Spec: a value shaped like a card number, or one holding the mask token, is never confirmed as a reference or time. */
+/**
+ * Spec (golden-hour-ritual C21 / owner D-4): a reference or time is refused when it is card-like, or when masking
+ * would change it. enterField masks the typed text first (editField), so the value that reaches the check is
+ * already masked and masking it again changes nothing. Masked text such as "OTP ••••" holds no secret and is
+ * therefore confirmed. The raw secret is never stored: the regression test in session.enter-field.test.ts checks this.
+ */
 function isSensitiveForEnter(value: string): boolean {
-  if (value.includes(MASK_TOKEN)) return true;
   return /^\d{13,19}$/.test(value.replace(/[ -]/g, ''));
 }
 
