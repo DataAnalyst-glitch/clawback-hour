@@ -45,3 +45,7 @@ The D115(b) list minus the two items D121 keeps (Reply Decoder D50 on-device, In
 - Family mode (guardian link): no rule or video shot needs it.
 - Safe-word spec: no rule or video shot needs it.
 - Recovery-shield spec: no rule or video shot needs it.
+
+## Known limitation (owner decision, 20 Nov 2026; D135)
+
+A masked placeholder such as "OTP ••••" stays confirmable, per C21. This is a known limitation and stays as it is for the hackathon.

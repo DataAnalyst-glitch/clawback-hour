@@ -606,3 +606,26 @@ Recorded from the owner's message of 19 Nov 2026, after an outside reviewer repr
 (c) Step 3 keeps every value visible and editable. Editing a value makes it the person's typed value again (confirmed).
 (d) On step 3 the amount is shown with Indian digit grouping and the currency sign (4500 shows as ₹4,500), using `Intl.NumberFormat('en-IN')`. The Complaint Packet copy button still copies the raw digits.
 
+
+## D133 Kiro-native build and the hook order (owner decision, 20 Nov 2026; process only)
+
+Process only. It adds no product feature and no scope. D1 to D132 are unchanged. Nothing here is run or verified yet.
+(a) From 20 Nov 2026 all work is Kiro-native in the current repo. This extends D128.
+(b) Hook order: H10 first, then H11, then a recovery drill. H10 is a prompt hook on Haiku. It runs when a spec task completes and writes one journal line with the agent, the model, the files and the task.
+(c) H11 checks the blast radius of a change.
+(d) Recovery drill: on a throwaway branch, the owner tests `git revert` and Kiro rewind. The evidence goes in `docs/evidence/`. Kiro never runs git; the owner runs the git steps.
+Tracked as T-254 to T-256 in `docs/TODO.md`. Tier 1.5.
+
+## D134 Contextual knowledge is situation-to-steps rules from the verified pack (owner decision, 20 Nov 2026)
+
+(a) Contextual knowledge in the app means fixed rules that map a situation to steps. The rules come from the verified country pack.
+(b) No AI decides which steps apply. The model never picks a step or a helpline.
+(c) The rules are joined with evidence-extractor task 5.4 (T-245).
+
+## D135 A masked placeholder stays confirmable (owner decision, 20 Nov 2026)
+
+A masked placeholder such as "OTP ••••" stays confirmable, per C21. This is a known limitation. It is recorded in `docs/AFTER_HACKATHON.md`.
+
+## D136 Public differentiation line (owner decision, 20 Nov 2026; wording only)
+
+Wording for the README and the public drafts: "Our AI never makes up a helpline number. Every number comes from an official source." Every use must match the entries in `docs/facts.json`. The line adds no claim beyond those entries.

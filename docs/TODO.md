@@ -571,3 +571,19 @@ From the owner's chat of 18 Nov 2026 (not seen by Kiro). Rows link to existing t
 | T-251 | README offline table | owner 19 Nov 2026 | Open |
 | T-252 | Case Seal wording says tamper-evident only | owner 19 Nov 2026 | Open |
 | T-253 | README line: AI off keeps every step working | owner 19 Nov 2026 | Open |
+
+## Added 20 Nov 2026 (owner decisions D133 to D136; records only, Tier 1.5 unless noted)
+Tier 1.5 unless the row says otherwise. Items after Tier 1 start only if credits remain after the 24 Nov Go/No-Go (T-086). No feature is added beyond the owner's list.
+| ID | Item | Source | Status |
+| --- | --- | --- | --- |
+| T-254 | H10: prompt hook on Haiku. Runs when a spec task completes and writes one journal line with the agent, the model, the files and the task | D133 (b) | Open |
+| T-255 | H11: blast-radius check | D133 (c) | Open |
+| T-256 | Recovery drill: throwaway branch, `git revert` and Kiro rewind, evidence in `docs/evidence/`. OWNER TASK: the owner runs the git steps | D133 (d) | Open |
+| T-257 | `JUDGES.md` route skeleton, public-safe. Each section says "not yet" until evidence exists | owner, 20 Nov 2026 | Open |
+| T-258 | Pack v2, after Tier 1: call-forwarding scam type with one step only (`##002#`). Read the official page first, then enter each fact as verified-official in `docs/facts.json` | owner, 20 Nov 2026 | Open |
+| T-259 | Pack v2, after Tier 1: Trusted Contact Details. Same rule as T-258 | owner, 20 Nov 2026 | Open |
+| T-260 | Pack v2, after Tier 1: "know mobile connections in your name". Same rule as T-258 | owner, 20 Nov 2026 | Open |
+| T-261 | F12 needs its official URL before the fact is used | owner, 20 Nov 2026 | Open |
+| T-262 | Recovery-scam warning needs an official source before use | owner, 20 Nov 2026 | Open |
+| T-263 | Aadhaar biometric lock needs an official source before use | owner, 20 Nov 2026 | Open |
+| T-264 | OWNER TASK: check the F20 amount (Rs 6 lakh in the file) against the video | owner, 20 Nov 2026 | Open |
