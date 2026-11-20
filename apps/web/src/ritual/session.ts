@@ -65,6 +65,8 @@ export type Command =
   | { readonly type: 'proposeFields'; readonly fields: Details }
   | { readonly type: 'editField'; readonly key: string; readonly value: string }
   | { readonly type: 'confirmField'; readonly key: string; readonly value: string }
+  /** Typing: edits the value, then confirms it if it passes the same checks. A failed check sets no error. */
+  | { readonly type: 'enterField'; readonly key: string; readonly value: string }
   | { readonly type: 'enterAck'; readonly value: string }
   | { readonly type: 'dismissError' };
 
@@ -277,6 +279,17 @@ export function step(session: Session, command: Command, now: number): Session {
         editField(session.details, command.key, value),
         session.ackRef,
       );
+    }
+    case 'enterField': {
+      const edited = step(
+        session,
+        { type: 'editField', key: command.key, value: command.value },
+        now,
+      );
+      if (edited.error !== undefined || !isDetailKey(command.key)) return edited;
+      const kept = edited.details[command.key]?.value ?? '';
+      const confirmed = step(edited, { type: 'confirmField', key: command.key, value: kept }, now);
+      return confirmed.error === undefined ? confirmed : edited;
     }
     case 'confirmField': {
       const opened = openedState(session);

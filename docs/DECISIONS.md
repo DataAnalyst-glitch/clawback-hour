@@ -598,3 +598,11 @@ Process only. It adds no feature, no product scope and no new fact. D1 to D130 a
 (b) An outside reviewer checks each pull request and runs live tests on the dev deploy.
 (c) Steering is written public-safe from the start: no names, no secrets and no internal strategy.
 (d) The credit plan is the one in `.kiro/steering/credits-budget.md`, section "From 19 Nov 2026".
+## D132 Confirm-by-typing and the unconfirmed warning (owner decision, 19 Nov 2026)
+
+Recorded from the owner's message of 19 Nov 2026, after an outside reviewer reproduced the defect on the dev deploy (one session, no reload). D1 to D131 are unchanged. Spec: `.kiro/specs/confirm-flow-silent-drop/` (`bugfix.md`, `tasks.md`). Nothing here is run or verified yet.
+(a) A value the person types is confirmed by the typing itself. Only AI-suggested values (shown as "Suggested. Please check it.") need the "This is correct" tap.
+(b) If any value is still unconfirmed when the person presses "Done, next step" on step 3, one calm line names how many are unconfirmed, with two buttons: confirm all, or go on without them. Nothing is dropped silently. Copy in English and Telugu through the locale catalogs, in the same change.
+(c) Step 3 keeps every value visible and editable. Editing a value makes it the person's typed value again (confirmed).
+(d) On step 3 the amount is shown with Indian digit grouping and the currency sign (4500 shows as ₹4,500), using `Intl.NumberFormat('en-IN')`. The Complaint Packet copy button still copies the raw digits.
+

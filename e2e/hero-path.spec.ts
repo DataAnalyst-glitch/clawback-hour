@@ -283,9 +283,8 @@ async function reachFinale(page: Page): Promise<void> {
   await page.locator('#field-reference').fill(CASE_REFERENCE);
   await page.locator('#field-amount').fill('5,000');
   await next();
-  for (const label of ['How you paid', 'Reference number', 'Amount']) {
-    await page.getByRole('button', { name: new RegExp(`This is correct: ${label}`) }).click();
-  }
+  // confirm-flow-silent-drop R1.1 (D132): typed values are confirmed on entry, so there is no "This is correct" tap.
+  await expect(page.getByText('Confirmed')).toHaveCount(3);
   await next();
   await next();
   await page.locator('#ack').fill(CASE_ACK);

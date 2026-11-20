@@ -502,7 +502,7 @@ From the owner's walk of the live hero path on 18 Nov 2026. P1 is fixed with the
 
 | ID | Item | Source | Status |
 | --- | --- | --- | --- |
-| T-201 | P1 data-flow break: the confirmed amount, time, reference and UPI do not reach the 1930 script or the Complaint Packet (the packet shows every field as "to fill"). Add an e2e test that types a value in a step and finds it in the script and in the packet | D119(b), owner walk | Open |
+| T-201 | P1 data-flow break: the confirmed amount, time, reference and UPI do not reach the 1930 script or the Complaint Packet (the packet shows every field as "to fill"). Add an e2e test that types a value in a step and finds it in the script and in the packet | D119(b), owner walk | Fix built 19 Nov 2026, owner run pending |
 | T-202 | P1: the 1930 script is generic and has the line "I am calling 1930" | D119(b), owner walk | Open |
 | T-203 | P1: the A++ bottom bar takes half the screen, its label wraps, it covers content and rides above the keyboard | D119(b), owner walk | Open |
 | T-204 | P1: browser autofill (password, card, address) appears on case fields; set `autocomplete` and `inputmode` | D119(b), owner walk | Open |
@@ -558,3 +558,16 @@ From the owner's chat of 18 Nov 2026 (not seen by Kiro). Rows link to existing t
 | T-243 | Spec task 5.2 (follow-up from T-240): the default Trusted Types policy blocks the reCAPTCHA `createHTML` call; choose the option after `crystal-ball` research; the CSP list changes only with the owner's yes | evidence-extractor R20, T-240 | Open |
 | T-244 | Spec task 5.3 (follow-up from T-240): the new service worker stayed "waiting" and the tab kept the old build until caches were cleared; add an update prompt with one tap, never a silent reload | evidence-extractor R21, T-240 | Open |
 | T-245 | Spec task 5.4 (follow-up from T-240): "UPI" filled Bank or app and Kind of scam stayed empty; add the on-device keyword mapper from India pack words only | evidence-extractor R22, D130, T-240 | Open |
+| T-246 | Reload loses the amount, bank and UPI values (`restoreSession` in `apps/web/src/ritual/session.ts` restores only the reference and the time). Owner decision on privacy: keep this as a choice, or restore the values on this device. Out of scope of the confirm-flow fix (out-of-scope note) | D132 out-of-scope note, T-201 | Open |
+| T-247 | "Incident description" has no Complaint Packet mapping in `apps/web/src/ritual/portal-values.ts`. Decide whether it maps to a packet field | D132 out-of-scope note, T-201 | Open |
+
+## Added 19 Nov 2026 (owner, Open)
+
+| ID | Item | Source | Status |
+| --- | --- | --- | --- |
+| T-248 | Delete stale feature branches at the 29 Nov cleanup | owner 19 Nov 2026 | Open |
+| T-249 | Measured stopwatch in the video | owner 19 Nov 2026 | Open |
+| T-250 | Check the masking property test (10-digit, UPI, account, OTP) before 24 Nov | owner 19 Nov 2026 | Open |
+| T-251 | README offline table | owner 19 Nov 2026 | Open |
+| T-252 | Case Seal wording says tamper-evident only | owner 19 Nov 2026 | Open |
+| T-253 | README line: AI off keeps every step working | owner 19 Nov 2026 | Open |

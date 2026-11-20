@@ -32,3 +32,6 @@ The cut order stays as in `docs/TODO.md`, section "Master cut order".
 - Measure before switching a model (live test, D127).
 - After a deploy, check that the new service worker is active.
 - Configured is not executed, and executed is not verified.
+
+## Kiro features in every task
+Each task note in tasks.md names the features it used: spec task with requirement IDs; steering files that apply; hooks for checks and records that repeat; one fast-check property per correctness property, requirement ID in the test name; the custom agent from agent-team.md that fits; MCP clawback-pack-validator for pack data and copy checks.
