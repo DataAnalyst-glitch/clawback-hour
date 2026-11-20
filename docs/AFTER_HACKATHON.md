@@ -6,7 +6,6 @@ Ideas that arrive after the FINAL LOCK (D102) go here, not into the build.
 - Grievance Redressal Module guide for people whose own account was frozen or lien-marked (a different user from the scam victim), from the D98 research.
 - (D100, not in scope) Native Android and iOS hybrid versions using Firebase AI Logic's Android and iOS SDKs.
 - (D100, dropped) A separate scam-shield app: overlaps about 70 percent with Clawback Hour.
-- (D100, dropped) ORBIT GUARD satellite screening: weak reason for hybrid AI.
 - (D101, option B, not built, not claimed) Opt-in anonymous community indicator reports. Privacy and abuse design:
   - Opt-in only; nothing is sent unless the person chooses to send it.
   - A report holds only a salted hash of a sender or link, plus country and date. Never a name, phone number or user id.
@@ -45,3 +44,7 @@ The D115(b) list minus the two items D121 keeps (Reply Decoder D50 on-device, In
 - Family mode (guardian link): no rule or video shot needs it.
 - Safe-word spec: no rule or video shot needs it.
 - Recovery-shield spec: no rule or video shot needs it.
+
+## Known limitation (owner decision, 20 Nov 2026; D135)
+
+A masked placeholder such as "OTP ••••" stays confirmable, per C21. This is a known limitation and stays as it is for the hackathon.

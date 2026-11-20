@@ -319,7 +319,7 @@
       "source": "https://consumer.ftc.gov/articles/what-do-if-you-were-scammed",
       "asOf": "2026-11-15",
       "status": "needs-official-url",
-      "note": "Page read by the owner's chat assistant on 2026-11-15 because the Kiro fetch tool returned 404; owner to re-check in a browser before release.",
+      "note": "Page read outside Kiro on 2026-11-15 because the Kiro fetch tool returned 404; owner to re-check in a browser before release.",
       "usedIn": [
         "docs"
       ]
@@ -330,7 +330,7 @@
       "source": "https://consumer.ftc.gov/articles/what-do-if-you-were-scammed",
       "asOf": "2026-11-15",
       "status": "needs-official-url",
-      "note": "Page read by the owner's chat assistant on 2026-11-15 because the Kiro fetch tool returned 404; owner to re-check in a browser before release.",
+      "note": "Page read outside Kiro on 2026-11-15 because the Kiro fetch tool returned 404; owner to re-check in a browser before release.",
       "usedIn": [
         "docs"
       ]
@@ -341,7 +341,7 @@
       "source": "https://consumer.ftc.gov/articles/what-do-if-you-were-scammed",
       "asOf": "2026-11-15",
       "status": "needs-official-url",
-      "note": "Page read by the owner's chat assistant on 2026-11-15 because the Kiro fetch tool returned 404; owner to re-check in a browser before release.",
+      "note": "Page read outside Kiro on 2026-11-15 because the Kiro fetch tool returned 404; owner to re-check in a browser before release.",
       "usedIn": [
         "docs"
       ]
@@ -352,7 +352,7 @@
       "source": "https://consumer.ftc.gov/articles/what-do-if-you-were-scammed",
       "asOf": "2026-11-15",
       "status": "needs-official-url",
-      "note": "Page read by the owner's chat assistant on 2026-11-15 because the Kiro fetch tool returned 404; owner to re-check in a browser before release.",
+      "note": "Page read outside Kiro on 2026-11-15 because the Kiro fetch tool returned 404; owner to re-check in a browser before release.",
       "usedIn": [
         "docs"
       ]
@@ -363,7 +363,7 @@
       "source": "https://www.ftc.gov/about-ftc/contact",
       "asOf": "2026-11-15",
       "status": "needs-official-url",
-      "note": "Page read by the owner's chat assistant on 2026-11-15 because the Kiro fetch tool returned 404; owner to re-check in a browser before release.",
+      "note": "Page read outside Kiro on 2026-11-15 because the Kiro fetch tool returned 404; owner to re-check in a browser before release.",
       "usedIn": [
         "docs"
       ]
@@ -374,7 +374,7 @@
       "source": "https://www.psr.org.uk/media/rhelv4op/ps25-5-app-scams-reimbursement-consolidated-policy-statement-may-2025.pdf",
       "asOf": "2026-11-15",
       "status": "needs-official-url",
-      "note": "Page read by the owner's chat assistant on 2026-11-15 because the Kiro fetch tool returned 404; owner to re-check in a browser before release.",
+      "note": "Page read outside Kiro on 2026-11-15 because the Kiro fetch tool returned 404; owner to re-check in a browser before release.",
       "usedIn": [
         "docs"
       ]
@@ -385,7 +385,7 @@
       "source": "https://www.psr.org.uk/media/rhelv4op/ps25-5-app-scams-reimbursement-consolidated-policy-statement-may-2025.pdf",
       "asOf": "2026-11-15",
       "status": "needs-official-url",
-      "note": "Page read by the owner's chat assistant on 2026-11-15 because the Kiro fetch tool returned 404; owner to re-check in a browser before release.",
+      "note": "Page read outside Kiro on 2026-11-15 because the Kiro fetch tool returned 404; owner to re-check in a browser before release.",
       "usedIn": [
         "docs"
       ]
@@ -396,7 +396,7 @@
       "source": "https://www.psr.org.uk/information-for-consumers/app-fraud-reimbursement-protections/",
       "asOf": "2026-11-15",
       "status": "needs-official-url",
-      "note": "Page read by the owner's chat assistant on 2026-11-15 because the Kiro fetch tool returned 404; owner to re-check in a browser before release. The page shows no date and still uses the old name \"Action Fraud\", so it may be out of date. F15 records the same PSR figures from the same page with status verified-official; see the note on F15 (F3 note, 15 Nov 2026).",
+      "note": "Page read outside Kiro on 2026-11-15 because the Kiro fetch tool returned 404; owner to re-check in a browser before release. The page shows no date and still uses the old name \"Action Fraud\", so it may be out of date. F15 records the same PSR figures from the same page with status verified-official; see the note on F15 (F3 note, 15 Nov 2026).",
       "usedIn": [
         "docs"
       ]
@@ -462,7 +462,7 @@
       "source": "https://youtube.com/shorts/VH8Gsp0Kl6k",
       "asOf": "2026-11-15",
       "status": "news-report",
-      "note": "Only the title claim is recorded here. The details used for context (an investment app promising daily returns, payouts that stopped, victims said to number over a thousand, police saying no complaint had been received) come from a transcript supplied by the project owner, which the owner's chat assistant could not check against the video. The company name is deliberately omitted. Illustrative context only, never proof of any person's guilt. Demo data stays synthetic.",
+      "note": "Only the title claim is recorded here. The details used for context (an investment app promising daily returns, payouts that stopped, victims said to number over a thousand, police saying no complaint had been received) come from a transcript supplied by the project owner, which was read outside Kiro and could not be checked against the video. The company name is deliberately omitted. Illustrative context only, never proof of any person's guilt. Demo data stays synthetic.",
       "usedIn": [
         "readme (planned, T-089)",
         "card:investment (planned, T-100)"
@@ -474,7 +474,7 @@
       "source": "https://firebase.google.com/docs/ai-logic/models",
       "asOf": "2026-11-15",
       "status": "needs-official-url",
-      "note": "Page read by the owner's chat assistant on 2026-11-15, not by Kiro, so it is not marked verified-official; owner to re-check in a browser before release. Same page as F29, which holds the shutdown dates of older models (not repeated here). F30 to F37 carry the same status and the same provenance, because their pages were also read by the owner's chat assistant.",
+      "note": "Page read outside Kiro on 2026-11-15, so it is not marked verified-official; owner to re-check in a browser before release. Same page as F29, which holds the shutdown dates of older models (not repeated here). F30 to F37 carry the same status and the same provenance, because their pages were also read outside Kiro.",
       "usedIn": [
         "D100"
       ]

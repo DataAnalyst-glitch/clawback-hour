@@ -93,7 +93,7 @@ Every claim links to code and a test. Status is honest: Built, Partial or Planne
 | `npm run judge-demo` passes offline with no keys | _(path)_ | _(scorecard)_ | Planned |
 
 ## Production thinking
-- **Security:** threat model and controls in `docs/SECURITY.md`.
+- **Security:** threat model and controls in [`SECURITY.md`](SECURITY.md).
 - **Privacy:** local-first; never stores OTP, PIN, CVV, passwords, card numbers or raw pasted messages.
 - **Errors:** every failure has a code and a calm next step; AI is optional (`.kiro/steering/reliability-error-handling.md`).
 - **Reliability:** failure modes and their tests in `docs/RELIABILITY.md`; runbook in `docs/RUNBOOK.md`.

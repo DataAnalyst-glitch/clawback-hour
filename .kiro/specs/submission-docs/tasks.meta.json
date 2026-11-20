@@ -1,0 +1,203 @@
+{
+  "pbtResults": {},
+  "executionHistory": {
+    "1. Pre-flight": [
+      {
+        "executionId": "4d1cfd77-8596-4de3-8916-5156a5ed6e6f",
+        "chatSessionId": "sess_7c8031fa-07e3-443e-ad5e-d69849535f81",
+        "timestamp": 1795202906598
+      },
+      {
+        "executionId": "4d1cfd77-8596-4de3-8916-5156a5ed6e6f",
+        "chatSessionId": "sess_7c8031fa-07e3-443e-ad5e-d69849535f81",
+        "timestamp": 1795203005221
+      }
+    ],
+    "2. Wording scrub (do first so later files copy clean text)": [
+      {
+        "executionId": "b828a03f-7860-4d63-8f12-597971aa159b",
+        "chatSessionId": "sess_1c8f70b9-9beb-43b8-918f-e18c769d2126",
+        "timestamp": 1795203079352
+      },
+      {
+        "executionId": "b828a03f-7860-4d63-8f12-597971aa159b",
+        "chatSessionId": "sess_1c8f70b9-9beb-43b8-918f-e18c769d2126",
+        "timestamp": 1795203463425
+      }
+    ],
+    "2.1 `docs/facts.json`: notes that name the chat assistant that read a page become \"read outside Kiro\". Keep `sourceUrl` and the news outlet; no victim or place names.": [
+      {
+        "executionId": "b828a03f-7860-4d63-8f12-597971aa159b",
+        "chatSessionId": "sess_1c8f70b9-9beb-43b8-918f-e18c769d2126",
+        "timestamp": 1795203092641
+      },
+      {
+        "executionId": "b828a03f-7860-4d63-8f12-597971aa159b",
+        "chatSessionId": "sess_1c8f70b9-9beb-43b8-918f-e18c769d2126",
+        "timestamp": 1795203192085
+      }
+    ],
+    "2.2 `docs/DECISIONS.md`: lines that name the AI chat tool become \"drafted outside Kiro\". Meaning unchanged. Do not touch D137 text except to keep it free of banned content.": [
+      {
+        "executionId": "b828a03f-7860-4d63-8f12-597971aa159b",
+        "chatSessionId": "sess_1c8f70b9-9beb-43b8-918f-e18c769d2126",
+        "timestamp": 1795203197652
+      },
+      {
+        "executionId": "b828a03f-7860-4d63-8f12-597971aa159b",
+        "chatSessionId": "sess_1c8f70b9-9beb-43b8-918f-e18c769d2126",
+        "timestamp": 1795203296630
+      }
+    ],
+    "2.3 `docs/AFTER_HACKATHON.md`: remove the line about another project idea.": [
+      {
+        "executionId": "b828a03f-7860-4d63-8f12-597971aa159b",
+        "chatSessionId": "sess_1c8f70b9-9beb-43b8-918f-e18c769d2126",
+        "timestamp": 1795203302436
+      },
+      {
+        "executionId": "b828a03f-7860-4d63-8f12-597971aa159b",
+        "chatSessionId": "sess_1c8f70b9-9beb-43b8-918f-e18c769d2126",
+        "timestamp": 1795203375306
+      }
+    ],
+    "2.4 Remove the Devpost support ticket ID from every file that holds it (search the repository; list the files). Existing files under `docs/evidence/` are listed for the Owner, not edited.": [
+      {
+        "executionId": "b828a03f-7860-4d63-8f12-597971aa159b",
+        "chatSessionId": "sess_1c8f70b9-9beb-43b8-918f-e18c769d2126",
+        "timestamp": 1795203379435
+      },
+      {
+        "executionId": "b828a03f-7860-4d63-8f12-597971aa159b",
+        "chatSessionId": "sess_1c8f70b9-9beb-43b8-918f-e18c769d2126",
+        "timestamp": 1795203450193
+      },
+      {
+        "executionId": "1e978c49-8a4b-467c-ad1b-9d160ad853de",
+        "chatSessionId": "sess_1c8f70b9-9beb-43b8-918f-e18c769d2126",
+        "timestamp": 1795203535867
+      },
+      {
+        "executionId": "1e978c49-8a4b-467c-ad1b-9d160ad853de",
+        "chatSessionId": "sess_1c8f70b9-9beb-43b8-918f-e18c769d2126",
+        "timestamp": 1795203585957
+      }
+    ],
+    "2.5 Report the search terms and changed file list in chat only, free of banned content.": [
+      {
+        "executionId": "b828a03f-7860-4d63-8f12-597971aa159b",
+        "chatSessionId": "sess_1c8f70b9-9beb-43b8-918f-e18c769d2126",
+        "timestamp": 1795203457685
+      },
+      {
+        "executionId": "b828a03f-7860-4d63-8f12-597971aa159b",
+        "chatSessionId": "sess_1c8f70b9-9beb-43b8-918f-e18c769d2126",
+        "timestamp": 1795203463259
+      }
+    ],
+    "3.1 `web-weaver`: in `packages/packs/src/validate-pack.prop.test.ts` replace the real-looking phone number with a clearly fictional one. No assertion changes. Mark \"awaiting owner run\".": [
+      {
+        "executionId": "aca15bc7-8ca6-4df2-9563-dd701ceb8b2b",
+        "chatSessionId": "sess_5a76562b-108c-4ba5-8dcb-2d58c63dc80d",
+        "timestamp": 1795204068301
+      },
+      {
+        "executionId": "aca15bc7-8ca6-4df2-9563-dd701ceb8b2b",
+        "chatSessionId": "sess_5a76562b-108c-4ba5-8dcb-2d58c63dc80d",
+        "timestamp": 1795204177055
+      }
+    ],
+    "3.2 `.gitignore`: add `e2e-out.txt`, `lint.json`, `lint-out.txt`. Do not add `.kiro`. If any is tracked, tell the Owner to run `git rm --cached` on it.": [
+      {
+        "executionId": "aca15bc7-8ca6-4df2-9563-dd701ceb8b2b",
+        "chatSessionId": "sess_5a76562b-108c-4ba5-8dcb-2d58c63dc80d",
+        "timestamp": 1795204182746
+      },
+      {
+        "executionId": "aca15bc7-8ca6-4df2-9563-dd701ceb8b2b",
+        "chatSessionId": "sess_5a76562b-108c-4ba5-8dcb-2d58c63dc80d",
+        "timestamp": 1795204231477
+      }
+    ],
+    "3. Test number and ignore rules": [
+      {
+        "executionId": "aca15bc7-8ca6-4df2-9563-dd701ceb8b2b",
+        "chatSessionId": "sess_5a76562b-108c-4ba5-8dcb-2d58c63dc80d",
+        "timestamp": 1795204231731
+      }
+    ],
+    "4.1 Read root `SECURITY.md` and `docs/SECURITY.md`. Merge every section into the root file, one reporting section, STRIDE kept. Replace `docs/SECURITY.md` with a one-line pointer.": [
+      {
+        "executionId": "a90006c5-15ba-47dc-9a14-c334aff311ff",
+        "chatSessionId": "sess_5bd3e0c5-8786-4366-8980-e038dd56ce46",
+        "timestamp": 1795204376387
+      },
+      {
+        "executionId": "a90006c5-15ba-47dc-9a14-c334aff311ff",
+        "chatSessionId": "sess_5bd3e0c5-8786-4366-8980-e038dd56ce46",
+        "timestamp": 1795204433383
+      },
+      {
+        "executionId": "ac1d7081-7715-47f5-93c8-21f5768e244d",
+        "chatSessionId": "sess_5bd3e0c5-8786-4366-8980-e038dd56ce46",
+        "timestamp": 1795204858700
+      },
+      {
+        "executionId": "ac1d7081-7715-47f5-93c8-21f5768e244d",
+        "chatSessionId": "sess_5bd3e0c5-8786-4366-8980-e038dd56ce46",
+        "timestamp": 1795204941601
+      },
+      {
+        "executionId": "2459863d-6209-4b48-9e10-c722d28fd1b8",
+        "chatSessionId": "sess_5bd3e0c5-8786-4366-8980-e038dd56ce46",
+        "timestamp": 1795205929472
+      },
+      {
+        "executionId": "2459863d-6209-4b48-9e10-c722d28fd1b8",
+        "chatSessionId": "sess_5bd3e0c5-8786-4366-8980-e038dd56ce46",
+        "timestamp": 1795205997991
+      },
+      {
+        "executionId": "3ab46061-754e-4739-a037-a5f9e9593f4c",
+        "chatSessionId": "sess_5bd3e0c5-8786-4366-8980-e038dd56ce46",
+        "timestamp": 1795206093053
+      },
+      {
+        "executionId": "3ab46061-754e-4739-a037-a5f9e9593f4c",
+        "chatSessionId": "sess_5bd3e0c5-8786-4366-8980-e038dd56ce46",
+        "timestamp": 1795206146902
+      }
+    ],
+    "4.2 Fix links to `docs/SECURITY.md` in README and docs named in R5 and R6. List links in existing evidence files for the Owner.": [
+      {
+        "executionId": "a90006c5-15ba-47dc-9a14-c334aff311ff",
+        "chatSessionId": "sess_5bd3e0c5-8786-4366-8980-e038dd56ce46",
+        "timestamp": 1795204433677
+      },
+      {
+        "executionId": "a90006c5-15ba-47dc-9a14-c334aff311ff",
+        "chatSessionId": "sess_5bd3e0c5-8786-4366-8980-e038dd56ce46",
+        "timestamp": 1795204523406
+      }
+    ],
+    "4.3 Create `THIRD_PARTY_NOTICES.md` from `package-lock.json` and `docs/LICENCE_CHECKS.md`: production dependencies, exact versions, licences; \"licence not checked\" where missing; bundled blocklist source and licence or \"Not verified\".": [
+      {
+        "executionId": "a90006c5-15ba-47dc-9a14-c334aff311ff",
+        "chatSessionId": "sess_5bd3e0c5-8786-4366-8980-e038dd56ce46",
+        "timestamp": 1795204524471
+      },
+      {
+        "executionId": "a90006c5-15ba-47dc-9a14-c334aff311ff",
+        "chatSessionId": "sess_5bd3e0c5-8786-4366-8980-e038dd56ce46",
+        "timestamp": 1795204673908
+      }
+    ],
+    "4. SECURITY merge and THIRD_PARTY_NOTICES": [
+      {
+        "executionId": "a90006c5-15ba-47dc-9a14-c334aff311ff",
+        "chatSessionId": "sess_5bd3e0c5-8786-4366-8980-e038dd56ce46",
+        "timestamp": 1795204674098
+      }
+    ]
+  }
+}

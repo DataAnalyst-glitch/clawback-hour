@@ -31,3 +31,6 @@ docs/evidence/transcripts/raw/*
 
 # Local gate output from the owner's terminal
 check-out.txt
+e2e-out.txt
+lint.json
+lint-out.txt
