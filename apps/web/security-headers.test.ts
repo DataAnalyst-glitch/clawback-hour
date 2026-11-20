@@ -39,7 +39,7 @@ const REQUIRED: Record<string, string[]> = {
   'object-src': ["'none'"],
   'upgrade-insecure-requests': [],
   'require-trusted-types-for': ["'script'"],
-  'trusted-types': ['clawback', 'firebase-js-sdk-policy', 'default'],
+  'trusted-types': ['clawback', 'firebase-js-sdk-policy', 'default', 'goog#html'],
 };
 
 describe('security headers', () => {
@@ -74,7 +74,12 @@ describe('security headers', () => {
   test('foundation R12.3: CSP requires Trusted Types with the clawback, Firebase SDK and default policies only', () => {
     const d = cspDirectives();
     expect(d.get('require-trusted-types-for')).toEqual(["'script'"]);
-    expect(d.get('trusted-types')).toEqual(['clawback', 'firebase-js-sdk-policy', 'default']);
+    expect(d.get('trusted-types')).toEqual([
+      'clawback',
+      'firebase-js-sdk-policy',
+      'default',
+      'goog#html',
+    ]);
     expect(d.get('trusted-types')).not.toContain("'allow-duplicates'");
   });
 

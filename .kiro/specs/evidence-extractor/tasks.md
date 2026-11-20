@@ -164,7 +164,7 @@ Common rules for tasks 5.1 to 5.4:
     silently.
   - Copy: none new.
 
-- [ ] 5.2 Trusted Types for reCAPTCHA Enterprise, narrowest safe rule (D89e, D124, T-074, T-243). Written, not
+- [x] 5.2 Trusted Types for reCAPTCHA Enterprise, narrowest safe rule (D89e, D124, T-074, T-243). Written, not
   built; nothing run. One task, four steps, in this order.
   - Requirements: R20.1 to R20.7. Properties: P15, P16, P17, P18.
   - Files likely touched (read 19 Nov 2026; `createHTML` and `createScript` throw today in `defaultPolicyRules`):
@@ -186,6 +186,25 @@ Common rules for tasks 5.1 to 5.4:
     `allow-duplicates`). Fixed examples include `<script>`, `__proto__`, a very long string, unicode and emoji.
   - Step 4 (pumpkin-smith): the minimum change in `recaptcha-trusted-types.ts` for the chosen option. The
     `createHTML` half of R16.2 changes only if the owner chose B or C; nothing else in R16 changes.
+  - Owner pick (19 Nov 2026): **option A, keep throwing**. Research: `docs/evidence/research/2026-11-19-recaptcha-trusted-types.md`
+    found no narrow safe rule. Steps 3 and 4 done under A: tests added in `apps/web/src/recaptcha-trusted-types.test.ts`
+    (R20.1 to R20.3, P15 to P17) and `apps/web/trusted-types-csp.test.ts` (R20.4, P18); `recaptcha-trusted-types.ts` and
+    `security-headers.mjs` unchanged; friction entry F-061 written (R20.6). Status: implemented, awaiting owner check;
+    nothing run. App Check may fail in production until the T-240 browser check.
+  - Owner pick changed (19 Nov 2026, owner's written yes, R20.4): **option B, narrowest form**. Console evidence:
+    "Creating a TrustedTypePolicy named 'goog#html' violates ... trusted-types clawback firebase-js-sdk-policy
+    default", then the default policy refused `createHTML` from `recaptcha__en.js`. Change: `goog#html` added to the
+    `trusted-types` list in `apps/web/security-headers.mjs` (list: `clawback firebase-js-sdk-policy default goog#html`).
+    The default policy stays strict (`createHTML` and `createScript` throw); `recaptcha-trusted-types.ts` unchanged.
+    Tests updated for the new list (P18 in `apps/web/trusted-types-csp.test.ts`, R9.1 and R12.3 expectations in
+    `trusted-types-csp.test.ts` and `security-headers.test.ts`); P15 to P17 unchanged. Friction: F-061 kept as
+    history, dated line added. Status: implemented, awaiting owner check (T-240). Nothing run.
+  - Owner pick (21 Nov 2026, owner's written yes, R20.4): **option E1**. The `trusted-types` list in
+    `apps/web/security-headers.mjs` is `clawback firebase-js-sdk-policy default goog#html`, with no `*` and no
+    `allow-duplicates`. The edit was made in the 21 Nov session and was uncommitted when this note was written; the
+    earlier "19 Nov" date on the code comment was wrong and is corrected (F-063). The default policy stays strict
+    (`createHTML` and `createScript` throw). `.kiro/steering/security.md` now shows the four-name list. Status:
+    **implemented, awaiting owner check (T-240)**. Nothing run by Kiro; not verified until the browser check in R20.7.
   - Verify: "implemented, awaiting owner check" until the owner's browser check T-240 shows an App Check token issued
     and no Trusted Types error in a build with no debug token (R20.7). Never "verified" before that.
   - Copy: none new unless option A needs a message; then `E-KILL-SWITCH` text already exists and is reused.

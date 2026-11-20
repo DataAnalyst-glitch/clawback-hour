@@ -214,8 +214,10 @@ Today `firebase-port.ts` is wired (`FIREBASE_PORT_WIRED` is true) and imports no
 
 ### Requirement 16: Trusted Types for reCAPTCHA (T-074, D89e)
 
-1. THE Content-Security-Policy `trusted-types` list SHALL be exactly `clawback`, `firebase-js-sdk-policy` and
-   `default`, SHALL hold no `*` and no `allow-duplicates`, and `require-trusted-types-for 'script'` SHALL stay on.
+1. THE Content-Security-Policy `trusted-types` list SHALL be exactly `clawback`, `firebase-js-sdk-policy`,
+   `default` and `goog#html` (in this order in the header; changed from three names on 19 Nov 2026 by the owner's
+   written yes, R20.4), SHALL hold no `*` and no `allow-duplicates`, and `require-trusted-types-for 'script'` SHALL
+   stay on.
 2. THE default policy SHALL accept a script URL only when it starts with `https://www.google.com/recaptcha/` or
    `https://www.gstatic.com/recaptcha/` (checked on the text and on the parsed URL), and SHALL make `createHTML`
    and `createScript` throw for every input.
@@ -316,8 +318,9 @@ Requirements:
 2. THE default policy SHALL make `createScript` throw for every input.
 3. THE default policy SHALL keep the script URL prefixes `https://www.google.com/recaptcha/` and
    `https://www.gstatic.com/recaptcha/` unchanged (R16.2, R16.4).
-4. THE Content-Security-Policy `trusted-types` list SHALL hold no `*` and no `allow-duplicates`, and SHALL stay
-   exactly as R16.1 states unless the owner says yes in writing to a change.
+4. THE Content-Security-Policy `trusted-types` list SHALL hold no `*` and no `allow-duplicates`, and SHALL be
+   exactly as R16.1 states: `clawback firebase-js-sdk-policy default goog#html`. Any further name needs the owner's
+   written yes.
 5. WHERE the chosen option lets `createHTML` return a value, THE value SHALL be a constant string that holds no
    character of the input, and THE option SHALL be the narrowest one the research supports.
 6. IF the research finds no narrow safe rule, THEN THE policy SHALL keep throwing (option A), THE port SHALL map
@@ -328,8 +331,16 @@ Requirements:
    "implemented, awaiting owner check" and never "verified" (factory-line steering).
 
 Dated note (19 Nov 2026, D89e, D124, T-243): R16.2 says `createHTML` and `createScript` throw for every input.
-If the owner chooses option B, this requirement changes the `createHTML` half of R16.2 and nothing else. R16.2
-stays as written until then. R16.1 (the CSP list) is not changed by this requirement.
+That stays as written: the default policy is unchanged and stays strict.
+
+Dated note, owner pick changed (19 Nov 2026, T-240 console evidence): the owner changed the pick from option A to
+the narrowest form of the "add a policy name" route (the list row E above, called option B in the task notes). The
+owner's written yes (R20.4): add the single name `goog#html` to the CSP `trusted-types` list. The list is now
+`clawback firebase-js-sdk-policy default goog#html`. No `*`, no `allow-duplicates`. `createHTML` and `createScript`
+in the default policy still throw, and `recaptcha-trusted-types.ts` does not change. Console evidence from the owner:
+"Creating a TrustedTypePolicy named 'goog#html' violates ... trusted-types clawback firebase-js-sdk-policy
+default", after which the default policy refused `createHTML` from `recaptcha__en.js`. Research:
+`docs/evidence/research/2026-11-21-recaptcha-goog-html.md`. R16.1 changed with this note.
 
 ### Requirement 21: Calm update prompt for a waiting service worker (D88a, T-244)
 
@@ -431,7 +442,8 @@ does not edit that spec.
 - P16 (R20.2): for any string, `createScript` throws.
 - P17 (R20.3): for any string that does not start with an allowed script URL prefix, `createScriptURL` refuses it;
   this repeats P11 after the change, so the prefixes stay as they are.
-- P18 (R20.4): the CSP `trusted-types` list parsed from the header equals the list in R16.1, with no `*` and no
+- P18 (R20.4): the CSP `trusted-types` list parsed from the header equals the four names in R16.1
+  (`clawback`, `firebase-js-sdk-policy`, `default`, `goog#html`), with no `*` and no
   `allow-duplicates`.
 - P19 (R21.3, D79): for any number of taps from 1 to 50 on the update button, the page reloads once.
 - P20 (R21.4, R21.6): for any sequence of events with no tap, the number of reloads is 0.
