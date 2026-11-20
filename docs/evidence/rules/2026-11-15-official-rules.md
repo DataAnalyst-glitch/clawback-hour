@@ -50,4 +50,4 @@ Provenance: the pages below were read by the project owner's chat assistant on 1
 
 ## Organiser answer on record
 
-- Devpost Support ticket HS:3515014434 confirmed that the same project may enter both hackathons, and that the submitted commit is tagged. (Also recorded in D100 j.) Owner to re-read the ticket reply and save it as a file (T-093).
+- Devpost Support [redacted support request] confirmed that the same project may enter both hackathons, and that the submitted commit is tagged. (Also recorded in D100 j.) Owner to re-read the ticket reply and save it as a file (T-093).

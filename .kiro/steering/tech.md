@@ -7,8 +7,8 @@ inclusion: always
 ## Stack
 - TypeScript strict everywhere. Node 24, npm 11 (developer machine, Nov 2026).
 - npm workspaces monorepo; layout in structure.md. Workspace globs are fixed in the foundation spec.
-- UI: React + Vite installable PWA (D88). Backend: Netlify Functions, HTTPS only, same-origin, no open CORS.
-- No database and no server-side case storage (D81c, D82b). The case lives on the device. Family mode is
+- UI: React + Vite installable PWA (D88). Backend: none in this build (no Netlify functions); static site on Netlify.
+- No database and no server-side case storage (D81c, D82b). The case lives on the device. Family mode (Tier 1.5, not built, D115) is
   described in security.md.
 - Tests: Vitest, fast-check (property tests), Playwright, axe-core. Pin dependency versions; keep dependencies minimal.
 - Licence MIT. No third-party scripts in the browser.

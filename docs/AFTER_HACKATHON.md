@@ -6,7 +6,6 @@ Ideas that arrive after the FINAL LOCK (D102) go here, not into the build.
 - Grievance Redressal Module guide for people whose own account was frozen or lien-marked (a different user from the scam victim), from the D98 research.
 - (D100, not in scope) Native Android and iOS hybrid versions using Firebase AI Logic's Android and iOS SDKs.
 - (D100, dropped) A separate scam-shield app: overlaps about 70 percent with Clawback Hour.
-- (D100, dropped) ORBIT GUARD satellite screening: weak reason for hybrid AI.
 - (D101, option B, not built, not claimed) Opt-in anonymous community indicator reports. Privacy and abuse design:
   - Opt-in only; nothing is sent unless the person chooses to send it.
   - A report holds only a salted hash of a sender or link, plus country and date. Never a name, phone number or user id.

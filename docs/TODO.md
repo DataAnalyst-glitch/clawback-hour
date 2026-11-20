@@ -334,7 +334,7 @@ One track for the #BuildHybridAI 2026 hackathon (Firebase AI Logic hybrid infere
 Hybrid AI track status 16 Nov 2026: pending
 
 **Rules of the track**
-- Same repo and same project as Kiroween. Devpost Support ticket HS:3515014434 allows the same project in both hackathons with a tagged commit (D100(j); the owner re-reads the ticket reply and saves it as a file, T-093).
+- Same repo and same project as Kiroween. A Devpost Support reply to a request sent to the hackathon organisers allows the same project in both hackathons with a tagged commit (D100(j); the owner re-reads the ticket reply and saves it as a file, T-093).
 - Tag `firebase-submission` on 30 Nov 2026 (T-083).
 - Deadline: 30 Nov 2026 2:00 PM PT, which is 1 Dec 03:30 IST.
 - A separate demo video for each hackathon (T-082 for the Firebase cut; T-035 for the Kiroween cut).
