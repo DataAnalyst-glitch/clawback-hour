@@ -182,9 +182,13 @@ test.describe('Hero path: Pause Gate, Check and country preview', () => {
     await page.goto('/');
     await page.getByRole('button', { name: 'Yes, I have' }).click();
     await page.getByRole('button', { name: 'I lost money' }).click();
-    await expect(page.getByTestId('ritual-progress')).toHaveText('Step 1 of 7');
+    await expect(page.getByTestId('ritual-progress')).toHaveText('Step 1 of 6');
     await page.reload();
-    await expect(page.getByTestId('ritual-progress')).toHaveText('Step 1 of 7');
+    // ui-calm-polish R9.4: the Resume_Choice shows first; the Gate stays skipped.
+    await expect(page.getByRole('button', { name: 'Continue where you left off' })).toBeVisible();
+    await expect(page.getByText('Have you already sent money, an OTP or a code?')).toHaveCount(0);
+    await page.getByRole('button', { name: 'Continue where you left off' }).click();
+    await expect(page.getByTestId('ritual-progress')).toHaveText('Step 1 of 6');
     await expect(page.getByText('Have you already sent money, an OTP or a code?')).toHaveCount(0);
     await expect(page.getByRole('button', { name: 'Yes, I have' })).toHaveCount(0);
     await expectIndiaHelpline(page);
@@ -282,11 +286,11 @@ async function reachFinale(page: Page): Promise<void> {
   await page.locator('#field-paymentMode').fill('upi');
   await page.locator('#field-reference').fill(CASE_REFERENCE);
   await page.locator('#field-amount').fill('5,000');
-  await next();
   // confirm-flow-silent-drop R1.1 (D132): typed values are confirmed on entry, so there is no "This is correct" tap.
+  // ui-calm-polish R2.1: the details screen is the only entry and check screen, so the count is asserted here.
   await expect(page.getByText('Confirmed')).toHaveCount(3);
-  await next();
-  await next();
+  await next(); // details to the call script
+  await next(); // call script to the acknowledgement step
   await page.locator('#ack').fill(CASE_ACK);
   await page.getByRole('button', { name: 'Save this number' }).click();
   await next();
@@ -346,6 +350,30 @@ test.describe('Hero path: case card, complaint packet and case seal', () => {
     await expect(page.getByText(/overdue|missed|countdown/i)).toHaveCount(0);
     await expect(page.getByText(/\bsafe\b/i)).toHaveCount(0);
     await expectNoAxeViolations(page);
+  });
+
+  test('ui-calm-polish R3.1 R3.3 R3.5 R3.6: from the finale, cancel keeps the case and confirm clears it and returns to the start screen', async ({
+    page,
+  }) => {
+    await reachFinale(page);
+    await page.getByRole('button', { name: 'Start a new case' }).click();
+    // R3.4: the panel says the case on this device will be cleared, with a confirm and a cancel button.
+    await expect(page.getByRole('button', { name: 'No, keep my case' })).toBeVisible();
+    await page.getByRole('button', { name: 'No, keep my case' }).click();
+    await expect(page.getByRole('heading', { name: 'The first steps are done.' })).toBeVisible();
+    expect(
+      await page.evaluate(() => window.localStorage.getItem('clawback.case.v1')),
+    ).not.toBeNull();
+
+    await page.getByRole('button', { name: 'Start a new case' }).click();
+    await page.getByRole('button', { name: 'Clear it and start again' }).click();
+    await expect(page.getByText('Have you already sent money, an OTP or a code?')).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'The first steps are done.' })).toHaveCount(0);
+    await expectIndiaHelpline(page);
+    expect(await page.evaluate(() => window.localStorage.getItem('clawback.case.v1'))).toBeNull();
+    // The case is gone after a reload too.
+    await page.reload();
+    await expect(page.getByText('Have you already sent money, an OTP or a code?')).toBeVisible();
   });
 
   test('hero-path R4.1 R4.3 R4.5: the packet shows the confirmed values and copies one', async ({
@@ -432,6 +460,8 @@ test.describe('Hero path: case card, complaint packet and case seal', () => {
     );
     // After a reload the saved case is the same case.
     await page.reload();
+    await expect(page.getByRole('button', { name: 'Continue where you left off' })).toBeVisible();
+    await page.getByRole('button', { name: 'Continue where you left off' }).click();
     await openCard(page);
     await openSeal(page);
     expect(await sealCode(page)).toBe(before);

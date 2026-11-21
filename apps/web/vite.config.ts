@@ -6,7 +6,7 @@ import { defineConfig, type Plugin } from 'vite';
 import { VitePWA } from 'vite-plugin-pwa';
 import { previewHeaders, toNetlifyHeaders } from './security-headers.mjs';
 
-const INK = '#0E1021';
+const INK = '#F3F8FD';
 
 function securityHeadersPlugin(): Plugin {
   return {

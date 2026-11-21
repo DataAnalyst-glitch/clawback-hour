@@ -9,6 +9,10 @@
 }
 
 html {
+  color-scheme: light;
+}
+
+[data-theme='night'] {
   color-scheme: dark;
 }
 
@@ -32,7 +36,8 @@ svg {
 main {
   max-width: 40rem;
   margin: 0 auto;
-  padding: var(--space-5) var(--space-4) calc(var(--tap-min) * 3 + var(--space-6));
+  padding: var(--space-5) var(--space-4)
+    calc(var(--helpline-height, calc(var(--tap-min) * 3 + var(--space-6))) + var(--space-4));
 }
 
 h1 {
@@ -59,6 +64,11 @@ p {
 
 .hint {
   color: var(--color-mist);
+}
+
+.field-error {
+  color: var(--color-moon);
+  font-weight: 600;
 }
 
 .progress {
@@ -135,6 +145,18 @@ section > .button,
 .lang .button {
   flex: 1;
   margin: 0;
+}
+
+.text-size {
+  flex-wrap: nowrap;
+  gap: var(--space-1);
+  margin: var(--space-1) 0;
+}
+
+.text-size .button {
+  min-width: 48px;
+  min-height: 48px;
+  padding: var(--space-1) var(--space-2);
 }
 
 :focus-visible {
@@ -239,6 +261,12 @@ textarea {
 
 .helpline-call {
   flex-shrink: 0;
+}
+
+/* ui-calm-polish R4.3: while a text field has focus, only the call button stays in the bar. */
+html[data-input-focus] .helpline-name,
+html[data-input-focus] .helpline-links .button-secondary {
+  display: none;
 }
 
 .helpline-links {
@@ -510,4 +538,78 @@ textarea {
   .judge-moon {
     animation: judge-float 6s ease-in-out infinite alternate;
   }
+}
+
+/* ui-calm-polish R9.2, R9.18 (task 3.15): the step dots. Tap target 48 px in px; state also shows by glyph shape. */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.step-stepper {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: var(--space-1);
+  justify-content: space-between;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.step-dot {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  justify-content: center;
+}
+
+.step-dot-target {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 48px;
+  min-height: 48px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-1);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+}
+
+button.step-dot-target {
+  cursor: pointer;
+}
+
+.step-dot-not-yet .step-dot-target {
+  cursor: default;
+}
+
+.step-mark {
+  font-size: var(--font-h3);
+  line-height: 1;
+}
+
+.step-dot-done .step-mark {
+  color: var(--color-calm);
+}
+
+.step-dot-current .step-dot-target {
+  border: 2px solid var(--color-flame);
+}
+
+.step-dot-current .step-mark {
+  color: var(--color-flame);
+}
+
+.step-dot-not-yet .step-mark {
+  color: var(--color-mist);
 }

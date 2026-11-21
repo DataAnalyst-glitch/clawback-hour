@@ -189,6 +189,7 @@ function controller(): RitualController {
     view: sessionView(OPENED),
     storageIssue: false,
     restoreFailed: false,
+    restored: false,
     send: () => undefined,
     startNew: () => undefined,
   };

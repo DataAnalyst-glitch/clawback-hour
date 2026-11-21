@@ -25,6 +25,7 @@ export function PacketScreen({
   failed,
   onCopy,
   onBack,
+  onBackToSteps,
 }: {
   readonly t: Translate;
   readonly pack: Pack;
@@ -34,6 +35,8 @@ export function PacketScreen({
   readonly failed: string | null;
   readonly onCopy: (caseField: string) => void;
   readonly onBack: () => void;
+  /** ui-calm-polish R9.5 */
+  readonly onBackToSteps?: () => void;
 }) {
   const portal = reportOnline(pack);
   return (
@@ -85,6 +88,11 @@ export function PacketScreen({
         <Button variant="secondary" onClick={onBack} icon={<ArrowLeftIcon size={20} />}>
           {t('card.back')}
         </Button>
+        {onBackToSteps !== undefined && (
+          <Button variant="secondary" onClick={onBackToSteps} icon={<ArrowLeftIcon size={20} />}>
+            {t('ritual.nav.backToSteps')}
+          </Button>
+        )}
       </section>
       <HelplineBar t={t} helpline={helpline} pack={pack} />
     </>

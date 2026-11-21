@@ -10,7 +10,12 @@ import { fileURLToPath } from 'node:url';
 import { expect, test } from 'vitest';
 import { fcConfig } from '../../../test/fc';
 import { contrastRatio } from './contrast';
-import { FORBIDDEN_PAIRS, TOKEN_PAIRS } from './token-pairs';
+import {
+  FORBIDDEN_PAIRS,
+  LIGHT_FORBIDDEN_PAIRS,
+  LIGHT_TOKEN_PAIRS,
+  TOKEN_PAIRS,
+} from './token-pairs';
 
 const CSS = readFileSync(fileURLToPath(new URL('./tokens.css', import.meta.url)), 'utf8');
 
@@ -94,18 +99,24 @@ test('inclusive-ui R5.2: no forbidden pair is also in the allowed list', () => {
   }
 });
 
-test('inclusive-ui R5.1: tokens.css declares the seven palette values of design 2.1', () => {
+// ui-calm-polish R1.2: the night palette now sits in the [data-theme='night'] block; :root holds the light one.
+const NIGHT_CSS = /\[data-theme=['"]night['"]\]\s*\{([^}]*)\}/.exec(CSS)?.[1] ?? '';
+
+test("inclusive-ui R5.1 ui-calm-polish R1.2: the [data-theme='night'] block declares the seven palette values of design 2.1", () => {
+  expect(NIGHT_CSS.length, "[data-theme='night'] block").toBeGreaterThan(0);
   for (const [name, hex] of Object.entries(PALETTE)) {
-    const m = new RegExp(`${name}\\s*:\\s*(#[0-9a-fA-F]{6})\\s*;`).exec(CSS);
+    const m = new RegExp(`${name}\\s*:\\s*(#[0-9a-fA-F]{6})\\s*;`).exec(NIGHT_CSS);
     expect(m, name).not.toBeNull();
     expect(norm(m?.[1] ?? ''), name).toBe(hex);
   }
 });
 
-test('inclusive-ui R5.8: every hex in tokens.css is in the pair list, and every pair hex is in tokens.css', () => {
+test('inclusive-ui R5.8 ui-calm-polish R1.2: every hex in tokens.css is in a pair list (either theme), and every pair hex is in tokens.css', () => {
   const inCss = new Set([...CSS.matchAll(/#[0-9a-fA-F]{3,8}\b/g)].map((m) => norm(m[0])));
   const inPairs = new Set(
-    [...TOKEN_PAIRS, ...FORBIDDEN_PAIRS].flatMap((p) => [norm(p.foreground), norm(p.background)]),
+    [...TOKEN_PAIRS, ...FORBIDDEN_PAIRS, ...LIGHT_TOKEN_PAIRS, ...LIGHT_FORBIDDEN_PAIRS].flatMap(
+      (p) => [norm(p.foreground), norm(p.background)],
+    ),
   );
   for (const hex of inCss)
     expect(inPairs.has(hex), `css ${hex} is not in the pair list`).toBe(true);

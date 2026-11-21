@@ -89,7 +89,9 @@ test('judge-board R1.3: at "/judge" the footer link to the board is present', ()
 
 test('judge-board R1.1: at "/judge" the hero path is not shown', () => {
   expect(judge).not.toContain(esc(EN['gate.question.title'] ?? ''));
-  expect(judge).not.toContain('data-testid="helpline"');
+  // ui-calm-polish R9.8, owner decision 21 Nov 2026: replaces the old no-helpline assertion
+  expect(judge).toContain('data-testid="helpline"');
+  expect(judge).toContain('href="tel:1930"');
 });
 
 test('judge-board R1.2: at "/" the hero path shows and no judge section title is on the page', () => {

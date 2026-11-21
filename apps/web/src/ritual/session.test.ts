@@ -31,7 +31,7 @@ const INIT: SessionInit = {
   packVersion: pack.value.meta.version,
 };
 const T0 = 1_700_000_000_000;
-const CHAIN = ['tell', 'evidence', 'confirm', 'call-1930', 'save-ack', 'bank-block'] as const;
+const CHAIN = ['tell', 'evidence', 'call-1930', 'save-ack', 'bank-block'] as const;
 
 function run(session: Session, commands: readonly Command[], from = T0): Session {
   let current = session;
@@ -57,6 +57,12 @@ test('golden-hour-ritual R1.3: a new session has the helpline, no case and the f
   expect(view.progress).toEqual({ done: 0, total: CONFIG.steps.length });
   expect(view.bound).toBe(false);
   expect(view.error).toBeUndefined();
+});
+
+test('ui-calm-polish R2.1 R2.6: the IN ritual has 6 steps and no confirm step', () => {
+  expect(CONFIG.steps).toHaveLength(6);
+  expect(sessionView(startSession(INIT)).progress.total).toBe(6);
+  expect(CONFIG.steps.map((s) => s.id)).not.toContain('confirm');
 });
 
 test('golden-hour-ritual R1.1: open creates one case event, and opening twice adds nothing', () => {

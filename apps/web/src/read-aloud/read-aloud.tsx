@@ -23,7 +23,7 @@ export function ReadAloud({
 
   useEffect(() => {
     if (state === 'reading') announce(t('read.reading'));
-  }, [state]);
+  }, [state, announce]);
 
   const noEnglishOffer = englishFailed || localeOf(t) === 'en';
   return (

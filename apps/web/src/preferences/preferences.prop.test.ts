@@ -163,6 +163,7 @@ function throwing(onRead: boolean, onWrite: boolean, value: unknown): KeyValueSt
     setItem: () => {
       if (onWrite) raise(value);
     },
+    removeItem: () => undefined,
   };
 }
 
@@ -192,7 +193,11 @@ test('inclusive-ui R1.3: P5 a storage that throws on write makes save return wit
 test('inclusive-ui R1.3: P5 whatever text the storage returns, load gives a valid pair', () => {
   fc.assert(
     fc.property(rawText, (raw) => {
-      const storage: KeyValueStorage = { getItem: () => raw, setItem: () => undefined };
+      const storage: KeyValueStorage = {
+        getItem: () => raw,
+        setItem: () => undefined,
+        removeItem: () => undefined,
+      };
       expect(isValid(loadPreferences(storage))).toBe(true);
     }),
     fcConfig(),
@@ -207,6 +212,9 @@ test('inclusive-ui R1.3: save then load on a working storage gives the same pair
         getItem: (key) => memory.get(key) ?? null,
         setItem: (key, value) => {
           memory.set(key, value);
+        },
+        removeItem: (key) => {
+          memory.delete(key);
         },
       };
       savePreferences(storage, p);
@@ -225,6 +233,7 @@ test('inclusive-ui R1.3: the preferences are saved under one key that holds no c
       keys.push(key);
       expect(value).not.toMatch(/\d{6,}/);
     },
+    removeItem: () => undefined,
   };
   savePreferences(storage, { locale: 'te', textSize: 'large' });
   expect(keys).toEqual(['clawback.prefs.v1']);

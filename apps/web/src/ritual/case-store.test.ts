@@ -69,6 +69,9 @@ function memoryStorage(initial?: string): {
       setItem: (key, value) => {
         map.set(key, value);
       },
+      removeItem: (key) => {
+        map.delete(key);
+      },
     },
   };
 }
@@ -144,6 +147,7 @@ test('golden-hour-ritual R6.1 P15: a storage that throws on save gives E-STORAGE
       setItem: () => {
         throw thrown;
       },
+      removeItem: () => undefined,
     };
     const saved = saveCase(storage, log);
     expect(saved).toEqual({ ok: false, error: { code: 'E-STORAGE' } });
@@ -158,6 +162,7 @@ test('golden-hour-ritual R6.1 P15: a storage that throws on read gives E-STORAGE
         throw thrown;
       },
       setItem: () => undefined,
+      removeItem: () => undefined,
     };
     expect(loadCase(storage)).toEqual({ ok: false, error: { code: 'E-STORAGE' } });
   }

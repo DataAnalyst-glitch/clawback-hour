@@ -101,7 +101,7 @@ test.describe('Confirm flow: typed values reach the script and the packet', () =
   }) => {
     await startCase(page);
     await typeValues(page, AMOUNT);
-    await next(page);
+    // ui-calm-polish R2.1: entering and checking are one details screen, so no step sits between it and the script.
     // The fields are shown on this step, so the group must exist before "no button" is checked.
     await expect(page.getByRole('group', { name: LABEL_REFERENCE, exact: true })).toBeVisible();
     await expect(page.getByRole('group', { name: LABEL_AMOUNT, exact: true })).toBeVisible();
@@ -115,7 +115,7 @@ test.describe('Confirm flow: typed values reach the script and the packet', () =
         .getByRole('group', { name: LABEL_AMOUNT, exact: true })
         .getByRole('button', { name: CONFIRM_BUTTON }),
     ).toHaveCount(0);
-    await next(page);
+    await next(page); // details to the call script
     const script = page.getByRole('heading', { name: SCRIPT_HEADING });
     await expect(script).toBeVisible();
     const scriptBody = page.getByTestId('teleprompter');
@@ -131,8 +131,7 @@ test.describe('Confirm flow: typed values reach the script and the packet', () =
   }) => {
     await startCase(page);
     await typeUnconfirmedValues(page);
-    await next(page);
-    await next(page);
+    await next(page); // one tap leaves the details screen; the hold shows here
     await expect(page.getByText(UNCONFIRMED_LINE, { exact: true })).toBeVisible();
     await expect(page.getByRole('button', { name: CONFIRM_ALL })).toBeVisible();
     await expect(page.getByRole('button', { name: GO_ON })).toBeVisible();
@@ -144,8 +143,7 @@ test.describe('Confirm flow: typed values reach the script and the packet', () =
   }) => {
     await startCase(page);
     await typeUnconfirmedValues(page);
-    await next(page);
-    await next(page);
+    await next(page); // one tap leaves the details screen; the hold shows here
     await page.getByRole('button', { name: GO_ON }).click();
     const scriptBody = page.getByTestId('teleprompter');
     await expect(scriptBody).toBeVisible();
@@ -158,12 +156,11 @@ test.describe('Confirm flow: typed values reach the script and the packet', () =
     await expect(page.getByText(AMOUNT_BAD, { exact: true })).toHaveCount(0);
   });
 
-  test('confirm-flow-silent-drop R5.1: editing on step 3 confirms the value and reaches the script and the packet', async ({
+  test('confirm-flow-silent-drop R5.1: editing on the details step confirms the value and reaches the script and the packet', async ({
     page,
   }) => {
     await startCase(page);
     await typeValues(page, AMOUNT_TYPED_WRONG);
-    await next(page);
     await page.getByLabel(LABEL_AMOUNT, { exact: true }).fill(AMOUNT);
     await next(page);
     const script = page.getByTestId('teleprompter');
@@ -174,13 +171,12 @@ test.describe('Confirm flow: typed values reach the script and the packet', () =
     await expect(page.getByText(AMOUNT_TYPED_WRONG, { exact: true })).toHaveCount(0);
   });
 
-  test('confirm-flow-silent-drop R6.1: step 3 shows the amount as ₹4,500 and the packet copy button copies the raw digits', async ({
+  test('confirm-flow-silent-drop R6.1: the details step shows the amount as ₹4,500 and the packet copy button copies the raw digits', async ({
     page,
   }) => {
     await stubClipboard(page);
     await startCase(page);
     await typeValues(page, AMOUNT_TYPED_WRONG);
-    await next(page);
     await page.getByLabel(LABEL_AMOUNT, { exact: true }).fill(AMOUNT);
     await expect(page.getByLabel(LABEL_AMOUNT, { exact: true })).toHaveValue(AMOUNT);
     await expect(page.getByText('₹4,500', { exact: true })).toBeVisible();

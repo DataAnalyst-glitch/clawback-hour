@@ -6,10 +6,12 @@ import type { Helpline } from '@clawback/core';
 import type { Pack } from '@clawback/packs';
 import { GlobeIcon } from '@clawback/ui-kit/icons/globe-icon';
 import { PhoneIcon } from '@clawback/ui-kit/icons/phone-icon';
+import { useRef } from 'react';
 import { FamilyHelp } from '../help/family-help';
 import { reportOnline } from '../help/report-online';
 import type { Translate } from '../i18n/translate';
 import { contactAction } from './contact-action';
+import { useBarHeight } from './use-bar-height';
 
 export function HelplineBar({
   t,
@@ -20,12 +22,14 @@ export function HelplineBar({
   readonly helpline: Helpline;
   readonly pack: Pack;
 }) {
+  const barRef = useRef<HTMLDivElement>(null);
+  useBarHeight(barRef);
   const action = contactAction({ type: 'phone', value: helpline.number });
   const report = reportOnline(pack);
   const portal = report === null ? null : contactAction({ type: 'url', value: report.url });
   return (
     <>
-      <div className="helpline" data-testid="helpline">
+      <div className="helpline" data-testid="helpline" ref={barRef}>
         <p className="helpline-name">{t('ritual.helpline.label', { name: helpline.label })}</p>
         <div className="helpline-links">
           {action.kind === 'dial' ? (

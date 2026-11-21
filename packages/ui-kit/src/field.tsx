@@ -6,7 +6,9 @@ export function Field({
   error,
   value,
   onChange,
+  inputMode = 'text',
 }: {
+  readonly inputMode?: 'text' | 'numeric' | 'decimal' | 'tel' | 'email' | 'url' | 'search' | 'none';
   readonly id: string;
   readonly label: string;
   readonly hint?: string;
@@ -26,6 +28,8 @@ export function Field({
       <input
         id={id}
         type="text"
+        autoComplete="off"
+        inputMode={inputMode}
         value={value}
         aria-describedby={described === '' ? undefined : described}
         aria-invalid={error === undefined ? undefined : true}

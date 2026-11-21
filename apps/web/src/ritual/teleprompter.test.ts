@@ -1,14 +1,15 @@
 // golden-hour-ritual task 2.5 (P5, R4.1, R4.2) and the repair wave (review finding 15): teleprompter tests.
-// API followed: buildTeleprompter({ catalog, helpline, details, ackRef? }): Result<readonly TeleprompterLine[], CoreError>
-// and plainTeleprompterLines({ helpline, details, ackRef? }): readonly TeleprompterLine[] (fallback, no template).
+// ui-calm-polish task 1.5 (R5.1, R5.2, R5.4, Property 6): the `helpline` line and the `helpline` input are removed.
+// API followed: buildTeleprompter({ catalog, details, ackRef? }): Result<readonly TeleprompterLine[], CoreError>
+// and plainTeleprompterLines({ details, ackRef? }): readonly TeleprompterLine[] (fallback, no template).
 // Two inline catalogs (English and Telugu), clearly fake text. Each template has at most one placeholder, so the
 // oracle can build the expected text with split/join without any chance of expanding a value twice.
 // Assumptions (design is silent):
-//  - A missing or stray-brace template matters only for a line that is needed (intro, helpline, or a confirmed
+//  - A missing or stray-brace template matters only for a line that is needed (intro, or a confirmed
 //    field). An unneeded line with a bad template is not asserted either way.
 //  - A template that names a placeholder this module never fills (for example {foo}) is not asserted.
 //  - Confirmed values are single-line text, as confirmField guarantees.
-import { type CoreError, type Helpline, type Result } from '@clawback/core';
+import { type CoreError, type Result } from '@clawback/core';
 import fc from 'fast-check';
 import { expect, test } from 'vitest';
 import { fcConfig } from '../../../../test/fc';
@@ -24,7 +25,6 @@ const LINES = [
   { id: 'bank', placeholder: 'bank', field: 'bankOrApp' },
   { id: 'beneficiary', placeholder: 'beneficiary', field: 'beneficiary' },
   { id: 'ack', placeholder: 'ack', field: undefined },
-  { id: 'helpline', placeholder: 'helpline', field: undefined },
 ] as const;
 type LineId = (typeof LINES)[number]['id'];
 
@@ -36,7 +36,6 @@ const EN: Readonly<Record<string, string>> = {
   'ritual.teleprompter.bank': 'The bank or app is {bank}.',
   'ritual.teleprompter.beneficiary': 'The money went to {beneficiary}.',
   'ritual.teleprompter.ack': 'My acknowledgement number is {ack}.',
-  'ritual.teleprompter.helpline': 'I am calling {helpline}.',
 };
 // Telugu catalog: AI draft, native review pending (T-020). Test text only; it is not shipped copy.
 const TE: Readonly<Record<string, string>> = {
@@ -50,20 +49,11 @@ const TE: Readonly<Record<string, string>> = {
   'ritual.teleprompter.beneficiary': '\u0c17\u0c4d\u0c30\u0c39\u0c40\u0c24 {beneficiary}.',
   'ritual.teleprompter.ack':
     '\u0c05\u0c15\u0c4d\u0c28\u0c4b\u0c32\u0c46\u0c21\u0c4d\u0c1c\u0c4d {ack}.',
-  'ritual.teleprompter.helpline':
-    '\u0c28\u0c47\u0c28\u0c41 {helpline} \u0c15\u0c3f \u0c15\u0c3e\u0c32\u0c4d \u0c1a\u0c47\u0c38\u0c4d\u0c24\u0c41\u0c28\u0c4d\u0c28\u0c3e\u0c28\u0c41.',
 };
 const CATALOGS: readonly (readonly [string, Readonly<Record<string, string>>])[] = [
   ['en', EN],
   ['te', TE],
 ];
-
-const helplineWith = (number: string): Helpline => ({
-  label: 'Example helpline',
-  number,
-  sourceUrl: 'https://example.org/helpline',
-  asOf: '2026-11-16',
-});
 
 const confirmed = (value: string): DetailField => ({ value, status: 'confirmed' });
 
@@ -87,7 +77,6 @@ interface Values {
 // Reference output: the lines that must appear, in order, with split/join insertion.
 function expectedLines(
   catalog: Readonly<Record<string, string>>,
-  number: string,
   values: Values,
 ): TeleprompterLine[] {
   const valueOf = (id: LineId): string | undefined => {
@@ -106,8 +95,6 @@ function expectedLines(
         return values.beneficiary;
       case 'ack':
         return values.ackRef;
-      case 'helpline':
-        return number;
     }
   };
   const out: TeleprompterLine[] = [];
@@ -182,9 +169,7 @@ const valuesArb: fc.Arbitrary<Values> = fc
       if (x !== undefined) (v as Record<string, string>)[k] = x;
     return v;
   });
-const numberArb = fc.oneof(fc.constantFrom('1930', '+91 1930', '000', '__proto__'), value);
-
-test('golden-hour-ritual R4.1: a full example in English and Telugu has the eight lines in order', () => {
+test('golden-hour-ritual R4.1: a full example in English and Telugu has the seven lines in order', () => {
   const values: Values = {
     amount: '5,000',
     incidentTime: '2026-11-16 10:30',
@@ -196,9 +181,7 @@ test('golden-hour-ritual R4.1: a full example in English and Telugu has the eigh
   for (const [, catalog] of CATALOGS) {
     const details = detailsOf(values);
     const snapshot = structuredClone({ details, catalog });
-    const lines = linesOf(
-      buildTeleprompter({ catalog, helpline: helplineWith('1930'), details, ackRef: 'ACK-0001' }),
-    );
+    const lines = linesOf(buildTeleprompter({ catalog, details, ackRef: 'ACK-0001' }));
     expect(lines.map((l) => l.id)).toEqual([
       'intro',
       'amount',
@@ -207,20 +190,17 @@ test('golden-hour-ritual R4.1: a full example in English and Telugu has the eigh
       'bank',
       'beneficiary',
       'ack',
-      'helpline',
     ]);
-    expect(lines).toEqual(expectedLines(catalog, '1930', values));
+    expect(lines).toEqual(expectedLines(catalog, values));
     expect({ details, catalog }).toEqual(snapshot);
   }
 });
 
-test('golden-hour-ritual R4.1: with nothing confirmed only intro and helpline appear', () => {
+test('golden-hour-ritual R4.1: with nothing confirmed only the intro appears', () => {
   for (const [, catalog] of CATALOGS) {
-    const lines = linesOf(
-      buildTeleprompter({ catalog, helpline: helplineWith('1930'), details: {} }),
-    );
-    expect(lines).toEqual(expectedLines(catalog, '1930', {}));
-    expect(lines.map((l) => l.id)).toEqual(['intro', 'helpline']);
+    const lines = linesOf(buildTeleprompter({ catalog, details: {} }));
+    expect(lines).toEqual(expectedLines(catalog, {}));
+    expect(lines.map((l) => l.id)).toEqual(['intro']);
   }
 });
 
@@ -233,8 +213,8 @@ test('golden-hour-ritual R4.1: proposed and edited values are never used', () =>
     beneficiary: confirmed('Confirmed Person'),
   };
   for (const [, catalog] of CATALOGS) {
-    const lines = linesOf(buildTeleprompter({ catalog, helpline: helplineWith('1930'), details }));
-    expect(lines).toEqual(expectedLines(catalog, '1930', { beneficiary: 'Confirmed Person' }));
+    const lines = linesOf(buildTeleprompter({ catalog, details }));
+    expect(lines).toEqual(expectedLines(catalog, { beneficiary: 'Confirmed Person' }));
     for (const line of lines) {
       for (const secret of ['PROPOSED-AMOUNT', 'EDITED-TIME', 'PROPOSED-REF', 'EDITED-BANK']) {
         expect(line.text.split(secret)).toHaveLength(1);
@@ -245,18 +225,17 @@ test('golden-hour-ritual R4.1: proposed and edited values are never used', () =>
 
 test('golden-hour-ritual R4.2: for any confirmed values the lines equal the reference output, unchanged, in en and te', () => {
   fc.assert(
-    fc.property(valuesArb, numberArb, (values, number) => {
+    fc.property(valuesArb, (values) => {
       for (const [, catalog] of CATALOGS) {
         const details = detailsOf(values);
         const snapshot = structuredClone({ details, catalog });
         const input = {
           catalog,
-          helpline: helplineWith(number),
           details,
           ...(values.ackRef === undefined ? {} : { ackRef: values.ackRef }),
         };
         const lines = linesOf(buildTeleprompter(input));
-        expect(lines).toEqual(expectedLines(catalog, number, values));
+        expect(lines).toEqual(expectedLines(catalog, values));
         for (const line of lines) expect(line.text.split('undefined')).toHaveLength(1);
         expect({ details, catalog }).toEqual(snapshot);
         // The same input twice gives equal output.
@@ -269,12 +248,11 @@ test('golden-hour-ritual R4.2: for any confirmed values the lines equal the refe
 
 test('golden-hour-ritual R4.2: both catalogs give the same line ids and the same inserted values', () => {
   fc.assert(
-    fc.property(valuesArb, numberArb, (values, number) => {
+    fc.property(valuesArb, (values) => {
       const build = (catalog: Readonly<Record<string, string>>): readonly TeleprompterLine[] =>
         linesOf(
           buildTeleprompter({
             catalog,
-            helpline: helplineWith(number),
             details: detailsOf(values),
             ...(values.ackRef === undefined ? {} : { ackRef: values.ackRef }),
           }),
@@ -287,10 +265,8 @@ test('golden-hour-ritual R4.2: both catalogs give the same line ids and the same
 
 test('golden-hour-ritual R4.2: a value that looks like a placeholder or a replacement pattern is inserted as text', () => {
   const values: Values = { amount: '{helpline}', reference: '$&$1{reference}', bankOrApp: '{' };
-  const lines = linesOf(
-    buildTeleprompter({ catalog: EN, helpline: helplineWith('1930'), details: detailsOf(values) }),
-  );
-  expect(lines).toEqual(expectedLines(EN, '1930', values));
+  const lines = linesOf(buildTeleprompter({ catalog: EN, details: detailsOf(values) }));
+  expect(lines).toEqual(expectedLines(EN, values));
   expect(lines.find((l) => l.id === 'amount')?.text).toBe('The amount was {helpline}.');
 });
 
@@ -298,7 +274,6 @@ test('golden-hour-ritual R4.2: ackRef is inserted with no trim and no change', (
   const lines = linesOf(
     buildTeleprompter({
       catalog: EN,
-      helpline: helplineWith('1930'),
       details: {},
       ackRef: '  AB 12  ',
     }),
@@ -312,7 +287,6 @@ test('golden-hour-ritual R4.1: a missing catalog key for a needed line gives E-C
       const catalog = withoutKey(EN, PREFIX + missingId);
       const needed =
         missingId === 'intro' ||
-        missingId === 'helpline' ||
         (missingId === 'amount' && values.amount !== undefined) ||
         (missingId === 'when' && values.incidentTime !== undefined) ||
         (missingId === 'reference' && values.reference !== undefined) ||
@@ -321,7 +295,6 @@ test('golden-hour-ritual R4.1: a missing catalog key for a needed line gives E-C
         (missingId === 'ack' && values.ackRef !== undefined);
       const r = buildTeleprompter({
         catalog,
-        helpline: helplineWith('1930'),
         details: detailsOf(values),
         ...(values.ackRef === undefined ? {} : { ackRef: values.ackRef }),
       });
@@ -352,7 +325,6 @@ test('golden-hour-ritual R4.1: a template with a stray brace gives E-CONFIG-INVA
       const catalog = { ...EN, [PREFIX + id]: stray };
       const r = buildTeleprompter({
         catalog,
-        helpline: helplineWith('1930'),
         details: detailsOf(all),
         ackRef: 'ACK-1',
       });
@@ -367,7 +339,6 @@ test('golden-hour-ritual R4.2: an error never carries a confirmed value', () => 
   const catalog = withoutKey(EN, PREFIX + 'amount');
   const r = buildTeleprompter({
     catalog,
-    helpline: helplineWith('1930'),
     details: detailsOf({ amount: secret }),
   });
   expect(r.ok).toBe(false);
@@ -380,12 +351,12 @@ test('golden-hour-ritual R4.2: an error never carries a confirmed value', () => 
 });
 
 // ---------- plainTeleprompterLines (fallback when buildTeleprompter fails with E-CONFIG-INVALID) ----------
-// Rule from design.md: one line per confirmed value and the helpline, the text is the raw value, ids in the order
-// amount, when, reference, bank, beneficiary, ack, helpline, no template, no intro line.
+// Rule from design.md (ui-calm-polish Component 5): one line per confirmed value, the text is the raw value, ids in
+// the order amount, when, reference, bank, beneficiary, ack, no helpline line, no template, no intro line.
 // Assumption (design is silent): a confirmed value that is the empty string still gives a line, with empty text,
-// the same as buildTeleprompter treats it. The helpline line text is helpline.number.
+// the same as buildTeleprompter treats it.
 
-function expectedPlain(number: string, values: Values): TeleprompterLine[] {
+function expectedPlain(values: Values): TeleprompterLine[] {
   const pairs: readonly (readonly [string, string | undefined])[] = [
     ['amount', values.amount],
     ['when', values.incidentTime],
@@ -393,18 +364,13 @@ function expectedPlain(number: string, values: Values): TeleprompterLine[] {
     ['bank', values.bankOrApp],
     ['beneficiary', values.beneficiary],
     ['ack', values.ackRef],
-    ['helpline', number],
   ];
   const out: TeleprompterLine[] = [];
   for (const [id, text] of pairs) if (text !== undefined) out.push({ id, text });
   return out;
 }
 
-const plainInput = (
-  number: string,
-  values: Values,
-): Parameters<typeof plainTeleprompterLines>[0] => ({
-  helpline: helplineWith(number),
+const plainInput = (values: Values): Parameters<typeof plainTeleprompterLines>[0] => ({
   details: detailsOf(values),
   ...(values.ackRef === undefined ? {} : { ackRef: values.ackRef }),
 });
@@ -450,7 +416,7 @@ const plainValuesArb: fc.Arbitrary<Values> = fc
     return v;
   });
 
-test('golden-hour-ritual R4.1: plain lines for a full example are the seven lines in order with raw text', () => {
+test('golden-hour-ritual R4.1: plain lines for a full example are the six lines in order with raw text', () => {
   const values: Values = {
     amount: '5,000',
     incidentTime: '2026-11-16 10:30',
@@ -459,7 +425,7 @@ test('golden-hour-ritual R4.1: plain lines for a full example are the seven line
     beneficiary: 'someone@example',
     ackRef: 'ACK-0001',
   };
-  const input = plainInput('1930', values);
+  const input = plainInput(values);
   const snapshot = structuredClone(input);
   const lines = plainTeleprompterLines(input);
   expect(lines.map((l) => l.id)).toEqual([
@@ -469,7 +435,6 @@ test('golden-hour-ritual R4.1: plain lines for a full example are the seven line
     'bank',
     'beneficiary',
     'ack',
-    'helpline',
   ]);
   expect(lines).toEqual([
     { id: 'amount', text: '5,000' },
@@ -478,15 +443,12 @@ test('golden-hour-ritual R4.1: plain lines for a full example are the seven line
     { id: 'bank', text: 'Example Bank' },
     { id: 'beneficiary', text: 'someone@example' },
     { id: 'ack', text: 'ACK-0001' },
-    { id: 'helpline', text: '1930' },
   ]);
   expect(input).toEqual(snapshot);
 });
 
-test('golden-hour-ritual R4.1: plain lines with nothing confirmed hold only the helpline', () => {
-  expect(plainTeleprompterLines({ helpline: helplineWith('1930'), details: {} })).toEqual([
-    { id: 'helpline', text: '1930' },
-  ]);
+test('ui-calm-polish R5.2: plain lines with nothing confirmed are an empty list', () => {
+  expect(plainTeleprompterLines({ details: {} })).toEqual([]);
 });
 
 test('golden-hour-ritual R4.1: plain lines never use proposed or edited values', () => {
@@ -498,31 +460,28 @@ test('golden-hour-ritual R4.1: plain lines never use proposed or edited values',
     beneficiary: confirmed('Confirmed Person'),
   };
   const snapshot = structuredClone(details);
-  const lines = plainTeleprompterLines({ helpline: helplineWith('1930'), details });
-  expect(lines).toEqual([
-    { id: 'beneficiary', text: 'Confirmed Person' },
-    { id: 'helpline', text: '1930' },
-  ]);
+  const lines = plainTeleprompterLines({ details });
+  expect(lines).toEqual([{ id: 'beneficiary', text: 'Confirmed Person' }]);
   expect(details).toEqual(snapshot);
 });
 
 test('golden-hour-ritual R4.2: plain lines keep braces, replacement patterns, emoji and empty strings unchanged', () => {
   for (const edge of PLAIN_EDGE_VALUES) {
     const values: Values = { amount: edge, reference: edge, ackRef: edge };
-    const lines = plainTeleprompterLines(plainInput(edge, values));
-    expect(lines).toEqual(expectedPlain(edge, values));
+    const lines = plainTeleprompterLines(plainInput(values));
+    expect(lines).toEqual(expectedPlain(values));
     for (const line of lines) expect(line.text).toBe(edge);
-    expect(lines.map((l) => l.id)).toEqual(['amount', 'reference', 'ack', 'helpline']);
+    expect(lines.map((l) => l.id)).toEqual(['amount', 'reference', 'ack']);
   }
 });
 
 test('golden-hour-ritual R4.2: for any confirmed values plain lines equal the reference list and never hold undefined', () => {
   fc.assert(
-    fc.property(plainValuesArb, plainValue, (values, number) => {
-      const input = plainInput(number, values);
+    fc.property(plainValuesArb, (values) => {
+      const input = plainInput(values);
       const snapshot = structuredClone(input);
       const lines = plainTeleprompterLines(input);
-      expect(lines).toEqual(expectedPlain(number, values));
+      expect(lines).toEqual(expectedPlain(values));
       for (const line of lines) expect(line.text).not.toBe('undefined');
       expect(lines.map((l) => l.id)).not.toContain('intro');
       expect(input).toEqual(snapshot);
@@ -535,13 +494,103 @@ test('golden-hour-ritual R4.2: for any confirmed values plain lines equal the re
 
 test('golden-hour-ritual R4.2: plain lines use the same ids as the templated lines, without the intro', () => {
   fc.assert(
-    fc.property(valuesArb, numberArb, (values, number) => {
-      const templated = linesOf(
-        buildTeleprompter({ catalog: EN, ...plainInput(number, values) }),
-      ).filter((l) => l.id !== 'intro');
-      const plain = plainTeleprompterLines(plainInput(number, values));
+    fc.property(valuesArb, (values) => {
+      const templated = linesOf(buildTeleprompter({ catalog: EN, ...plainInput(values) })).filter(
+        (l) => l.id !== 'intro',
+      );
+      const plain = plainTeleprompterLines(plainInput(values));
       expect(plain.map((l) => l.id)).toEqual(templated.map((l) => l.id));
     }),
     fcConfig(),
   );
+});
+
+// ---------- ui-calm-polish Property 6 ----------
+// The reference list is written here, in order, with the source value of each id. It is not built from LINES.
+const P6_REFERENCE: readonly (readonly [string, keyof Values])[] = [
+  ['amount', 'amount'],
+  ['when', 'incidentTime'],
+  ['reference', 'reference'],
+  ['bank', 'bankOrApp'],
+  ['beneficiary', 'beneficiary'],
+  ['ack', 'ackRef'],
+];
+const P6_EDGE: readonly string[] = [
+  '-0',
+  'NaN',
+  'Infinity',
+  '-Infinity',
+  '__proto__',
+  'constructor',
+  '{helpline}',
+  '1930',
+  '\ud83d\udcb8',
+  'x'.repeat(10_000),
+];
+// A catalog that still holds the old helpline key: the builder must ignore it.
+const EN_WITH_OLD_KEY: Readonly<Record<string, string>> = {
+  ...EN,
+  'ritual.teleprompter.helpline': 'I am calling {helpline}.',
+};
+
+function p6Ids(values: Values, withIntro: boolean): string[] {
+  const ids = P6_REFERENCE.filter(([, key]) => values[key] !== undefined).map(([id]) => id);
+  return withIntro ? ['intro', ...ids] : ids;
+}
+
+// Feature: ui-calm-polish, Property 6: The 1930 script keeps the old lines, in order, minus the removed line
+test('ui-calm-polish R5.1 R5.2 R5.4: Property 6 line ids never hold helpline and equal the reference list, text unchanged', () => {
+  fc.assert(
+    fc.property(valuesArb, (values) => {
+      const input = {
+        details: detailsOf(values),
+        ...(values.ackRef === undefined ? {} : { ackRef: values.ackRef }),
+      };
+      for (const catalog of [EN, TE, EN_WITH_OLD_KEY]) {
+        const templated = linesOf(buildTeleprompter({ catalog, ...input }));
+        expect(templated.map((l) => l.id)).toEqual(p6Ids(values, true));
+        expect(templated.map((l) => l.id)).not.toContain('helpline');
+        expect(templated).toEqual(expectedLines(catalog, values));
+      }
+      const plain = plainTeleprompterLines(input);
+      expect(plain.map((l) => l.id)).toEqual(p6Ids(values, false));
+      expect(plain.map((l) => l.id)).not.toContain('helpline');
+      expect(plain).toEqual(expectedPlain(values));
+    }),
+    fcConfig(),
+  );
+});
+
+test('ui-calm-polish R5.4: Property 6 pinned edge values keep their text and never add a helpline line', () => {
+  for (const edge of P6_EDGE) {
+    const values: Values = {
+      amount: edge,
+      incidentTime: edge,
+      reference: edge,
+      bankOrApp: edge,
+      beneficiary: edge,
+      ackRef: edge,
+    };
+    const input = { details: detailsOf(values), ackRef: edge };
+    const templated = linesOf(buildTeleprompter({ catalog: EN, ...input }));
+    expect(templated.map((l) => l.id)).toEqual([
+      'intro',
+      'amount',
+      'when',
+      'reference',
+      'bank',
+      'beneficiary',
+      'ack',
+    ]);
+    expect(templated).toEqual(expectedLines(EN, values));
+    const plain = plainTeleprompterLines(input);
+    expect(plain).toEqual(P6_REFERENCE.map(([id]) => ({ id, text: edge })));
+  }
+});
+
+test('ui-calm-polish R5.1: with nothing confirmed the script has only the intro and the plain list is empty', () => {
+  expect(linesOf(buildTeleprompter({ catalog: EN, details: {} })).map((l) => l.id)).toEqual([
+    'intro',
+  ]);
+  expect(plainTeleprompterLines({ details: {} })).toEqual([]);
 });

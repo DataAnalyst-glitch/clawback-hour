@@ -56,6 +56,7 @@ function stage(read: () => string | null): Stage {
       setItem: (_key: string, value: string) => {
         writes.push(value);
       },
+      removeItem: () => undefined,
     },
   });
   return { attributes, writes };

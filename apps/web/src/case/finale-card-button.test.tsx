@@ -48,20 +48,27 @@ function controller(session: Session): RitualController {
     view: sessionView(session),
     storageIssue: false,
     restoreFailed: false,
+    restored: false,
     send: () => undefined,
     startNew: () => undefined,
   };
 }
 
-function render(session: Session, withHandler: boolean): string {
+function render(
+  session: Session,
+  withHandler: boolean,
+  withStartNew = false,
+  locale: 'en' | 'te' = 'en',
+): string {
   return renderToStaticMarkup(
     createElement(RitualApp, {
-      t: createTranslator(CATALOGS, 'en'),
-      locale: 'en',
+      t: createTranslator(CATALOGS, locale),
+      locale,
       context: CONTEXT,
       controller: controller(session),
       preOpen: () => null,
       ...(withHandler ? { onOpenCard: () => undefined } : {}),
+      ...(withStartNew ? { onStartNew: () => undefined } : {}),
     }),
   );
 }
@@ -110,4 +117,35 @@ test('hero-path R3.1: the finale keeps one helpline bar and adds no form or inli
 
 test('hero-path R3.1: the button text exists in the Telugu catalog too', () => {
   expect((CATALOGS.te['card.open.cta'] ?? '').trim().length).toBeGreaterThan(0);
+});
+
+// ui-calm-polish task 1.3 (R3.1): the finale also offers "Start a new case". Contract (design.md Component 3):
+// RitualApp gets one optional prop `onStartNew?: () => void`; with it, the bound finale shows NewCaseControl, whose
+// closed state is one button with the catalog key ritual.newCase.cta. Expected RED until task 3.3.
+test('ui-calm-polish R3.1: when the case is bound the finale shows the "Start a new case" button', () => {
+  const cta = EN['ritual.newCase.cta'];
+  expect(cta).toBeTruthy();
+  expect(buttonTexts(render(bound(), true, true))).toContain(esc(cta ?? ''));
+  expect(buttonTexts(render(bound(), false, true))).toContain(esc(cta ?? ''));
+});
+
+test('ui-calm-polish R3.1: the finale button also shows in Telugu', () => {
+  const cta = CATALOGS.te['ritual.newCase.cta'];
+  expect((cta ?? '').trim().length).toBeGreaterThan(0);
+  expect(buttonTexts(render(bound(), true, true, 'te'))).toContain(esc(cta ?? ''));
+});
+
+test('ui-calm-polish R3.1: without the handler, or before the case is bound, there is no "Start a new case" button', () => {
+  const cta = esc(EN['ritual.newCase.cta'] ?? '(missing)');
+  expect(buttonTexts(render(bound(), true))).not.toContain(cta);
+  expect(buttonTexts(render(opened(), true, true))).not.toContain(cta);
+  expect(buttonTexts(render(startSession(CONTEXT.init), true, true))).not.toContain(cta);
+});
+
+test('ui-calm-polish R3.1: the finale with the new button keeps one helpline bar, no form and no inline style', () => {
+  const markup = render(bound(), true, true);
+  expect(markup.split('data-testid="helpline"').length - 1).toBe(1);
+  expect(markup).not.toContain('<form');
+  expect(markup).not.toMatch(/\sstyle=/);
+  expect(buttonTexts(markup)).toContain(esc(EN['card.open.cta'] ?? ''));
 });

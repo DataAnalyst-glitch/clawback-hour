@@ -637,3 +637,21 @@ Recorded from the owner's task text and chat answers of 21 Nov 2026. It is a doc
 (D-C) Internal planning files leave the repo only when the owner starts phase 2, and never before the owner has copied them to a private repository. Dated note, 21 Nov 2026 (owner): the phase 2 start date is 22 Nov 2026, not 28 Nov.
 The Kiroween criteria (Potential Impact, Technological Implementation, Design, Innovation / Idea, Presentation) and the #BuildHybridAI criteria (Technological Implementation, Design, Potential Impact, Quality of the Idea) were re-read live by the owner on 20 Nov 2026 (owner report; not seen by Kiro).
 The task ticks in country-packs and other specs are not part of this spec. A separate tier1-audit chat does them.
+
+## D138 The IN pack drops the `confirm` step; checking merges into `evidence` (owner decision, 21 Nov 2026)
+
+Recorded from the owner's decision of 21 Nov 2026. It is a scope-lock exception under D102, like D137, and adds no new product feature and no new fact. D1 to D137 are unchanged. Spec: `.kiro/specs/ui-calm-polish` (task 3.2). Nothing here is run or verified yet.
+(a) The IN pack loses the step `confirm`. Its checking work (reviewing each value and tapping "This is correct" for suggested values) merges into the step `evidence`, which is the details screen.
+(b) The `confirm` message keys stay in the pack and in the locale catalogs (`en` and `te`). Nothing is deleted from them.
+(c) The step `call-1930` requires `evidence`. It no longer requires `confirm`.
+(d) The IN ritual has 6 steps. The US and GB packs are unchanged.
+Dated note, 21 Nov 2026 (owner approved): (b) is narrowed. The pack key `ritual.step.confirm.title` was removed from `packages/packs/in.json` (en, te, hi), because the pack validator rule PACK-MSG-3 forbids a message key that no step uses. The app catalog key `ritual.step.confirm.why` stays in `apps/web/locales/en.json` and `te.json`. The US and GB packs keep their `confirm` step and key.
+
+## D139 R9 "No dead ends: smooth navigation" and the Resume_Choice (owner decision, 21 Nov 2026)
+
+Recorded from the owner's decision of 21 Nov 2026. It is a scope-lock exception under D102, like D137 and D138, and adds no new fact. D1 to D138 are unchanged, except that it changes hero-path R1.7 and golden-hour-ritual R6.1 as stated in (b). Spec: `.kiro/specs/ui-calm-polish` (requirement R9, tasks 3.9 to 3.16). Nothing here is run or verified yet.
+(a) R9 "No dead ends: smooth navigation" is added to ui-calm-polish. It covers: a Back button on ritual steps 2 and later; a step stepper where done steps reopen and not-yet steps are not tappable; Phone_Back inside the ritual, with history entries for step 2 and later and for the after-steps screens, while the first screen is never intercepted; "Back to your steps" on the card, packet, seal and finale; "Skip for now" on the optional step 6, which does not complete it; focus and scroll to top on every step change; and the helpline bar on `/judge` too (the helpline-everywhere rule).
+(b) After a reload with a saved case, the app shows a Resume_Choice with two actions: "Continue where you left off" and "Start a new case". It replaces the silent restore. This changes hero-path R1.7 and golden-hour-ritual R6.1.
+(c) Navigation writes no case event. Back and reopen move a view pointer only. `packages/core` is untouched.
+(d) No new dependency is added.
+(e) The Telugu strings (`ritual.nav.*` and `ritual.resume.*`) are AI drafts. The owner reviews them after the run.

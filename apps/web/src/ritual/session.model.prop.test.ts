@@ -419,3 +419,73 @@ test('golden-hour-ritual R6.3: the case is bound exactly when the chain of criti
     fcConfig(),
   );
 });
+
+// ---- ui-calm-polish Property 2 (R2.1, R2.6): the 6-step IN order ----
+// The reference order and prerequisites are written here from the requirements, not read from the pack.
+const IN_ORDER = [
+  'tell',
+  'evidence',
+  'call-1930',
+  'save-ack',
+  'bank-block',
+  'portal-complaint',
+] as const;
+const IN_REQUIRES: Readonly<Record<(typeof IN_ORDER)[number], readonly string[]>> = {
+  tell: [],
+  evidence: ['tell'],
+  'call-1930': ['evidence'],
+  'save-ack': ['call-1930'],
+  'bank-block': ['save-ack'],
+  'portal-complaint': ['save-ack'],
+};
+
+test('ui-calm-polish R2.1: the pack lists the IN steps in the 6-step reference order', () => {
+  expect(CONFIG.steps.map((s) => s.id)).toEqual([...IN_ORDER]);
+});
+
+test('ui-calm-polish R2.1 R2.6: Feature: ui-calm-polish, Property 2: the IN ritual runs in the 6-step order and denies out-of-order steps', () => {
+  fc.assert(
+    fc.property(fc.array(fc.constantFrom(...IN_ORDER), { maxLength: 40 }), (ids) => {
+      let session = step(startSession(INIT), { type: 'open' }, T0);
+      const done: string[] = [];
+      ids.forEach((stepId, i) => {
+        const before = session;
+        const ready = IN_REQUIRES[stepId].every((r) => done.includes(r));
+        session = step(before, { type: 'completeStep', stepId }, T0 + 1 + i);
+        if (ready) {
+          expect(session.error, stepId).toBeUndefined();
+          if (!done.includes(stepId)) done.push(stepId);
+        } else {
+          expect(session.error, stepId).toEqual({ code: 'E-TRANSITION-DENIED' });
+          expect(session.log, stepId).toEqual(before.log);
+        }
+      });
+      const view = sessionView(session);
+      expect(view.completedSteps).toEqual(done);
+      expect(view.progress).toEqual({ done: done.length, total: 6 });
+      expect(view.helpline.number).toBe('1930');
+      const restored = restoreSession(INIT, session.log);
+      expect(restored.ok).toBe(true);
+      if (restored.ok) {
+        // Errors are transient, not events, so replay cannot restore one: compare with the error cleared.
+        const settled = sessionView(step(session, { type: 'dismissError' }, T0 + 10_000));
+        expect(settled.error).toBeUndefined();
+        expect(sessionView(restored.value)).toEqual(settled);
+        expect(restored.value.log).toEqual(session.log);
+      }
+    }),
+    fcConfig(),
+  );
+});
+
+test('ui-calm-polish R2.1: Property 2 fixed examples: every step is denied before its prerequisite', () => {
+  const base = step(startSession(INIT), { type: 'open' }, T0);
+  for (const id of IN_ORDER.filter((s) => s !== 'tell')) {
+    const result = step(base, { type: 'completeStep', stepId: id }, T0 + 1);
+    expect(result.error, id).toEqual({ code: 'E-TRANSITION-DENIED' });
+    expect(result.log, id).toEqual(base.log);
+  }
+  const confirm = step(base, { type: 'completeStep', stepId: 'confirm' }, T0 + 1);
+  expect(confirm.error).toBeDefined();
+  expect(confirm.log).toEqual(base.log);
+});

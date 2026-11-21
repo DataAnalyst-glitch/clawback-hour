@@ -77,7 +77,7 @@ const SCREENS: readonly (readonly [string, (page: Page) => Promise<void>])[] = [
     async (page) => {
       await page.getByRole('button', { name: 'Yes, I have' }).click();
       await page.getByRole('button', { name: 'I lost money' }).click();
-      await expect(page.getByTestId('ritual-progress')).toHaveText('Step 1 of 7');
+      await expect(page.getByTestId('ritual-progress')).toHaveText('Step 1 of 6');
     },
   ],
 ];
@@ -214,7 +214,7 @@ test.describe('Inclusive UI: keyboard only', () => {
     await expect(page.locator('h2:focus')).toHaveCount(1);
     await tabTo(page, page.getByRole('button', { name: 'I lost money' }));
     await page.keyboard.press('Space');
-    await expect(page.getByTestId('ritual-progress')).toHaveText('Step 1 of 7');
+    await expect(page.getByTestId('ritual-progress')).toHaveText('Step 1 of 6');
     await expect(page.locator('h2:focus')).toHaveCount(1);
   });
 
@@ -335,5 +335,226 @@ test.describe('Inclusive UI: read aloud', () => {
     await page.getByRole('button', { name: 'Read aloud' }).click();
     expect(await speaks(page)).toBe(1);
     await expect(page.getByRole('button', { name: 'Stop reading' })).toBeVisible();
+  });
+});
+
+// ui-calm-polish tasks 1.7 (R1.4, R1.6, R4.1 to R4.5, R7.1 to R7.5). Fictional data only. Written, not run:
+// the owner runs these after wave 5, so they fail until the light theme, the helpline bar sizing and the
+// compact text-size control exist.
+const CALM_REFERENCE = '123456789012';
+const CALM_ACK = 'ACK-77-AB';
+
+function nextStep(page: Page): Promise<void> {
+  return page.getByRole('button', { name: 'Done, next step' }).click();
+}
+
+// Walks the IN ritual from the Gate to the finale, then the card, the packet and the seal.
+// `visit` runs on each screen. The six steps are: tell, details, call script, acknowledgement, bank block, finale.
+async function walkCaseScreens(page: Page, visit: (name: string) => Promise<void>): Promise<void> {
+  await page.getByRole('button', { name: 'Yes, I have' }).click();
+  await page.getByRole('button', { name: 'I lost money' }).click();
+  await visit('tell');
+  await nextStep(page);
+  await page.locator('#field-paymentMode').fill('upi');
+  await page.locator('#field-reference').fill(CALM_REFERENCE);
+  await page.locator('#field-amount').fill('5,000');
+  await visit('details');
+  await nextStep(page);
+  await visit('call script');
+  await nextStep(page);
+  await page.locator('#ack').fill(CALM_ACK);
+  await page.getByRole('button', { name: 'Save this number' }).click();
+  await visit('acknowledgement');
+  await nextStep(page);
+  await visit('bank block');
+  await nextStep(page);
+  await expect(page.getByRole('heading', { name: 'The first steps are done.' })).toBeVisible();
+  await visit('finale');
+  await page.getByRole('button', { name: 'See your case card' }).click();
+  await expect(page.getByRole('heading', { name: 'Your case card' })).toBeVisible();
+  await visit('case card');
+  await page.getByRole('button', { name: 'Open the complaint packet' }).click();
+  await expect(page.getByRole('heading', { name: 'Complaint packet' })).toBeVisible();
+  await visit('complaint packet');
+  await page.getByRole('button', { name: 'Back to your case card' }).click();
+  await page.getByRole('button', { name: 'Open the case seal' }).click();
+  await expect(page.getByRole('heading', { name: 'Case seal' })).toBeVisible();
+  await visit('case seal');
+}
+
+interface BarFacts {
+  readonly barTop: number;
+  readonly barHeight: number;
+  readonly mainPaddingBottom: number;
+  readonly lastControlBottom: number;
+}
+
+// Scrolls to the bottom, then reads where the last control in main ends and where the fixed bar starts.
+async function readBarFacts(page: Page): Promise<BarFacts> {
+  await page.evaluate(() => {
+    window.scrollTo(0, document.documentElement.scrollHeight);
+  });
+  const facts = await page.evaluate(() => {
+    const bar = document.querySelector('.helpline');
+    const main = document.querySelector('main');
+    if (bar === null || main === null) return null;
+    const controls = Array.from(
+      main.querySelectorAll<HTMLElement>('button, a[href], input, textarea, summary'),
+    ).filter((el) => el.getClientRects().length > 0);
+    const last = controls.at(-1);
+    if (last === undefined) return null;
+    const barBox = bar.getBoundingClientRect();
+    return {
+      barTop: barBox.top,
+      barHeight: barBox.height,
+      mainPaddingBottom: parseFloat(getComputedStyle(main).paddingBottom),
+      lastControlBottom: last.getBoundingClientRect().bottom,
+    };
+  });
+  expect(facts).not.toBeNull();
+  return facts as BarFacts;
+}
+
+test.describe('ui-calm-polish: light theme', () => {
+  test('ui-calm-polish R1.6: no axe violation on the gate, every ritual screen, the card, the packet and the seal in the light theme', async ({
+    page,
+  }) => {
+    await page.goto('/');
+    await expect(page.locator('html')).not.toHaveAttribute('data-theme', 'night');
+    await test.step('gate', () => expectNoAxeViolations(page));
+    await walkCaseScreens(page, async (name) => {
+      await test.step(name, async () => {
+        await expect(page.locator('html')).not.toHaveAttribute('data-theme', 'night');
+        await expectNoAxeViolations(page);
+      });
+    });
+  });
+
+  test('ui-calm-polish R1.4 R1.6: /judge uses the night theme and has no axe violation', async ({
+    page,
+  }) => {
+    await page.goto('/judge');
+    await expect(page.getByRole('heading', { name: 'For judges' })).toBeVisible();
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'night');
+    await expectNoAxeViolations(page);
+    await page.getByRole('link', { name: 'Back to the app' }).click();
+    await expect(page.locator('html')).not.toHaveAttribute('data-theme', 'night');
+  });
+});
+
+test.describe('ui-calm-polish: helpline bar clears content', () => {
+  test('ui-calm-polish R4.1 R4.2: at A++ on 360 px, the last control is above the bar and main padding is at least the bar height', async ({
+    page,
+  }) => {
+    await page.goto('/');
+    await setSize(page, 'largest');
+    await walkCaseScreens(page, async (name) => {
+      await test.step(name, async () => {
+        const facts = await readBarFacts(page);
+        expect(facts.lastControlBottom, `${name}: last control bottom`).toBeLessThanOrEqual(
+          facts.barTop,
+        );
+        expect(facts.mainPaddingBottom, `${name}: main padding-bottom`).toBeGreaterThanOrEqual(
+          facts.barHeight,
+        );
+      });
+    });
+  });
+
+  test('ui-calm-polish R4.3 R4.4 R4.5: with an input focused the bar is one row and the call link is clickable; it grows back on blur', async ({
+    page,
+  }) => {
+    await page.goto('/');
+    await page.getByRole('button', { name: 'Yes, I have' }).click();
+    await page.getByRole('button', { name: 'I lost money' }).click();
+    await nextStep(page);
+    const bar = page.locator('.helpline');
+    const dial = bar.locator('a[href="tel:1930"]');
+    const full = await bar.boundingBox();
+    expect(full).not.toBeNull();
+    await expect(bar.getByRole('link', { name: /Report online/ })).toBeVisible();
+
+    await page.locator('#field-amount').focus();
+    await expect(page.locator('html')).toHaveAttribute('data-input-focus', /.*/);
+    await expect(bar.getByRole('link', { name: /Report online/ })).toBeHidden();
+    await expect(dial).toBeVisible();
+    await dial.click({ trial: true });
+    const hit = await dial.evaluate((el) => {
+      const box = el.getBoundingClientRect();
+      const top = document.elementFromPoint(box.left + box.width / 2, box.top + box.height / 2);
+      return top !== null && (top === el || el.contains(top));
+    });
+    expect(hit).toBe(true);
+    await expect
+      .poll(async () => (await bar.boundingBox())?.height ?? Number.POSITIVE_INFINITY)
+      .toBeLessThan(full?.height ?? 0);
+    // The one row holds the call link only: it is as tall as the link plus padding, not two rows.
+    const small = await bar.boundingBox();
+    const dialBox = await dial.boundingBox();
+    expect(small?.height ?? 0).toBeLessThan((dialBox?.height ?? 0) * 2);
+
+    await page.locator('#field-amount').blur();
+    await expect(page.locator('html')).not.toHaveAttribute('data-input-focus', /.*/);
+    await expect(bar.getByRole('link', { name: /Report online/ })).toBeVisible();
+    await expect
+      .poll(async () => Math.round((await bar.boundingBox())?.height ?? 0))
+      .toBe(Math.round(full?.height ?? -1));
+  });
+});
+
+test.describe('ui-calm-polish: compact text-size control', () => {
+  async function expectCompact(page: Page): Promise<void> {
+    const group = page.getByRole('group', { name: 'Text size' });
+    const buttons = group.getByRole('button');
+    await expect(buttons).toHaveCount(3);
+    const boxes = await buttons.evaluateAll((els) =>
+      els.map((el) => {
+        const b = el.getBoundingClientRect();
+        return { y: b.y, width: b.width, height: b.height };
+      }),
+    );
+    expect(boxes).toHaveLength(3);
+    for (const box of boxes) {
+      expect(Math.abs(box.y - (boxes[0]?.y ?? 0))).toBeLessThanOrEqual(1);
+      expect(box.width).toBeGreaterThanOrEqual(48);
+      expect(box.height).toBeGreaterThanOrEqual(48);
+    }
+    const groupBox = await group.boundingBox();
+    const viewport = page.viewportSize();
+    expect(groupBox).not.toBeNull();
+    expect(viewport).not.toBeNull();
+    expect(groupBox?.height ?? Number.POSITIVE_INFINITY).toBeLessThanOrEqual(
+      (viewport?.height ?? 0) * 0.15,
+    );
+  }
+
+  test('ui-calm-polish R7.1 R7.2 R7.3: at A++ on 360 px the three buttons share one row, are at least 48 by 48 and the group is at most 15% of the viewport', async ({
+    page,
+  }) => {
+    await page.goto('/');
+    await setSize(page, 'largest');
+    await test.step('gate', () => expectCompact(page));
+    await page.getByRole('button', { name: 'Yes, I have' }).click();
+    await page.getByRole('button', { name: 'I lost money' }).click();
+    await nextStep(page);
+    await test.step('details', () => expectCompact(page));
+  });
+
+  test('ui-calm-polish R7.4 R7.5: typing, then picking a size, keeps the typed value and the step', async ({
+    page,
+  }) => {
+    await page.goto('/');
+    await page.getByRole('button', { name: 'Yes, I have' }).click();
+    await page.getByRole('button', { name: 'I lost money' }).click();
+    await nextStep(page);
+    await page.locator('#field-amount').fill('5,000');
+    await setSize(page, 'largest');
+    await expect(page.locator('#field-amount')).toHaveValue('5,000');
+    await expect(page.getByTestId('ritual-progress')).toHaveText('Step 2 of 6');
+    await expect(
+      page
+        .getByRole('group', { name: 'Text size' })
+        .getByRole('button', { name: SIZE_BUTTON.largest, exact: true }),
+    ).toHaveAttribute('aria-pressed', 'true');
   });
 });
