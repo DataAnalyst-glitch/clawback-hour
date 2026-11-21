@@ -151,7 +151,7 @@ function draftId(prefix: string, text: string): string {
   return `${prefix}-${text.replaceAll('.', '_')}`;
 }
 
-function paymentModeOf(details: Details): string {
+export function paymentModeOf(details: Details): string {
   const field = details.paymentMode;
   return field === undefined ? '' : field.value.trim().toLowerCase();
 }

@@ -32,6 +32,9 @@ function memoryHost(): StorageHost {
       setItem: (key, value) => {
         map.set(key, value);
       },
+      removeItem: (key) => {
+        map.delete(key);
+      },
     },
   };
 }
@@ -61,6 +64,7 @@ test('golden-hour-ritual R6.1: a full storage gives E-STORAGE on save', () => {
       setItem: () => {
         throw new DOMException('full', 'QuotaExceededError');
       },
+      removeItem: () => undefined,
     },
   };
   expect(saveCase(browserStorage(full), oneEventLog())).toEqual({

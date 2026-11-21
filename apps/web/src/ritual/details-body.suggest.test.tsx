@@ -8,10 +8,13 @@
 //  - the answer the fake port returns is accepted by runExtraction as a proposal (extraction-port.ts was not read).
 // The catalogs (en) are used, so the texts are checked as the user sees them.
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
+import { getPack, toMachineConfig } from '@clawback/packs';
 import { CATALOGS } from '../i18n/catalogs';
 import { createTranslator } from '../i18n/translate';
+import { DETAIL_KEYS } from './details';
 import { DetailsBody } from './details-body';
 import type { ScreenProps } from './screen-props';
+import { sessionView, startSession, step } from './session';
 
 // ---- the hook stand-in ---------------------------------------------------------------------------------------
 
@@ -75,6 +78,10 @@ vi.mock('react', async (importOriginal) => {
   };
 });
 
+// DetailsBody is called as a plain function here, so React's useContext has no dispatcher. The announcer
+// (ui-calm-polish R6.6, task 3.7) is replaced by a no-op; these tests do not check announcements.
+vi.mock('../a11y/announcer', () => ({ useAnnounce: () => () => undefined }));
+
 // ---- the fake model port ---------------------------------------------------------------------------------------
 
 const ports = vi.hoisted(() => ({ portFor: vi.fn(), grantCloudConsent: vi.fn() }));
@@ -128,12 +135,12 @@ function textOf(node: unknown): string {
   return kids(node).map(textOf).join('');
 }
 
-type FieldStatus = 'entered' | 'proposed' | 'confirmed';
-type Details = Record<string, { value: string; status: FieldStatus }>;
+type FieldStatus = 'edited' | 'proposed' | 'confirmed';
+type Details = Record<string, { value: string; status: FieldStatus; unverified?: true }>;
 
-const screen: { tree: unknown; props: ScreenProps & { mode: 'details' | 'confirm' } } = {
+const screen: { tree: unknown; props: ScreenProps } = {
   tree: null,
-  props: {} as ScreenProps & { mode: 'details' | 'confirm' },
+  props: {} as ScreenProps,
 };
 const sent: { type: string; key?: string; value?: string }[] = [];
 
@@ -146,7 +153,7 @@ function render(): void {
   for (const run of effects) run();
 }
 
-function mount(mode: 'details' | 'confirm', details: Details = {}): void {
+function mount(details: Details = {}): void {
   hooks.reset();
   sent.length = 0;
   const locale = 'en' as const;
@@ -154,12 +161,12 @@ function mount(mode: 'details' | 'confirm', details: Details = {}): void {
     t: createTranslator(CATALOGS, locale),
     locale,
     view: { details } as unknown as ScreenProps['view'],
-    pack: {} as unknown as ScreenProps['pack'],
+    // The merged screen reads pack.refFormats (ui-calm-polish task 3.7); an empty list means no digit rule.
+    pack: { refFormats: [] } as unknown as ScreenProps['pack'],
     send: (command: unknown) => {
       sent.push(command as { type: string; key?: string; value?: string });
     },
-    mode,
-  } satisfies ScreenProps & { mode: 'details' | 'confirm' };
+  } satisfies ScreenProps;
   hooks.state.rerender = render;
   render();
 }
@@ -230,7 +237,7 @@ afterEach(() => {
 
 describe('confirm-flow-silent-drop R2.1: a suggested value is unconfirmed until the person confirms it', () => {
   test('confirm-flow-silent-drop R2.1: a value from the model port is sent as a proposal, and the screen does not confirm it', async () => {
-    mount('details');
+    mount();
     const box = allElements(screen.tree).find((element) => element.type === 'textarea');
     expect(box).toBeDefined();
     (box?.props['onChange'] as (event: { target: { value: string } }) => void)({
@@ -246,7 +253,7 @@ describe('confirm-flow-silent-drop R2.1: a suggested value is unconfirmed until 
   });
 
   test('confirm-flow-silent-drop R2.1: a suggested value shows "Suggested. Please check it." and no confirmed text', () => {
-    mount('confirm', DETAILS_SUGGESTED);
+    mount(DETAILS_SUGGESTED);
     expect(t('ritual.details.proposed')).toBe('Suggested. Please check it.');
     expect(groupParagraphTexts('amount')).toContain('Suggested. Please check it.');
     expect(groupParagraphTexts('reference')).toContain('Suggested. Please check it.');
@@ -255,7 +262,7 @@ describe('confirm-flow-silent-drop R2.1: a suggested value is unconfirmed until 
   });
 
   test('confirm-flow-silent-drop R2.1: "This is correct" inside the amount group confirms only the amount', async () => {
-    mount('confirm', DETAILS_SUGGESTED);
+    mount(DETAILS_SUGGESTED);
     expect(t('ritual.details.confirm')).toBe('This is correct');
     expect(await click(groupButton('amount', t('ritual.details.confirm')))).toBe(true);
     expect(sent).toEqual([{ type: 'confirmField', key: 'amount', value: '4500' }]);
@@ -263,7 +270,7 @@ describe('confirm-flow-silent-drop R2.1: a suggested value is unconfirmed until 
   });
 
   test('confirm-flow-silent-drop R2.1: the value is confirmed only after the parent state says so, not on render', () => {
-    mount('confirm', DETAILS_SUGGESTED);
+    mount(DETAILS_SUGGESTED);
     expect(sent).toHaveLength(0);
     expect(groupButton('amount', t('ritual.details.confirm'))).toBeDefined();
 
@@ -277,5 +284,96 @@ describe('confirm-flow-silent-drop R2.1: a suggested value is unconfirmed until 
     expect(groupButton('amount', t('ritual.details.confirm'))).toBeUndefined();
     expect(groupParagraphTexts('reference')).toContain('Suggested. Please check it.');
     expect(sent).toHaveLength(0);
+  });
+});
+
+// ---- ui-calm-polish: the merged details screen (no mode prop) ----
+
+function inputOf(key: string): El | undefined {
+  return allElements(screen.tree).find(
+    (element) => element.type === 'input' && element.props['id'] === `field-${key}`,
+  );
+}
+
+describe('ui-calm-polish R2.2: the merged screen keeps everything the two old screens showed', () => {
+  test('ui-calm-polish R2.2: all seven fields, the describe box and the extract button show with no values', () => {
+    mount();
+    expect(DETAIL_KEYS).toHaveLength(7);
+    for (const key of DETAIL_KEYS) expect(inputOf(key), key).toBeDefined();
+    expect(allElements(screen.tree).some((e) => e.type === 'textarea')).toBe(true);
+    expect(textOf(screen.tree)).toContain(t('ritual.details.extract'));
+    expect(textOf(screen.tree)).not.toContain(t('ritual.confirm.empty'));
+    expect(
+      allElements(screen.tree).some(
+        (e) => e.type === 'button' && textOf(e) === t('ritual.details.confirm'),
+      ),
+    ).toBe(false);
+  });
+
+  test('ui-calm-polish R2.2: the rupee line, the suggested hint and the unverified note show on the one screen', () => {
+    mount({
+      amount: { value: '4500', status: 'proposed' },
+      reference: { value: 'AB-12-cd', status: 'confirmed', unverified: true },
+    });
+    const rupees = new Intl.NumberFormat('en-IN', {
+      style: 'currency',
+      currency: 'INR',
+      maximumFractionDigits: 0,
+    }).format(4500);
+    expect(groupParagraphTexts('amount')).toContain(rupees);
+    expect(groupParagraphTexts('amount')).toContain(t('ritual.details.proposed'));
+    expect(groupParagraphTexts('reference')).toContain(t('ritual.details.unverified'));
+    expect(groupParagraphTexts('reference')).toContain(t('ritual.details.confirmed'));
+  });
+});
+
+describe('ui-calm-polish R2.4: tapping "This is correct" confirms the suggested value', () => {
+  test('ui-calm-polish R2.4: the tap sends one confirmField, and the confirmed state replaces the button', async () => {
+    mount(DETAILS_SUGGESTED);
+    expect(await click(groupButton('reference', t('ritual.details.confirm')))).toBe(true);
+    expect(sent).toEqual([{ type: 'confirmField', key: 'reference', value: '912345678901' }]);
+    setDetails({
+      amount: { value: '4500', status: 'proposed' },
+      reference: { value: '912345678901', status: 'confirmed' },
+    });
+    expect(groupButton('reference', t('ritual.details.confirm'))).toBeUndefined();
+    expect(groupParagraphTexts('reference')).toContain(t('ritual.details.confirmed'));
+    expect(groupButton('amount', t('ritual.details.confirm'))).toBeDefined();
+  });
+});
+
+describe('ui-calm-polish R2.5 (D132): a typed value is confirmed on entry', () => {
+  test('ui-calm-polish R2.5: typing sends enterField, and no "This is correct" button is needed', () => {
+    mount();
+    const onChange = inputOf('bankOrApp')?.props['onChange'] as (e: {
+      target: { value: string };
+    }) => void;
+    onChange({ target: { value: 'Example Bank' } });
+    expect(sent).toEqual([{ type: 'enterField', key: 'bankOrApp', value: 'Example Bank' }]);
+    expect(sent.some((c) => c.type === 'confirmField')).toBe(false);
+  });
+
+  test('ui-calm-polish R2.5: the session confirms an entered value at once', () => {
+    const pack = getPack('IN');
+    if (!pack.ok) throw new Error('IN pack must load');
+    const machine = toMachineConfig(pack.value);
+    if (!machine.ok) throw new Error('IN machine config must build');
+    const init = {
+      config: machine.value,
+      formats: pack.value.refFormats,
+      country: 'IN',
+      packVersion: pack.value.meta.version,
+    } as const;
+    const opened = step(startSession(init), { type: 'open' }, 1_700_000_000_000);
+    const entered = step(
+      opened,
+      { type: 'enterField', key: 'bankOrApp', value: 'Example Bank' },
+      1_700_000_000_010,
+    );
+    expect(entered.error).toBeUndefined();
+    expect(sessionView(entered).details.bankOrApp).toEqual({
+      value: 'Example Bank',
+      status: 'confirmed',
+    });
   });
 });

@@ -21,6 +21,10 @@ export function useScreenFocus(
     const element = heading.current;
     if (element === null) return;
     element.focus();
+    // ui-calm-polish R9.7: after focus, show the top of the new screen (instant; skipped where there is no window).
+    if (typeof window !== 'undefined' && typeof window.scrollTo === 'function') {
+      window.scrollTo(0, 0);
+    }
     const translate = latest.current;
     if (translate !== undefined) {
       announce(translate('a11y.screenChanged', { title: element.textContent }));

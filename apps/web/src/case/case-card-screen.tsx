@@ -4,6 +4,7 @@
 import type { Helpline } from '@clawback/core';
 import type { Pack } from '@clawback/packs';
 import { Button } from '@clawback/ui-kit';
+import { ArrowLeftIcon } from '@clawback/ui-kit/icons/arrow-left-icon';
 import { ArrowRightIcon } from '@clawback/ui-kit/icons/arrow-right-icon';
 import { CheckIcon } from '@clawback/ui-kit/icons/check-icon';
 import { ScreenHeading } from '../a11y/screen-heading';
@@ -11,6 +12,7 @@ import { previewText } from '../country/preview-text';
 import type { AppLocale, Translate } from '../i18n/translate';
 import { ReadAloud } from '../read-aloud/read-aloud';
 import { HelplineBar } from '../ritual/helpline-bar';
+import { NewCaseControl } from '../ritual/new-case-control';
 import { cardView } from './case-card';
 import type { DeadlineRow } from './deadline-rows';
 
@@ -38,6 +40,8 @@ export function CaseCard({
   incidentDate,
   onOpenPacket,
   onOpenSeal,
+  onStartNew,
+  onBackToSteps,
 }: {
   readonly t: Translate;
   readonly locale: AppLocale;
@@ -47,6 +51,9 @@ export function CaseCard({
   readonly incidentDate: string | null;
   readonly onOpenPacket: () => void;
   readonly onOpenSeal: () => void;
+  readonly onStartNew?: () => void;
+  /** ui-calm-polish R9.5 */
+  readonly onBackToSteps?: () => void;
 }) {
   const view = cardView({ pack, nextStepId, incidentDate, locale });
 
@@ -107,6 +114,12 @@ export function CaseCard({
         <Button variant="secondary" onClick={onOpenSeal} icon={<CheckIcon size={20} />}>
           {t('card.seal.cta')}
         </Button>
+        {onBackToSteps !== undefined && (
+          <Button variant="secondary" onClick={onBackToSteps} icon={<ArrowLeftIcon size={20} />}>
+            {t('ritual.nav.backToSteps')}
+          </Button>
+        )}
+        {onStartNew !== undefined && <NewCaseControl t={t} onConfirm={onStartNew} />}
       </section>
       <HelplineBar t={t} helpline={helpline} pack={pack} />
     </>

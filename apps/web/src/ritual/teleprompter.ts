@@ -1,6 +1,7 @@
 // golden-hour-ritual R4.1, R4.2: the call script, filled with confirmed values exactly as entered.
-// Each template gets only the one placeholder it needs. An error names the catalog key, never a value.
-import { coreError, err, ok, type CoreError, type Helpline, type Result } from '@clawback/core';
+// Each template gets only the one placeholder it needs. An error names the catalog key, never a
+// value.
+import { coreError, err, ok, type CoreError, type Result } from '@clawback/core';
 import { formatMessage } from '@clawback/packs';
 import { confirmedValue, type DetailKey, type Details } from './details';
 
@@ -14,8 +15,7 @@ const PREFIX = 'ritual.teleprompter.';
 type Source =
   | { readonly from: 'none' }
   | { readonly from: 'detail'; readonly key: DetailKey }
-  | { readonly from: 'ack' }
-  | { readonly from: 'helpline' };
+  | { readonly from: 'ack' };
 
 const LINES: readonly {
   readonly id: string;
@@ -29,12 +29,10 @@ const LINES: readonly {
   { id: 'bank', placeholder: 'bank', source: { from: 'detail', key: 'bankOrApp' } },
   { id: 'beneficiary', placeholder: 'beneficiary', source: { from: 'detail', key: 'beneficiary' } },
   { id: 'ack', placeholder: 'ack', source: { from: 'ack' } },
-  { id: 'helpline', placeholder: 'helpline', source: { from: 'helpline' } },
 ];
 
 export function buildTeleprompter(input: {
   catalog: Readonly<Record<string, string>>;
-  helpline: Helpline;
   details: Details;
   ackRef?: string;
 }): Result<readonly TeleprompterLine[], CoreError> {
@@ -50,9 +48,6 @@ export function buildTeleprompter(input: {
         break;
       case 'ack':
         value = input.ackRef;
-        break;
-      case 'helpline':
-        value = input.helpline.number;
         break;
     }
     if (value === undefined) continue;
@@ -73,11 +68,11 @@ export function buildTeleprompter(input: {
 }
 
 /**
- * Fallback when buildTeleprompter fails with E-CONFIG-INVALID (review finding 15): one line per confirmed value
- * and the helpline. The text is the raw value, with no template and no intro. Ids and order match buildTeleprompter.
+ * Fallback when buildTeleprompter fails with E-CONFIG-INVALID (review finding 15): one line per
+ * confirmed value (the helpline line was removed, ui-calm-polish R5). The text is the raw value,
+ * with no template and no intro. Ids and order match buildTeleprompter.
  */
 export function plainTeleprompterLines(input: {
-  helpline: Helpline;
   details: Details;
   ackRef?: string;
 }): readonly TeleprompterLine[] {
@@ -92,9 +87,6 @@ export function plainTeleprompterLines(input: {
         break;
       case 'ack':
         text = input.ackRef;
-        break;
-      case 'helpline':
-        text = input.helpline.number;
         break;
     }
     if (text !== undefined) out.push({ id: line.id, text });

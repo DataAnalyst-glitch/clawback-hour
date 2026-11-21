@@ -4,7 +4,7 @@
 import type { KeyValueStorage } from './case-store';
 
 export interface StorageHost {
-  readonly localStorage: Pick<Storage, 'getItem' | 'setItem'>;
+  readonly localStorage: Pick<Storage, 'getItem' | 'setItem' | 'removeItem'>;
 }
 
 export function browserStorage(host: StorageHost): KeyValueStorage {
@@ -12,6 +12,9 @@ export function browserStorage(host: StorageHost): KeyValueStorage {
     getItem: (key) => host.localStorage.getItem(key),
     setItem: (key, value) => {
       host.localStorage.setItem(key, value);
+    },
+    removeItem: (key) => {
+      host.localStorage.removeItem(key);
     },
   };
 }

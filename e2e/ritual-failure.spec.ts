@@ -28,7 +28,7 @@ async function expectManualPathWorks(page: Page): Promise<void> {
   await page.locator('#field-amount').fill('5,000');
   await expect(page.locator('#field-amount')).toHaveValue('5,000');
   await page.getByRole('button', { name: 'Done, next step' }).click();
-  await expect(page.getByTestId('ritual-progress')).toHaveText('Step 3 of 7');
+  await expect(page.getByTestId('ritual-progress')).toHaveText('Step 3 of 6');
 }
 
 test.describe('Golden hour ritual: Failure Drill', () => {
@@ -107,7 +107,7 @@ test.describe('Golden hour ritual: Failure Drill', () => {
     ).toBeVisible();
     await expectHelpline(page);
     await page.getByRole('button', { name: 'Done, next step' }).click();
-    await expect(page.getByTestId('ritual-progress')).toHaveText('Step 2 of 7');
+    await expect(page.getByTestId('ritual-progress')).toHaveText('Step 2 of 6');
   });
 
   test('golden-hour-ritual reliability 2: a broken saved case is kept, and a new case can start', async ({
@@ -126,6 +126,6 @@ test.describe('Golden hour ritual: Failure Drill', () => {
     await page.getByRole('button', { name: 'Start a new case' }).click();
     await page.getByRole('button', { name: 'Yes, I have' }).click();
     await page.getByRole('button', { name: 'I lost money' }).click();
-    await expect(page.getByTestId('ritual-progress')).toHaveText('Step 1 of 7');
+    await expect(page.getByTestId('ritual-progress')).toHaveText('Step 1 of 6');
   });
 });

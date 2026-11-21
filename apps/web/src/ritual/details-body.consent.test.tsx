@@ -106,6 +106,10 @@ vi.mock('react', async (importOriginal) => {
   };
 });
 
+// DetailsBody is called as a plain function here, so React's useContext has no dispatcher. The announcer
+// (ui-calm-polish R6.6, task 3.7) is replaced by a no-op; these tests do not check announcements.
+vi.mock('../a11y/announcer', () => ({ useAnnounce: () => () => undefined }));
+
 // ---- the fake AI port and consent ---------------------------------------------------------------------------
 
 const ports = vi.hoisted(() => ({ portFor: vi.fn(), grantCloudConsent: vi.fn() }));
@@ -232,7 +236,7 @@ function textOf(node: unknown): string {
   return kids(node).map(textOf).join('');
 }
 
-let current: { tree: unknown; props: ScreenProps & { mode: 'details' | 'confirm' } } | null = null;
+let current: { tree: unknown; props: ScreenProps } | null = null;
 const sent: unknown[] = [];
 
 function render(): void {
@@ -267,7 +271,7 @@ function render(): void {
   for (const run of effects) run();
 }
 
-function mount(locale: AppLocale = 'en', mode: 'details' | 'confirm' = 'details'): void {
+function mount(locale: AppLocale = 'en'): void {
   hooks.reset();
   sent.length = 0;
   const props = {
@@ -275,12 +279,12 @@ function mount(locale: AppLocale = 'en', mode: 'details' | 'confirm' = 'details'
     locale,
     // Only view.details is read by the screen; the rest of a session view is not needed here.
     view: { details: {} } as unknown as ScreenProps['view'],
-    pack: {} as unknown as ScreenProps['pack'],
+    // The merged screen reads pack.refFormats (ui-calm-polish task 3.7); an empty list means no digit rule.
+    pack: { refFormats: [] } as unknown as ScreenProps['pack'],
     send: (command: unknown) => {
       sent.push(command);
     },
-    mode,
-  } satisfies ScreenProps & { mode: 'details' | 'confirm' };
+  } satisfies ScreenProps;
   current = { tree: null, props };
   hooks.state.rerender = render;
   render();

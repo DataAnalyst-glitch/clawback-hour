@@ -3,7 +3,6 @@
 export const SCREEN_KINDS = [
   'generic',
   'details',
-  'confirm',
   'teleprompter',
   'acknowledgement',
   'portal',
@@ -12,7 +11,6 @@ export type ScreenKind = (typeof SCREEN_KINDS)[number];
 
 const TABLE: Readonly<Record<string, ScreenKind>> = {
   evidence: 'details',
-  confirm: 'confirm',
   'call-1930': 'teleprompter',
   'save-ack': 'acknowledgement',
   'portal-complaint': 'portal',

@@ -23,6 +23,7 @@ export function SealScreen({
   onCheck,
   onDemo,
   onBack,
+  onBackToSteps,
 }: {
   readonly t: Translate;
   readonly pack: Pack;
@@ -33,6 +34,8 @@ export function SealScreen({
   readonly onCheck: () => void;
   readonly onDemo: () => void;
   readonly onBack: () => void;
+  /** ui-calm-polish R9.5 */
+  readonly onBackToSteps?: () => void;
 }) {
   return (
     <>
@@ -76,6 +79,11 @@ export function SealScreen({
         <Button variant="secondary" onClick={onBack} icon={<ArrowLeftIcon size={20} />}>
           {t('card.back')}
         </Button>
+        {onBackToSteps !== undefined && (
+          <Button variant="secondary" onClick={onBackToSteps} icon={<ArrowLeftIcon size={20} />}>
+            {t('ritual.nav.backToSteps')}
+          </Button>
+        )}
       </section>
       <HelplineBar t={t} helpline={helpline} pack={pack} />
     </>

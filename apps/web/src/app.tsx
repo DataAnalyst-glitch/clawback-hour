@@ -4,14 +4,18 @@
 // inclusive-ui R1.1, R1.3, R3.6: the text size control sits above the screen, language and text size are saved
 // together, and one polite live region lives here.
 import { TextSizeControl } from '@clawback/ui-kit/text-size-control';
-import { lazy, Suspense, useEffect, useMemo } from 'react';
+import { lazy, Suspense, useEffect, useLayoutEffect, useMemo } from 'react';
 import { AnnouncerProvider } from './a11y/announcer';
 import { CATALOGS } from './i18n/catalogs';
 import { APP_LOCALES, createTranslator, type AppLocale } from './i18n/translate';
 import { usePreferences } from './preferences/use-preferences';
+import { HelplineBar } from './ritual/helpline-bar';
 import { buildContext, FALLBACK_HELPLINE } from './ritual/ritual-context';
+import { sessionView, startSession } from './ritual/session';
+import { useInputFocusFlag } from './ritual/use-input-focus';
 import { HeroApp } from './hero-app';
 import { isJudgePath } from './judge/judge-route';
+import { themeFor } from './theme';
 
 export const PRODUCT_NAME = 'Clawback Hour';
 
@@ -46,6 +50,19 @@ export function App({ pathname = currentPath() }: AppProps) {
     document.documentElement.lang = locale;
   }, [locale]);
 
+  useInputFocusFlag();
+
+  // ui-calm-polish R1.4: the night theme only on /judge; set before paint and removed when leaving.
+  const theme = themeFor(pathname);
+  useLayoutEffect(() => {
+    const root = document.documentElement;
+    if (theme === 'night') root.setAttribute('data-theme', 'night');
+    else root.removeAttribute('data-theme');
+    return () => {
+      root.removeAttribute('data-theme');
+    };
+  }, [theme]);
+
   return (
     <main>
       <AnnouncerProvider>
@@ -77,9 +94,19 @@ export function App({ pathname = currentPath() }: AppProps) {
           ))}
         </div>
         {isJudgePath(pathname) ? (
-          <Suspense fallback={<p role="status">{t('judge.loading')}</p>}>
-            <JudgeBoard t={t} />
-          </Suspense>
+          <>
+            <Suspense fallback={<p role="status">{t('judge.loading')}</p>}>
+              <JudgeBoard t={t} />
+            </Suspense>
+            {/* ui-calm-polish R9.8: the helpline is on /judge too, from the bundled pack (works offline). */}
+            {context.ok && (
+              <HelplineBar
+                t={t}
+                helpline={sessionView(startSession(context.value.init)).helpline}
+                pack={context.value.pack}
+              />
+            )}
+          </>
         ) : context.ok ? (
           <HeroApp t={t} locale={locale} context={context.value} />
         ) : (

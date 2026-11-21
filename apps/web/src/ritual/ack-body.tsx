@@ -15,6 +15,7 @@ export function AckBody({ t, view, send }: ScreenProps) {
         id="ack"
         type="text"
         autoComplete="off"
+        inputMode="text"
         aria-describedby="ack-hint"
         value={value}
         onChange={(event) => {

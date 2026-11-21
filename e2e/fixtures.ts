@@ -9,7 +9,16 @@ export const AXE_TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']
 
 export async function expectNoAxeViolations(page: Page): Promise<void> {
   const results = await new AxeBuilder({ page }).withTags([...AXE_TAGS]).analyze();
-  const summary = results.violations.map((v) => `${v.id}: ${String(v.nodes.length)} node(s)`);
+  // Each node's target and failureSummary are printed, so a CI log shows which element failed and why.
+  const summary = results.violations.map((v) => {
+    const nodes = v.nodes
+      .map(
+        (n) =>
+          `  target: ${n.target.join(' ')}\n  ${(n.failureSummary ?? '').replace(/\n/g, '\n  ')}`,
+      )
+      .join('\n');
+    return `${v.id}: ${String(v.nodes.length)} node(s)\n${nodes}`;
+  });
   expect(summary).toEqual([]);
 }
 

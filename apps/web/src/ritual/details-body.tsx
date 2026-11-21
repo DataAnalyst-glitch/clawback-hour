@@ -1,14 +1,18 @@
-// golden-hour-ritual R2.1 to R2.4, R3.2, R3.3 (task 3.2): tell what happened, then check each detail.
-// Mode 'details': a free-text box and "Fill the fields from my message". The helper is optional: if it is down,
-// slow or refuses, the person sees a calm message and the fields below stay open for manual entry (R2.3).
-// Mode 'confirm': each value has a "This is correct" button; a reference that fails its format cannot be confirmed.
+// golden-hour-ritual R2.1 to R2.4, R3.2, R3.3 (task 3.2; ui-calm-polish task 3.2): one screen to tell what
+// happened and check each detail. A free-text box and "Fill the fields from my message". The helper is optional:
+// if it is down, slow or refuses, the person sees a calm message and the fields below stay open for manual entry (R2.3).
+// All seven fields are always shown. A field the helper proposed has a "This is correct" button; a typed value
+// needs no button (the step hold catches edited values).
 // The typed message is held in this screen only and is cleared after reading. It is never stored (safety rule 1).
 // D124 (T-218, T-220, 19 Nov 2026): when the helper on this device is not ready, or its answer could not be used,
 // and the person has not agreed to cloud help yet, a calm panel shows the exact masked text that would be sent
 // (the same string the helper sends) with two choices. Only "Use cloud help for this message" records consent
 // and tries again with that same text. After an answer, one line says where it was made and how long it took.
 import { useEffect, useRef, useState } from 'react';
+import { useAnnounce } from '../a11y/announcer';
 import { DETAIL_KEYS, type DetailKey } from './details';
+import { inputModeOf, referenceHint } from './field-input';
+import { paymentModeOf } from './session';
 import { errorMessageKey } from './error-text';
 import { runExtraction, textForHelper, type ManualCode } from './extraction-port';
 import { grantCloudConsent, portFor, type HelperAnswer } from './ai-ports';
@@ -39,8 +43,8 @@ function inRupees(value: string | undefined, locale: string): string | null {
   }).format(Number(digits));
 }
 
-export function DetailsBody(props: ScreenProps & { readonly mode: 'details' | 'confirm' }) {
-  const { t, locale, view, send, mode } = props;
+export function DetailsBody(props: ScreenProps) {
+  const { t, locale, view, send } = props;
   const [text, setText] = useState('');
   const [busy, setBusy] = useState(false);
   const [manual, setManual] = useState<ManualCode | null>(null);
@@ -50,6 +54,7 @@ export function DetailsBody(props: ScreenProps & { readonly mode: 'details' | 'c
   const [cloudAgreed, setCloudAgreed] = useState(false);
   const [badge, setBadge] = useState<HelperAnswer | null>(null);
   const offerHeading = useRef<HTMLHeadingElement>(null);
+  const announce = useAnnounce();
 
   useEffect(() => {
     if (offer !== null) offerHeading.current?.focus();
@@ -98,82 +103,89 @@ export function DetailsBody(props: ScreenProps & { readonly mode: 'details' | 'c
     await extract(masked, true);
   };
 
-  const shown: readonly DetailKey[] =
-    mode === 'details'
-      ? DETAIL_KEYS
-      : DETAIL_KEYS.filter((key) => (view.details[key]?.value ?? '') !== '');
+  const shown: readonly DetailKey[] = DETAIL_KEYS;
+
+  const formats = props.pack.refFormats;
+  const mode = paymentModeOf(view.details);
+  const hint = referenceHint(mode, view.details.reference?.value ?? '', formats);
+  const referenceMessage =
+    hint.kind === 'format'
+      ? `${t('ritual.reference.format', { digits: hint.digits })} ${t('ritual.reference.check', { digits: hint.digits })}`
+      : null;
+  useEffect(() => {
+    if (referenceMessage !== null) announce(referenceMessage);
+  }, [referenceMessage, announce]);
 
   return (
     <div>
-      {mode === 'details' && (
-        <div className="field">
-          <label htmlFor="describe">{t('ritual.details.describe.label')}</label>
-          <p className="hint" id="describe-hint">
-            {t('ritual.details.describe.hint')}
-          </p>
-          <textarea
-            id="describe"
-            rows={4}
-            value={text}
-            aria-describedby="describe-hint"
-            onChange={(event) => {
-              setText(event.target.value);
-            }}
-          />
-          <button
-            type="button"
-            className="button button-secondary"
-            disabled={busy || offer !== null || text.trim() === ''}
-            onClick={() => {
-              void extract(text, cloudAgreed);
-            }}
-          >
-            {t('ritual.details.extract')}
-          </button>
-          {busy && <p role="status">{t('ritual.details.extracting')}</p>}
-          {manual !== null && <p role="status">{t(errorMessageKey(manual))}</p>}
-          {declined && <p role="status">{t('ritual.details.manual')}</p>}
-          {offer !== null && (
-            <section className="notice-box" aria-labelledby="cloud-offer-title">
-              <h3 id="cloud-offer-title" ref={offerHeading} tabIndex={-1}>
-                {t('ritual.cloud.title')}
-              </h3>
-              <p>{t('ritual.cloud.body')}</p>
-              <p className="hint">{t('ritual.cloud.preview')}</p>
-              <pre className="cloud-preview" data-testid="cloud-preview">
-                {offer}
-              </pre>
-              <button
-                type="button"
-                className="button button-primary"
-                disabled={busy}
-                onClick={() => {
-                  void acceptCloud(offer);
-                }}
-              >
-                {t('ritual.cloud.use')}
-              </button>
-              <button
-                type="button"
-                className="button button-secondary"
-                disabled={busy}
-                onClick={() => {
-                  setOffer(null);
-                  setDeclined(true);
-                }}
-              >
-                {t('ritual.cloud.decline')}
-              </button>
-            </section>
-          )}
-        </div>
-      )}
+      <div className="field">
+        <label htmlFor="describe">{t('ritual.details.describe.label')}</label>
+        <p className="hint" id="describe-hint">
+          {t('ritual.details.describe.hint')}
+        </p>
+        <textarea
+          id="describe"
+          rows={4}
+          autoComplete="off"
+          inputMode="text"
+          value={text}
+          aria-describedby="describe-hint"
+          onChange={(event) => {
+            setText(event.target.value);
+          }}
+        />
+        <button
+          type="button"
+          className="button button-secondary"
+          disabled={busy || offer !== null || text.trim() === ''}
+          onClick={() => {
+            void extract(text, cloudAgreed);
+          }}
+        >
+          {t('ritual.details.extract')}
+        </button>
+        {busy && <p role="status">{t('ritual.details.extracting')}</p>}
+        {manual !== null && <p role="status">{t(errorMessageKey(manual))}</p>}
+        {declined && <p role="status">{t('ritual.details.manual')}</p>}
+        {offer !== null && (
+          <section className="notice-box" aria-labelledby="cloud-offer-title">
+            <h3 id="cloud-offer-title" ref={offerHeading} tabIndex={-1}>
+              {t('ritual.cloud.title')}
+            </h3>
+            <p>{t('ritual.cloud.body')}</p>
+            <p className="hint">{t('ritual.cloud.preview')}</p>
+            <pre className="cloud-preview" data-testid="cloud-preview">
+              {offer}
+            </pre>
+            <button
+              type="button"
+              className="button button-primary"
+              disabled={busy}
+              onClick={() => {
+                void acceptCloud(offer);
+              }}
+            >
+              {t('ritual.cloud.use')}
+            </button>
+            <button
+              type="button"
+              className="button button-secondary"
+              disabled={busy}
+              onClick={() => {
+                setOffer(null);
+                setDeclined(true);
+              }}
+            >
+              {t('ritual.cloud.decline')}
+            </button>
+          </section>
+        )}
+      </div>
       {badge !== null && (
         <p className="hint" data-testid="ai-source">
           {t(BADGE_KEY[badge.source], { seconds: seconds(badge.latencyMs, locale) })}
         </p>
       )}
-      {mode === 'confirm' && shown.length === 0 && <p>{t('ritual.confirm.empty')}</p>}
       {shown.map((key) => {
         const field = view.details[key];
         const label = t(`ritual.details.field.${key}`);
@@ -186,17 +198,29 @@ export function DetailsBody(props: ScreenProps & { readonly mode: 'details' | 'c
               id={`field-${key}`}
               type="text"
               autoComplete="off"
+              inputMode={inputModeOf(key, mode, formats)}
+              aria-invalid={key === 'reference' && referenceMessage !== null ? true : undefined}
+              aria-describedby={
+                key === 'reference' && referenceMessage !== null
+                  ? 'field-reference-hint'
+                  : undefined
+              }
               value={field?.value ?? ''}
               onChange={(event) => {
                 send({ type: 'enterField', key, value: event.target.value });
               }}
             />
-            {mode === 'confirm' && key === 'amount' && inRupees(field?.value, locale) !== null && (
+            {key === 'reference' && referenceMessage !== null && (
+              <p id="field-reference-hint" className="hint field-error">
+                {referenceMessage}
+              </p>
+            )}
+            {key === 'amount' && inRupees(field?.value, locale) !== null && (
               <p className="hint">{inRupees(field?.value, locale)}</p>
             )}
             {field?.status === 'proposed' && <p className="hint">{t('ritual.details.proposed')}</p>}
             {field?.unverified === true && <p className="hint">{t('ritual.details.unverified')}</p>}
-            {mode === 'confirm' && field !== undefined && field.status !== 'confirmed' && (
+            {field?.status === 'proposed' && (
               <button
                 type="button"
                 className="button button-secondary"
@@ -208,7 +232,7 @@ export function DetailsBody(props: ScreenProps & { readonly mode: 'details' | 'c
                 {t('ritual.details.confirm')}
               </button>
             )}
-            {mode === 'confirm' && field?.status === 'confirmed' && (
+            {field?.status === 'confirmed' && (
               <p className="confirmed">{t('ritual.details.confirmed')}</p>
             )}
           </div>
