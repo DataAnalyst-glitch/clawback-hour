@@ -385,6 +385,7 @@ async function walkCaseScreens(page: Page, visit: (name: string) => Promise<void
 interface BarFacts {
   readonly barTop: number;
   readonly barHeight: number;
+  readonly detail: string;
   readonly mainPaddingBottom: number;
   readonly lastControlBottom: number;
 }
@@ -417,6 +418,17 @@ async function readBarFacts(page: Page): Promise<BarFacts> {
       barHeight: barBox.height,
       mainPaddingBottom: parseFloat(getComputedStyle(main).paddingBottom),
       lastControlBottom: last.getBoundingClientRect().bottom,
+      detail: [
+        `innerHeight=${String(window.innerHeight)}`,
+        `scrollY=${String(window.scrollY)}`,
+        `scrollHeight=${String(document.documentElement.scrollHeight)}`,
+        `barTop=${String(barBox.top)}`,
+        `barHeight=${String(barBox.height)}`,
+        `mainPaddingBottom=${getComputedStyle(main).paddingBottom}`,
+        `--helpline-height='${document.documentElement.style.getPropertyValue('--helpline-height')}'`,
+        `data-input-focus=${String(document.documentElement.hasAttribute('data-input-focus'))}`,
+        `lastControl=${last.outerHTML.slice(0, 80)}`,
+      ].join('; '),
     };
   });
   expect(facts).not.toBeNull();
@@ -459,12 +471,14 @@ test.describe('ui-calm-polish: helpline bar clears content', () => {
     await walkCaseScreens(page, async (name) => {
       await test.step(name, async () => {
         const facts = await readBarFacts(page);
-        expect(facts.lastControlBottom, `${name}: last control bottom`).toBeLessThanOrEqual(
-          facts.barTop,
-        );
-        expect(facts.mainPaddingBottom, `${name}: main padding-bottom`).toBeGreaterThanOrEqual(
-          facts.barHeight,
-        );
+        expect(
+          facts.lastControlBottom,
+          `${name}: last control bottom; ${facts.detail}`,
+        ).toBeLessThanOrEqual(facts.barTop);
+        expect(
+          facts.mainPaddingBottom,
+          `${name}: main padding-bottom; ${facts.detail}`,
+        ).toBeGreaterThanOrEqual(facts.barHeight);
       });
     });
   });

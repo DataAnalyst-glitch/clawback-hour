@@ -26,6 +26,7 @@ interface Stage {
   readonly values: Map<string, string>;
   readonly reads: () => number;
   readonly render: (height: number | null) => void;
+  readonly setHeight: (height: number) => void;
 }
 
 function stage(): Stage {
@@ -64,7 +65,10 @@ function stage(): Stage {
     height = next;
     renderToStaticMarkup(createElement(() => (useBarHeight(ref), createElement('i'))));
   };
-  return { values, reads: () => count, render };
+  const setHeight = (next: number): void => {
+    height = next;
+  };
+  return { values, reads: () => count, render, setHeight };
 }
 
 function unmount(): void {
@@ -133,6 +137,41 @@ test('ui-calm-polish R4.1: with ResizeObserver the element is observed and the o
   vi.stubGlobal('ResizeObserver', FakeObserver);
   s.render(64);
   expect(observed).toHaveLength(1);
+  unmount();
+  expect(disconnected).toBe(1);
+  expect(s.values.has(PROPERTY)).toBe(false);
+});
+
+test('ui-calm-polish R4.1: a change of data-input-focus on html re-measures the bar and the observer is disconnected on unmount', () => {
+  const s = stage();
+  const observed: { target: unknown; options: unknown }[] = [];
+  let notify: () => void = () => undefined;
+  let disconnected = 0;
+  class FakeMutationObserver {
+    constructor(callback: () => void) {
+      notify = callback;
+    }
+    observe(target: unknown, options: unknown): void {
+      observed.push({ target, options });
+    }
+    disconnect(): void {
+      disconnected += 1;
+    }
+  }
+  vi.stubGlobal('MutationObserver', FakeMutationObserver);
+  s.render(160);
+  expect(s.values.get(PROPERTY)).toBe('160px');
+  expect(observed).toHaveLength(1);
+  expect(observed[0]?.options).toEqual({ attributes: true, attributeFilter: ['data-input-focus'] });
+
+  // The bar grows or shrinks with the flag; the callback measures again at once, with no frame in between.
+  s.setHeight(72);
+  notify();
+  expect(s.values.get(PROPERTY)).toBe('72px');
+  s.setHeight(160);
+  notify();
+  expect(s.values.get(PROPERTY)).toBe('160px');
+
   unmount();
   expect(disconnected).toBe(1);
   expect(s.values.has(PROPERTY)).toBe(false);
