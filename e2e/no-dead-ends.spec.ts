@@ -389,7 +389,9 @@ test.describe('ui-calm-polish R9: no dead ends', () => {
     await page.goBack();
     await expect(progress(page, 1)).toBeVisible();
     expect(new URL(page.url()).origin).toBe(origin);
-    await expect(done(page)).toBeVisible();
+    // Step 1 is done, so it is a reopened step: it shows Continue, not "Done, next step" (see test (b) above).
+    await expect(continueButton(page)).toBeVisible();
+    await expect(done(page)).toHaveCount(0);
 
     await page.goForward();
     await expect(progress(page, 2)).toBeVisible();
@@ -455,7 +457,10 @@ test.describe('ui-calm-polish R9: no dead ends', () => {
     await page.reload();
     await page.getByRole('button', { name: 'Start a new case' }).click();
     await page.getByRole('button', { name: 'Clear it and start again' }).click();
-    await expect(page.getByText('Have you already sent money, an OTP or a code?')).toBeVisible();
+    // The visually-hidden announcer repeats the text, so only the visible Gate heading is targeted.
+    await expect(
+      page.getByRole('heading', { name: 'Have you already sent money, an OTP or a code?' }),
+    ).toBeVisible();
     expect(await readCase(page)).toBeNull();
   });
 

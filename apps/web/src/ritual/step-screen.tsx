@@ -58,6 +58,16 @@ export interface StepNavProps {
   readonly onOpenStep?: (index: number) => void;
 }
 
+/** ui-calm-polish R9.1: after Back, the line shows the step on screen (the 'current' stepper state), not the frontier. */
+function shownProgress(
+  progress: ScreenProps['view']['progress'],
+  states: readonly StepState[] | undefined,
+): { current: number; total: number } {
+  const base = progressParams(progress);
+  const at = states?.indexOf('current') ?? -1;
+  return at >= 0 ? { current: at + 1, total: base.total } : base;
+}
+
 export function StepScreen(props: ScreenProps & StepNavProps & { readonly step: StepDef }) {
   const {
     t,
@@ -84,7 +94,7 @@ export function StepScreen(props: ScreenProps & StepNavProps & { readonly step: 
   return (
     <section aria-labelledby={headingId}>
       <p className="progress" data-testid="ritual-progress">
-        {t('ritual.progress', progressParams(view.progress))}
+        {t('ritual.progress', shownProgress(view.progress, states))}
       </p>
       {states !== undefined && (
         <StepStepper

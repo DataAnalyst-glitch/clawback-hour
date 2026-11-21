@@ -1,5 +1,6 @@
 // ui-calm-polish R9.2, R9.18 (Component 9): the step dots. Hook-free. Done dots are buttons; the current dot and
 // the not-yet dots are plain spans (not focusable, no click). State shows by shape as well as colour.
+// The glyph is drawn by CSS (::before on .step-mark), so the text and the accessible name are only the label.
 // Styles are classes only (app.css, task 3.15); no inline style and no raw colour here.
 import type { Translate } from '../i18n/translate';
 import type { StepState } from './step-view';
@@ -15,11 +16,6 @@ const STATE_KEY: Readonly<Record<StepState, string>> = {
   current: 'ritual.nav.state.current',
   'not-yet': 'ritual.nav.state.notYet',
 };
-const MARK: Readonly<Record<StepState, string>> = {
-  done: '\u2713',
-  current: '\u25CF',
-  'not-yet': '\u25CB',
-};
 
 export function StepStepper({ t, states, onOpen }: StepStepperProps) {
   const total = states.length;
@@ -34,9 +30,7 @@ export function StepStepper({ t, states, onOpen }: StepStepperProps) {
         const inner = (
           <>
             <span className="sr-only">{name}</span>
-            <span className="step-mark" aria-hidden="true">
-              {MARK[state]}
-            </span>
+            <span className="step-mark" aria-hidden="true" />
           </>
         );
         const key = `dot-${String(index)}`;

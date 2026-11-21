@@ -78,7 +78,7 @@ test.describe('Golden hour ritual: hero flow', () => {
     const script = page.getByTestId('teleprompter');
     await expect(script).toContainText(REFERENCE);
     await expect(script).toContainText('5,000');
-    await expect(script).toContainText('1930');
+    // ui-calm-polish R5: the 1930 line was removed from the script on purpose (the helpline bar holds the call).
     await expect(script).not.toContainText('undefined');
     await done(page);
 
@@ -123,8 +123,10 @@ test.describe('Golden hour ritual: hero flow', () => {
     await page.locator('#field-paymentMode').fill('upi');
     await page.locator('#field-reference').fill('12345');
     // ui-calm-polish R6.1 R6.2: the inline message states the format and ends with one action sentence.
-    await expect(page.getByText('A UTR has 12 digits.')).toBeVisible();
-    await expect(page.getByText('Please check the 12 digits.')).toBeVisible();
+    // The visually-hidden announcer repeats the message, so the visible copy is targeted (strict mode).
+    const notHidden = page.locator(':not(.visually-hidden)');
+    await expect(page.getByText('A UTR has 12 digits.').and(notHidden)).toBeVisible();
+    await expect(page.getByText('Please check the 12 digits.').and(notHidden)).toBeVisible();
     await expect(page.locator('#field-reference')).toHaveValue('12345');
     // ui-calm-polish R2.1: one tap on the details screen shows the hold for the unconfirmed value.
     await done(page);

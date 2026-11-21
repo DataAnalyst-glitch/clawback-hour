@@ -391,9 +391,17 @@ interface BarFacts {
 
 // Scrolls to the bottom, then reads where the last control in main ends and where the fixed bar starts.
 async function readBarFacts(page: Page): Promise<BarFacts> {
-  await page.evaluate(() => {
-    window.scrollTo(0, document.documentElement.scrollHeight);
-  });
+  // Scroll instantly (no smooth scrolling) and wait until the page is at the very bottom. At A++ the
+  // acknowledgement screen grows after "Save this number", so one scroll call can stop short.
+  await expect
+    .poll(async () =>
+      page.evaluate(() => {
+        window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'instant' });
+        const root = document.documentElement;
+        return Math.abs(root.scrollHeight - (window.scrollY + window.innerHeight)) <= 1;
+      }),
+    )
+    .toBe(true);
   const facts = await page.evaluate(() => {
     const bar = document.querySelector('.helpline');
     const main = document.querySelector('main');

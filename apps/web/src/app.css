@@ -556,7 +556,8 @@ html[data-input-focus] .helpline-links .button-secondary {
 .step-stepper {
   display: flex;
   flex-wrap: nowrap;
-  gap: var(--space-1);
+  /* No gap: at A++ on 360 px the gaps took the last pixel and each dot came out at 47 px, under the 48 px target. */
+  gap: 0;
   justify-content: space-between;
   list-style: none;
   margin: 0;
@@ -596,6 +597,19 @@ button.step-dot-target {
 .step-mark {
   font-size: var(--font-h3);
   line-height: 1;
+}
+
+/* The glyph is CSS content, never a text node, so the dot's text and accessible name are the label only. */
+.step-dot-done .step-mark::before {
+  content: '✓' / '';
+}
+
+.step-dot-current .step-mark::before {
+  content: '●' / '';
+}
+
+.step-dot-not-yet .step-mark::before {
+  content: '○' / '';
 }
 
 .step-dot-done .step-mark {
