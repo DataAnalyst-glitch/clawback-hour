@@ -185,7 +185,7 @@ flowchart TD
     - Agent: night-watch.
     - _Requirements: R5.1; `safety.md`, `legal-safety.md`, `tone.md`_
   - [ ] 7.2 Docs (wave 8)
-    - `docs/RELIABILITY.md`: row for `GATE-PACK` with the covering test names; `docs/ARCHITECTURE.md`: the `packs` to `core` edge and the packs boxes; `docs/ENGINEERING_COVERAGE.md` only for items proven by a run; one journal line.
+    - `docs/RELIABILITY.md`: row for `GATE-PACK` with the covering test names; `docs/ARCHITECTURE.md`: the `packs` to `core` edge and the packs boxes; `the engineering coverage map` only for items proven by a run; one journal line.
     - Verify: owner runs `npm run check`; the `hygiene` diagram check passes.
     - Agent: pumpkin-smith (docs paths it may write) or the orchestrator.
     - _Requirements: R9.3 (proposed)_

@@ -116,7 +116,7 @@ The Firebase SDK is loaded only by import() inside apps/web/src/ai/, never in th
 
 Status: written, not built; nothing run. Nothing below is implemented, and no command was run by Kiro. Requirements
 19 to 22 and properties P13 to P27 are in `requirements.md`. Task IDs T-242 to T-245 still need rows in
-`docs/TODO.md` (owner or ghost-scribe). Existing text above is unchanged. `design.md` is not updated by this
+the planning list (owner or ghost-scribe). Existing text above is unchanged. `design.md` is not updated by this
 section; a later change does that.
 
 Common rules for tasks 5.1 to 5.4:
@@ -260,7 +260,7 @@ Common rules for tasks 5.1 to 5.4:
 ### Records after section 5 (gate 4, before STOP)
 
 - Update `docs/kiro-journal.md`, `docs/FRICTION_LOG.md` (live-test findings), `docs/KIRO_USAGE.md` with Est.
-  Credits Used or "pending", and the `docs/TODO.md` rows T-242 to T-245. Add the `docs/facts.json` entry for the
+  Credits Used or "pending", and the the planning list rows T-242 to T-245. Add the `docs/facts.json` entry for the
   default model name (R19.5). Each line carries the "Model: ..." field.
 - Kiroween evidence this section would produce: spec (`requirements.md`, this file), property tests P13 to P27,
   a research note from `crystal-ball`, steering use (tone, safety, legal-safety), the `lint_copy` MCP tool and the
@@ -277,7 +277,7 @@ Common rules for tasks 5.1 to 5.4:
 4. Then one commit and push (owner): `feat(ai): <subject> (spec evidence-extractor, task 5.x)`.
 
 Gate check
-- Calendar day and master-plan step: 19 Nov 2026, unknown (docs/TODO.md not read in this run)
+- Calendar day and master-plan step: 19 Nov 2026, unknown (the planning list not read in this run)
 - T-IDs: T-242, T-243, T-244, T-245, T-240, T-074
 - Decisions checked (D1-D109 and scope lock D102): not checked against DECISIONS.md in this run; text uses D88a, D89e, D100 m, D105, D112, D124 as written in requirements.md
 - Kiroween requirement and criterion helped: spec-driven development evidence (specs and property tests)

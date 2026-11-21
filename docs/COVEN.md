@@ -1,6 +1,6 @@
 # The Coven: our AI agent team
 
-Halloween names for the custom agents (D97a). The theme is only in names, descriptions and these pictures. The product screens stay calm and clear (D74). The characters are original drawings (no third-party characters or brands). The SVG files in `docs/brand/coven/` were drafted outside Kiro by Claude chat and are disclosed as such in `docs/kiro-journal.md`.
+Halloween names for the custom agents (D97a). The theme is only in names, descriptions and these pictures. The product screens stay calm and clear (D74). The characters are original drawings (no third-party characters or brands). The SVG files in `docs/brand/coven/` were drafted outside Kiro and are disclosed as such in `docs/kiro-journal.md`.
 
 | Agent | Picture | Job | Key rule |
 | --- | --- | --- | --- |

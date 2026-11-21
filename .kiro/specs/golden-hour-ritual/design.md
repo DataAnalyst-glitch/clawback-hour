@@ -10,7 +10,7 @@ steps and the helpline come from the active country pack. The case is the founda
 adds three things on top: pure ritual logic, an AI port with manual entry as the fallback, and thin React screens.
 
 Out of scope here: panic triage, the Pause Gate and the not-paid-yet branch (O-6); evidence reading and the grounding
-check (evidence-extractor spec and the AI adapter, 19 Nov); voice input (deferred, `docs/AFTER_HACKATHON.md`); the live
+check (evidence-extractor spec and the AI adapter, 19 Nov); voice input (deferred, `docs/ROADMAP.md`); the live
 family link (R5, OPEN); read aloud (D86c, Tier 1.5); the Case Board and the Case Seal screens.
 
 ## Architecture

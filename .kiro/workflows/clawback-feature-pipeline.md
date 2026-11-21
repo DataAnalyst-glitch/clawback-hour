@@ -19,7 +19,7 @@ Review timing (D112, owner approved 16 Nov 2026): the independent review steps (
 | `date` | `2026-11-18` | `YYYY-MM-DD`, passed to every agent |
 | `change_slug` | `golden-hour-ritual-2-1` | Used in file names below (proposed, not yet fixed by any steering file) |
 
-Every agent starts by reading the Locked calendar, the Master plan and the Hybrid AI track in `docs/TODO.md`, and D100 to D109 in `docs/DECISIONS.md`, and ends its answer with the Gate check block (factory-line.md, D107).
+Every agent starts by reading D100 to D109 and the latest entries in `docs/DECISIONS.md` (the planning list that held the calendar was removed at closeout), and ends its answer with the Gate check block (factory-line.md, D107).
 
 ## Roles in order
 

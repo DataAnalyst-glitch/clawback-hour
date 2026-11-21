@@ -63,7 +63,7 @@ D63 Case Seal "Try to tamper" demo (Tier 1.5): edits a disposable copy, verifica
 D64 Kiro Web opens review-only PRs for README and KIRO_USAGE.md (no code), as visible evidence of another Kiro surface.
 D65 Proof table: every claim in README and Devpost links to a file path and a test name, with status Built / Partial / Planned. Never mark unbuilt work Built. Truth labels and source.asOf are shown as evidence.
 D66 Commit and PR hygiene: small commits every working day, one PR per task, conventional messages, no end-of-project mega commit (steering: `commit-pr-hygiene.md`).
-D67 Submission QA ritual in the last two days: link check, incognito judge-path test, live path walked five times, video recorded twice, Devpost text matches README claims (`docs/SUBMISSION_QA.md`).
+D67 Submission QA ritual in the last two days: link check, incognito judge-path test, live path walked five times, video recorded twice, Devpost text matches README claims (`the submission QA list`).
 D68 Error handling (Tier 1): the 1930 call button and first steps work with no network, AI or server (offline cache); autosave after every step; error codes (E-AI-TIMEOUT, E-OFFLINE, E-VALIDATION, E-STORAGE, E-RATE-LIMIT) with calm English and Telugu next-step messages, never raw errors; AI failure falls back to manual entry; storage-full, private-mode and wrong-clock cases handled (core receives "now" as an input). Judge mode has a Failure Drill switch: AI down, offline, slow network (steering: `reliability-error-handling.md`).
 D69 Testing and reliability: AI output contract tests against the JSON schema; golden snapshots of the Complaint Packet in English and Telugu; one e2e test per Failure Drill mode; hero flow e2e under slow 3G and CPU throttling; `docs/RELIABILITY.md` maps failure, what the user sees, what the system does, and the covering test (Tier 1). Mutation testing on core and Lighthouse CI budgets of 90+ for performance, PWA and accessibility (Tier 1.5; first to cut).
 D70 Deployment readiness (Tier 1): CI gates on every PR (typecheck, lint, unit and property tests, e2e, axe, secret scan, dependency audit, pack validator, AI eval suite) with a README badge; local, PR preview and production environments with branch protection; `/api/health` returns app version, pack versions and AI status, and the footer shows the version; a kill switch moves the app to demo or manual mode when the spend cap is hit or the AI key fails; free uptime monitor, Supabase keep-alive, release tags, CHANGELOG and one-click rollback until 29 Jan 2027; `docs/RUNBOOK.md` for site down, key leak and spend cap.
@@ -134,7 +134,7 @@ Scope frozen again after D81.
 
 ## Added 13 Nov 2026: D82 data lifecycle and threat model in the repo (owner approved)
 
-D82 (Tier 1, about 3-4 hours; found by mapping the plan to a 25-dimension engineering checklist, see `docs/ENGINEERING_COVERAGE.md`):
+D82 (Tier 1, about 3-4 hours; found by mapping the plan to a 25-dimension engineering checklist, see `the engineering coverage map`):
 (a) Delete my case: one clear button wipes the case, its seal and cached data from the device, with a confirm step; a property test checks nothing remains in storage.
 (b) Retention: the app keeps nothing on any server; on the device the case stays until the user deletes it, and the app shows a gentle reminder after 90 days. Stated in README and the privacy note.
 (c) Backup and restore: export the sealed case as a file and import it on another device; the seal is re-verified on import (tampered files are rejected). RPO = the last completed step (autosave); RTO = one import. Stated in `docs/RUNBOOK.md`.
@@ -170,7 +170,7 @@ Research basis: ITRC 2026 Consumer Impact Report (victims who sought help: 78.9%
 (d) Shame-free first words (Tier 1, microcopy only): the first screen after "I already paid" says it is not their fault and that scammers are professionals, before any task; aftercare asks "How are you doing?" not "How much did you lose?".
 Cut order if time runs short: (c) then (a) widget, then (a) plugin bundle; (b) and (d) always stay.
 
-FINAL LOCK: scope is locked at D86. No new features or decisions until submission. Only verified facts, bug fixes and items already listed may change. Anything new goes to `docs/AFTER_HACKATHON.md`.
+FINAL LOCK: scope is locked at D86. No new features or decisions until submission. Only verified facts, bug fixes and items already listed may change. Anything new goes to `docs/ROADMAP.md`.
 
 ## Added 13 Nov 2026: D87 Scam Alert Cards + pressure check, D88 mobile-first worldwide UX (owner approved), then FINAL LOCK again
 
@@ -188,7 +188,7 @@ D88 Mobile-first, worldwide, simple (applies to all UI work; no new features):
 (d) Halloween, creatively and only where it helps: Scam Alert Cards look like a "Wanted: this trick" poster (the trick, never a person), a small original lantern guide appears on non-panic screens, the Case Board keeps its ring, candles and lanterns; panic and golden-hour screens stay calm (D74).
 Cut order unchanged: read aloud first, then the widget, then the plugin bundle; D87 cards stay after six cards are done.
 
-FINAL LOCK (again): scope is locked at D88. No new features until submission; new ideas go to `docs/AFTER_HACKATHON.md`.
+FINAL LOCK (again): scope is locked at D88. No new features until submission; new ideas go to `docs/ROADMAP.md`.
 
 ## Added 13 Nov 2026: D89 technical depth through how we build (owner approved; no new user features)
 
@@ -198,7 +198,7 @@ D89 deepens the engineering of features already in scope. Most items are a build
 (c) Signed country packs (Tier 1.5): CI signs each pack JSON with an Ed25519 key; the app verifies the signature before using a pack and refuses tampered or unsigned packs (fallback: the bundled last-good pack). Protects the official helpline numbers from tampering.
 (d) Supply chain (Tier 1.5): CI produces an SBOM (CycloneDX) and a GitHub build-provenance attestation for each release; dependencies pinned; CodeQL and Dependabot already on (D83).
 (e) Browser hardening (Tier 1): strict Content-Security-Policy with no inline scripts, Trusted Types for DOM writes, and `Permissions-Policy` that disables camera, microphone and geolocation (the app needs none).
-Proof: each item has a test or CI artifact listed in the README proof table and `docs/ENGINEERING_COVERAGE.md`.
+Proof: each item has a test or CI artifact listed in the README proof table and `the engineering coverage map`.
 Cut order inside D89: (d) then (c); (a), (b), (e) stay because they are how the core is built.
 FINAL LOCK remains at D89.
 
@@ -224,7 +224,7 @@ Note (13 Nov 2026, from the Kiro steering review S-006): mentions of Supabase in
 D91 adds engineering evidence that big product teams keep and judges can verify. It is process and CI work, not product scope. Kiro writes every file and script.
 (a) Foundation (with the `foundation` spec): C4 context/container diagrams and a data-flow diagram in Mermaid in the README and `docs/ARCHITECTURE.md`; bundle-size gate (size-limit) in CI enforcing the 200 KB gzipped budget; `SECURITY.md` (private vulnerability reporting), `CODEOWNERS`, Conventional Commits check; one-command `npm run setup` plus demo seed data so a judge can run the app in minutes.
 (b) Week 3 hardening: mutation testing (Stryker) on `packages/core` only, with the score recorded in `docs/evidence/`; supply-chain gates in CI (gitleaks secret scan, licence check, `npm audit`, OpenSSF Scorecard); AI eval report in `docs/AI_EVAL_REPORT.md` (suite results, failures, hallucination rate, honest limits); game-day drill (AI down, offline, bad pack) with a blameless write-up in `docs/evidence/gameday/`.
-Not doing (-> `docs/AFTER_HACKATHON.md`): visual regression, k6 load tests, chaos tooling, full SLO dashboards.
+Not doing (-> `docs/ROADMAP.md`): visual regression, k6 load tests, chaos tooling, full SLO dashboards.
 Evidence rule: nothing is claimed in the README until a file, CI run or screenshot exists; otherwise it is marked Planned.
 Budget: about 5-7 hours, mostly configuration Kiro creates. Cut order: game-day, then Scorecard, then mutation testing; (a) stays.
 FINAL LOCK remains at D91.
@@ -251,7 +251,7 @@ FINAL LOCK remains at D93.
 
 Lessons from a winning-style write-up (one registry, two pipelines, "cleared" means the same in both; human decides; limits stated), mapped to our design. Human-in-the-loop is already AGENTS rule 1 (no auto-submission): AI prepares, the person decides.
 (a) One verdict, every surface: each check result (pack steps, link/APK check D77, "Your Situation" D46, safe-word and shield rules) comes from one function in `packages/core`. The app, share-to-check, before-you-pay, Stitch View (D76), the MCP server (D54) and demo mode only render it; none re-implement it. Same words, same meaning: "known dangerous link", "not on the list, stay careful", never "safe". Parity test: the same fixtures run through every surface and must give the same verdict class.
-(b) Limits stated, not hidden: the README "Known limitations" section (SUBMISSION_QA) is written from this list: no legal advice; no promise that money comes back; no automatic report to police, bank, telecom or government; no watching of bank accounts or transactions; no voice or deepfake detection; no platform-wide scam monitoring; US and UK are data-only; AI output can be wrong, so rules validate it and the person decides. Each limit links to the decision or test that enforces it.
+(b) Limits stated, not hidden: the README "Known limitations" section (the submission QA list) is written from this list: no legal advice; no promise that money comes back; no automatic report to police, bank, telecom or government; no watching of bank accounts or transactions; no voice or deepfake detection; no platform-wide scam monitoring; US and UK are data-only; AI output can be wrong, so rules validate it and the person decides. Each limit links to the decision or test that enforces it.
 Budget: about 1-2 hours (parity test inside existing specs; limitations section in Week 4). Tracked as T-043 and T-044.
 FINAL LOCK remains at D94.
 
@@ -296,7 +296,7 @@ Why: the story today ends at "freeze the money in the first hour". India's 2026 
 (d) Wording: "may be eligible", never "you will get your money back"; a freeze or lien is not a refund (D28).
 (e) Cut order: this goes before Tactic Highlighter (D51) in the Tier 1.5 cut order, because it carries more of the story.
 (f) Video: the story arc becomes "first hour, freeze, restoration", ending on a calm Day-90 reminder.
-Not added (kept in AFTER_HACKATHON): GRM persona for people whose own accounts were frozen (a different user), bank-side integrations beyond D86.
+Not added (kept in docs/ROADMAP.md): GRM persona for people whose own accounts were frozen (a different user), bank-side integrations beyond D86.
 FINAL LOCK returns at D98; no further reopening without a verified-fact reason.
 
 ## D99 Follow-up tracker for every country (owner, 14 Nov 2026; Tier 1.5, builds on D98, about 3-4 hours more)
@@ -311,10 +311,10 @@ FINAL LOCK returns at D99.
 
 
 ## D100 Firebase AI Logic hybrid inference as the runtime AI layer; second entry to #BuildHybridAI 2026 (scope reopened once by the owner, 15 Nov 2026)
-Spelling note (15 Nov 2026, wave 12 CA12-02): the sub-items below are written D100(a) to D100(m). Steering files, AGENTS.md, `.env.example` and code comments write the same thing as "D100b", and `docs/TODO.md` writes "D100 b". All three spellings mean the same sub-item. New text should use D100(b).
+Spelling note (15 Nov 2026, wave 12 CA12-02): the sub-items below are written D100(a) to D100(m). Steering files, AGENTS.md, `.env.example` and code comments write the same thing as "D100b", and the planning list writes "D100 b". All three spellings mean the same sub-item. New text should use D100(b).
 Why: this settles the open runtime-AI line (see "Added after lock") and lets the same project enter Google's #BuildHybridAI 2026 hackathon (deadline 30 Nov 2026, 2:00 PM PT) from the same repo. Kiroween 2026 stays the main goal at every decision point. Official facts are in `docs/facts.json` (F21 onward).
 (a) Provider: Firebase AI Logic Web SDK (`firebase/ai`). Gemini Nano on-device when available (Chrome on desktop), Gemini cloud otherwise, protected by Firebase App Check (debug token in development only, never committed or shipped). No other AI provider and no AI API key on any server.
-(b) Architecture amendment: AGENTS.md hard rule 3 ("AI runs only in netlify/functions") becomes: AI runs only inside one client adapter module (for example `apps/web/src/ai/`) using Firebase AI Logic, never inside `packages/core`. "The model proposes, validators dispose" is unchanged: cite-or-drop (D48), the eval suite, the output guard (D95) and validators still decide. AGENTS.md and `.kiro/steering/tech.md` still need this edit; it is a TODO task (T-075) and neither file is changed by this decision text. [Dated line, 15 Nov 2026: the AI-location wording was since edited in AGENTS.md rule 3, tech.md, structure.md, ai-boundaries.md rule 1 and the count-architect prompt (T-075). The stale wording in README, ARCHITECTURE, foundation R16.2 and design.md, the evidence-extractor spec, CONTRIBUTING, KIRO_WEEK1_PROMPTS and ENGINEERING_COVERAGE was fixed on 15 Nov 2026 in pass F2 (listed in T-109). The sentence above is kept as history.] Other texts to check in the same task: `ai-boundaries.md` and `security.md` (function rate limits and spend cap), the D96d notice wording, and the D70 kill-switch wording.
+(b) Architecture amendment: AGENTS.md hard rule 3 ("AI runs only in netlify/functions") becomes: AI runs only inside one client adapter module (for example `apps/web/src/ai/`) using Firebase AI Logic, never inside `packages/core`. "The model proposes, validators dispose" is unchanged: cite-or-drop (D48), the eval suite, the output guard (D95) and validators still decide. AGENTS.md and `.kiro/steering/tech.md` still need this edit; it is a TODO task (T-075) and neither file is changed by this decision text. [Dated line, 15 Nov 2026: the AI-location wording was since edited in AGENTS.md rule 3, tech.md, structure.md, ai-boundaries.md rule 1 and the count-architect prompt (T-075). The stale wording in README, ARCHITECTURE, foundation R16.2 and design.md, the evidence-extractor spec, CONTRIBUTING, the week-one prompt list and the engineering coverage map was fixed on 15 Nov 2026 in pass F2 (listed in T-109). The sentence above is kept as history.] Other texts to check in the same task: `ai-boundaries.md` and `security.md` (function rate limits and spend cap), the D96d notice wording, and the D70 kill-switch wording.
 (c) Routing, with a real reason: private, fast, offline-capable steps run on-device first (triage, Tactic Highlighter D51, Reply Decoder D50). Heavier drafting (Incident Narrator D49 and an optional narrative sentence) runs in the cloud, on masked text only.
 (d) Fallbacks: no Nano means cloud. Cloud failure or rate limit means recorded fixtures plus the offline 1930 path (D68). The cloud fallback must always work and must have a test, because judges' browsers may lack Nano.
 (e) Evidence: an AI evaluation report comparing on-device and cloud, using only real measured numbers: accuracy on the fixture set, latency p50 and p95, offline success rate, bytes sent to the cloud per case, share of requests served on-device, and identifier leak recall per identifier type. No number is written before it is measured; unmeasured cells say "not measured". Feeds `docs/AI_EVAL_REPORT.md` (D91b).
@@ -326,17 +326,17 @@ Why: this settles the open runtime-AI line (see "Added after lock") and lets the
 (k) PII and identifier masking is deterministic code (validators and patterns), never an AI step. It runs on-device before any cloud call. Property tests (D57) must prove that no identifier reaches a cloud request or a share artifact.
 (l) Corrections to any earlier wording: the Complaint Packet stays template-based (D45). Every phone number, link, amount and date comes from the country packs or from user input (D92). AI may only draft optional narrative text from user-confirmed facts (D49). Every AI output shows an inference-source badge taken from the SDK's inference-source value (on-device or cloud); the exact field name is confirmed against the SDK reference when the adapter is built.
 (m) Model choice (owner decision, 15 Nov 2026): the default cloud model is `gemini-3.8-flash`. The model name is read from Firebase Remote Config and is never hard-coded; the code keeps a safe default with the same name (F29 recommends Remote Config for the model name, and F24 says the default cloud model can be overridden; note 15 Nov 2026, CA12-07: F24 gives gemini-3.5-flash-lite as the SDK default, so any other model name set here is a deliberate override of that default). Alignment with T-093 (15 Nov 2026): Remote Config is the primary source of the model name, and the code may keep one fallback default only so the app still works when Remote Config cannot be reached; the name is not otherwise hard-coded. F24 records `gemini-3.5-flash-lite` as the SDK's own default; `gemini-3.8-flash` is a deliberate owner override, so the two differ on purpose. Reasons: the Firebase models page lists `gemini-3.8-flash` as stable with no shutdown date (F44); models with a listed shutdown date inside the judging period (16 Dec 2026 to 29 Jan 2027; these judging dates are owner-supplied and listed in `docs/evidence/rules/2026-11-15-official-rules-addendum.md` as "owner to re-read") are avoided (shutdown dates in F29); `gemini-4-argon` is avoided because the models page says it needs the Blaze plan (F44). The conflict with "free of charge" rests on an owner constraint: F27 only says the Gemini Developer API is a way to start at no cost, and no fact says the project must stay free, so "free of charge" is recorded here as an owner constraint, not as a rule from a source. F44 was read outside Kiro; the owner re-checks the page in a browser before release, and the model id is verified again at build time (F29).
-Tracked as T-073 to T-086. Cut order inside D100: the Firebase-only items in (g) go first; (a) to (f), (k) and (l) never. The one order across all decisions is the master cut order in `docs/TODO.md`.
+Tracked as T-073 to T-086. Cut order inside D100: the Firebase-only items in (g) go first; (a) to (f), (k) and (l) never. The one order across all decisions is the master cut order in the planning list.
 FINAL LOCK returns at D100.
-Dated note, 16 Nov 2026 (owner approved in chat; D100 itself is unchanged): the Hybrid AI track (#BuildHybridAI 2026, Firebase AI Logic hybrid inference) is recorded as one track in `docs/TODO.md`, section "Hybrid AI track (owner approved 16 Nov 2026)". It links existing items only and adds no scope.
+Dated note, 16 Nov 2026 (owner approved in chat; D100 itself is unchanged): the Hybrid AI track (#BuildHybridAI 2026, Firebase AI Logic hybrid inference) is recorded as one track in the planning list, section "Hybrid AI track (owner approved 16 Nov 2026)". It links existing items only and adds no scope.
 
 ## D101 Curated Alert Feed and peer-to-peer alert card (scope reopened once, owner approved 15 Nov 2026; Tier 1.5, about 6-8 hours; LAST in the cut order, dropped first if time runs short)
 (A) Curated alert feed: a signed, static JSON file that reuses the D89c Ed25519 signed-pack mechanism and the D87 cards. It is hosted as a static file; there is no database. Every alert cites an official source or a named news report (the same cite-or-drop idea as D48, applied here to curated alerts; D48 itself covers AI output only; wave 12 CA12-16). The owner reviews each alert before it is published. Matching runs on the device against text the person pastes; no user data leaves the device.
 (C) Extends D87 "Forward to family": a redacted alert card, shared as a link or QR, that opens an offline check on the recipient's phone. The person sends it; nothing is sent automatically.
 Wording rule: README and Devpost say "curated alerts from public reports and official sources", never "community-detected" or "real-time".
 Safety rules are unchanged: the app never says "safe", never submits anything to an authority, and no alert carries an identifier (legal-safety rule 6).
-Option B (opt-in anonymous indicator reports) is NOT built. It goes to `docs/AFTER_HACKATHON.md`.
-Tracked as T-099 in `docs/TODO.md` (covers A and C only). Cut order: D101 is dropped first of all Tier 1.5 work if time runs short (the one order across all decisions is the master cut order in `docs/TODO.md`).
+Option B (opt-in anonymous indicator reports) is NOT built. It goes to `docs/ROADMAP.md`.
+Tracked as T-099 in the planning list (covers A and C only). Cut order: D101 is dropped first of all Tier 1.5 work if time runs short (the one order across all decisions is the master cut order in the planning list).
 
 ## D102 Documented non-goals (owner decision, 15 Nov 2026; rules only)
 (1) No crash reporting or analytics. Personal data must never leave the device (D82, D96d), so no Sentry-style service is used.
@@ -357,22 +357,22 @@ FINAL LOCK returns at D103. Nothing else changes.
 
 ## Dated notes, 15 Nov 2026 (evening, owner statements; no D decision changed in meaning)
 These are notes only. They add no feature, scope or fact. Evidence for item (a) is in `docs/evidence/pr-34-ci-2026-11-15.md`.
-(a) Wave 13 and the merge: the wave 13 verdict stays FAIL on file and is not edited. The owner merged PR #34 on the evidence of the green PR CI run (run 43742370266), which closes CA12-30. The Minor findings stay tracked in `docs/TODO.md`. CA12-21 stays disputed: the old wording is kept under dated notes on purpose.
+(a) Wave 13 and the merge: the wave 13 verdict stays FAIL on file and is not edited. The owner merged PR #34 on the evidence of the green PR CI run (run 43742370266), which closes CA12-30. The Minor findings stay tracked in the planning list. CA12-21 stays disputed: the old wording is kept under dated notes on purpose.
 (b) NW12-14 (the `KEY_PREFIX` boundary in the env guard) is closed as "kept by decision": key markers anywhere in a value stay key-like (Option B, D103 era), because a false positive is cheaper than one leaked key.
-(c) The Crew app (D84) stays only in master cut order row 5 of `docs/TODO.md`. The English wording of the written description stays as recorded in D100(g). The five-person user drill (D73) happens after the app works end to end (calendar 22 to 23 Nov).
+(c) The Crew app (D84) stays only in master cut order row 5 of the planning list. The English wording of the written description stays as recorded in D100(g). The five-person user drill (D73) happens after the app works end to end (calendar 22 to 23 Nov).
 
 ## D104 Dev-time pack-validator MCP server and a Power packaged from it (owner approved 16 Nov 2026; development tooling only)
 Owner-approved 16 Nov 2026 in chat; recorded here by ghost-scribe as source of truth. Nothing in this entry was run or verified.
 (a) A dev-time MCP server named `pack-validator` is added, plus a Power packaged from it. Both are development tooling used by Kiro while building and checking packs. They are not shipped in the web app and add no user-facing feature.
-(b) The D102 scope lock is otherwise unchanged. Tracked as T-126 (server) and T-127 (Power) in `docs/TODO.md`; the other master-plan items are T-128 to T-135.
+(b) The D102 scope lock is otherwise unchanged. Tracked as T-126 (server) and T-127 (Power) in the planning list; the other master-plan items are T-128 to T-135.
 (c) Facts checked in Kiro docs on 16 Nov 2026 (research, owner to re-read): new Powers should use the Agent Plugins format (`plugin.json`, optional `mcp.json`, `skills/`), and the legacy `POWER.md` format still works; hook file triggers (File Create, File Save, File Delete) fire only for changes made by the agent, not for manual editor edits; MCP config lives in `.kiro/settings/mcp.json` and `autoApprove` lists only named read-only tools, never `"*"`.
 
 ## Dated notes, 16 Nov 2026 (master plan, owner approved in chat; no earlier D decision changed in meaning)
 (a) D103 stays process-only. It adds no feature, product scope or fact. The master plan below is process and tooling, not product scope.
-(b) All tiers (1, 1.5 and 2) are planned and reviewed at the 22 Nov and 24 Nov gates. The 24 Nov gate (T-086) stays the Go/No-Go for Firebase; the Tier 1.5 and Tier 2 review is held at the same date. The cut order in `docs/TODO.md` is unchanged.
+(b) All tiers (1, 1.5 and 2) are planned and reviewed at the 22 Nov and 24 Nov gates. The 24 Nov gate (T-086) stays the Go/No-Go for Firebase; the Tier 1.5 and Tier 2 review is held at the same date. The cut order in the planning list is unchanged.
 (c) The five-person user drill (D73) runs only after the app works end to end.
 (d) One commit and one push per spec step, after `npm run check` run by the owner. A final full check (`npm run check:ci`, independent review, proof screenshots, repo cleanup) runs at the end, 30 Nov to 3 Dec.
-(e) The calendar update is in `docs/TODO.md` under "Master plan (owner approved 16 Nov 2026)".
+(e) The calendar update is in the planning list under "Master plan (owner approved 16 Nov 2026)".
 
 ## D105 Edge-value test rule and standing compliance gates (owner approved 16 Nov 2026; process only)
 This is a process-only entry, in the same way as D103. It adds no feature, no product scope and no new fact. D1 to D104 are unchanged.
@@ -380,7 +380,7 @@ Why: on 16 Nov 2026 four unit-test failures appeared only after the owner ran th
 Rules:
 (a) Edge-value test rule: every property test over arbitrary data includes edge values, keeps its snapshot and comparison helpers exact for them, and has a fixed examples list of past counterexamples (full wording in `.kiro/steering/factory-line.md`, section "Standing compliance gates").
 (b) Standing pre-flight and post-flight gates in `factory-line.md` apply to every spec step.
-Tracked as T-136 (audit of existing property tests) and T-137 (whether agents may run `npm run test` in the sandbox, an owner decision under D75) in `docs/TODO.md`. A Kiro session also failed once with "Internal error" (FRICTION_LOG F-021).
+Tracked as T-136 (audit of existing property tests) and T-137 (whether agents may run `npm run test` in the sandbox, an owner decision under D75) in the planning list. A Kiro session also failed once with "Internal error" (FRICTION_LOG F-021).
 
 ## D106 Meaning of pack status "ready" (owner approved 16 Nov 2026; content rule for packs)
 Owner decision of 16 Nov 2026, recorded here from the task text. It answers the independent review of country-packs (`docs/evidence/reviews/country-packs-verdict-2026-11-16.md`, fix item 7) and the safety-review findings F-06 and F-07. D1 to D105 are unchanged.
@@ -396,7 +396,7 @@ Amended 16 Nov 2026 (owner decision, closes T-146): "ready" means app-showable. 
 Recorded by ghost-scribe from the owner's task text of 16 Nov 2026. It adds no feature, no product scope and no new fact. D1 to D106 are unchanged. Nothing here is run or verified.
 Why: on 16 Nov 2026 most agent answers did not show which calendar day and which T-IDs a step belongs to, so the owner could not tell whether the standing gates of D105 were followed. Steering is guidance, not enforcement.
 (a) Every final answer of every agent ends with the "Gate check" block defined in `.kiro/steering/factory-line.md` (section "Gate check output contract"), filled with real values, "unknown" if unknown. The owner rejects an answer without it.
-(b) The first action of every session is to read the Locked calendar, the Master plan and the Hybrid AI track sections of `docs/TODO.md` and the D100 to D109 entries of this file, even when the prompt names other files. If the step is not today's step, or a decision or the scope lock D102 conflicts, the agent stops and asks the owner.
+(b) The first action of every session is to read the Locked calendar, the Master plan and the Hybrid AI track sections of the planning list and the D100 to D109 entries of this file, even when the prompt names other files. If the step is not today's step, or a decision or the scope lock D102 conflicts, the agent stops and asks the owner.
 (c) Hook H7 (`.kiro/hooks/gate-check.json`) asks the agent to write the block when it stops. It is created disabled. It may loop if its own turn triggers the same hook, so the owner enables it only for the trial in T-151 and keeps it disabled if it loops.
 
 ## D108 Agents may run `npm run test` (owner approved 16 Nov 2026; process only; answers T-137)
@@ -407,11 +407,11 @@ Recorded by ghost-scribe. D1 to D107 are unchanged.
 (c) `npm run check`, `npm install` and every git command stay with the owner.
 (d) Reading note, 16 Nov 2026: both agent files already hold a shell allow with the patterns `npm test*` and `npm run test*`, so no permission was added for this decision. The pumpkin-smith file also already allows `npm run check`, `npm run lint`, `npm run typecheck`, `npm run build`, `git status`, `git diff*` and `git log*`. That conflicts with (c) for `npm run check`. Both lines are left as they are; the owner decides whether to remove that allow (T-152).
 
-Amended 16 Nov 2026 (owner statement; process only; the D108 text above is kept as written): the proof attempt for (a) failed. An agent's `npm run test` was BLOCKED in the Kiro sandbox: PowerShell PSSecurityException "AuthorizationManager check failed", exit code 1. The owner's CurrentUser execution policy is RemoteSigned, so the cause is the sandbox. `npm.cmd run test` then ran about 4 minutes with no output and the owner cancelled it. No screenshot of the blocked run was saved. Decision: agents never run tests (`npm run test`, `npm test`, `npx vitest`) and never run `npm run check`; the OWNER runs `npm run test` and `npm run check`. This replaces (a) for now; (b) and (c) stay. Still open: the shell allows `npm test*` and `npm run test*` in `pumpkin-smith.json` and `web-weaver.json`, and the allow for `npm run check` in `pumpkin-smith.json`, are still in the agent files; the `npm run check` allow stays unresolved (T-152). D109 level 1 and the autonomy ladder in `docs/TODO.md` still list `npm run test` as a step of the spec-run prompt; read it as an owner step. Recorded by ghost-scribe from the owner's statement; not seen by Kiro (F-026).
+Amended 16 Nov 2026 (owner statement; process only; the D108 text above is kept as written): the proof attempt for (a) failed. An agent's `npm run test` was BLOCKED in the Kiro sandbox: PowerShell PSSecurityException "AuthorizationManager check failed", exit code 1. The owner's CurrentUser execution policy is RemoteSigned, so the cause is the sandbox. `npm.cmd run test` then ran about 4 minutes with no output and the owner cancelled it. No screenshot of the blocked run was saved. Decision: agents never run tests (`npm run test`, `npm test`, `npx vitest`) and never run `npm run check`; the OWNER runs `npm run test` and `npm run check`. This replaces (a) for now; (b) and (c) stay. Still open: the shell allows `npm test*` and `npm run test*` in `pumpkin-smith.json` and `web-weaver.json`, and the allow for `npm run check` in `pumpkin-smith.json`, are still in the agent files; the `npm run check` allow stays unresolved (T-152). D109 level 1 and the autonomy ladder in the planning list still list `npm run test` as a step of the spec-run prompt; read it as an owner step. Recorded by ghost-scribe from the owner's statement; not seen by Kiro (F-026).
 
 ## D109 Supervised autopilot ladder (owner approved 16 Nov 2026; process only)
 
-Recorded by ghost-scribe. D1 to D108 are unchanged. The ladder is in `docs/TODO.md`, section "Autonomy ladder (owner approved 16 Nov 2026)".
+Recorded by ghost-scribe. D1 to D108 are unchanged. The ladder is in the planning list, section "Autonomy ladder (owner approved 16 Nov 2026)".
 - Level 0 (today): the owner pastes prompts.
 - Level 1 (from 17 Nov): one spec-run prompt per spec: pre-flight, requirements reconcile, design, tasks, code and tests, `npm run test`, independent review agents, records, then STOP. The owner runs `npm run check`, commits, pushes and reports failures.
 - Level 2 (only after T-107 is proven): Kiro CLI `/autonomous` with the sandbox on, a Kiro Web schedule job for docs drift (T-106) and a Crew watcher (D84).
@@ -421,12 +421,12 @@ Recorded by ghost-scribe. D1 to D108 are unchanged. The ladder is in `docs/TODO.
 ## D110 Prompt standard v2 (owner approved 16 Nov 2026; process only)
 
 Recorded by ghost-scribe from the owner's statement of 16 Nov 2026 (not seen by Kiro). It adds no feature and no scope; D1 to D109 are unchanged and the scope lock D102 stays.
-(a) The standard is written in `docs/PROMPT_STANDARD.md` and is checked before every Kiro prompt, together with `docs/TODO.md` and `docs/DECISIONS.md`.
+(a) The standard is written in `the prompt standard` and is checked before every Kiro prompt, together with the planning list and `docs/DECISIONS.md`.
 (b) Every Kiro prompt is in English, is labelled "Kiro chat", and has the sections Role, Context, Task, Rules and Output. One prompt at a time; the next prompt only after the owner pastes the result.
 (c) Every prompt names the files to read first and the tools allowed (edit tools only unless stated). It forbids git, commits and pushes by agents and forbids a shell batch replace (F-024). It never weakens an assertion, never lowers `numRuns`, and requires the 8-line Gate check block and the line "STOP: owner runs npm run check".
 (d) Agents do not run tests (the D108 amendment of 16 Nov 2026). The owner runs `npm run test` and `npm run check`.
-(e) Commit and PR rules from the CI lessons of PR 39 are in `docs/PROMPT_STANDARD.md` (f): first line at most 72 characters; the task id in "(spec <slug>, task <id>)" comes from that spec's `tasks.md`, never a TODO id; the PR title is set before the first push; `&&` works in the owner's cmd window and `;` does not (PowerShell is the opposite) (F-028).
-(f) Claims are "as read" or "as run", only for what was actually seen. New ideas go to `docs/AFTER_HACKATHON.md` (D102).
+(e) Commit and PR rules from the CI lessons of PR 39 are in `the prompt standard` (f): first line at most 72 characters; the task id in "(spec <slug>, task <id>)" comes from that spec's `tasks.md`, never a TODO id; the PR title is set before the first push; `&&` works in the owner's cmd window and `;` does not (PowerShell is the opposite) (F-028).
+(f) Claims are "as read" or "as run", only for what was actually seen. New ideas go to `docs/ROADMAP.md` (D102).
 Note: the owner's statement said "Prompt standard v2 (below)", but no text followed it. The structure above and in the file follows the section list given in the task of 16 Nov 2026; the owner confirms it matches v2.
 
 ## D111 Time rule for process work (owner approved 16 Nov 2026; process only)
@@ -434,7 +434,7 @@ Note: the owner's statement said "Prompt standard v2 (below)", but no text follo
 Recorded by ghost-scribe from the owner's statement of 16 Nov 2026 (not seen by Kiro). It adds no feature and no scope; D1 to D110 are unchanged and the scope lock D102 stays.
 (a) Process and test-hardening work gets at most about 20% of a working day. Building the app (UI, AI adapter, deploy, specs) comes first.
 (b) The remaining edge-value gaps in the core event-log test files (gap 1 of `docs/evidence/reviews/edge-value-audit-2026-11-16.md`) wait until after the 24 Nov Go/No-Go (T-086), except for core parts that the spec being built uses.
-(c) The Kiro setup day C2 on 17 Nov is cut to what building the app needs (see the note in `docs/TODO.md`).
+(c) The Kiro setup day C2 on 17 Nov is cut to what building the app needs (see the note in the planning list).
 Reading note, not an owner statement: this rule moves the retrofit of old core tests only. It does not change the D105 gate for tests written for a spec; the owner confirms or corrects this reading.
 
 ## D112 Independent reviews run once after the 22 Nov integration (owner approved 16 Nov 2026; process only)
@@ -443,7 +443,7 @@ Recorded by ghost-scribe from the owner's statement of 16 Nov 2026 (not seen by 
 (a) The independent reviews (night-watch, count-architect, then grim-judge) run once, after the 22 Nov integration, and not once per spec. This amends D103(a), step 5 of the factory line, and the level-1 wording of D109, which both list the review agents inside each spec run.
 (b) Never reduced: the `safety-review` skill, the masking code and tests, and the contact details (helplines, numbers, portals) in packs and screens. These keep their review before merge (commit-pr-hygiene).
 (c) CI and `npm run check` stay mandatory for every spec. The owner still runs `npm run check`, commits and pushes (D103).
-(d) The steering file `.kiro/steering/factory-line.md` is NOT edited here. The owner edits it later to match this decision (tracked in `docs/TODO.md`, T-158).
+(d) The steering file `.kiro/steering/factory-line.md` is NOT edited here. The owner edits it later to match this decision (tracked in the planning list, T-158).
 Reading note: D112 follows the time rule D111 (process work at most about 20% of a day; the app comes first).
 
 ## D113 golden-hour-ritual owner decisions D-1 to D-7 and related rules (owner approved 16 Nov 2026)
@@ -457,11 +457,11 @@ Recorded by ghost-scribe from the owner's statements of 16 Nov 2026 and from the
 (f) D-6 (C23): fact ids use a per-case counter (`fact-<n>`), not random hex. The session skips a fact whose value is already in the state.
 (g) D-7 (C25): building this spec on 16 Nov, two days before its calendar day, is approved.
 Related owner decisions of 16 Nov 2026:
-(h) Voice input is deferred (C3). It is recorded in `docs/AFTER_HACKATHON.md`. Tier 1 is typed input only.
+(h) Voice input is deferred (C3). It is recorded in `docs/ROADMAP.md`. Tier 1 is typed input only.
 (i) R5 (the family link) is design-only (C6): R5.1 to R5.4 are designed in `design.md` and nothing is built.
 (j) No visible countdown on victim screens. `ritualTimer` (task 1.3) stays built and tested but unused by the victim UI. Open point for the owner: C19 keeps one lit candle per completed step, while the owner's statement says "no visible countdown or candle on victim screens". Read here as "no countdown candle and no timer"; the owner confirms whether the static lit candle per completed step stays.
 (k) The Halloween theme appears only outside victim screens (`safety.md` rule 3).
-Tracked in `docs/TODO.md` under T-008 and the masking v2 open points (T-159).
+Tracked in the planning list under T-008 and the masking v2 open points (T-159).
 
 ## D114 A real custom MCP server in this project (owner approved 16 Nov 2026; development tooling only)
 
@@ -471,19 +471,19 @@ Why: the Kiro status bar shows "MCP off", and MCP is a judged Kiro feature, so t
 (b) It is registered in `.kiro/settings/mcp.json` with `autoApprove` listing only named read-only tools, never `"*"` (D104(c)).
 (c) Agents must actually call it: pumpkin-smith calls `validate_pack` after every pack edit; night-watch calls `lint_copy` on user-facing copy. Screenshot evidence of real calls is saved under `docs/evidence/kiro-usage/`.
 (d) Server 2 is `clawback-chain-verify` (the event-log hash-chain check). It is built only if time remains after server 1.
-(e) Schedule: 17 Nov, small, inside the D111 limit of about 20% of a day. T-126 in `docs/TODO.md` is updated from "cut by D111" wording to "restored by D114, small, 17 Nov".
-(f) The `lint_copy` banned list also feeds the copy-lint stage planned in T-117 (T-160 in `docs/TODO.md`).
+(e) Schedule: 17 Nov, small, inside the D111 limit of about 20% of a day. T-126 in the planning list is updated from "cut by D111" wording to "restored by D114, small, 17 Nov".
+(f) The `lint_copy` banned list also feeds the copy-lint stage planned in T-117 (T-160 in the planning list).
 Reading note: the D104 server was named `pack-validator`; D114 names it `clawback-pack-validator` and lists its tools. The owner confirms the new name replaces the old one.
 
 ## D115 Tier 1 = what the Kiroween video shows (owner approved 16 Nov 2026)
 
 Recorded by ghost-scribe from the owner's statement of 16 Nov 2026 (not seen by Kiro). This narrows Tier 1; it adds no feature. D1 to D114 are unchanged and the scope lock D102 stays. Nothing here is built or verified yet.
 (a) Hero path (Tier 1): Pause Gate (D78); golden-hour ritual (helpline, teleprompter, details); AI extract with manual fallback; case card with next step and deadlines (Case Board lite); Complaint Packet (D45); Case Seal verify UI; country picker with the IN full flow, and UK and US labelled "official sources, data-only preview" showing verified facts only (in the video the picker shows all three and UK is tapped). Also: `npm run judge-demo`, the offline helpline, and a Halloween judge board (never on victim screens).
-(b) Everything else moves to Tier 1.5 or `docs/AFTER_HACKATHON.md`: D87, D98, D99, D77, D101, Narrator D49, Reply Decoder D50, Spirit Pages, A6, Stitch View, family mode, safe-word, recovery-shield and the aftercare build.
+(b) Everything else moves to Tier 1.5 or `docs/ROADMAP.md`: D87, D98, D99, D77, D101, Narrator D49, Reply Decoder D50, Spirit Pages, A6, Stitch View, family mode, safe-word, recovery-shield and the aftercare build.
 (c) The Kiro Crew app (D84) is built only if the 25 to 26 Nov buffer is free. Otherwise the write-up states honestly why Crew was not used.
 (d) `netlify/functions` is removed (no server, D100). `packages/ui-kit` is kept and filled with real UI components in the UI work.
 (e) Every Kiro surface (IDE, CLI, Web, and Crew if built) is used at least once for real, for the write-up.
-Tracked in `docs/TODO.md` (note under the master cut order; T-166 to T-168).
+Tracked in the planning list (note under the master cut order; T-166 to T-168).
 Owner note (16 Nov 2026, dated; recorded from the owner's chat message of the hero-path run, not seen by Kiro as a file; D115 text above is not edited): the Case Seal "Try to tamper" demo (D63, `.kiro/specs/hero-path/` task 8.2, requirement R5.3) is promoted from Tier 1.5 to Tier 1 for the video. D63 and `product.md` still carry the old tier wording. The same owner message approved: the picker on the first screen with UK and US as "official sources, data-only preview" (the UK verified Report Fraud phone in the helpline bar; the US verified IC3 link plus the plain text "Call your bank on the number printed on your card"; 1930 only for India); `packages/ui-kit` with `react` as an exact-pinned peerDependency; a small "English only" label on GB and US Preview text in Telugu; no bank block request draft now (Tier 1.5); industry-body sources never shown in the Preview. Details: `.kiro/specs/hero-path/requirements.md`, "Owner decisions".
 
 ## D116 Inclusive by default (owner approved 16 Nov 2026)
@@ -494,7 +494,7 @@ Decision: "Inclusive by default. The victim app must be usable by an older adult
 (b) Cannot read: a "Read aloud" button on every victim screen using the browser `speechSynthesis` on the device only (local voices only; no network, no AI, no cloud voice). It never starts by itself. If no local voice exists for the language, the screen says so and offers English. Simple original icons beside main actions.
 (c) Blind: semantic HTML, labels, focus to the new screen heading, a polite live region. Braille displays are supported through the screen reader; the app does not render braille.
 (d) Deaf or cannot speak: wherever a call action shows, "Cannot call? Report online" with the official portal from the pack and a ready family message the person sends themselves (D35).
-(e) Sign-language videos are NOT built (they need certified ISL interpreters; AI-generated signing could be wrong). See `docs/AFTER_HACKATHON.md`.
+(e) Sign-language videos are NOT built (they need certified ISL interpreters; AI-generated signing could be wrong). See `docs/ROADMAP.md`.
 (f) Victim screens stay calm (D74, D88): night-sky palette, no spooky elements, reduced motion respected. The full Halloween experience lives only on `/judge` (D97h), built in a later run.
 (g) Safety fix from hero-path: the country preview error screen now carries the India helpline bar and one calm next action.
 Spec: `.kiro/specs/inclusive-ui/`. Reading note: language is now saved with the text size (one `localStorage` key); the owner confirms (requirements open question 2).
@@ -507,7 +507,7 @@ Recorded by ghost-scribe from the owner's statement of 16 Nov 2026 (not seen by 
 (3) Live deploy with a preview for every pull request (T-019, owner).
 (4) Firebase project and App Check (T-108, owner). This is the critical path for the AI adapter in `apps/web/src/ai/`.
 (5) The five-person drill (D73, T-184), the native Telugu review (T-162) and fact verification (T-064, T-065) happen on 22 to 23 Nov.
-(6) Keep pull requests small and use the pass-by-reading checklist in `docs/PROMPT_STANDARD.md` (T-185).
+(6) Keep pull requests small and use the pass-by-reading checklist in `the prompt standard` (T-185).
 Engineering practices adopted: the README opens with a cover image and Live, Video and Crew links (T-186); themed labels always show the plain meaning beside them on the judge board (T-187); a screenshots table, desktop and mobile, after deploy (T-188); a production smoke test against the live site (T-189); a small spec for the MCP server (T-190).
 Rule: Tier 1.5 work stays in Tier 1.5 and Tier 2 work stays in Tier 2.
 Wording cleanup (owner approved 16 Nov 2026): the owner gave full permission to change the wording of any line in any doc, including D1 to D116 in this file, the journal, TODO and steering files, only to remove planning wording about other entries, past winners, scored reviews by a critic and entering for the sake of competing, and to use "the owner" in place of the owner's first name. The meaning of every decision is unchanged. Planning notes were removed from the repo (owner decision, 16 Nov 2026), and `npm run hygiene` now has a GATE-WORDS check for the generic phrases. Official-rule notes in `docs/evidence/rules/` are not reworded.
@@ -518,7 +518,7 @@ Recorded from the owner's statement of 18 Nov 2026 (not seen by Kiro). It adds n
 (b) Later, `/judge` gets a live "Under the hood" panel: the AI pipeline steps, the seal tamper demo, the measured seconds to 1930 and the judge-demo scorecard, with matching video shots.
 (c) Numbers and statuses are written only after the Firebase hybrid AI work. A final truth pass runs after all tests pass, just before submission. Only true, dated statements; nothing is back-dated.
 (d) The README also gets: goals and non-goals (we never file a complaint for the user, never hold money and never give legal advice), known limitations, an architecture diagram with the input, output and failure of each part, and metrics with how each was measured.
-Tracked as T-195 to T-200 in `docs/TODO.md`.
+Tracked as T-195 to T-200 in the planning list.
 
 ## D119 UI and UX polish comes last, after the Firebase hybrid AI work (owner decision, 18 Nov 2026)
 Recorded from the owner's statement of 18 Nov 2026, after the owner walked the hero path on the live site on 18 Nov 2026 (not seen by Kiro).
@@ -537,7 +537,7 @@ Recorded from the owner's statement of 18 Nov 2026. It changes one gate threshol
 
 Recorded from the owner's chat of 18 Nov 2026 (not seen by Kiro). It narrows scope; D102 stays.
 (a) Scope is Tier 1 plus only the Tier 1.5 items that a hackathon rule or the video needs: Reply Decoder on-device (D50), Incident Narrator in the cloud on masked text (D49), the P1 data-flow fix (T-201) and visible Kiro depth.
-(b) Everything else in D115(b) stays in `docs/AFTER_HACKATHON.md`, each with a one-line reason.
+(b) Everything else in D115(b) stays in `docs/ROADMAP.md`, each with a one-line reason.
 (c) Kiroween category: Frankenstein. The parts stitched together: on-device AI, cloud AI on masked text, verified pack data, the hash-chained Case Seal, an offline PWA, read-aloud, and the MCP server and Power. This answers T-092.
 
 ## D122 Release train (owner decision, 18 Nov 2026)
@@ -614,7 +614,7 @@ Process only. It adds no product feature and no scope. D1 to D132 are unchanged.
 (b) Hook order: H10 first, then H11, then a recovery drill. H10 is a prompt hook on Haiku. It runs when a spec task completes and writes one journal line with the agent, the model, the files and the task.
 (c) H11 checks the blast radius of a change.
 (d) Recovery drill: on a throwaway branch, the owner tests `git revert` and Kiro rewind. The evidence goes in `docs/evidence/`. Kiro never runs git; the owner runs the git steps.
-Tracked as T-254 to T-256 in `docs/TODO.md`. Tier 1.5.
+Tracked as T-254 to T-256 in the planning list. Tier 1.5.
 
 ## D134 Contextual knowledge is situation-to-steps rules from the verified pack (owner decision, 20 Nov 2026)
 
@@ -624,7 +624,7 @@ Tracked as T-254 to T-256 in `docs/TODO.md`. Tier 1.5.
 
 ## D135 A masked placeholder stays confirmable (owner decision, 20 Nov 2026)
 
-A masked placeholder such as "OTP ••••" stays confirmable, per C21. This is a known limitation. It is recorded in `docs/AFTER_HACKATHON.md`.
+A masked placeholder such as "OTP ••••" stays confirmable, per C21. This is a known limitation. It is recorded in `docs/ROADMAP.md`.
 
 ## D136 Public differentiation line (owner decision, 20 Nov 2026; wording only)
 
@@ -655,3 +655,22 @@ Recorded from the owner's decision of 21 Nov 2026. It is a scope-lock exception 
 (c) Navigation writes no case event. Back and reopen move a view pointer only. `packages/core` is untouched.
 (d) No new dependency is added.
 (e) The Telugu strings (`ritual.nav.*` and `ritual.resume.*`) are AI drafts. The owner reviews them after the run.
+
+## D140 ui-final-polish is the last code work: the Freeze (owner decision, 22 Nov 2026)
+
+Recorded from the owner's decision of 22 Nov 2026. It is a scope-lock exception under D102, like D137, D138 and D139, and adds no new fact. D1 to D139 are unchanged. Spec: `.kiro/specs/ui-final-polish` (requirement R9).
+(a) ui-final-polish is the last code work. It builds on ui-calm-polish and changes `apps/web` and `packages/ui-kit` only (top app bar, country chooser, one filled button per screen, logo, install button, Case Seal stamp), plus `.gitignore` and the web build scripts for the icons (friction F-065).
+(b) The Freeze starts when this spec is done (ui-final-polish R9.1).
+(c) While the Freeze holds, the project accepts only a fix for a failing check, a failing test, or a safety or legal finding. Each fix needs the owner's yes (ui-final-polish R9.2).
+(d) New ideas go to `docs/ROADMAP.md` (renamed at the closeout of 22 Nov 2026; older entries that name the previous file mean this one). The final days go to checks, the video and the submission.
+Code freeze 22 Nov 2026; after freeze only bug fixes.
+Dated note, 22 Nov 2026 (owner report): ui-final-polish is done. PR #62 was merged to dev and CI was green (3125 unit tests, 161 e2e tests). The Freeze holds from this date.
+Dated note, 22 Nov 2026 (design C1): at the largest text size (A++) the top bar is static, not sticky. The owner accepted this on 22 Nov 2026. At normal and large text it stays sticky. See `.kiro/specs/ui-final-polish/design.md`, section C1.
+
+## D141 Closeout of 22 Nov 2026: planning files removed (owner decision; process only)
+
+Recorded from the owner's closeout prompt. Adds no feature and no fact. D1 to D140 are unchanged. Phase 2 of `.kiro/specs/submission-docs` started on 22 Nov 2026 after the owner copied the planning files to a private copy. The eight planning files were deleted and the roadmap file was renamed to `docs/ROADMAP.md`. Older entries that name a deleted file mean the planning list, the day-one rules list, the week-one prompt list, the prompt standard, the repo cleanup list, the submission cleanup list, the submission QA list or the engineering coverage map; they are in git history. The GATE-WORDS check was removed from `scripts/hygiene.mjs` in the last cleanup step (D137 D-A). Nothing here is run or verified.
+
+## D142 Unsourced India pack items accepted as general guidance for the submission (owner decision, 22 Nov 2026)
+
+The owner accepts the items marked "needs-official-url" in `packages/packs/in.json` as clearly labelled general guidance for this submission: the steps "tell", "evidence" and "save-ack", the "report as soon as possible" deadline, the scam fact cards and the packet field list. Official sources are added after the hackathon (see `docs/ROADMAP.md`). This does not change D1 to D141, and the README and JUDGES.md keep naming these items as unsourced. Nothing here is run or verified.

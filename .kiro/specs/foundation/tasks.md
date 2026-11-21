@@ -227,8 +227,8 @@ flowchart TD
     - Owner step (manual): mark job `ci` as a required status check in branch protection.
     - _Requirements: 5.1, 5.2, 5.3, 5.4, 5.5, 5.6, 17.5, 18.6_
   - [ ] 8.2 Docs (wave 10)
-    - Note (14 Nov, wave 10): `docs/RELIABILITY.md` has a row per core error code with a covering test name (all Planned until a green run). `docs/ENGINEERING_COVERAGE.md` untouched: nothing is proven by a run yet. Journal line added. Unticked.
-    - Add a row per core error code to `docs/RELIABILITY.md` with the covering test name; update `docs/ENGINEERING_COVERAGE.md` statuses only for items proven by a run; add one journal line to `docs/kiro-journal.md`.
+    - Note (14 Nov, wave 10): `docs/RELIABILITY.md` has a row per core error code with a covering test name (all Planned until a green run). `the engineering coverage map` untouched: nothing is proven by a run yet. Journal line added. Unticked.
+    - Add a row per core error code to `docs/RELIABILITY.md` with the covering test name; update `the engineering coverage map` statuses only for items proven by a run; add one journal line to `docs/kiro-journal.md`.
     - _Requirements: 14.4_
   - [ ] 8.3 Independent review (wave 11)
     - Note (15 Nov, wave 12 and pass F2): wave 12 verdict FAIL (2 Major, 19 Minor in count-architect; night-watch PASS). The code fixes are in commit 19fcae9 (F1) and the documentation fixes are in pass F2; wave 13 re-reviews. The sentence below "task 9.4 skipped so R19 is unmet" is SUPERSEDED: R19 is met by code and tests (wave 12 CA12-30). The reviewer-model confirmation is still OPEN (the IDE shows "Auto"; T-111), so the model difference for `packages/core` is not confirmed.
@@ -237,7 +237,7 @@ flowchart TD
     - _Requirements: 7.4, 11.8_
   - [ ] 8.4 Final verification (wave 12)
     - Note (15 Nov, pass F2): NOT ticked. Owner-run results are recorded in `docs/evidence/check-ci-2026-11-15.md`: `npm run check` PASSED after the F1 lint fix (unit stage 10936 ms (duration)); `npm run check:ci` at commit 9a49aaa printed PASS build 16365 ms, budgets 1510 ms, e2e 14688 ms, lhci 56860 ms (all durations). The earlier stage lines were not visible to the owner and are not in the repo. Still open: the full stage output pasted with a commit id, the first PR run of `ci.yml` (8.1), an owner run of `npm run setup` (T-114), wave 13 review. No test count is stated anywhere; take it from the Vitest summary line.
-    - Run `npm run check` and `npm run check:ci`; paste the real stage lines. List anything that did not run and why. Update `docs/ENGINEERING_COVERAGE.md` and the proof notes only for what passed.
+    - Run `npm run check` and `npm run check:ci`; paste the real stage lines. List anything that did not run and why. Update `the engineering coverage map` and the proof notes only for what passed.
     - _Requirements: 4.1, 4.3, 4.5_
 
 - [ ] 9. D91a additions and decision checks (added in revision 2; IDs of groups 1 to 8 are unchanged)

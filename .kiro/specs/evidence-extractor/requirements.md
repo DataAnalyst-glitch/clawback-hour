@@ -257,7 +257,7 @@ Today `firebase-port.ts` is wired (`FIREBASE_PORT_WIRED` is true) and imports no
 ## Added 19 Nov 2026 (owner's live test on the dev deploy, 05:20 IST; Requirements 1 to 18 above are unchanged)
 
 Status: written, not built. Nothing here was run by Kiro. Requirements 19 to 22 come from the owner's live test.
-New task IDs: T-242 (R19), T-243 (R20), T-244 (R21), T-245 (R22). Each still needs a row in `docs/TODO.md`; the
+New task IDs: T-242 (R19), T-243 (R20), T-244 (R21), T-245 (R22). Each still needs a row in the planning list; the
 owner or ghost-scribe adds them, and this change does not edit that file. Test titles start with
 `evidence-extractor R<x.y>:`. Property tests follow D105 (edge values, a fixed examples list, no hard-coded seed,
 `numRuns` never lowered, references written in the test). Every new English string goes through `lint_copy`, then
@@ -470,7 +470,7 @@ Fixed examples (D105, so a past counterexample cannot return): "I paid by UPI" g
 
 - Evidence this spec step produced: this file (`.kiro/specs/evidence-extractor/requirements.md`). No hook, agent,
   MCP or property test was added or run.
-- Needed in `docs/TODO.md` (owner or ghost-scribe): rows T-242, T-243, T-244, T-245 (T-241 is the last one used).
+- Needed in the planning list (owner or ghost-scribe): rows T-242, T-243, T-244, T-245 (T-241 is the last one used).
 - Needed in docs: a dated line in `docs/kiro-journal.md` and `docs/FRICTION_LOG.md` for the live-test findings;
   D127 in `docs/DECISIONS.md` as the documented default model name (R19.5).
 - Open owner decisions: which Trusted Types option after the `crystal-ball` research (R20); whether the CSP list

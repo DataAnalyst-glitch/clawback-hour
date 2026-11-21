@@ -141,5 +141,5 @@ Scope notes:
 
 #### Acceptance Criteria
 
-1. WHEN this spec is done, THE project SHALL record the Freeze as a new line in `docs/DECISIONS.md` and a note in `docs/TODO.md`.
+1. WHEN this spec is done, THE project SHALL record the Freeze as a new line in `docs/DECISIONS.md` and a note in the planning list.
 2. WHILE the Freeze holds, THE project SHALL accept only a fix for a failing check, a failing test or a safety or legal finding, each with the owner's yes.
