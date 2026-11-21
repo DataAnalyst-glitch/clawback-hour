@@ -150,6 +150,10 @@ const EXPECTED_EN: Readonly<Record<string, string>> = {
     'We changed a copy. The seal check on the copy fails, as it should. Your real case is untouched.',
   'seal.tamper.original': 'Your real case still checks out.',
   'seal.tamper.empty': 'There is nothing to change yet.',
+  // ui-final-polish R6.2 (task 3.8) added the stamp keys; the note also says what the seal does not check.
+  'seal.stamp.label': 'Sealed',
+  'seal.stamp.note':
+    'This seal matches the case kept on this device. It does not check that the report is true.',
 };
 
 test('hero-path R6.2: the English text of every card., packet. and seal. key is the agreed text', () => {

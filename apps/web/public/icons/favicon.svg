@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<g id="stopwatch">
+  <rect x="216" y="40" width="80" height="36" rx="10" fill="#1A5A9E"/>
+  <rect x="244" y="76" width="24" height="36" fill="#1A5A9E"/>
+  <circle id="stopwatch-edge" cx="256" cy="290" r="190" fill="#1A5A9E" stroke="#FFFFFF" stroke-width="4"/>
+  <circle cx="256" cy="290" r="156" fill="#FFFFFF"/>
+  <g stroke="#1A5A9E" stroke-width="22" stroke-linecap="round">
+    <line x1="124" y1="290" x2="148" y2="290"/>
+    <line x1="364" y1="290" x2="388" y2="290"/>
+    <line x1="256" y1="400" x2="256" y2="424"/>
+  </g>
+  <circle cx="256" cy="290" r="14" fill="#1A5A9E"/>
+</g>
+<g id="return-arrow">
+  <path d="M333.8 367.8 A110 110 0 0 0 311 194.7" fill="none" stroke="#5B3FD1" stroke-width="22" stroke-linecap="round"/>
+  <polygon points="326,168.7 296,220.7 281.6,177.7" fill="#5B3FD1"/>
+</g>
+<g id="coin">
+  <circle cx="256" cy="134" r="62" fill="#D98E0B"/>
+  <circle cx="256" cy="134" r="52" fill="#F2B84B"/>
+  <path id="rupee" fill="#B86E00" d="M230 102H282V113H230Z M230 120H270V131H230Z M254 102C290 102 290 131 254 131V120C270 120 270 113 254 113Z M238 131H254L284 166H268Z"/>
+</g>
+</svg>

@@ -4,7 +4,7 @@
 // R6.1 (the preview error screen) is a component test in apps/web/src/preview-error.test.tsx: the packs are bundled,
 // and no existing e2e step can make a pack fail to load.
 import type { Locator, Page } from '@playwright/test';
-import { expect, expectNoAxeViolations, test } from './fixtures';
+import { chooseCountry, expect, expectNoAxeViolations, test } from './fixtures';
 
 type Size = 'normal' | 'large' | 'largest';
 
@@ -24,10 +24,6 @@ async function setSize(page: Page, size: Size): Promise<void> {
       .click();
   }
   await expect(page.locator('html')).toHaveAttribute('data-text-size', size);
-}
-
-function picker(page: Page): Locator {
-  return page.getByRole('group', { name: 'Country' });
 }
 
 // Each step opens one victim screen from the Gate.
@@ -59,9 +55,7 @@ const SCREENS: readonly (readonly [string, (page: Page) => Promise<void>])[] = [
   [
     'GB Preview',
     async (page) => {
-      await picker(page)
-        .getByRole('button', { name: /United Kingdom/ })
-        .click();
+      await chooseCountry(page, /United Kingdom/);
       await expect(page.getByText('Official sources, data-only preview').first()).toBeVisible();
     },
   ],
@@ -110,7 +104,7 @@ test.describe('Inclusive UI: text sizes, keyboard, report online', () => {
       await page.goto('/');
       await setSize(page, 'largest');
       await open(page);
-      expect(await overflow(page)).toBeLessThanOrEqual(0);
+      await expect.poll(() => overflow(page)).toBeLessThanOrEqual(0);
     });
 
     test(`inclusive-ui R1.1: the text size control comes before the screen heading on ${name}`, async ({
@@ -153,14 +147,21 @@ async function focused(page: Page): Promise<string> {
   return page.evaluate(() => {
     const el = document.activeElement;
     if (el === null || el === document.body) return '';
-    const label = el.getAttribute('aria-label') ?? el.textContent;
+    // A radio card has no text of its own: its accessible name is the text of the label around it.
+    const labelled = el instanceof HTMLInputElement ? el.labels?.[0]?.textContent : undefined;
+    const label = el.getAttribute('aria-label') ?? labelled ?? el.textContent;
     return `${el.tagName.toLowerCase()}:${label.trim().replace(/\s+/g, ' ')}`;
   });
 }
 
-async function tabTo(page: Page, target: Locator, limit = 80): Promise<void> {
+async function tabTo(
+  page: Page,
+  target: Locator,
+  limit = 80,
+  key: 'Tab' | 'Shift+Tab' = 'Tab',
+): Promise<void> {
   for (let i = 0; i < limit; i += 1) {
-    await page.keyboard.press('Tab');
+    await page.keyboard.press(key);
     if (await target.evaluate((el) => el === document.activeElement)) return;
   }
   throw new Error('the control was not reached with Tab');
@@ -206,7 +207,8 @@ test.describe('Inclusive UI: keyboard only', () => {
     await tabTo(page, page.getByRole('button', { name: 'Check', exact: true }));
     await page.keyboard.press('Enter');
     await expect(page.getByText('Stop. Call the official number yourself.')).toBeVisible();
-    await tabTo(page, page.getByRole('button', { name: 'Back', exact: true }));
+    // ui-final-polish R1.1: Back is in the top bar, above the content, so it is reached backwards from the result.
+    await tabTo(page, page.getByRole('button', { name: 'Back', exact: true }), 80, 'Shift+Tab');
     await page.keyboard.press('Enter');
     await expect(page.getByRole('button', { name: 'Yes, I have' })).toBeVisible();
     await tabTo(page, page.getByRole('button', { name: 'Yes, I have' }));
@@ -253,9 +255,7 @@ test.describe('Inclusive UI: Cannot call? Report online', () => {
     page,
   }) => {
     await page.goto('/');
-    await picker(page)
-      .getByRole('button', { name: /United Kingdom/ })
-      .click();
+    await chooseCountry(page, /United Kingdom/);
     await expectReportBeside(page, REPORT_FRAUD);
   });
 
@@ -492,9 +492,19 @@ test.describe('ui-calm-polish: helpline bar clears content', () => {
     await nextStep(page);
     const bar = page.locator('.helpline');
     const dial = bar.locator('a[href="tel:1930"]');
+    await expect(bar.getByRole('link', { name: /Report online/ })).toBeVisible();
+    // Wait until the bar height stops changing (two equal reads in a row) before it is used as the reference.
+    let last = -1;
+    await expect
+      .poll(async () => {
+        const height = Math.round((await bar.boundingBox())?.height ?? 0);
+        const stable = height > 0 && height === last;
+        last = height;
+        return stable;
+      })
+      .toBe(true);
     const full = await bar.boundingBox();
     expect(full).not.toBeNull();
-    await expect(bar.getByRole('link', { name: /Report online/ })).toBeVisible();
 
     await page.locator('#field-amount').focus();
     await expect(page.locator('html')).toHaveAttribute('data-input-focus', /.*/);
@@ -511,9 +521,12 @@ test.describe('ui-calm-polish: helpline bar clears content', () => {
       .poll(async () => (await bar.boundingBox())?.height ?? Number.POSITIVE_INFINITY)
       .toBeLessThan(full?.height ?? 0);
     // The one row holds the call link only: it is as tall as the link plus padding, not two rows.
-    const small = await bar.boundingBox();
-    const dialBox = await dial.boundingBox();
-    expect(small?.height ?? 0).toBeLessThan((dialBox?.height ?? 0) * 2);
+    await expect
+      .poll(async () => {
+        const small = (await bar.boundingBox())?.height ?? Number.POSITIVE_INFINITY;
+        return small < ((await dial.boundingBox())?.height ?? 0) * 2;
+      })
+      .toBe(true);
 
     await page.locator('#field-amount').blur();
     await expect(page.locator('html')).not.toHaveAttribute('data-input-focus', /.*/);
@@ -529,25 +542,27 @@ test.describe('ui-calm-polish: compact text-size control', () => {
     const group = page.getByRole('group', { name: 'Text size' });
     const buttons = group.getByRole('button');
     await expect(buttons).toHaveCount(3);
-    const boxes = await buttons.evaluateAll((els) =>
-      els.map((el) => {
-        const b = el.getBoundingClientRect();
-        return { y: b.y, width: b.width, height: b.height };
-      }),
-    );
-    expect(boxes).toHaveLength(3);
-    for (const box of boxes) {
-      expect(Math.abs(box.y - (boxes[0]?.y ?? 0))).toBeLessThanOrEqual(1);
-      expect(box.width).toBeGreaterThanOrEqual(48);
-      expect(box.height).toBeGreaterThanOrEqual(48);
-    }
-    const groupBox = await group.boundingBox();
     const viewport = page.viewportSize();
-    expect(groupBox).not.toBeNull();
     expect(viewport).not.toBeNull();
-    expect(groupBox?.height ?? Number.POSITIVE_INFINITY).toBeLessThanOrEqual(
-      (viewport?.height ?? 0) * 0.15,
-    );
+    // Polled until the layout is stable, never a single read (a slower Linux CI run reads half-settled layout).
+    await expect
+      .poll(async () => {
+        const boxes = await buttons.evaluateAll((els) =>
+          els.map((el) => {
+            const b = el.getBoundingClientRect();
+            return { y: b.y, width: b.width, height: b.height };
+          }),
+        );
+        const first = boxes[0]?.y ?? 0;
+        return (
+          boxes.length === 3 &&
+          boxes.every((box) => Math.abs(box.y - first) <= 1 && box.width >= 48 && box.height >= 48)
+        );
+      })
+      .toBe(true);
+    await expect
+      .poll(async () => (await group.boundingBox())?.height ?? Number.POSITIVE_INFINITY)
+      .toBeLessThanOrEqual((viewport?.height ?? 0) * 0.15);
   }
 
   test('ui-calm-polish R7.1 R7.2 R7.3: at A++ on 360 px the three buttons share one row, are at least 48 by 48 and the group is at most 15% of the viewport', async ({

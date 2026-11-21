@@ -15,6 +15,7 @@ import { HelplineBar } from '../ritual/helpline-bar';
 import { NewCaseControl } from '../ritual/new-case-control';
 import { cardView } from './case-card';
 import type { DeadlineRow } from './deadline-rows';
+import './paper.css';
 
 function countOf(pack: Pack, id: string): Readonly<Record<string, number>> {
   const rule = pack.deadlines.find((d) => d.id === id)?.rule;
@@ -77,7 +78,7 @@ export function CaseCard({
 
   return (
     <>
-      <section aria-labelledby="card-title">
+      <section className="paper" aria-labelledby="card-title">
         <ScreenHeading id="card-title">{t('card.title')}</ScreenHeading>
         <ReadAloud t={t} screen={{ id: 'card' }} pack={pack} />
         <div className="card-block">
@@ -108,7 +109,7 @@ export function CaseCard({
             ))}
           </ul>
         </div>
-        <Button variant="secondary" onClick={onOpenPacket} icon={<ArrowRightIcon size={20} />}>
+        <Button variant="primary" onClick={onOpenPacket} icon={<ArrowRightIcon size={20} />}>
           {t('card.packet.cta')}
         </Button>
         <Button variant="secondary" onClick={onOpenSeal} icon={<CheckIcon size={20} />}>

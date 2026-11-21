@@ -103,7 +103,7 @@ export function RitualApp({
                 {view.next === null && <ReadAloud t={t} screen={{ id: 'finale' }} />}
                 {onOpenCard !== undefined && (
                   <Button
-                    variant="secondary"
+                    variant={view.next === null ? 'primary' : 'secondary'}
                     onClick={onOpenCard}
                     icon={<ArrowRightIcon size={20} />}
                   >

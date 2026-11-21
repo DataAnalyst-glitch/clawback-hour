@@ -11,6 +11,7 @@ import { ArrowRightIcon } from './icons/arrow-right-icon';
 import { CheckIcon } from './icons/check-icon';
 import { CopyIcon } from './icons/copy-icon';
 import { GlobeIcon } from './icons/globe-icon';
+import { HomeIcon } from './icons/home-icon';
 import { MoonIcon } from './icons/moon-icon';
 import { PhoneIcon } from './icons/phone-icon';
 import { ShareIcon } from './icons/share-icon';
@@ -32,11 +33,13 @@ const ICONS: readonly (readonly [string, ComponentType<IconProps>])[] = [
   ['arrow-left-icon', ArrowLeftIcon],
   ['arrow-right-icon', ArrowRightIcon],
   ['moon-icon', MoonIcon],
+  // ui-final-polish R1.1 (task 3.1): the top bar Home button added an eleventh icon.
+  ['home-icon', HomeIcon],
 ];
 
 const DIR = fileURLToPath(new URL('./icons', import.meta.url));
 
-test('inclusive-ui R2.8: the icons folder holds exactly the ten icon files of design 5', () => {
+test('inclusive-ui R2.8: the icons folder holds exactly the eleven icon files (design 5 plus home)', () => {
   expect(existsSync(DIR)).toBe(true);
   const sources = readdirSync(DIR)
     .filter((n) => n.endsWith('.tsx') && !n.endsWith('.test.tsx'))

@@ -174,10 +174,13 @@ test.describe('Golden hour ritual: hero flow', () => {
     await start(page);
     await done(page);
     await page.locator('#field-beneficiary').fill('x'.repeat(64));
-    const overflow = await page.evaluate(
-      () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
-    );
-    expect(overflow).toBeLessThanOrEqual(0);
+    await expect
+      .poll(() =>
+        page.evaluate(
+          () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+        ),
+      )
+      .toBeLessThanOrEqual(0);
   });
 
   test('reliability 1: after one visit, the helpline and the start button work with the network off', async ({

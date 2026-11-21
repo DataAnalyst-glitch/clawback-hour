@@ -1,7 +1,6 @@
 // golden-hour-ritual R1.2, R6.1 (task 3.2): one step per screen, with its title, one-line reason and one main button.
 // Progress is plain text ("Step 2 of 6"): no countdown, no timer and no candle (owner decision D-1).
 import type { StepDef } from '@clawback/core';
-import { ArrowLeftIcon } from '@clawback/ui-kit/icons/arrow-left-icon';
 import { ArrowRightIcon } from '@clawback/ui-kit/icons/arrow-right-icon';
 import { useState } from 'react';
 import { ScreenHeading } from '../a11y/screen-heading';
@@ -51,6 +50,7 @@ function unconfirmedOf(view: ScreenProps['view']): readonly (readonly [DetailKey
 /** ui-calm-polish R9 (task 3.10): all optional, so a caller that does not wire them keeps the old screen. */
 export interface StepNavProps {
   readonly reopened?: boolean;
+  /** ui-final-polish R1.1: Back lives in the top bar now; this prop is accepted and not drawn. */
   readonly onBack?: () => void;
   readonly onForward?: () => void;
   readonly onOpenCard?: () => void;
@@ -69,20 +69,8 @@ function shownProgress(
 }
 
 export function StepScreen(props: ScreenProps & StepNavProps & { readonly step: StepDef }) {
-  const {
-    t,
-    locale,
-    pack,
-    view,
-    send,
-    step,
-    reopened,
-    onBack,
-    onForward,
-    onOpenCard,
-    states,
-    onOpenStep,
-  } = props;
+  const { t, locale, pack, view, send, step, reopened, onForward, onOpenCard, states, onOpenStep } =
+    props;
   const [held, setHeld] = useState(false);
   const isDetailsStep = screenKindOf(step.id) === 'details';
   const unconfirmed = isDetailsStep ? unconfirmedOf(view) : [];
@@ -160,12 +148,6 @@ export function StepScreen(props: ScreenProps & StepNavProps & { readonly step: 
       {!step.critical && reopened !== true && onOpenCard !== undefined && (
         <button type="button" className="button button-secondary" onClick={onOpenCard}>
           {t('ritual.nav.skip')}
-        </button>
-      )}
-      {onBack !== undefined && (
-        <button type="button" className="button button-secondary" onClick={onBack}>
-          <ArrowLeftIcon size={20} />
-          {t('ritual.nav.back')}
         </button>
       )}
     </section>

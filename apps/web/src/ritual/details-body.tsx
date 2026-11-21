@@ -159,7 +159,7 @@ export function DetailsBody(props: ScreenProps) {
             </pre>
             <button
               type="button"
-              className="button button-primary"
+              className="button button-secondary"
               disabled={busy}
               onClick={() => {
                 void acceptCloud(offer);

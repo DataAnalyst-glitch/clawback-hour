@@ -8,6 +8,9 @@ import { lazy, Suspense, useEffect, useLayoutEffect, useMemo } from 'react';
 import { AnnouncerProvider } from './a11y/announcer';
 import { CATALOGS } from './i18n/catalogs';
 import { APP_LOCALES, createTranslator, type AppLocale } from './i18n/translate';
+import { InstallButton } from './install-button';
+import { useScreenId } from './screen-context';
+import { useInstallPrompt } from './use-install-prompt';
 import { usePreferences } from './preferences/use-preferences';
 import { HelplineBar } from './ritual/helpline-bar';
 import { buildContext, FALLBACK_HELPLINE } from './ritual/ritual-context';
@@ -18,6 +21,16 @@ import { isJudgePath } from './judge/judge-route';
 import { themeFor } from './theme';
 
 export const PRODUCT_NAME = 'Clawback Hour';
+
+/** ui-final-polish R8.5: the install button shows only on these screens, never on the Gate or a ritual step. */
+const INSTALL_SCREENS: ReadonlySet<string> = new Set([
+  'check',
+  'preview',
+  'card',
+  'packet',
+  'seal',
+  'finale',
+]);
 
 // judge-board R1.1: the board is a separate chunk, loaded only on /judge, so victims never download it
 // (tech.md mobile budgets). Only the tiny route check above is in the first bundle.
@@ -51,6 +64,8 @@ export function App({ pathname = currentPath() }: AppProps) {
   }, [locale]);
 
   useInputFocusFlag();
+  const screenId = useScreenId();
+  const { canInstall, standalone, install } = useInstallPrompt();
 
   // ui-calm-polish R1.4: the night theme only on /judge; set before paint and removed when leaving.
   const theme = themeFor(pathname);
@@ -119,12 +134,20 @@ export function App({ pathname = currentPath() }: AppProps) {
             </p>
           </>
         )}
-        <p className="hint footer-notice">{t('ritual.notice.footer')}</p>
-        <p>
-          <a className="footer-link" href="/judge">
-            {t('footer.judges')}
-          </a>
-        </p>
+        <footer>
+          <p className="hint footer-notice">{t('ritual.notice.footer')}</p>
+          <InstallButton
+            t={t}
+            canInstall={canInstall && INSTALL_SCREENS.has(screenId)}
+            standalone={standalone}
+            onInstall={install}
+          />
+          <p>
+            <a className="footer-link" href="/judge">
+              {t('footer.judges')}
+            </a>
+          </p>
+        </footer>
       </AnnouncerProvider>
     </main>
   );

@@ -128,7 +128,7 @@ export function CountryPreview({
           }}
         />
       )}
-      <Button variant="secondary" onClick={onBack} icon={<ArrowLeftIcon size={20} />}>
+      <Button variant="primary" onClick={onBack} icon={<ArrowLeftIcon size={20} />}>
         {t('preview.back')}
       </Button>
     </section>

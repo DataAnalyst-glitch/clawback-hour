@@ -1,7 +1,6 @@
 // hero-path R1.3, R1.5, R1.6, R1.9 (task 1.2): the five-tick Check and its result. Ticks are held by the parent,
 // so they stay while the language changes. The text never uses the word "safe".
 import { Button } from '@clawback/ui-kit';
-import { ArrowLeftIcon } from '@clawback/ui-kit/icons/arrow-left-icon';
 import { CheckIcon } from '@clawback/ui-kit/icons/check-icon';
 import { ScreenHeading } from '../a11y/screen-heading';
 import type { Translate } from '../i18n/translate';
@@ -14,14 +13,14 @@ export function PauseCheck({
   onToggle,
   result,
   onCheck,
-  onBack,
 }: {
   readonly t: Translate;
   readonly ticked: readonly string[];
   readonly onToggle: (id: PauseRuleId) => void;
   readonly result: PauseVerdict | null;
   readonly onCheck: () => void;
-  readonly onBack: () => void;
+  /** ui-final-polish R1.1: Back lives in the top bar now; accepted and not drawn. */
+  readonly onBack?: () => void;
 }) {
   return (
     <section aria-labelledby="check-title">
@@ -51,9 +50,6 @@ export function PauseCheck({
       ))}
       <Button variant="primary" onClick={onCheck} icon={<CheckIcon size={20} />}>
         {t('gate.check.cta')}
-      </Button>
-      <Button variant="secondary" onClick={onBack} icon={<ArrowLeftIcon size={20} />}>
-        {t('gate.check.back')}
       </Button>
       {result?.kind === 'stop' && (
         <div className="notice-box" role="status">

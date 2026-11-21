@@ -144,14 +144,21 @@ test('hero-path R3.5: no countdown, no overdue, no missed, no met-or-missed sent
   }
 });
 
-test('hero-path R3.1: there are buttons to open the packet and the seal, and no primary button of their own', () => {
+test('hero-path R3.1: there are buttons to open the packet and the seal; the packet button is the one content primary', () => {
   const markup = render();
   expect(markup).toContain(esc(EN['card.packet.cta'] ?? ''));
   expect(markup).toContain(esc(EN['card.seal.cta'] ?? ''));
   expect(EN['card.packet.cta']).toBe('Open the complaint packet');
   expect(EN['card.seal.cta']).toBe('Open the case seal');
-  // The helpline call link is the one primary button on the screen (hero-path R6.4).
-  expect(count(markup, 'button-primary')).toBeLessThanOrEqual(1);
+  // Owner decision: the one-primary rule counts screen content only. The helpline bar (its call link is also
+  // button-primary, hero-path R6.4) is excluded. 'Open the complaint packet' is the card's one content primary.
+  const barStart = markup.indexOf('<div class="helpline"');
+  expect(barStart).toBeGreaterThan(-1);
+  const content = markup.slice(0, barStart);
+  expect(count(content, 'button-primary')).toBe(1);
+  const packetButton =
+    /<button\b[^>]*button-primary[^>]*>[\s\S]*?<\/button>/.exec(content)?.[0] ?? '';
+  expect(packetButton).toContain(esc(EN['card.packet.cta'] ?? ''));
 });
 
 test('hero-path R6.4: the helpline bar is on the card, with "Cannot call? Report online"', () => {

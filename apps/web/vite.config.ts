@@ -35,21 +35,44 @@ function noDebugTokenInBuild(): Plugin {
   };
 }
 
+// ui-final-polish R5.5: link previews need an absolute image URL. The site URL comes from URL (Netlify, at build)
+// or VITE_SITE_URL. With neither set the relative path stays and one calm warning line is printed.
+function socialMetaPlugin(): Plugin {
+  return {
+    name: 'clawback-social-meta',
+    transformIndexHtml(html) {
+      const base = (process.env.URL ?? process.env.VITE_SITE_URL ?? '').trim().replace(/\/+$/, '');
+      if (base === '') {
+        console.warn(
+          'clawback-social-meta: URL and VITE_SITE_URL are not set, so share image links stay relative.',
+        );
+        return html;
+      }
+      return html
+        .replace(/(<meta\s+property="og:image"\s+content=")[^"]*(")/, `$1${base}/share.png$2`)
+        .replace(/(<meta\s+name="twitter:image"\s+content=")[^"]*(")/, `$1${base}/share.png$2`)
+        .replace(/(<meta\s+property="og:url"\s+content=")[^"]*(")/, `$1${base}/$2`);
+    },
+  };
+}
+
 export default defineConfig({
   build: { target: 'es2022', manifest: true },
   preview: { port: 4173, strictPort: true },
   plugins: [
     securityHeadersPlugin(),
     noDebugTokenInBuild(),
+    socialMetaPlugin(),
     VitePWA({
       registerType: 'prompt',
       injectRegister: false,
       strategies: 'generateSW',
       filename: 'sw.js',
-      includeAssets: ['icons/*.png'],
+      includeAssets: ['icons/*.png', 'icons/*.svg'],
       manifest: {
         name: 'Clawback Hour',
         short_name: 'Clawback',
+        description: 'Calm, step-by-step help for the first hour after a scam payment.',
         lang: 'en',
         start_url: '/',
         scope: '/',
@@ -59,6 +82,12 @@ export default defineConfig({
         icons: [
           { src: '/icons/icon-192.png', sizes: '192x192', type: 'image/png' },
           { src: '/icons/icon-512.png', sizes: '512x512', type: 'image/png' },
+          {
+            src: '/icons/icon-192-maskable.png',
+            sizes: '192x192',
+            type: 'image/png',
+            purpose: 'maskable',
+          },
           {
             src: '/icons/icon-512-maskable.png',
             sizes: '512x512',
@@ -76,6 +105,7 @@ export default defineConfig({
         skipWaiting: false,
         navigateFallback: '/index.html',
         globPatterns: ['**/*.{js,css,html,png,webmanifest}'],
+        globIgnores: ['**/share.png'],
       },
     }),
   ],

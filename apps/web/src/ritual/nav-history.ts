@@ -16,7 +16,11 @@ export type HistoryEffect =
   { type: 'replace'; entry: HistoryEntry } | { type: 'push'; entry: HistoryEntry };
 
 export type HistoryEvent =
-  { type: 'view-changed'; view: NavView } | { type: 'popped'; entry: unknown; maxIndex: number };
+  | { type: 'view-changed'; view: NavView }
+  // ui-final-polish R1.5 (owner decision 3): the top bar's Back ran the direct handler because no earlier in-app entry
+  // exists. The entry on show is rewritten for the new view (replace only, never push), so Back twice never moves forward.
+  | { type: 'view-replaced'; view: NavView }
+  | { type: 'popped'; entry: unknown; maxIndex: number };
 
 export interface HistoryModel {
   readonly load: string;
@@ -91,6 +95,14 @@ export function historyPlan(state: HistoryModel, event: HistoryEvent): HistoryPl
   }
   const view = event.view;
   const key = keyOf(view);
+  if (event.type === 'view-replaced') {
+    if (key === null) return { state: { ...state, current: view }, effects: [], show: null };
+    return {
+      state: { ...state, pushed: true, current: view },
+      effects: [{ type: 'replace', entry: { cb: 1, load: state.load, key } }],
+      show: null,
+    };
+  }
   const entersHistory = key !== null && !(view.kind === 'step' && view.index === 0);
   if (!entersHistory) {
     return { state: { ...state, current: view }, effects: [], show: null };

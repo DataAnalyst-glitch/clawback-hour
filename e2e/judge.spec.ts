@@ -171,7 +171,7 @@ test.describe('Judge board', () => {
       await page.goto('/judge');
       await setSize(page, size);
       await openAll(page);
-      expect(await overflow(page)).toBeLessThanOrEqual(0);
+      await expect.poll(() => overflow(page)).toBeLessThanOrEqual(0);
     });
   }
 
@@ -200,6 +200,6 @@ test.describe('Judge board', () => {
     const h2 = (await page.locator('main h2').allTextContents()).map((t) => t.trim());
     expect(h2.length).toBeGreaterThanOrEqual(SECTIONS.length);
     for (const english of SECTIONS) expect(h2).not.toContain(english);
-    expect(await overflow(page)).toBeLessThanOrEqual(0);
+    await expect.poll(() => overflow(page)).toBeLessThanOrEqual(0);
   });
 });

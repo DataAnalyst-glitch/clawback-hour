@@ -13,6 +13,7 @@ import type { Translate } from '../i18n/translate';
 import { ReadAloud } from '../read-aloud/read-aloud';
 import { HelplineBar } from '../ritual/helpline-bar';
 import type { PacketEntry } from './packet-rows';
+import './paper.css';
 
 const COPY_FAILED = 'E-COPY-FAILED';
 
@@ -41,7 +42,7 @@ export function PacketScreen({
   const portal = reportOnline(pack);
   return (
     <>
-      <section aria-labelledby="packet-title">
+      <section className="paper" aria-labelledby="packet-title">
         <ScreenHeading id="packet-title">{t('packet.title')}</ScreenHeading>
         <ReadAloud t={t} screen={{ id: 'packet' }} pack={pack} />
         <p>{t('packet.hint')}</p>
@@ -85,7 +86,7 @@ export function PacketScreen({
             {t('packet.portal.link')}
           </a>
         )}
-        <Button variant="secondary" onClick={onBack} icon={<ArrowLeftIcon size={20} />}>
+        <Button variant="primary" onClick={onBack} icon={<ArrowLeftIcon size={20} />}>
           {t('card.back')}
         </Button>
         {onBackToSteps !== undefined && (

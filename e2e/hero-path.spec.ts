@@ -7,7 +7,7 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import type { Page } from '@playwright/test';
-import { expect, expectNoAxeViolations, test } from './fixtures';
+import { chooseCountry, expect, expectNoAxeViolations, test } from './fixtures';
 
 const REFERENCE = '123456789012';
 const REPORT_FRAUD_URL = 'https://www.reportfraud.police.uk/contact-us';
@@ -26,11 +26,11 @@ async function expectIndiaHelpline(page: Page): Promise<void> {
 }
 
 function picker(page: Page) {
-  return page.getByRole('group', { name: 'Country' });
+  return page.getByRole('radiogroup', { name: 'Country' });
 }
 
 async function pick(page: Page, country: RegExp): Promise<void> {
-  await picker(page).getByRole('button', { name: country }).click();
+  await chooseCountry(page, country);
 }
 
 test.describe('Hero path: Pause Gate, Check and country preview', () => {
@@ -42,12 +42,9 @@ test.describe('Hero path: Pause Gate, Check and country preview', () => {
     await expect(page.getByRole('button', { name: 'Yes, I have' })).toBeVisible();
     await expect(page.getByRole('button', { name: 'No, not yet' })).toBeVisible();
     for (const name of [/India/, /United Kingdom/, /United States/]) {
-      await expect(picker(page).getByRole('button', { name })).toBeVisible();
+      await expect(picker(page).getByRole('radio', { name })).toBeAttached();
     }
-    await expect(picker(page).getByRole('button', { name: /India/ })).toHaveAttribute(
-      'aria-pressed',
-      'true',
-    );
+    await expect(picker(page).getByRole('radio', { name: /India/ })).toBeChecked();
     await expectIndiaHelpline(page);
     await expect(page.getByRole('button', { name: 'I lost money' })).toHaveCount(0);
     await expectNoAxeViolations(page);
@@ -138,10 +135,7 @@ test.describe('Hero path: Pause Gate, Check and country preview', () => {
     await page.goto('/');
     await page.getByRole('button', { name: '\u0c24\u0c46\u0c32\u0c41\u0c17\u0c41' }).click();
     // The picker text is Telugu now, so it is read from the Telugu catalog.
-    await page
-      .getByRole('group', { name: te['picker.label'] ?? '' })
-      .getByRole('button', { name: te['picker.country.GB'] ?? '' })
-      .click();
+    await chooseCountry(page, te['picker.country.GB'] ?? '', te['picker.label'] ?? '');
     await expect(page.getByText(label ?? '').first()).toBeVisible();
     await expect(page.locator('[lang="en"]').first()).toBeVisible();
     await expectNoAxeViolations(page);
@@ -218,12 +212,12 @@ test.describe('Hero path: Pause Gate, Check and country preview', () => {
         () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
       );
     await page.goto('/');
-    expect(await overflow()).toBeLessThanOrEqual(0);
+    await expect.poll(overflow).toBeLessThanOrEqual(0);
     await page.getByRole('button', { name: 'No, not yet' }).click();
-    expect(await overflow()).toBeLessThanOrEqual(0);
+    await expect.poll(overflow).toBeLessThanOrEqual(0);
     await page.getByRole('button', { name: 'Back', exact: true }).click();
     await pick(page, /United Kingdom/);
-    expect(await overflow()).toBeLessThanOrEqual(0);
+    await expect.poll(overflow).toBeLessThanOrEqual(0);
   });
 });
 
@@ -367,7 +361,10 @@ test.describe('Hero path: case card, complaint packet and case seal', () => {
 
     await page.getByRole('button', { name: 'Start a new case' }).click();
     await page.getByRole('button', { name: 'Clear it and start again' }).click();
-    await expect(page.getByText('Have you already sent money, an OTP or a code?')).toBeVisible();
+    // The same words are also in the hidden live region ("Now showing: ..."), so the visible heading is the target.
+    await expect(
+      page.getByRole('heading', { name: 'Have you already sent money, an OTP or a code?' }),
+    ).toBeVisible();
     await expect(page.getByRole('heading', { name: 'The first steps are done.' })).toHaveCount(0);
     await expectIndiaHelpline(page);
     expect(await page.evaluate(() => window.localStorage.getItem('clawback.case.v1'))).toBeNull();
@@ -486,14 +483,14 @@ test.describe('Hero path: case card, complaint packet and case seal', () => {
       await reachFinale(page);
       await setTextSize(page, size);
       await openCard(page);
-      expect(await horizontalOverflow(page)).toBeLessThanOrEqual(0);
+      await expect.poll(() => horizontalOverflow(page)).toBeLessThanOrEqual(0);
       await expectNoAxeViolations(page);
       await openPacket(page);
-      expect(await horizontalOverflow(page)).toBeLessThanOrEqual(0);
+      await expect.poll(() => horizontalOverflow(page)).toBeLessThanOrEqual(0);
       await expectNoAxeViolations(page);
       await backToCard(page);
       await openSeal(page);
-      expect(await horizontalOverflow(page)).toBeLessThanOrEqual(0);
+      await expect.poll(() => horizontalOverflow(page)).toBeLessThanOrEqual(0);
       await expectNoAxeViolations(page);
       await expectIndiaHelpline(page);
     });
