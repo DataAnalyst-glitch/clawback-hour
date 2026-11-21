@@ -10,6 +10,7 @@ import { ScreenHeading } from '../a11y/screen-heading';
 import type { Translate } from '../i18n/translate';
 import { ReadAloud } from '../read-aloud/read-aloud';
 import { HelplineBar } from '../ritual/helpline-bar';
+import './paper.css';
 import type { SealView } from './seal-view';
 import type { TamperDemo } from './tamper-copy';
 
@@ -48,7 +49,13 @@ export function SealScreen({
           <p className="seal-code">{view.head}</p>
           <p>{t('seal.events', { count: String(view.count) })}</p>
         </div>
-        <Button variant="secondary" onClick={onCheck} icon={<CheckIcon size={20} />}>
+        {view.code === 'OK' && (
+          <>
+            <p className="seal-stamp">{t('seal.stamp.label')}</p>
+            <p className="hint">{t('seal.stamp.note')}</p>
+          </>
+        )}
+        <Button variant="primary" onClick={onCheck} icon={<CheckIcon size={20} />}>
           {t('seal.check.cta')}
         </Button>
         {checked && (

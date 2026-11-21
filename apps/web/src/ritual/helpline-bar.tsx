@@ -33,7 +33,7 @@ export function HelplineBar({
         <p className="helpline-name">{t('ritual.helpline.label', { name: helpline.label })}</p>
         <div className="helpline-links">
           {action.kind === 'dial' ? (
-            <a className="button button-primary helpline-call" href={action.href}>
+            <a className="button helpline-call" href={action.href}>
               <PhoneIcon size={20} />
               {t('ritual.helpline.call', { number: helpline.number })}
             </a>

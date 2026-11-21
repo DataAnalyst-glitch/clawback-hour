@@ -20,6 +20,9 @@ export default defineConfig({
         deviceScaleFactor: 2,
         isMobile: true,
         hasTouch: true,
+        // axe must never run in the middle of a view transition. Only the R8.1 motion test opts back in
+        // (`test.use({ reducedMotion: 'no-preference' })` in e2e/ui-final-polish.spec.ts).
+        reducedMotion: 'reduce',
         // Use the installed Chrome when PW_CHROME_CHANNEL is set (local machines without the download).
         ...(process.env['PW_CHROME_CHANNEL'] === undefined
           ? {}

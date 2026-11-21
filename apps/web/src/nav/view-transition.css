@@ -1,0 +1,13 @@
+/* ui-final-polish R8.1, R8.2 (design C8): a short cross-fade; off when reduced motion is asked for. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 150ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none;
+  }
+}

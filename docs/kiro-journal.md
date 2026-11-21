@@ -342,3 +342,5 @@ Add a screenshot to `docs/screenshots/` whenever something notable happens.
 - 2026-11-21 (session start): active spec submission-docs, task none yet.
 - 2026-11-21, Kiro got it wrong / caught (ui-calm-polish task 5.1): the MCP tool `validate_pack` reported PASS for IN and Kiro trusted it, but the real `validatePack` rule PACK-MSG-3 failed (the `confirm` key stayed after the step was removed). Caught by the owner's test run, not by Kiro. See F-064 and the D138 dated note. Model: Auto (underlying model not shown; sub-agent spec-task-execution)
 - 2026-11-21 (session start): active spec ui-calm-polish, task none yet.
+- 2026-11-22 (session start): active spec ui-final-polish, task none yet.
+- 2026-11-22 (session start): active spec ui-final-polish, task none yet. Model: Auto (underlying model not shown)

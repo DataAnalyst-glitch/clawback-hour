@@ -59,10 +59,13 @@ test.describe('Web Shell', () => {
 
   test('foundation R13.2: no horizontal scroll at 360 px', async ({ page }) => {
     await page.goto('/');
-    const overflow = await page.evaluate(
-      () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
-    );
-    expect(overflow).toBeLessThanOrEqual(0);
+    await expect
+      .poll(() =>
+        page.evaluate(
+          () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+        ),
+      )
+      .toBeLessThanOrEqual(0);
   });
 
   test('foundation R13.10: every request goes to the page origin', async ({ page, watch }) => {

@@ -90,10 +90,12 @@ test('hero-path R1.3: unknown ticked ids do not check any box', () => {
   expect(boxes.filter((t) => /\schecked(=|\s|>)/.test(t))).toHaveLength(0);
 });
 
-test('hero-path R1.3: the Check button and the Back button are shown, and are not submit buttons', () => {
+// ui-final-polish task 1.9 (R1.1, design C1): the one Back of the Check screen is in the top bar, so the screen
+// itself draws no Back button. The Check button is still shown and is not a submit button.
+test('hero-path R1.3: the Check button is shown, with no in-screen Back, and is not a submit button', () => {
   const markup = render([], null);
   expect(markup).toContain(esc(EN['gate.check.cta'] ?? ''));
-  expect(markup).toContain(esc(EN['gate.check.back'] ?? ''));
+  expect(markup).not.toContain(`>${esc(EN['gate.check.back'] ?? '')}<`);
   expect(markup).not.toContain('type="submit"');
   expect(markup).not.toContain('<form');
 });

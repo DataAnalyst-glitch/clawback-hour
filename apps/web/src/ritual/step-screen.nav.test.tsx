@@ -124,11 +124,17 @@ test('ui-calm-polish R9.1: step 1 has no Back button', () => {
   expect(buttonsLabelled(root, text('ritual.nav.back'))).toHaveLength(0);
 });
 
-test('ui-calm-polish R9.1: step 2 and later show Back, and Back sends no command', () => {
-  for (const index of [1, 3, LAST]) {
+// ui-final-polish task 1.9 (R1.1, design C1): Back moved to the top bar (nav.top-bar, named by ritual.nav.back),
+// so StepScreen itself draws no Back button, even when an onBack handler is passed. The Back behaviour (no command,
+// same landing as Phone_Back) is covered through the real HeroApp in hero-app.home.test.tsx.
+test('ui-final-polish R1.1: no step shows an in-screen Back button; Back is in the top bar', () => {
+  for (const index of [0, 1, 3, LAST]) {
     const { root, spies } = render(index, { onBack: true });
-    press(root, text('ritual.nav.back'));
-    expect(spies.back).toBe(1);
+    expect(
+      buttonsLabelled(root, text('ritual.nav.back')),
+      `step ${String(index + 1)}`,
+    ).toHaveLength(0);
+    expect(spies.back).toBe(0);
     expect(spies.sent).toEqual([]);
   }
 });

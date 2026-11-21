@@ -1,6 +1,7 @@
-// hero-path R2.1, R2.2 (task 3.1): the country picker. Three buttons; the pressed one is the chosen country.
+// ui-final-polish R2.1 to R2.3 (task 3.5): the country chooser as radio cards. Native radios give one choice
+// and arrow-key movement. Only the selected card shows the check icon.
 import type { CountryCode } from '@clawback/packs';
-import { Button } from '@clawback/ui-kit';
+import { CheckIcon } from '@clawback/ui-kit/icons/check-icon';
 import type { Translate } from '../i18n/translate';
 import type { CountryOption } from './country-list';
 
@@ -16,24 +17,30 @@ export function CountryPicker({
   readonly onChange: (code: CountryCode) => void;
 }) {
   return (
-    <div className="picker" role="group" aria-labelledby="picker-label">
-      <p id="picker-label" className="hint">
+    <div className="picker" role="radiogroup" aria-labelledby="picker-label">
+      <p id="picker-label" className="picker-label">
         {t('picker.label')}
       </p>
       {options.map((option) => (
-        <Button
-          key={option.code}
-          variant="secondary"
-          pressed={option.code === value}
-          onClick={() => {
-            onChange(option.code);
-          }}
-        >
-          {t(`picker.country.${option.code}`)}
-          <span className="picker-note">
-            {option.full ? t('picker.full.label') : t('picker.preview.label')}
+        <label key={option.code} className="picker-card">
+          <input
+            type="radio"
+            className="picker-input"
+            name="country"
+            value={option.code}
+            checked={option.code === value}
+            onChange={() => {
+              onChange(option.code);
+            }}
+          />
+          <span className="picker-text">
+            {t(`picker.country.${option.code}`)}
+            <span className="picker-note">
+              {option.full ? t('picker.full.label') : t('picker.preview.label')}
+            </span>
           </span>
-        </Button>
+          {option.code === value && <CheckIcon size={24} />}
+        </label>
       ))}
     </div>
   );

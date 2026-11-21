@@ -6,7 +6,7 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { describe, expect, test } from 'vitest';
+import { afterEach, describe, expect, test, vi } from 'vitest';
 import config from './vite.config';
 
 const WEB = fileURLToPath(new URL('.', import.meta.url));
@@ -152,5 +152,111 @@ describe('evidence-extractor R9.4: the token is read only in development', () =>
       .filter((file) => /dev-debug-token/.test(stripComments(readFileSync(file, 'utf8'))))
       .map(slash);
     expect(offenders).toEqual([]);
+  });
+});
+
+// ui-final-polish R5.5, design C5: socialMetaPlugin fills the image meta tags. Link previews need an absolute
+// image URL, so the plugin builds one from URL (set by Netlify at build) or VITE_SITE_URL. With neither set it keeps
+// the relative path and prints one calm warning line. The config is imported again after the environment is set,
+// so the test holds whether the plugin reads the environment when it is created or when the hook runs.
+// Expected red until task 3.4 adds the plugin.
+describe('ui-final-polish R5.5: socialMetaPlugin', () => {
+  const SAVED = { URL: process.env.URL, VITE_SITE_URL: process.env.VITE_SITE_URL };
+  const PAGE = [
+    '<!doctype html><html><head>',
+    '<meta property="og:image" content="/share.png" />',
+    '<meta name="twitter:image" content="/share.png" />',
+    '<meta property="og:url" content="/" />',
+    '</head><body></body></html>',
+  ].join('\n');
+
+  afterEach(() => {
+    for (const [key, value] of Object.entries(SAVED)) {
+      if (value === undefined) Reflect.deleteProperty(process.env, key);
+      else process.env[key] = value;
+    }
+    vi.restoreAllMocks();
+    vi.resetModules();
+  });
+
+  function setEnv(url: string | undefined, siteUrl: string | undefined): void {
+    for (const [key, value] of [
+      ['URL', url],
+      ['VITE_SITE_URL', siteUrl],
+    ] as const) {
+      if (value === undefined) Reflect.deleteProperty(process.env, key);
+      else process.env[key] = value;
+    }
+  }
+
+  async function runPlugin(): Promise<{ html: string; lines: number }> {
+    vi.resetModules();
+    const fresh = (await import('./vite.config')).default;
+    const plugin = flatten(fresh.plugins).find(
+      (p) =>
+        typeof p === 'object' && p !== null && /social/i.test(String(Reflect.get(p, 'name') ?? '')),
+    );
+    expect(plugin, 'a plugin whose name holds "social"').toBeDefined();
+    const hook: unknown = Reflect.get(plugin as object, 'transformIndexHtml');
+    const handler: unknown =
+      typeof hook === 'object' && hook !== null ? Reflect.get(hook, 'handler') : hook;
+    expect(typeof handler).toBe('function');
+    const warn = vi.fn();
+    const spies = (['warn', 'log', 'info', 'error'] as const).map((m) =>
+      vi.spyOn(console, m).mockImplementation(() => undefined),
+    );
+    const ctx = { warn, error: vi.fn(), info: vi.fn() };
+    const result: unknown = await Reflect.apply(
+      handler as (...args: unknown[]) => unknown,
+      Object.assign(Object.create(null) as object, ctx),
+      [PAGE, { path: '/index.html', filename: 'index.html' }],
+    );
+    const html =
+      typeof result === 'string'
+        ? result
+        : typeof result === 'object' && result !== null && 'html' in result
+          ? String(result.html)
+          : PAGE + JSON.stringify(result ?? []);
+    const lines =
+      warn.mock.calls.length + spies.reduce((sum, spy) => sum + spy.mock.calls.length, 0);
+    return { html, lines };
+  }
+
+  const content = (html: string, key: string): string | undefined => {
+    for (const m of html.matchAll(/<meta\b([^>]*)>/gi)) {
+      const attrs = m[1] ?? '';
+      if (new RegExp(`(property|name)="${key}"`).test(attrs))
+        return /content="([^"]*)"/.exec(attrs)?.[1];
+    }
+    return undefined;
+  };
+
+  test('ui-final-polish R5.5: URL set gives an absolute og:image and twitter:image, and no warning', async () => {
+    setEnv('https://clawback.example.test', undefined);
+    const { html, lines } = await runPlugin();
+    expect(content(html, 'og:image')).toBe('https://clawback.example.test/share.png');
+    expect(content(html, 'twitter:image')).toBe('https://clawback.example.test/share.png');
+    expect(lines).toBe(0);
+  });
+
+  test('ui-final-polish R5.5: a trailing slash on URL does not double the slash', async () => {
+    setEnv('https://clawback.example.test/', undefined);
+    const { html } = await runPlugin();
+    expect(content(html, 'og:image')).toBe('https://clawback.example.test/share.png');
+  });
+
+  test('ui-final-polish R5.5: VITE_SITE_URL is used when URL is not set', async () => {
+    setEnv(undefined, 'https://site.example.test');
+    const { html, lines } = await runPlugin();
+    expect(content(html, 'og:image')).toBe('https://site.example.test/share.png');
+    expect(lines).toBe(0);
+  });
+
+  test('ui-final-polish R5.5: neither set keeps the relative path and prints exactly one warning line', async () => {
+    setEnv(undefined, undefined);
+    const { html, lines } = await runPlugin();
+    expect(content(html, 'og:image')).toBe('/share.png');
+    expect(content(html, 'twitter:image')).toBe('/share.png');
+    expect(lines).toBe(1);
   });
 });

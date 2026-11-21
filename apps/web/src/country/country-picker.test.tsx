@@ -31,16 +31,19 @@ function render(value: 'IN' | 'GB' | 'US', options: readonly CountryOption[] = O
   );
 }
 
+// ui-final-polish R2.2 (task 1.2): a country is now a radio card, a label that holds an input[type=radio].
+// `attrs` are the attributes of that radio input, `inner` is the text of the card.
 interface ButtonInfo {
   readonly attrs: string;
   readonly inner: string;
 }
 
 function buttons(markup: string): ButtonInfo[] {
-  return [...markup.matchAll(/<button\b([^>]*)>([\s\S]*?)<\/button>/g)].map((m) => ({
-    attrs: m[1] ?? '',
-    inner: m[2] ?? '',
-  }));
+  return [...markup.matchAll(/<label\b[^>]*>([\s\S]*?)<\/label>/g)].flatMap((m) => {
+    const inner = m[1] ?? '';
+    const input = /<input\b([^>]*type="radio"[^>]*)\/?>/.exec(inner);
+    return input === null ? [] : [{ attrs: input[1] ?? '', inner }];
+  });
 }
 
 function buttonFor(markup: string, code: 'IN' | 'GB' | 'US'): ButtonInfo {
@@ -70,17 +73,18 @@ test('hero-path R2.1: the buttons are in the order India, United Kingdom, United
 test('hero-path R2.1: the buttons sit in a group labelled by picker.label', () => {
   const markup = render('IN');
   expect(markup).toContain(esc(EN['picker.label'] ?? ''));
-  expect(markup).toMatch(/role="group"|<fieldset/);
+  expect(markup).toMatch(/role="radiogroup"/);
 });
 
 test.each(['IN', 'GB', 'US'] as const)(
-  'hero-path R2.1: only %s is pressed when it is selected',
+  'hero-path R2.1: only %s is checked when it is selected',
   (value) => {
     const markup = render(value);
+    expect(markup).not.toContain('aria-pressed');
     for (const code of ['IN', 'GB', 'US'] as const) {
       const attrs = buttonFor(markup, code).attrs;
-      expect(attrs.includes('aria-pressed="true"'), `${code} true`).toBe(code === value);
-      expect(attrs.includes('aria-pressed="false"'), `${code} false`).toBe(code !== value);
+      expect(/\schecked(=""|\s|$)/.test(` ${attrs}`), `${code} checked`).toBe(code === value);
+      expect(attrs.includes(`value="${code}"`), `${code} value`).toBe(true);
     }
   },
 );

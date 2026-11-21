@@ -47,7 +47,7 @@ export function NewCaseControl({
         {t('ritual.newCase.title')}
       </h2>
       <p>{t('ritual.newCase.body')}</p>
-      <button type="button" className="button" onClick={onConfirm}>
+      <button type="button" className="button button-secondary" onClick={onConfirm}>
         {t('ritual.newCase.confirm')}
       </button>
       <button

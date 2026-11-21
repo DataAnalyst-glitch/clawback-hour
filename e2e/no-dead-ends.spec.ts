@@ -5,7 +5,7 @@
 // English labels come from design.md Component 9 ("Copy"). Stepper dot names are
 // "Step <i> of <n>, <state>" with the states "done", "you are here" and "not done yet".
 import type { Locator, Page } from '@playwright/test';
-import { expect, expectNoAxeViolations, test } from './fixtures';
+import { chooseCountry, expect, expectNoAxeViolations, test } from './fixtures';
 
 const REFERENCE = '123456789012';
 const ACK = 'ACK-77-AB';
@@ -161,10 +161,7 @@ test.describe('ui-calm-polish R9: no dead ends', () => {
     });
 
     await test.step('United Kingdom preview', async () => {
-      await page
-        .getByRole('group', { name: 'Country' })
-        .getByRole('button', { name: /United Kingdom/ })
-        .click();
+      await chooseCountry(page, /United Kingdom/);
       await expectControl(page, 'GB preview', 'Back to India');
       const bar = page.getByTestId('helpline');
       await expect(bar).toBeVisible();
@@ -174,10 +171,7 @@ test.describe('ui-calm-polish R9: no dead ends', () => {
     });
 
     await test.step('United States preview', async () => {
-      await page
-        .getByRole('group', { name: 'Country' })
-        .getByRole('button', { name: /United States/ })
-        .click();
+      await chooseCountry(page, /United States/);
       await expectControl(page, 'US preview', 'Back to India');
       await expect(page.locator(`a[href="${IC3_URL}"]`).first()).toBeVisible();
       await expect(
@@ -302,34 +296,48 @@ test.describe('ui-calm-polish R9: no dead ends', () => {
     const dots = stepper(page);
     const items = dots.getByRole('listitem');
     await expect(items).toHaveCount(TOTAL);
-    const boxes = await items.evaluateAll((els) =>
-      els.map((el) => {
-        const b = el.getBoundingClientRect();
-        return { y: b.y, width: b.width, height: b.height, right: b.right };
-      }),
-    );
-    expect(boxes).toHaveLength(TOTAL);
     const viewport = page.viewportSize();
-    for (const box of boxes) {
-      expect(Math.abs(box.y - (boxes[0]?.y ?? 0))).toBeLessThanOrEqual(1);
-      expect(box.width).toBeGreaterThanOrEqual(48);
-      expect(box.height).toBeGreaterThanOrEqual(48);
-      expect(box.right).toBeLessThanOrEqual(viewport?.width ?? 360);
-    }
-    expect(
-      await page.evaluate(
-        () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
-      ),
-    ).toBeLessThanOrEqual(0);
+    // Polled until the layout is stable: the first read after A++ can still be mid-reflow on a slower machine.
+    await expect
+      .poll(async () => {
+        const boxes = await items.evaluateAll((els) =>
+          els.map((el) => {
+            const b = el.getBoundingClientRect();
+            return { y: b.y, width: b.width, height: b.height, right: b.right };
+          }),
+        );
+        const first = boxes[0]?.y ?? 0;
+        return (
+          boxes.length === TOTAL &&
+          boxes.every(
+            (box) =>
+              Math.abs(box.y - first) <= 1 &&
+              box.width >= 48 &&
+              box.height >= 48 &&
+              box.right <= (viewport?.width ?? 360),
+          )
+        );
+      })
+      .toBe(true);
+    await expect
+      .poll(() =>
+        page.evaluate(
+          () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+        ),
+      )
+      .toBeLessThanOrEqual(0);
 
     // done dots are buttons (3), the current dot is not a button, not-yet dots are not buttons
     await expect(dots.getByRole('button')).toHaveCount(3);
     for (let i = 1; i <= 3; i += 1) {
       const dot = dots.getByRole('button', { name: dotName(i, STATE.done), exact: true });
       await expect(dot).toBeVisible();
-      const box = await dot.boundingBox();
-      expect(box?.width ?? 0).toBeGreaterThanOrEqual(48);
-      expect(box?.height ?? 0).toBeGreaterThanOrEqual(48);
+      await expect
+        .poll(async () => (await dot.boundingBox())?.width ?? 0)
+        .toBeGreaterThanOrEqual(48);
+      await expect
+        .poll(async () => (await dot.boundingBox())?.height ?? 0)
+        .toBeGreaterThanOrEqual(48);
     }
     const current = dots.locator('[aria-current="step"]');
     await expect(current).toHaveCount(1);
@@ -412,8 +420,12 @@ test.describe('ui-calm-polish R9: no dead ends', () => {
     expect(await page.evaluate(() => window.history.length)).toBe(length);
     await expect(page.getByRole('alert')).toHaveCount(0);
     await expect(page.getByText(/press back again|leave the app|are you sure/i)).toHaveCount(0);
-    // No Back button on step 1 (R9.1: Back is for the steps after the first).
-    await expect(backButton(page)).toHaveCount(0);
+    // ui-final-polish R1.1 (design C1): Back now lives in the top bar on every step, step 1 included (it opens the
+    // start, like Home). There is exactly one Back, and it is inside nav.top-bar, never in the step itself.
+    await expect(backButton(page)).toHaveCount(1);
+    await expect(
+      page.locator('nav.top-bar').getByRole('button', { name: 'Back', exact: true }),
+    ).toHaveCount(1);
     await expectControl(page, 'step 1', 'Done, next step');
   });
 
