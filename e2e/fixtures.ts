@@ -7,10 +7,80 @@ import { expect, test as base, type Page } from '@playwright/test';
 
 export const AXE_TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'] as const;
 
+type AxeResults = Awaited<ReturnType<AxeBuilder['analyze']>>;
+type AxeNode = AxeResults['violations'][number]['nodes'][number];
+
+/** The plain CSS selector of an axe node, or null when it is inside an iframe or a shadow root. */
+function plainSelector(node: AxeNode): string | null {
+  const parts = node.target;
+  if (parts.length !== 1) return null;
+  const only = parts[0];
+  return typeof only === 'string' ? only : null;
+}
+
+/** Scrolls the element to the centre of the viewport at once, and waits until its position stops moving. */
+async function centre(page: Page, selector: string): Promise<void> {
+  const target = page.locator(selector).first();
+  await target.evaluate((el) => {
+    el.scrollIntoView({ block: 'center', inline: 'nearest', behavior: 'instant' });
+  });
+  let last = Number.NaN;
+  await expect
+    .poll(async () => {
+      const top = await target.evaluate((el) => Math.round(el.getBoundingClientRect().top));
+      const stable = top === last;
+      last = top;
+      return stable;
+    })
+    .toBe(true);
+}
+
+/**
+ * Re-checks one target-size node that axe reported as "partially obscured".
+ *
+ * Why: the helpline bar is fixed at the bottom of the screen (and the top bar is sticky at normal and large text).
+ * When a test scrolls (for example Playwright scrolling a clicked button into view), a control can end up exactly
+ * on the edge of a bar. CI on Linux saw a check box with "smallest space is 24px by 0.6px" for that reason. That
+ * is the geometry of one scroll position, not the size of the control: a person scrolls to the control or Tab moves
+ * to it, and scroll-padding (app.css) keeps a focused control clear of both bars. So the node is scrolled to the
+ * centre of the viewport and axe runs again with the same tags, limited to that node. The violation is reported
+ * only if the same rule still fails there. No rule is disabled and no node is excluded: a real size or spacing
+ * problem still fails, because it fails in the centre too.
+ *
+ * Example: a 24 by 24 check box half under the bar fails the first pass and passes in the centre, so it is not
+ * reported. A 10 by 10 check box fails in both places and is reported.
+ */
+async function stillFailsWhenCentred(page: Page, ruleId: string, node: AxeNode): Promise<boolean> {
+  const selector = plainSelector(node);
+  if (selector === null) return true;
+  if ((await page.locator(selector).count()) !== 1) return true;
+  await centre(page, selector);
+  const again = await new AxeBuilder({ page })
+    .include(selector)
+    .withTags([...AXE_TAGS])
+    .analyze();
+  return again.violations.some((v) => v.id === ruleId && v.nodes.length > 0);
+}
+
 export async function expectNoAxeViolations(page: Page): Promise<void> {
   const results = await new AxeBuilder({ page }).withTags([...AXE_TAGS]).analyze();
+  const scrollY = await page.evaluate(() => window.scrollY);
+  const violations: { readonly id: string; readonly nodes: AxeNode[] }[] = [];
+  for (const v of results.violations) {
+    const nodes: AxeNode[] = [];
+    for (const n of v.nodes) {
+      const obscured =
+        v.id === 'target-size' && (n.failureSummary ?? '').includes('partially obscured');
+      if (!obscured || (await stillFailsWhenCentred(page, v.id, n))) nodes.push(n);
+    }
+    if (nodes.length > 0) violations.push({ id: v.id, nodes });
+  }
+  // Put the page back where the test left it, so the next step starts from the same scroll position.
+  await page.evaluate((y) => {
+    window.scrollTo({ top: y, behavior: 'instant' });
+  }, scrollY);
   // Each node's target and failureSummary are printed, so a CI log shows which element failed and why.
-  const summary = results.violations.map((v) => {
+  const summary = violations.map((v) => {
     const nodes = v.nodes
       .map(
         (n) =>
