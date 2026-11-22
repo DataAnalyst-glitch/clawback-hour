@@ -91,3 +91,12 @@ Task notes for every task: Kiro features used = this spec's requirement IDs, ste
     - _Requirements: 14.3, 14.4_
   - [ ] 12.3 Record in the spec note and the journal that foundation R1.5 no longer applies to the GATE-WORDS check. Mark "awaiting owner run" until the Owner pastes green Check stage lines.
     - _Requirements: 14.5, 14.6_
+
+## Status, 22 Nov 2026 (closeout run, main chat; nothing run by an agent)
+
+- Tasks 5 to 7: written (KIRO_USAGE, ARCHITECTURE, RELIABILITY, PRIVACY, ACCESSIBILITY, README, JUDGES.md). Awaiting owner run (`$env:CLAWBACK_HYGIENE_NO_GIT='1'; npm.cmd run check`).
+- Task 8: `lint_copy` PASS on the README prose; night-watch, count-architect, grim-judge and the safety-review skill ran; reports in `docs/evidence/reviews/closeout-2026-11-22-*.md`. A final review ran after tasks 9 to 12.
+- Task 9: the owner started phase 2 on 22 Nov 2026 and confirmed the private copy of the planning files (owner statement in the closeout prompt).
+- Task 10: the 8 planning files and the overnight scribe draft are deleted; `docs/AFTER_HACKATHON.md` is now `docs/ROADMAP.md`; references were fixed in public files outside `docs/evidence/`. This spec's own text still names the old files, because it describes the deletion. References inside existing `docs/evidence/` files were not edited and are listed for the owner.
+- Task 11: clean scan done by search (secrets, markers, promises, Kiro limits). No secret found. Result recorded in the journal.
+- Task 12: the GATE-WORDS list, its helper and its tests were removed from `scripts/hygiene.mjs` and `scripts/hygiene.test.ts` (owner's written yes, 21 Nov 2026, D-A). The main chat made both edits, not `pumpkin-smith` and `web-weaver`, to save credits. Foundation R1.5 no longer applies to the GATE-WORDS check. Awaiting owner run; commit these two files on their own.

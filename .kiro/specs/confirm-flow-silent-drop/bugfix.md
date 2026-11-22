@@ -18,7 +18,7 @@ Each requirement has one criterion, so every ID ends in ".1". The ".1" form is w
 
 Steering that applies and is not restated here: `.kiro/steering/ai-boundaries.md` (the model proposes, the code disposes), `.kiro/steering/safety.md` (calm screens, no secrets), `.kiro/steering/tone.md` (copy), `.kiro/steering/i18n.md` (catalog keys in en and te).
 
-Out of scope, recorded as T-246 and T-247 in `docs/TODO.md` and not part of the criteria below:
+Out of scope, recorded as T-246 and T-247 in the planning list and not part of the criteria below:
 - A reload loses the amount, bank and UPI values (T-246).
 - The "Incident description" field has no Complaint Packet mapping (T-247).
 

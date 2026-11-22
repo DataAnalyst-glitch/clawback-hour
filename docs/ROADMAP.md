@@ -48,3 +48,7 @@ The D115(b) list minus the two items D121 keeps (Reply Decoder D50 on-device, In
 ## Known limitation (owner decision, 20 Nov 2026; D135)
 
 A masked placeholder such as "OTP ••••" stays confirmable, per C21. This is a known limitation and stays as it is for the hackathon.
+
+## Add official sources to the India pack (owner decision, 22 Nov 2026; D142)
+
+The items marked "needs-official-url" in `packages/packs/in.json` are accepted as clearly labelled general guidance for this submission: the steps "tell", "evidence" and "save-ack", the "report as soon as possible" deadline, the scam fact cards and the packet field list. After the hackathon, add an official source and date to each one.

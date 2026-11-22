@@ -1,7 +1,7 @@
 // Tests for the clawback-pack-validator MCP server (D114, T-126). Written before the code.
 // Title slug: hygiene (GATE-TITLE) accepts "<kebab-slug> R<x.y>:". No spec exists for this server, so
 // the nearest existing slug, country-packs, is used: R9.3 (issues are a rule id and a path, never a
-// value), R4.1 (deadlines), R1.1 (sources). The choice is recorded in docs/TODO.md.
+// value), R4.1 (deadlines), R1.1 (sources). The choice is recorded in docs/DECISIONS.md.
 // Oracles are written here: ages come from Date arithmetic, banned-phrase indexes from indexOf.
 import fc from 'fast-check';
 import { getPack, validatePack, type CountryCode, type Pack } from '@clawback/packs';

@@ -13,7 +13,7 @@ Public-safe planning note. It adds no feature and no scope.
 5. MCP tools get_official_helpline and verify_contact, and the Power (T-216, D123).
 
 Tier 1.5 and Tier 2 start only if credits remain after the 24 Nov Go/No-Go.
-The cut order stays as in `docs/TODO.md`, section "Master cut order".
+The cut order stays as in the planning list, section "Master cut order".
 
 ## Gates per change
 - Spec first.

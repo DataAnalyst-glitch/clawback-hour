@@ -1,6 +1,6 @@
 // Machine check of the Kiro config files and the workflow recipe (T-128, D104, D112, D114).
 // It reads files only. Title slug: no spec owns this check, so the hygiene gate (GATE-TITLE) is met
-// with the existing slug "foundation"; the choice is recorded in docs/TODO.md.
+// with the existing slug "foundation"; the choice is recorded in docs/DECISIONS.md.
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';

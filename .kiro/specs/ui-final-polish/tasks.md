@@ -90,8 +90,9 @@ Kiro features used across the plan: spec task with requirement IDs; steering (to
     - Agent: `web-weaver`. Verify (owner): `npx.cmd vitest run apps/web/src` then `npx.cmd playwright test`
     - _Requirements: R7.4_
 
-- [~] 2. Checkpoint: tests are red for the right reasons
+- [x] 2. Checkpoint: tests are red for the right reasons
   - The owner expects failures only from missing code or missing files. `npm.cmd run typecheck` lists only missing exports and props. Ask the owner if anything else fails.
+  - Status, 22 Nov 2026: closed as owner-done. No red-run output was recorded in this spec; the check is superseded by the green CI run of PR #62 (3125 unit, 161 e2e; owner report).
 
 - [x] 3. Waves 1 to 5: write the code (agent `pumpkin-smith`, never edits a test file)
   - [x] 3.1 Top bar model, component and icon (R1), wave 1
@@ -159,9 +160,9 @@ Kiro features used across the plan: spec task with requirement IDs; steering (to
     - _Requirements: R1.6, R6.2, R8.3_
 
   - [x] 5.2 Records draft (R9)
-    - `ghost-scribe` writes one file, `docs/evidence/overnight/2026-11-22-scribe.md`, with ready-to-paste text for: (0) a list of every new `te` key (`nav.bar.*`, `install.*`, `seal.stamp.*` and any other added key), each marked "AI draft, owner review", for the owner's native review; (a) the next decision line for `docs/DECISIONS.md` (read its end for the next free number; the last one read this session is D139) recording that ui-final-polish is the last code work, a scope-lock exception under D102, and the Freeze rule of R9.2; (b) the note for `docs/TODO.md`; (c) a journal line, a friction-log line if something went wrong, and a `KIRO_USAGE` row, each ending with the "Model: ..." field and "Est. Credits Used: pending". The agent may write only that overnight file, so the main Kiro session or the owner pastes the text into `docs/DECISIONS.md`, `docs/TODO.md` and the other records with an edit tool (not a shell replace, F-024).
-    - Files: `docs/evidence/overnight/2026-11-22-scribe.md`; then `docs/DECISIONS.md`, `docs/TODO.md` (pasted).
-    - Agent: `ghost-scribe`. Verify (owner): `Select-String -Path docs/DECISIONS.md -Pattern "ui-final-polish"` and `Select-String -Path docs/TODO.md -Pattern "Freeze"`
+    - `ghost-scribe` writes one file, `docs/evidence/overnight/2026-11-22-scribe.md`, with ready-to-paste text for: (0) a list of every new `te` key (`nav.bar.*`, `install.*`, `seal.stamp.*` and any other added key), each marked "AI draft, owner review", for the owner's native review; (a) the next decision line for `docs/DECISIONS.md` (read its end for the next free number; the last one read this session is D139) recording that ui-final-polish is the last code work, a scope-lock exception under D102, and the Freeze rule of R9.2; (b) the note for the planning list; (c) a journal line, a friction-log line if something went wrong, and a `KIRO_USAGE` row, each ending with the "Model: ..." field and "Est. Credits Used: pending". The agent may write only that overnight file, so the main Kiro session or the owner pastes the text into `docs/DECISIONS.md`, the planning list and the other records with an edit tool (not a shell replace, F-024).
+    - Files: `docs/evidence/overnight/2026-11-22-scribe.md`; then `docs/DECISIONS.md`, the planning list (pasted).
+    - Agent: `ghost-scribe`. Verify (owner): `Select-String -Path docs/DECISIONS.md -Pattern "ui-final-polish"` and `Select-String -Path the planning list -Pattern "Freeze"`
     - _Requirements: R9.1, R9.2_
 
   - [x] 5.3 Final sweep
@@ -169,15 +170,16 @@ Kiro features used across the plan: spec task with requirement IDs; steering (to
     - Agent: `web-weaver` for tests, `pumpkin-smith` for source. Verify (owner): `Select-String -Path e2e,apps,packages -Pattern "aria-pressed|icon-192|icon-512|rel=.icon" -Recurse -Exclude node_modules,dist` then `npm.cmd run typecheck` then `$env:CLAWBACK_HYGIENE_NO_GIT='1'; npm.cmd run check`
     - _Requirements: R7.4_
 
-- [ ] 6. Wave 7: final review and the Freeze
+- [x] 6. Wave 7: final review and the Freeze
   - [x] 6.1 Safety review
     - Run the `safety-review` skill on the new copy, `top-app-bar.tsx`, `install-button.tsx`, the Seal_Stamp copy and the share-image story line: no blame, no fear, no promise of recovery, no "safe", Home never deletes, the helpline stays reachable with the Top_Bar present, no identifier on the share image. End with PASS or FAIL.
     - Agent: skill `safety-review` (a reviewer, not the builder). Verify (owner): read the verdict, then `npm.cmd run check:ci`.
     - _Requirements: R1.3, R5.4, R6.2_
 
-  - [~] 6.2 Start the Freeze
+  - [x] 6.2 Start the Freeze
     - The owner runs `npm.cmd run check:ci`, pastes the output, commits and pushes. From then on only a fix for a failing check, a failing test or a safety or legal finding is accepted, each with the owner's yes (R9.2).
     - Agent: none (owner). Verify (owner): the CI run is green.
+    - Status, 22 Nov 2026: done by the owner. PR #62 merged to dev, CI green (3125 unit tests, 161 e2e tests; owner report). The Freeze holds from 22 Nov 2026 (D140). Two fixes came after the first CI runs, in vibe chats (PR #61 and PR #62), see `docs/kiro-journal.md` "Spec-driven vs vibe coding".
     - _Requirements: R9.1, R9.2_
 
 ## Notes

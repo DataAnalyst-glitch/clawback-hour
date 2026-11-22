@@ -62,7 +62,7 @@ read from a file. No number is typed in as a claim.
    length computed from the text.
 6. THE Lab SHALL show a pass or fail mark per preset in words ("Masked" or "Not masked"), never colour alone.
 7. THE Lab SHALL NOT store, copy, send or log any preset text.
-8. THE Lab SHALL NOT accept free text in this version. Free paste is listed in `docs/AFTER_HACKATHON.md`.
+8. THE Lab SHALL NOT accept free text in this version. Free paste is listed in `docs/ROADMAP.md`.
 
 ### Requirement 3: The Seal, tamper check (D63)
 
