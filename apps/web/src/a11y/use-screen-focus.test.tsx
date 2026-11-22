@@ -7,7 +7,7 @@
 import fc from 'fast-check';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
-import { beforeEach, expect, test, vi } from 'vitest';
+import { afterEach, beforeEach, expect, test, vi } from 'vitest';
 import { fcConfig } from '../../../../test/fc';
 import { AnnouncerProvider } from './announcer';
 import { useScreenFocus } from './use-screen-focus';
@@ -140,6 +140,72 @@ test('inclusive-ui R3.3: for any sequence of screen ids, focus moves once per ch
         let changes = 0;
         for (let i = 1; i < ids.length; i += 1) if (ids[i] !== ids[i - 1]) changes += 1;
         expect(runtime.state.focusCalls).toBe(changes);
+      },
+    ),
+    fcConfig(),
+  );
+}, 60_000);
+
+// ui-calm-polish task 1.8 (R9.7): after focus moves to the new heading the page scrolls to the top, once per screen
+// change, never on the first render, and never when window.scrollTo is missing (the test project has no DOM).
+// Expected RED until task 3.15 (useScreenFocus has no scroll yet). The stand-in window is set per test.
+afterEach(() => {
+  vi.unstubAllGlobals();
+});
+
+function stubScroll(): { readonly calls: { args: unknown[]; focusAtCall: number }[] } {
+  const calls: { args: unknown[]; focusAtCall: number }[] = [];
+  vi.stubGlobal('window', {
+    scrollTo: (...args: unknown[]) => {
+      calls.push({ args, focusAtCall: runtime.state.focusCalls });
+    },
+  });
+  return { calls };
+}
+
+test('ui-calm-polish R9.7: the first render does not scroll, a new screen id scrolls to (0, 0) after focus', () => {
+  const { calls } = stubScroll();
+  render('step:a');
+  expect(calls).toEqual([]);
+  render('step:b');
+  expect(calls).toHaveLength(1);
+  expect(calls[0]?.args).toEqual([0, 0]);
+  expect(calls[0]?.focusAtCall).toBe(1);
+});
+
+test('ui-calm-polish R9.7: the same screen id does not scroll again, and the scroll is instant (no options object)', () => {
+  const { calls } = stubScroll();
+  render('step:a');
+  render('step:a');
+  render('step:b');
+  render('step:b');
+  expect(calls).toHaveLength(1);
+  expect(calls[0]?.args).toHaveLength(2);
+});
+
+test('ui-calm-polish R9.7: with no window.scrollTo the hook still moves focus and does not throw', () => {
+  vi.stubGlobal('window', {});
+  render('step:a');
+  expect(() => render('step:b')).not.toThrow();
+  expect(runtime.state.focusCalls).toBe(1);
+});
+
+test('ui-calm-polish R9.7: for any sequence of screen ids the scroll count equals the focus count', () => {
+  fc.assert(
+    fc.property(
+      fc.array(fc.oneof(fc.constantFrom(...ID_EDGE), fc.string({ maxLength: 6 })), {
+        minLength: 1,
+        maxLength: 15,
+      }),
+      (ids) => {
+        runtime.reset();
+        const { calls } = stubScroll();
+        for (const id of ids) render(id);
+        expect(calls).toHaveLength(runtime.state.focusCalls);
+        calls.forEach((call, index) => {
+          expect(call.args).toEqual([0, 0]);
+          expect(call.focusAtCall).toBe(index + 1);
+        });
       },
     ),
     fcConfig(),

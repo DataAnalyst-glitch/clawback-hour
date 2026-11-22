@@ -283,7 +283,8 @@ test('inclusive-ui R5.5: no new en or te string contains a banned spooky word', 
 
 test('inclusive-ui R5.5: no ui-kit icon file name contains a banned spooky word', () => {
   const icons = walk(join(UI_KIT, 'icons'), ['.tsx']);
-  expect(icons.length).toBe(10);
+  // ui-final-polish R1.1 (task 3.1) added home-icon.tsx for the top bar Home button: 10 icons became 11.
+  expect(icons.length).toBe(11);
   for (const file of icons) {
     const name = file.replaceAll('\\', '/').split('/').at(-1) ?? '';
     for (const word of BANNED)

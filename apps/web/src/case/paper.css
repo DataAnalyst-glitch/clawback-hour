@@ -1,0 +1,33 @@
+/* ui-final-polish R6 (design C6): soft paper look and the seal stamp. Tokens only, no image, no motion. */
+.paper {
+  background: var(--color-panel);
+  color: var(--color-moon);
+  border: 1px solid var(--color-mist);
+  border-radius: var(--radius-1);
+  padding: var(--space-4);
+  box-shadow: 0 1px 3px var(--color-mist);
+}
+
+.seal-stamp {
+  display: inline-block;
+  margin: var(--space-3) 0;
+  padding: var(--space-2) var(--space-4);
+  border: 4px double var(--color-flame);
+  border-radius: var(--radius-1);
+  color: var(--color-flame);
+  font-weight: 700;
+}
+
+@media print {
+  .top-bar,
+  .helpline,
+  /* !important: rules such as `section > .button { display: flex }` are more specific than `.button`. */
+  .button {
+    display: none !important;
+  }
+
+  .seal-stamp {
+    border-color: var(--color-moon);
+    color: var(--color-moon);
+  }
+}

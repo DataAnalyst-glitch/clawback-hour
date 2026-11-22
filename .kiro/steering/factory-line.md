@@ -33,10 +33,10 @@ A real PASS needs a green CI run. A task whose Verify line needs a run is "imple
 ## Standing compliance gates (owner-approved 16 Nov 2026)
 Process only (D105). These gates apply to every spec step, before and after the build.
 1. **Pre-flight, before any spec step.**
-   - Read the Locked calendar and the Master plan in `docs/TODO.md`. State in one line which calendar day and which T-IDs the step belongs to. If it is not today's step, stop and ask the owner.
-   - Check the step against D1 to D105 and the scope lock D102. New ideas go to `docs/AFTER_HACKATHON.md`.
+   - Read the Locked calendar and the Master plan in the planning list (removed at closeout; see git history). State in one line which calendar day and which T-IDs the step belongs to. If it is not today's step, stop and ask the owner.
+   - Check the step against D1 to D105 and the scope lock D102. New ideas go to `docs/ROADMAP.md`.
    - Name the Kiroween requirement and which of the five judging criteria the step helps. Say whether it also feeds the Hybrid AI track.
-   - Check the Master cut order in `docs/TODO.md`. Never start a lower-priority item first.
+   - Check the Master cut order in the planning list (removed at closeout; see git history). Never start a lower-priority item first.
 2. **Test rules.**
    - Every property test over arbitrary data includes edge-value inputs: negative zero, NaN, positive and negative Infinity, the empty string, objects with an empty key, `__proto__` and `constructor` keys, very long strings, unicode and emoji, and empty and deeply nested arrays.
    - Snapshot and comparison helpers stay exact for those values. Use `structuredClone`, never a JSON round trip.
@@ -61,7 +61,7 @@ Every final answer of every agent ends with this block, filled with real values.
 Gate check
 - Calendar day and master-plan step: <date, step>
 - T-IDs: <list>
-- Decisions checked (D1-D109 and scope lock D102): <ok, or the conflict>
+- Decisions checked (latest D in docs/DECISIONS.md and scope lock D102): <ok, or the conflict>
 - Kiroween requirement and criterion helped: <text>
 - Hybrid AI track link: <T-ID, or "none">
 - Master cut order: <ok, or the conflict>
@@ -70,7 +70,7 @@ Gate check
 ```
 
 Rules:
-- (a) The first action of every session is to read the Locked calendar, the Master plan and the Hybrid AI track sections of `docs/TODO.md`, and the D100 to D109 entries of `docs/DECISIONS.md`, even when the prompt names other files.
+- (a) The first action of every session is to read the Locked calendar, the Master plan and the Hybrid AI track sections of the planning list (removed at closeout; see git history), and the D100 to D109 entries of `docs/DECISIONS.md`, even when the prompt names other files.
 - (b) If the step is not today's step, or a decision or the scope lock conflicts, stop and ask the owner.
 - (c) The owner rejects any answer without the block.
 - (d) Files are edited only with edit tools, never with a shell batch replace (F-024).

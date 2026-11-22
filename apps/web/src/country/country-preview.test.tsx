@@ -174,12 +174,14 @@ test('hero-path R2.5: a pack with a needs-official-url item never shows that ite
   expect(markup).toContain('Report Fraud phone line');
 });
 
-test('hero-path R2.4: the Back button and the picker are on the preview, with the country pressed', () => {
+test('hero-path R2.4: the Back button and the picker are on the preview, with the country checked', () => {
   expect(GB).toContain(esc(EN['preview.back'] ?? ''));
   expect(GB).toContain(esc(EN['picker.label'] ?? ''));
-  const pressed = [...GB.matchAll(/<button\b[^>]*aria-pressed="true"[^>]*>[\s\S]*?<\/button>/g)];
-  expect(pressed).toHaveLength(1);
-  expect(pressed[0]?.[0]).toContain(esc(EN['picker.country.GB'] ?? ''));
+  const checked = [...GB.matchAll(/<label\b[^>]*>[\s\S]*?<\/label>/g)].filter((m) =>
+    /<input\b[^>]*type="radio"[^>]*\schecked(=""|\s|\/|>)/.test(m[0]),
+  );
+  expect(checked).toHaveLength(1);
+  expect(checked[0]?.[0]).toContain(esc(EN['picker.country.GB'] ?? ''));
 });
 
 test('hero-path R2.9: in Telugu the English-only GB text has lang="en" and the English-only label', () => {

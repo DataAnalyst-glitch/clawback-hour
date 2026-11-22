@@ -7,7 +7,7 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import type { Page } from '@playwright/test';
-import { expect, expectNoAxeViolations, test } from './fixtures';
+import { chooseCountry, expect, expectNoAxeViolations, test } from './fixtures';
 
 const REFERENCE = '123456789012';
 const REPORT_FRAUD_URL = 'https://www.reportfraud.police.uk/contact-us';
@@ -26,11 +26,11 @@ async function expectIndiaHelpline(page: Page): Promise<void> {
 }
 
 function picker(page: Page) {
-  return page.getByRole('group', { name: 'Country' });
+  return page.getByRole('radiogroup', { name: 'Country' });
 }
 
 async function pick(page: Page, country: RegExp): Promise<void> {
-  await picker(page).getByRole('button', { name: country }).click();
+  await chooseCountry(page, country);
 }
 
 test.describe('Hero path: Pause Gate, Check and country preview', () => {
@@ -42,12 +42,9 @@ test.describe('Hero path: Pause Gate, Check and country preview', () => {
     await expect(page.getByRole('button', { name: 'Yes, I have' })).toBeVisible();
     await expect(page.getByRole('button', { name: 'No, not yet' })).toBeVisible();
     for (const name of [/India/, /United Kingdom/, /United States/]) {
-      await expect(picker(page).getByRole('button', { name })).toBeVisible();
+      await expect(picker(page).getByRole('radio', { name })).toBeAttached();
     }
-    await expect(picker(page).getByRole('button', { name: /India/ })).toHaveAttribute(
-      'aria-pressed',
-      'true',
-    );
+    await expect(picker(page).getByRole('radio', { name: /India/ })).toBeChecked();
     await expectIndiaHelpline(page);
     await expect(page.getByRole('button', { name: 'I lost money' })).toHaveCount(0);
     await expectNoAxeViolations(page);
@@ -138,10 +135,7 @@ test.describe('Hero path: Pause Gate, Check and country preview', () => {
     await page.goto('/');
     await page.getByRole('button', { name: '\u0c24\u0c46\u0c32\u0c41\u0c17\u0c41' }).click();
     // The picker text is Telugu now, so it is read from the Telugu catalog.
-    await page
-      .getByRole('group', { name: te['picker.label'] ?? '' })
-      .getByRole('button', { name: te['picker.country.GB'] ?? '' })
-      .click();
+    await chooseCountry(page, te['picker.country.GB'] ?? '', te['picker.label'] ?? '');
     await expect(page.getByText(label ?? '').first()).toBeVisible();
     await expect(page.locator('[lang="en"]').first()).toBeVisible();
     await expectNoAxeViolations(page);
@@ -182,9 +176,13 @@ test.describe('Hero path: Pause Gate, Check and country preview', () => {
     await page.goto('/');
     await page.getByRole('button', { name: 'Yes, I have' }).click();
     await page.getByRole('button', { name: 'I lost money' }).click();
-    await expect(page.getByTestId('ritual-progress')).toHaveText('Step 1 of 7');
+    await expect(page.getByTestId('ritual-progress')).toHaveText('Step 1 of 6');
     await page.reload();
-    await expect(page.getByTestId('ritual-progress')).toHaveText('Step 1 of 7');
+    // ui-calm-polish R9.4: the Resume_Choice shows first; the Gate stays skipped.
+    await expect(page.getByRole('button', { name: 'Continue where you left off' })).toBeVisible();
+    await expect(page.getByText('Have you already sent money, an OTP or a code?')).toHaveCount(0);
+    await page.getByRole('button', { name: 'Continue where you left off' }).click();
+    await expect(page.getByTestId('ritual-progress')).toHaveText('Step 1 of 6');
     await expect(page.getByText('Have you already sent money, an OTP or a code?')).toHaveCount(0);
     await expect(page.getByRole('button', { name: 'Yes, I have' })).toHaveCount(0);
     await expectIndiaHelpline(page);
@@ -214,12 +212,12 @@ test.describe('Hero path: Pause Gate, Check and country preview', () => {
         () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
       );
     await page.goto('/');
-    expect(await overflow()).toBeLessThanOrEqual(0);
+    await expect.poll(overflow).toBeLessThanOrEqual(0);
     await page.getByRole('button', { name: 'No, not yet' }).click();
-    expect(await overflow()).toBeLessThanOrEqual(0);
+    await expect.poll(overflow).toBeLessThanOrEqual(0);
     await page.getByRole('button', { name: 'Back', exact: true }).click();
     await pick(page, /United Kingdom/);
-    expect(await overflow()).toBeLessThanOrEqual(0);
+    await expect.poll(overflow).toBeLessThanOrEqual(0);
   });
 });
 
@@ -282,12 +280,11 @@ async function reachFinale(page: Page): Promise<void> {
   await page.locator('#field-paymentMode').fill('upi');
   await page.locator('#field-reference').fill(CASE_REFERENCE);
   await page.locator('#field-amount').fill('5,000');
-  await next();
-  for (const label of ['How you paid', 'Reference number', 'Amount']) {
-    await page.getByRole('button', { name: new RegExp(`This is correct: ${label}`) }).click();
-  }
-  await next();
-  await next();
+  // confirm-flow-silent-drop R1.1 (D132): typed values are confirmed on entry, so there is no "This is correct" tap.
+  // ui-calm-polish R2.1: the details screen is the only entry and check screen, so the count is asserted here.
+  await expect(page.getByText('Confirmed')).toHaveCount(3);
+  await next(); // details to the call script
+  await next(); // call script to the acknowledgement step
   await page.locator('#ack').fill(CASE_ACK);
   await page.getByRole('button', { name: 'Save this number' }).click();
   await next();
@@ -347,6 +344,33 @@ test.describe('Hero path: case card, complaint packet and case seal', () => {
     await expect(page.getByText(/overdue|missed|countdown/i)).toHaveCount(0);
     await expect(page.getByText(/\bsafe\b/i)).toHaveCount(0);
     await expectNoAxeViolations(page);
+  });
+
+  test('ui-calm-polish R3.1 R3.3 R3.5 R3.6: from the finale, cancel keeps the case and confirm clears it and returns to the start screen', async ({
+    page,
+  }) => {
+    await reachFinale(page);
+    await page.getByRole('button', { name: 'Start a new case' }).click();
+    // R3.4: the panel says the case on this device will be cleared, with a confirm and a cancel button.
+    await expect(page.getByRole('button', { name: 'No, keep my case' })).toBeVisible();
+    await page.getByRole('button', { name: 'No, keep my case' }).click();
+    await expect(page.getByRole('heading', { name: 'The first steps are done.' })).toBeVisible();
+    expect(
+      await page.evaluate(() => window.localStorage.getItem('clawback.case.v1')),
+    ).not.toBeNull();
+
+    await page.getByRole('button', { name: 'Start a new case' }).click();
+    await page.getByRole('button', { name: 'Clear it and start again' }).click();
+    // The same words are also in the hidden live region ("Now showing: ..."), so the visible heading is the target.
+    await expect(
+      page.getByRole('heading', { name: 'Have you already sent money, an OTP or a code?' }),
+    ).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'The first steps are done.' })).toHaveCount(0);
+    await expectIndiaHelpline(page);
+    expect(await page.evaluate(() => window.localStorage.getItem('clawback.case.v1'))).toBeNull();
+    // The case is gone after a reload too.
+    await page.reload();
+    await expect(page.getByText('Have you already sent money, an OTP or a code?')).toBeVisible();
   });
 
   test('hero-path R4.1 R4.3 R4.5: the packet shows the confirmed values and copies one', async ({
@@ -433,6 +457,8 @@ test.describe('Hero path: case card, complaint packet and case seal', () => {
     );
     // After a reload the saved case is the same case.
     await page.reload();
+    await expect(page.getByRole('button', { name: 'Continue where you left off' })).toBeVisible();
+    await page.getByRole('button', { name: 'Continue where you left off' }).click();
     await openCard(page);
     await openSeal(page);
     expect(await sealCode(page)).toBe(before);
@@ -457,14 +483,14 @@ test.describe('Hero path: case card, complaint packet and case seal', () => {
       await reachFinale(page);
       await setTextSize(page, size);
       await openCard(page);
-      expect(await horizontalOverflow(page)).toBeLessThanOrEqual(0);
+      await expect.poll(() => horizontalOverflow(page)).toBeLessThanOrEqual(0);
       await expectNoAxeViolations(page);
       await openPacket(page);
-      expect(await horizontalOverflow(page)).toBeLessThanOrEqual(0);
+      await expect.poll(() => horizontalOverflow(page)).toBeLessThanOrEqual(0);
       await expectNoAxeViolations(page);
       await backToCard(page);
       await openSeal(page);
-      expect(await horizontalOverflow(page)).toBeLessThanOrEqual(0);
+      await expect.poll(() => horizontalOverflow(page)).toBeLessThanOrEqual(0);
       await expectNoAxeViolations(page);
       await expectIndiaHelpline(page);
     });

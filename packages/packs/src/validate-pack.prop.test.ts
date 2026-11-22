@@ -462,11 +462,11 @@ describe('country-packs R9.3: issues are { code, rule, path } and never carry pa
             (must(arr(p, 'deadlines')[0])['source'] as Json)['asOf'] = planted;
             break;
           case 3:
-            (p['meta'] as Json)['note'] = `${planted} 9876543210987`;
+            (p['meta'] as Json)['note'] = `${planted} 1234567890123`;
             break;
           case 4:
             ((p['messages'] as Json)['en'] as Json)['step.call-helpline.title'] =
-              `${planted} 9876543210987 {oops}`;
+              `${planted} 1234567890123 {oops}`;
             break;
           case 5:
             must(arr(p, 'refFormats')[0])['label'] = 7;
@@ -485,7 +485,7 @@ describe('country-packs R9.3: issues are { code, rule, path } and never carry pa
         }
         const text = JSON.stringify(issuesOf(p, { mode: 'release', now: RELEASE_NOW }));
         expect(text).not.toContain(t);
-        expect(text).not.toContain('9876543210987');
+        expect(text).not.toContain('1234567890123');
       }),
       fcConfig(),
     );

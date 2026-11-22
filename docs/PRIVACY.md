@@ -1,12 +1,12 @@
 # Privacy notice (plain language)
 
-Status (16 Nov 2026): this notice describes the design. The app screens are not built yet, so each point below is **planned, not implemented** unless a line says otherwise. Nothing here has been verified by a test run yet.
+Status (22 Nov 2026): each point says what exists. **Verified (CI)** means the named test exists and runs in the CI gate (CI green on PR #62, owner report). **Planned** means it is not built.
 
-- **No account, no server copy.** Planned, not implemented. Your case will be saved only on your device.
-- **We never ask for** your OTP, PIN, CVV, password or full card number. Planned, not implemented in the app. If you paste one, the app will hide it.
-- **AI is optional.** Planned, not implemented. When used, only the text you choose will be sent, after masking, and nothing will be stored on the server.
-- **You stay in control.** Planned, not implemented. "Delete my case" will wipe everything from the device. You will be able to export a sealed copy and import it on another phone.
-- **Retention.** Planned, not implemented. Nothing will be kept on any server. On your device the case stays until you delete it; the app will remind you after 90 days.
-- **Sharing** is always your action (a redacted card or link you choose to send). Planned, not implemented. The app will never submit anything to police, banks or any authority for you.
+- **No account, no server copy.** Your case is saved only on your device. The app has no server code that stores a case. Evidence: `apps/web/src/ritual/case-store.ts`, `apps/web/src/ritual/case-store.prop.test.ts`. Status: Verified (CI).
+- **We never ask for** your OTP, PIN, CVV, password or full card number. If you paste one, the app hides it before anything else reads it, and it hides it before the text is cut to length. Evidence: `packages/core/src/mask-sensitive.prop.test.ts`, `apps/web/src/ai/mask-before-cut.test.ts`. Status: Verified (CI).
+- **AI is optional.** The steps work with no AI. The helper on your device runs first. Text goes to the cloud helper only after you tap "Use cloud help for this message", and only the masked text is sent. We do not store it. The cloud provider (Google, through Firebase AI Logic) may handle the masked text under its own terms, and we have not verified its retention settings. The app also contacts Google for App Check (reCAPTCHA) when the cloud helper is used. Evidence: `apps/web/src/ai/consent.ts`, `apps/web/src/ritual/details-body.consent.test.tsx`, `apps/web/src/ai/firebase-port-gate.test.ts`. Status: Verified (CI) for the logic; a real-browser check is pending.
+- **You stay in control.** "Start a new case" clears the case from this device. Evidence: `apps/web/src/ritual/new-case-control.test.tsx`, `apps/web/src/hero-app.reset.test.tsx`. Status: Verified (CI). Exporting a sealed copy and importing it on another phone is **Planned**.
+- **Retention.** We keep no case on any server we run. If you allow the cloud helper, the provider's own retention of the masked text is not verified (see the AI point above). On your device the case stays until you clear it. A 90-day reminder is **Planned**.
+- **Sharing** is always your action. The family message holds the helpline and the portal name, with no identifier. The app never submits anything to police, banks or any authority for you. Evidence: `apps/web/src/help/family-message.prop.test.ts`, `apps/web/src/ritual/no-submit.test.ts`. Status: Verified (CI).
 
-Each point will be checked by a test listed in the README proof table once it is built (D3, D35, D82).
+To report a privacy problem, follow [`SECURITY.md`](../SECURITY.md). Clawback Hour is not a law firm or a bank. This is not legal advice.

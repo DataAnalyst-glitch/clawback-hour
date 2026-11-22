@@ -15,7 +15,7 @@ async function expectHelpline(page: Page): Promise<void> {
   await expect(dial).toHaveAttribute('href', 'tel:1930');
 }
 
-async function expectStep(page: Page, current: number, total = 7): Promise<void> {
+async function expectStep(page: Page, current: number, total = 6): Promise<void> {
   await expect(page.getByTestId('ritual-progress')).toHaveText(
     `Step ${String(current)} of ${String(total)}`,
   );
@@ -68,37 +68,33 @@ test.describe('Golden hour ritual: hero flow', () => {
     await page.locator('#field-paymentMode').fill('upi');
     await page.locator('#field-reference').fill(REFERENCE);
     await page.locator('#field-amount').fill('5,000');
+    // confirm-flow-silent-drop R1.1 (D132): typed values are confirmed on entry; no "This is correct" tap.
+    // ui-calm-polish R2.1 R2.5: entering and checking are one details screen, so the count is asserted here.
+    await expect(page.getByText('Confirmed')).toHaveCount(3);
     await expectNoAxeViolations(page);
     await done(page);
 
     await expectStep(page, 3);
-    for (const label of ['How you paid', 'Reference number', 'Amount']) {
-      await page.getByRole('button', { name: new RegExp(`This is correct: ${label}`) }).click();
-    }
-    await expect(page.getByText('Confirmed')).toHaveCount(3);
-    await done(page);
-
-    await expectStep(page, 4);
     const script = page.getByTestId('teleprompter');
     await expect(script).toContainText(REFERENCE);
     await expect(script).toContainText('5,000');
-    await expect(script).toContainText('1930');
+    // ui-calm-polish R5: the 1930 line was removed from the script on purpose (the helpline bar holds the call).
     await expect(script).not.toContainText('undefined');
     await done(page);
 
-    await expectStep(page, 5);
+    await expectStep(page, 4);
     await page.locator('#ack').fill(ACK);
     await page.getByRole('button', { name: 'Save this number' }).click();
     await expect(page.getByText(`Saved on this device: ${ACK}`)).toBeVisible();
     await done(page);
 
-    await expectStep(page, 6);
+    await expectStep(page, 5);
     await expect(page.getByRole('heading', { name: 'The first steps are done.' })).toHaveCount(0);
     await done(page);
 
     // Every critical step is done: the finale shows, the optional step is still offered.
     await expect(page.getByRole('heading', { name: 'The first steps are done.' })).toBeVisible();
-    await expectStep(page, 7);
+    await expectStep(page, 6);
     await expect(page.getByText('This step is optional. You can do it later.')).toBeVisible();
     await expect(page.getByText(ACK, { exact: true })).toBeVisible();
     await expectNoAxeViolations(page);
@@ -112,6 +108,10 @@ test.describe('Golden hour ritual: hero flow', () => {
     await done(page);
     await expectStep(page, 3);
     await page.reload();
+    // ui-calm-polish R9.4: a reload with a saved case shows the Resume_Choice first.
+    await expect(page.getByRole('button', { name: 'Continue where you left off' })).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Start a new case' })).toBeVisible();
+    await page.getByRole('button', { name: 'Continue where you left off' }).click();
     await expectStep(page, 3);
   });
 
@@ -122,12 +122,19 @@ test.describe('Golden hour ritual: hero flow', () => {
     await done(page);
     await page.locator('#field-paymentMode').fill('upi');
     await page.locator('#field-reference').fill('12345');
+    // ui-calm-polish R6.1 R6.2: the inline message states the format and ends with one action sentence.
+    // The visually-hidden announcer repeats the message, so the visible copy is targeted (strict mode).
+    const notHidden = page.locator(':not(.visually-hidden)');
+    await expect(page.getByText('A UTR has 12 digits.').and(notHidden)).toBeVisible();
+    await expect(page.getByText('Please check the 12 digits.').and(notHidden)).toBeVisible();
+    await expect(page.locator('#field-reference')).toHaveValue('12345');
+    // ui-calm-polish R2.1: one tap on the details screen shows the hold for the unconfirmed value.
     await done(page);
-    await page.getByRole('button', { name: /This is correct: Reference number/ }).click();
+    await expect(page.getByText(/not confirmed yet/)).toBeVisible();
+    // Scoped to the reference field group: the other typed value (how you paid) is confirmed on entry.
     await expect(
-      page.getByText('This does not look right. Please check it and try again.'),
-    ).toBeVisible();
-    await expect(page.getByText('Confirmed')).toHaveCount(0);
+      page.getByRole('group', { name: 'Reference number', exact: true }).getByText('Confirmed'),
+    ).toHaveCount(0);
     await expectHelpline(page);
   });
 
@@ -135,8 +142,8 @@ test.describe('Golden hour ritual: hero flow', () => {
     page,
   }) => {
     await start(page);
-    for (let i = 0; i < 4; i += 1) await done(page);
-    await expectStep(page, 5);
+    for (let i = 0; i < 3; i += 1) await done(page);
+    await expectStep(page, 4);
     await page.locator('#ack').fill('4111111111111111');
     await page.getByRole('button', { name: 'Save this number' }).click();
     await expect(
@@ -153,7 +160,7 @@ test.describe('Golden hour ritual: hero flow', () => {
     await page.locator('#field-reference').fill(REFERENCE);
     await page.getByRole('button', { name: '\u0c24\u0c46\u0c32\u0c41\u0c17\u0c41' }).click();
     await expect(page.locator('#field-reference')).toHaveValue(REFERENCE);
-    await expect(page.getByTestId('ritual-progress')).toContainText('7');
+    await expect(page.getByTestId('ritual-progress')).toContainText('6');
     await expect(page.locator('html')).toHaveAttribute('lang', 'te');
     await expectHelpline(page);
     await page.getByRole('button', { name: 'English' }).click();
@@ -167,10 +174,13 @@ test.describe('Golden hour ritual: hero flow', () => {
     await start(page);
     await done(page);
     await page.locator('#field-beneficiary').fill('x'.repeat(64));
-    const overflow = await page.evaluate(
-      () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
-    );
-    expect(overflow).toBeLessThanOrEqual(0);
+    await expect
+      .poll(() =>
+        page.evaluate(
+          () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+        ),
+      )
+      .toBeLessThanOrEqual(0);
   });
 
   test('reliability 1: after one visit, the helpline and the start button work with the network off', async ({

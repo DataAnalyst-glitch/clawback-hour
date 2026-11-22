@@ -40,6 +40,13 @@ function buttonTags(markup: string): string[] {
   return [...markup.matchAll(/<button\b[^>]*>[\s\S]*?<\/button>/g)].map((m) => m[0]);
 }
 
+// ui-final-polish R2.2 (task 1.2): a country is a radio card; the checked card is the chosen country.
+function checkedCards(markup: string): string[] {
+  return [...markup.matchAll(/<label\b[^>]*>[\s\S]*?<\/label>/g)]
+    .map((m) => m[0])
+    .filter((card) => /<input\b[^>]*type="radio"[^>]*\schecked(=""|\s|\/|>)/.test(card));
+}
+
 test('hero-path R1.1: the question and the two answers are shown', () => {
   const markup = render();
   expect(EN['gate.question.title']).toBe('Have you already sent money, an OTP or a code?');
@@ -70,15 +77,15 @@ test('hero-path R2.1: the picker is on the Gate with India pressed first', () =>
   for (const code of ['IN', 'GB', 'US'] as const) {
     expect(markup).toContain(esc(EN[`picker.country.${code}`] ?? ''));
   }
-  const pressed = buttonTags(markup).filter((b) => b.includes('aria-pressed="true"'));
-  expect(pressed).toHaveLength(1);
-  expect(pressed[0]).toContain(esc(EN['picker.country.IN'] ?? ''));
+  const checked = checkedCards(markup);
+  expect(checked).toHaveLength(1);
+  expect(checked[0]).toContain(esc(EN['picker.country.IN'] ?? ''));
 });
 
-test('hero-path R2.1: the selected country is the one marked pressed', () => {
-  const pressed = buttonTags(render('en', 'GB')).filter((b) => b.includes('aria-pressed="true"'));
-  expect(pressed).toHaveLength(1);
-  expect(pressed[0]).toContain(esc(EN['picker.country.GB'] ?? ''));
+test('hero-path R2.1: the selected country is the one radio that is checked', () => {
+  const checked = checkedCards(render('en', 'GB'));
+  expect(checked).toHaveLength(1);
+  expect(checked[0]).toContain(esc(EN['picker.country.GB'] ?? ''));
 });
 
 test('hero-path R1.6: the Gate English text has no "safe", no form, no inline style', () => {

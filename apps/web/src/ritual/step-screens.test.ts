@@ -9,7 +9,6 @@ test('golden-hour-ritual R1.2: each IN step has the screen the design names', ()
   const expected: Readonly<Record<string, string>> = {
     tell: 'generic',
     evidence: 'details',
-    confirm: 'confirm',
     'call-1930': 'teleprompter',
     'save-ack': 'acknowledgement',
     'bank-block': 'generic',
@@ -32,7 +31,14 @@ test('golden-hour-ritual R1.2: an unknown or hostile step id uses the generic sc
     'hasOwnProperty',
     'x'.repeat(10_000),
   ];
-  for (const id of [...hostile, '\ud83d\ude00', '\u0c30\u0c35\u0c3f', 'Evidence', 'evidence ']) {
+  for (const id of [
+    ...hostile,
+    'confirm',
+    '\ud83d\ude00',
+    '\u0c30\u0c35\u0c3f',
+    'Evidence',
+    'evidence ',
+  ]) {
     expect(screenKindOf(id), id.slice(0, 20)).toBe('generic');
   }
 });
@@ -44,4 +50,9 @@ test('golden-hour-ritual R1.2: any id gives one known screen kind', () => {
     }),
     fcConfig(),
   );
+});
+
+test('ui-calm-polish R2.1: the removed confirm step id maps to the generic screen', () => {
+  expect(screenKindOf('confirm')).toBe('generic');
+  expect(SCREEN_KINDS).not.toContain('confirm');
 });

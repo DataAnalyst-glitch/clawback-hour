@@ -6,14 +6,15 @@
   "scripts": {
     "typecheck": "tsc --noEmit -p tsconfig.json",
     "icons": "node ../../scripts/make-icons.mjs",
-    "build": "node ../../scripts/make-icons.mjs && vite build --configLoader native",
-    "dev": "node ../../scripts/make-icons.mjs && vite --configLoader native",
+    "build": "vite build --configLoader native",
+    "dev": "vite --configLoader native",
     "preview": "vite preview --configLoader native"
   },
   "dependencies": {
     "@clawback/core": "0.0.0",
     "@clawback/packs": "0.0.0",
     "@clawback/ui-kit": "0.0.0",
+    "firebase": "13.4.0",
     "react": "19.3.1",
     "react-dom": "19.3.1"
   },

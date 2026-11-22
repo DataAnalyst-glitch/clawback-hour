@@ -21,7 +21,7 @@ mcp/              clawback-server (D54)
 power/            clawback-pack-builder (D53)
 integrations/     widget, /api/v1 OpenAPI, plugin bundle (D86a, Tier 1.5)
 demo/cases/       fictional demo cases (D58)
-docs/             DECISIONS.md kiro-journal.md FRICTION_LOG.md SECURITY.md RELIABILITY.md RUNBOOK.md
+docs/             DECISIONS.md kiro-journal.md FRICTION_LOG.md RELIABILITY.md RUNBOOK.md
                   TRACEABILITY.md facts.json evidence/
 e2e/              Playwright + axe-core
 ```

@@ -30,6 +30,7 @@
     "hygiene": "node scripts/hygiene.mjs",
     "judge-demo": "node scripts/judge-demo.mjs",
     "transcripts": "node scripts/transcripts.mjs",
+    "brand": "node scripts/make-brand.mjs",
     "check:ci": "node scripts/check.mjs check:ci",
     "dev": "npm run dev -w @clawback/web",
     "preview": "npm run preview -w @clawback/web",

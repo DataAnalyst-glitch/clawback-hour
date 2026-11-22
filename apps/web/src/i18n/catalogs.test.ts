@@ -138,7 +138,8 @@ test('golden-hour-ritual P16: the keys that screens build at run time exist in b
       'E-RATE-LIMIT',
       'E-OFFLINE',
     ].map((code) => `ritual.error.${code}`),
-    ...['intro', 'amount', 'when', 'reference', 'bank', 'beneficiary', 'ack', 'helpline'].map(
+    // ui-calm-polish R5.3 removed the helpline line from the teleprompter.
+    ...['intro', 'amount', 'when', 'reference', 'bank', 'beneficiary', 'ack'].map(
       (id) => `ritual.teleprompter.${id}`,
     ),
   ];
@@ -157,7 +158,8 @@ function screenFiles(): string[] {
   const out: string[] = [join(SRC, 'app.tsx')];
   const ritual = join(SRC, 'ritual');
   for (const name of readdirSync(ritual)) {
-    if (name.endsWith('.tsx')) out.push(join(ritual, name));
+    // Test files (.test, .prop.test, .spec) hold hostile edge values on purpose; only screens are scanned.
+    if (name.endsWith('.tsx') && !/\.(?:test|spec)\.tsx$/.test(name)) out.push(join(ritual, name));
   }
   return out;
 }

@@ -20,6 +20,9 @@ export default defineConfig({
         deviceScaleFactor: 2,
         isMobile: true,
         hasTouch: true,
+        // axe must never run in the middle of a view transition. Only the R8.1 motion test opts back in
+        // (`test.use({ reducedMotion: 'no-preference' })` in e2e/ui-final-polish.spec.ts).
+        reducedMotion: 'reduce',
         // Use the installed Chrome when PW_CHROME_CHANNEL is set (local machines without the download).
         ...(process.env['PW_CHROME_CHANNEL'] === undefined
           ? {}
@@ -32,5 +35,15 @@ export default defineConfig({
     url: 'http://localhost:4173',
     reuseExistingServer: process.env['CI'] === undefined,
     timeout: 180_000,
+    // Blank every public Firebase name so a local apps/web/.env.local is not inlined into the e2e build.
+    // Process env wins over .env.local in Vite; firebase-config.ts treats "" as not configured.
+    env: {
+      VITE_FIREBASE_API_KEY: '',
+      VITE_FIREBASE_AUTH_DOMAIN: '',
+      VITE_FIREBASE_PROJECT_ID: '',
+      VITE_FIREBASE_APP_ID: '',
+      VITE_FIREBASE_APPCHECK_SITE_KEY: '',
+      VITE_APPCHECK_DEBUG_TOKEN: '',
+    },
   },
 });

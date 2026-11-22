@@ -7,8 +7,8 @@ inclusion: always
 ## Stack
 - TypeScript strict everywhere. Node 24, npm 11 (developer machine, Nov 2026).
 - npm workspaces monorepo; layout in structure.md. Workspace globs are fixed in the foundation spec.
-- UI: React + Vite installable PWA (D88). Backend: Netlify Functions, HTTPS only, same-origin, no open CORS.
-- No database and no server-side case storage (D81c, D82b). The case lives on the device. Family mode is
+- UI: React + Vite installable PWA (D88). Backend: none in this build (no Netlify functions); static site on Netlify.
+- No database and no server-side case storage (D81c, D82b). The case lives on the device. Family mode (Tier 1.5, not built, D115) is
   described in security.md.
 - Tests: Vitest, fast-check (property tests), Playwright, axe-core. Pin dependency versions; keep dependencies minimal.
 - Licence MIT. No third-party scripts in the browser.
@@ -26,6 +26,12 @@ inclusion: always
 - AI calls only inside the single client adapter `apps/web/src/ai/` (Firebase AI Logic, D100b), never in
   `packages/core`; no AI API key sits on any server. Strict JSON schema in and out, 8 s timeout, rate limited,
   input passed through `maskSensitive` first. Detailed rules: ai-boundaries.md.
+
+- Firebase SDK (dated note, 19 Nov 2026, D124 e, D120): `firebase` 13.4.0 (exact pin, `apps/web/package.json`) is
+  imported only by `apps/web/src/ai/firebase-runtime.ts`, which is reached only through `import()` on the first AI
+  request. It is lazy-loaded and never in the entry chunk. Tests: `apps/web/src/ai/ai-hygiene.test.ts`,
+  `apps/web/src/ritual/ai-ports-lazy.test.ts`. The entry-chunk size in a real build is a browser and build check
+  that is not yet verified (T-240).
 
 ## Browser hardening (D89e)
 - Strict Content-Security-Policy with no inline scripts; Trusted Types for DOM writes.

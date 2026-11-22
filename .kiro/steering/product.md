@@ -12,11 +12,10 @@ data-only packs. Decisions D1-D90 (FINAL LOCK at D90) are in `docs/DECISIONS.md`
 
 ## Tiers
 - **Tier 1 (must):** panic triage (3 taps), Golden Hour ritual, evidence extractor (paste, validate,
-  user confirms), recovery-scam shield, Case Board ("Seance Ring"), Case Seal, guardian read-only link
-  and wa.me share, coaching and what-to-expect cards, scam-type branching, not-paid-yet branch,
+  user confirms), recovery-scam shield, Case Board ("Seance Ring"), Case Seal, wa.me share, coaching and what-to-expect cards, scam-type branching, not-paid-yet branch,
   India pack full, US/UK packs data-only, login-less start, English + Telugu.
 - **Also Tier 1 (added 7 Nov):** Complaint Packet, Your Situation rules engine, Incident Narrator, AI grounding check + eval suite (D45, D46, D48, D49).
-- **Tier 1.5:** before-you-pay check, share-to-check, Spirit Pages + A6 card, Drill mode, follow-through (.ics + letters), Reply Decoder, Tactic Highlighter (D42, D47, D50, D51).
+- **Tier 1.5:** before-you-pay check, share-to-check, Spirit Pages + A6 card, Drill mode, follow-through (.ics + letters), Reply Decoder, Tactic Highlighter (D42, D47, D50, D51), guardian read-only link (not built, D115).
 - **Tier 2:** lean WhatsApp bot (flag), Hindi, Kiro Crew Pack Watcher as its own small Kiro Crew app in a separate repo (D84), state packs (official sources only), Ask About My Case (D52).
 - **Tier 3:** none (the Pack Watcher moved to Tier 2, D84).
 - **Kiro tooling (added 8 Nov, D53-D59, no user-facing features):** pack-builder Power, MCP server (1.5), Workflows recipes, custom agents safety-reviewer and pack-researcher, property tests, keyless judge demo; Kiro Crew Pack Watcher is Tier 2 (D84).
@@ -27,8 +26,8 @@ data-only packs. Decisions D1-D90 (FINAL LOCK at D90) are in `docs/DECISIONS.md`
 - **D78-D79 (scope reopened 12 Nov):** Pause Gate first screen (already sent? -> 5 red-flag ticks, never says "safe"; Tier 1); Try/Reset demo, escalation triggers, idempotency, real CI test badge (Tier 1). Principle: "AI suggests, rules decide, the person approves." Scope frozen again.
 - **D80 (12 Nov, Kiro evidence and safety steering):** auto-counted Kiro numbers, smart new-pack hook, safety + no-spec-gaming steering, "Where Kiro got it wrong" section, `validate_pack` MCP tool used by Kiro at dev time (Tier 1.5), golden-hour reason in first 20s of video, blog and social posts (submission task). Scope frozen again.
 - **D81 (13 Nov):** Kiro refines the existing tech.md + structure.md, a self-review agent (not built; grim-judge covers this), README "Why no login or database" + Known limitations, .env.example and blog-post rules. Scope frozen again.
-- **D82 (13 Nov):** Delete my case, 90-day reminder retention, sealed case export/import (RPO last step, RTO one import), STRIDE threat model in docs/SECURITY.md. Scope frozen again.
-- **D83-D86 (13 Nov):** repo hygiene; Crew Pack Watcher (Tier 2, own repo); MCP on npm; widget + `/api/v1` + plugin bundle (Tier 1.5); Chakshu/CEIR/UPI dispute/159/IdentityTheft.gov in packs; read aloud EN/TE (Tier 1.5); shame-free first words (Tier 1). D87 Scam Alert Cards (IN/US/UK, forward to family, digital-arrest tick, isolation breaker, bank pressure-check API; replaces Pass the Flame); D88 mobile-first installable PWA with low-end budgets and simple UX. D89 build depth: event-sourced hash-chained case log, state machine with model-based property tests, strict CSP + Trusted Types (Tier 1); signed packs, SBOM + provenance (Tier 1.5). D90 Kiro depth: least-privilege agent team with two-key review, traceability as code (CI fails without tests), weekly spec health, dev-time Playwright/DevTools/GitHub MCP, async Kiro Web backlog, metrics ledger. **FINAL LOCK at D90**; new ideas go to docs/AFTER_HACKATHON.md.
+- **D82 (13 Nov):** Delete my case, 90-day reminder retention, sealed case export/import (RPO last step, RTO one import), STRIDE threat model in the root SECURITY.md. Scope frozen again.
+- **D83-D86 (13 Nov):** repo hygiene; Crew Pack Watcher (Tier 2, own repo); MCP on npm; widget + `/api/v1` + plugin bundle (Tier 1.5); Chakshu/CEIR/UPI dispute/159/IdentityTheft.gov in packs; read aloud EN/TE (Tier 1.5); shame-free first words (Tier 1). D87 Scam Alert Cards (IN/US/UK, forward to family, digital-arrest tick, isolation breaker, bank pressure-check API; replaces Pass the Flame); D88 mobile-first installable PWA with low-end budgets and simple UX. D89 build depth: event-sourced hash-chained case log, state machine with model-based property tests, strict CSP + Trusted Types (Tier 1); signed packs, SBOM + provenance (Tier 1.5). D90 Kiro depth: least-privilege agent team with two-key review, traceability as code (CI fails without tests), weekly spec health, dev-time Playwright/DevTools/GitHub MCP, async Kiro Web backlog, metrics ledger. **FINAL LOCK at D90**; new ideas go to docs/ROADMAP.md.
 - **Dropped:** haunted map, live call/SMS detection, deepfake detection, callback IVR.
 
 ## AI rule (D48)
@@ -43,4 +42,4 @@ Every AI claim must quote text present in the input (cite or drop); drafted text
 Kiroween 2026, Frankenstein category (Costume-grade UI). Deadline 4 Dec 2026, 2:00 PM PT.
 The Halloween theme decorates function only (see design-system.md).
 
-Day-one rules checklist: `docs/DAY_ONE_RULES.md` (follow from the first session).
+Day-one rules checklist: `the day-one rules list` (follow from the first session).

@@ -388,7 +388,7 @@ finds it; task 8.1 lists the likely ones (`hero-app.test.tsx`, `app.test.ts`, `s
 
 ## 12. What this design does not do
 
-- No sign-language video (AFTER_HACKATHON).
+- No sign-language video (ROADMAP).
 - No braille rendering.
 - No speech recognition and no microphone (voice input stays deferred).
 - No `/judge` route.

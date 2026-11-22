@@ -8,14 +8,52 @@ import { expect, test } from 'vitest';
 import { portFor, PortError } from './ai-ports';
 import { runExtraction, type Scheduler } from './extraction-port';
 
-const SOURCE = readFileSync(new URL('./ai-ports.ts', import.meta.url), 'utf8');
+/**
+ * Removes // line comments and block comments. Quoted strings (' " `) are copied as they are, so a slash pair
+ * inside a string, such as 'https://x', is not a comment. A simple scanner: it does not know regex literals.
+ */
+function stripComments(text: string): string {
+  let out = '';
+  let i = 0;
+  while (i < text.length) {
+    const c = text.charAt(i);
+    const next = text.charAt(i + 1);
+    if (c === '/' && next === '/') {
+      while (i < text.length && text.charAt(i) !== '\n') i += 1;
+      continue;
+    }
+    if (c === '/' && next === '*') {
+      const end = text.indexOf('*/', i + 2);
+      i = end === -1 ? text.length : end + 2;
+      out += ' ';
+      continue;
+    }
+    if (c === "'" || c === '"' || c === '`') {
+      let j = i + 1;
+      while (j < text.length && text.charAt(j) !== c) {
+        if (text.charAt(j) === '\\') j += 1;
+        else if (c !== '`' && text.charAt(j) === '\n') break;
+        j += 1;
+      }
+      out += text.slice(i, j + 1);
+      i = j + 1;
+      continue;
+    }
+    out += c;
+    i += 1;
+  }
+  return out;
+}
+
+const SOURCE = stripComments(readFileSync(new URL('./ai-ports.ts', import.meta.url), 'utf8'));
 
 const scheduler: Scheduler = {
   after: () => () => undefined,
 };
 
 /** Static import or export statements whose module path starts with ../ai/, with their clause. */
-function staticAiImports(text: string): { clause: string; path: string }[] {
+function staticAiImports(raw: string): { clause: string; path: string }[] {
+  const text = stripComments(raw);
   const found: { clause: string; path: string }[] = [];
   for (const m of text.matchAll(
     /\b(import|export)\s+([^'";]*?)\s*from\s*['"](\.\.\/ai\/[^'"]+)['"]/g,
@@ -42,6 +80,22 @@ test('evidence-extractor R9.3: the import scan finds value and type imports in a
     '../ai/d',
     '../ai/c',
   ]);
+});
+
+test('evidence-extractor R9.3: the import scan ignores comments and keeps quoted slashes', () => {
+  const sample = [
+    "// import type { X } from '../ai/line-comment';",
+    "/* import { y } from '../ai/block-comment'; */",
+    '/**',
+    " * import type { Z } from '../ai/doc-comment';",
+    ' */',
+    "import { b } from '../ai/b'; const url = 'https://example.test/a';",
+    "import { c } from '../ai/c';",
+  ].join('\n');
+  expect(staticAiImports(sample).map((i) => i.path)).toEqual(['../ai/b', '../ai/c']);
+  expect(stripComments("const s = 'a // not a comment'; // real comment")).toBe(
+    "const s = 'a // not a comment'; ",
+  );
 });
 
 test('evidence-extractor R9.3: ai-ports.ts has no static non-type import from ../ai/', () => {

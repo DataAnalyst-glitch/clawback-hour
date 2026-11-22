@@ -81,7 +81,7 @@ very long strings, unicode and emoji, empty and nested arrays. Never lower `numR
   `hero-app.test.tsx`, `app.test.ts`, `shell.spec.ts`).
 - [x] 8.2 `docs/ACCESSIBILITY.md`: status "Built" only for items with a test; braille text; honest limits.
 - [x] 8.3 `docs/RELIABILITY.md` rows for the three UI-state codes.
-- [x] 8.4 D116, AFTER_HACKATHON (sign language), TODO rows, journal, KIRO_USAGE, FRICTION_LOG, each with "Model: ...".
+- [x] 8.4 D116, ROADMAP (sign language), TODO rows, journal, KIRO_USAGE, FRICTION_LOG, each with "Model: ...".
 
 ## Commands for the owner after each wave
 

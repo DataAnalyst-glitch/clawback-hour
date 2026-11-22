@@ -4,12 +4,12 @@ Status (16 Nov 2026): written, not reviewed. Nothing was run; no box is ticked. 
 
 ## How to run this plan
 
-- One task is one branch and one pull request in the normal flow; this first run builds several tasks on the branch `kiro/ritual-spec`. Commit messages: `feat(ritual): <subject> (spec golden-hour-ritual, task <id>)`, first line at most 72 characters; the id is the task number below, never a TODO id (`docs/PROMPT_STANDARD.md` (f)).
+- One task is one branch and one pull request in the normal flow; this first run builds several tasks on the branch `kiro/ritual-spec`. Commit messages: `feat(ritual): <subject> (spec golden-hour-ritual, task <id>)`, first line at most 72 characters; the id is the task number below, never a TODO id (`the prompt standard` (f)).
 - Order for each task (`.kiro/workflows/clawback-feature-pipeline.md`): `web-weaver` writes the failing tests first, then `pumpkin-smith` writes the minimum code. `pumpkin-smith` never edits a test. A test that looks wrong is flagged, never weakened.
 - Agents do not run tests (D108 amendment). The owner runs `npm run test` and `npm run check` and pastes the output. A task is "built, awaiting owner run" until then.
 - Test titles start with `golden-hour-ritual R<x.y>:`. Property tests follow the D105 edge-value rule. `numRuns` is never lowered.
 - No new third-party dependency. No pack content is edited. No AI call. No submit to any official system.
-- Tier: 1 = must (D75 hero flow), 1.5 = after Tier 1, OPEN = needs an owner decision, Deferred = recorded in `docs/AFTER_HACKATHON.md`.
+- Tier: 1 = must (D75 hero flow), 1.5 = after Tier 1, OPEN = needs an owner decision, Deferred = recorded in `docs/ROADMAP.md`.
 
 ## Dependency graph (waves)
 
@@ -61,7 +61,7 @@ Status (16 Nov 2026): written, not reviewed. Nothing was run; no box is ticked. 
 ### 6. After Tier 1
 
 - [ ] 6.1 Read aloud in English and Telugu (Tier 1.5, D86c). Requirements: R1.2. Not started. Built under inclusive-ui wave 3 (task 3.4); to be confirmed in the spec-to-code review.
-- [ ] 6.2 Voice input (Deferred, `docs/AFTER_HACKATHON.md`). Requirement: R2.1.
+- [ ] 6.2 Voice input (Deferred, `docs/ROADMAP.md`). Requirement: R2.1.
 
 ### 7. Fix wave after the 16 Nov review (Tier 1; web-weaver tests first, then pumpkin-smith code)
 

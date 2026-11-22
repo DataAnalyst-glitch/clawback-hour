@@ -122,6 +122,30 @@ test('hero-path R6.6: no style attribute is ever emitted', () => {
   );
 });
 
+test('ui-calm-polish R8.1: the input always has autocomplete="off" and an inputmode, text by default', () => {
+  const tag = inputTag(render({ id: 'a', label: 'L', value: '' }));
+  expect(attr(tag, 'autoComplete') ?? attr(tag, 'autocomplete')).toBe('off');
+  expect(attr(tag, 'inputMode') ?? attr(tag, 'inputmode')).toBe('text');
+  const withAll = inputTag(render({ id: 'a', label: 'L', hint: 'h', error: 'e', value: 'v' }));
+  expect(attr(withAll, 'autoComplete') ?? attr(withAll, 'autocomplete')).toBe('off');
+  expect(attr(withAll, 'inputMode') ?? attr(withAll, 'inputmode')).toBe('text');
+});
+
+test('ui-calm-polish R8.2: an inputMode prop is passed through, and autocomplete stays off', () => {
+  const markup = renderToStaticMarkup(
+    createElement(Field, {
+      id: 'a',
+      label: 'L',
+      value: '',
+      inputMode: 'numeric',
+      onChange: () => undefined,
+    }),
+  );
+  const tag = inputTag(markup);
+  expect(attr(tag, 'inputMode') ?? attr(tag, 'inputmode')).toBe('numeric');
+  expect(attr(tag, 'autoComplete') ?? attr(tag, 'autocomplete')).toBe('off');
+});
+
 test('hero-path R6.6: the module has no default export', async () => {
   const mod: Record<string, unknown> = await import('./field');
   expect(Object.keys(mod)).not.toContain('default');

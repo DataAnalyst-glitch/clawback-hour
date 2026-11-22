@@ -10,6 +10,7 @@ import { ScreenHeading } from '../a11y/screen-heading';
 import type { Translate } from '../i18n/translate';
 import { ReadAloud } from '../read-aloud/read-aloud';
 import { HelplineBar } from '../ritual/helpline-bar';
+import './paper.css';
 import type { SealView } from './seal-view';
 import type { TamperDemo } from './tamper-copy';
 
@@ -23,6 +24,7 @@ export function SealScreen({
   onCheck,
   onDemo,
   onBack,
+  onBackToSteps,
 }: {
   readonly t: Translate;
   readonly pack: Pack;
@@ -33,6 +35,8 @@ export function SealScreen({
   readonly onCheck: () => void;
   readonly onDemo: () => void;
   readonly onBack: () => void;
+  /** ui-calm-polish R9.5 */
+  readonly onBackToSteps?: () => void;
 }) {
   return (
     <>
@@ -45,7 +49,13 @@ export function SealScreen({
           <p className="seal-code">{view.head}</p>
           <p>{t('seal.events', { count: String(view.count) })}</p>
         </div>
-        <Button variant="secondary" onClick={onCheck} icon={<CheckIcon size={20} />}>
+        {view.code === 'OK' && (
+          <>
+            <p className="seal-stamp">{t('seal.stamp.label')}</p>
+            <p className="hint">{t('seal.stamp.note')}</p>
+          </>
+        )}
+        <Button variant="primary" onClick={onCheck} icon={<CheckIcon size={20} />}>
           {t('seal.check.cta')}
         </Button>
         {checked && (
@@ -76,6 +86,11 @@ export function SealScreen({
         <Button variant="secondary" onClick={onBack} icon={<ArrowLeftIcon size={20} />}>
           {t('card.back')}
         </Button>
+        {onBackToSteps !== undefined && (
+          <Button variant="secondary" onClick={onBackToSteps} icon={<ArrowLeftIcon size={20} />}>
+            {t('ritual.nav.backToSteps')}
+          </Button>
+        )}
       </section>
       <HelplineBar t={t} helpline={helpline} pack={pack} />
     </>

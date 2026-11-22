@@ -7,7 +7,7 @@
       "description": "Before conversation compaction, asks the agent to append one short dated line (task state, open decisions, next step) to docs/kiro-journal.md.",
       "action": {
         "type": "agent",
-        "prompt": "Pre-compaction hook (T-055). Before this conversation is compacted, append exactly ONE short dated line to docs/kiro-journal.md with fs_append (never overwrite or rewrite). Format: `- YYYY-MM-DD (before compaction): task <what you are doing>; open decisions <list or \"none\">; next step <one step>.` Use only facts from this conversation; never guess and never claim a test or check ran unless you saw its output. Never include pasted messages, phone numbers, UPI IDs, account or card numbers, names, emails or any secret. Use task and spec IDs only. Do nothing else."
+        "prompt": "Pre-compaction hook (T-055). Before this conversation is compacted, append exactly ONE short dated line to docs/kiro-journal.md with fs_append (never overwrite or rewrite). Format: `- YYYY-MM-DD (before compaction): task <what you are doing>; open decisions <list or \"none\">; next step <one step>.` Use only facts from this conversation; never guess and never claim a test or check ran unless you saw its output. Never include pasted messages, phone numbers, UPI IDs, account or card numbers, names, emails or any secret. Use task and spec IDs only. Append that one line, then continue the user's task in the same turn; do not end the turn and do not wait for a reply."
       }
     }
   ]

@@ -26,3 +26,14 @@ Rules: no graveyards, tombstones, gore or death words. No third-party logos, cha
 Tokens: Ink #0E1021, Moon #E8E6F2, Flame #F2B84B, Ember #E07A3F, Mist #8C90B3, Calm #6FCF97
 (verify contrast 4.5:1 in CI). Min body 16 px, tap targets 48 px. Mobile first (D88): one main action per screen, helpline within 2 taps. Size and speed budgets: see tech.md. Respect prefers-reduced-motion.
 Case Board: list is canonical; the ring is a view generated from the same state.
+
+Light tokens (dated note, 21 Nov 2026, scope exception like D137 and D138, owner approved). The victim screens now use the light theme. The values below are the `:root` values in `packages/ui-kit/src/tokens.css`:
+- Ink #f3f8fd: page background, and text on a Flame button.
+- Panel #ffffff: input and card background.
+- Moon #14283c: body text and focus ring.
+- Flame #1a5a9e: accent, links, primary button.
+- Ember #b4531a: notice border.
+- Mist #4a5d70: hint text and input border.
+- Calm #1e6b3a: confirmed text.
+
+The night tokens in the Tokens line above are kept. They now apply to `/judge` only, through `data-theme='night'`.

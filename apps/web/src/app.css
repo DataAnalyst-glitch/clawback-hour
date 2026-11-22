@@ -9,6 +9,14 @@
 }
 
 html {
+  color-scheme: light;
+  /* WCAG 2.2 Focus Not Obscured: a focused or scrolled-to element is never left under the sticky top bar
+     (at most 64 px plus its 8 px margin) or under the fixed helpline bar (its measured height). */
+  scroll-padding-top: calc(64px + var(--space-2));
+  scroll-padding-bottom: var(--helpline-height, calc(var(--tap-min) * 3 + var(--space-6)));
+}
+
+[data-theme='night'] {
   color-scheme: dark;
 }
 
@@ -32,7 +40,8 @@ svg {
 main {
   max-width: 40rem;
   margin: 0 auto;
-  padding: var(--space-5) var(--space-4) calc(var(--tap-min) * 3 + var(--space-6));
+  padding: var(--space-5) var(--space-4)
+    calc(var(--helpline-height, calc(var(--tap-min) * 3 + var(--space-6))) + var(--space-4));
 }
 
 h1 {
@@ -59,6 +68,11 @@ p {
 
 .hint {
   color: var(--color-mist);
+}
+
+.field-error {
+  color: var(--color-moon);
+  font-weight: 600;
 }
 
 .progress {
@@ -137,6 +151,18 @@ section > .button,
   margin: 0;
 }
 
+.text-size {
+  flex-wrap: nowrap;
+  gap: var(--space-1);
+  margin: var(--space-1) 0;
+}
+
+.text-size .button {
+  min-width: 48px;
+  min-height: 48px;
+  padding: var(--space-1) var(--space-2);
+}
+
 :focus-visible {
   outline: var(--focus-width) solid var(--focus-color);
   outline-offset: var(--focus-offset);
@@ -163,6 +189,17 @@ textarea {
   background: var(--color-panel);
   color: var(--color-moon);
   font: inherit;
+}
+
+/* D124 (T-218): the exact masked text in the cloud consent panel. Plain text, wraps on a 360 px screen. */
+.cloud-preview {
+  margin: var(--space-2) 0;
+  padding: var(--space-3);
+  border: 2px solid var(--color-mist);
+  border-radius: var(--radius-1);
+  font-family: ui-monospace, monospace;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
 }
 
 .notice-box {
@@ -230,6 +267,19 @@ textarea {
   flex-shrink: 0;
 }
 
+/* ui-final-polish R3.1: the always-on call link is filled by this rule, not by the .button-primary class, so a
+   screen's one Primary_Button is the only element with that class. */
+.helpline-call.button {
+  background: var(--color-flame);
+  color: var(--color-ink);
+}
+
+/* ui-calm-polish R4.3: while a text field has focus, only the call button stays in the bar. */
+html[data-input-focus] .helpline-name,
+html[data-input-focus] .helpline-links .button-secondary {
+  display: none;
+}
+
 .helpline-links {
   display: flex;
   flex-wrap: wrap;
@@ -264,19 +314,66 @@ textarea {
   margin: var(--space-4) 0;
 }
 
-.picker .button {
+.picker {
+  display: grid;
+  gap: var(--space-2);
+  grid-auto-rows: 1fr;
+}
+
+/* No fixed height and no overflow, so "Country" is never clipped in Telugu at A++. */
+.picker-label {
+  margin: 0 0 var(--space-1);
+  overflow: visible;
+  line-height: 1.5;
+  white-space: normal;
+}
+
+.picker-card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  box-sizing: border-box;
+  width: 100%;
+  min-height: var(--tap-min);
+  padding: var(--space-3);
+  border: 2px solid var(--color-mist);
+  border-radius: var(--radius-1);
+  background: var(--color-panel);
+  color: var(--color-moon);
+}
+
+.picker-text {
+  display: flex;
   flex-direction: column;
   gap: var(--space-1);
+}
+
+/* Selected: Tint plus a Flame border. The plain line is the fallback for a browser without color-mix. */
+.picker-card:has(.picker-input:checked) {
+  border-color: var(--color-flame);
+  background: var(--color-panel);
+  background: color-mix(in srgb, var(--color-flame) 10%, var(--color-panel));
+}
+
+.picker-card:has(.picker-input:focus-visible) {
+  outline: 3px solid var(--color-moon);
+  outline-offset: 2px;
+}
+
+/* Visually hidden but still focusable. */
+.picker-input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  opacity: 0;
 }
 
 .picker-note {
   font-size: var(--font-body);
   color: var(--color-mist);
-}
-
-/* The chosen country has a Flame background, so its note takes the Ink text colour (Mist on Flame is 1.74:1). */
-.picker .button[aria-pressed='true'] .picker-note {
-  color: var(--color-ink);
 }
 
 .check-row {
@@ -499,4 +596,145 @@ textarea {
   .judge-moon {
     animation: judge-float 6s ease-in-out infinite alternate;
   }
+}
+
+/* ui-calm-polish R9.2, R9.18 (task 3.15): the step dots. Tap target 48 px in px; state also shows by glyph shape. */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.step-stepper {
+  display: flex;
+  flex-wrap: nowrap;
+  /* No gap: at A++ on 360 px the gaps took the last pixel and each dot came out at 47 px, under the 48 px target. */
+  gap: 0;
+  justify-content: space-between;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.step-dot {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  justify-content: center;
+}
+
+.step-dot-target {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 48px;
+  min-height: 48px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-1);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+}
+
+button.step-dot-target {
+  cursor: pointer;
+}
+
+.step-dot-not-yet .step-dot-target {
+  cursor: default;
+}
+
+.step-mark {
+  font-size: var(--font-h3);
+  line-height: 1;
+}
+
+/* The glyph is CSS content, never a text node, so the dot's text and accessible name are the label only. */
+.step-dot-done .step-mark::before {
+  content: '✓' / '';
+}
+
+.step-dot-current .step-mark::before {
+  content: '●' / '';
+}
+
+.step-dot-not-yet .step-mark::before {
+  content: '○' / '';
+}
+
+.step-dot-done .step-mark {
+  color: var(--color-calm);
+}
+
+.step-dot-current .step-dot-target {
+  border: 2px solid var(--color-flame);
+}
+
+.step-dot-current .step-mark {
+  color: var(--color-flame);
+}
+
+.step-dot-not-yet .step-mark {
+  color: var(--color-mist);
+}
+
+/* ui-final-polish R1.1, R1.4 (design C1): one row, Back left, label centred, Home right. Bar height 64px at most. */
+.top-bar {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 48px;
+  max-height: 64px;
+  margin: 0 0 var(--space-2);
+  background: var(--color-ink);
+}
+
+.top-bar .button {
+  min-width: 48px;
+  min-height: 48px;
+  margin: 0;
+  padding: 0 var(--space-2);
+  gap: var(--space-1);
+  font-size: min(1rem, 18px);
+  line-height: 1.2;
+}
+
+.top-bar-label {
+  margin: 0;
+  text-align: center;
+  /* 16 px, not 20 px: a Telugu label at A++ on 360 px took three tall lines and ran 7 px below the 64 px bar. */
+  font-size: min(1rem, 16px);
+  font-weight: 600;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+/* At A++ on a 640 px phone the fixed helpline bar is about a third of the screen. A sticky top bar on top of that
+   left controls half under it while the page scrolls (axe target-size: a check box with 6.2 px left visible).
+   At A++ the top bar stays at the top of the page and scrolls away, so only the helpline bar is fixed. */
+html[data-text-size='largest'] {
+  scroll-padding-top: 0;
+}
+
+html[data-text-size='largest'] .top-bar {
+  position: static;
+}
+
+/* Fills the Back slot when Back is hidden, so the label stays centred. */
+.top-bar-spacer {
+  display: block;
+  min-width: 48px;
+  min-height: 48px;
 }

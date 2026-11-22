@@ -182,8 +182,10 @@ test('evidence-extractor R9.1: for any script of answers, call n gets step n and
 
 // ---- the placeholder for the real Firebase port (R9.1, R9.4) ----
 
-test('evidence-extractor R9.1: the Firebase port is not wired', () => {
-  expect(FIREBASE_PORT_WIRED).toBe(false);
+// T-074 (19 Nov 2026): the real port is wired; without config or a browser document it is still the
+// unavailable port (next test).
+test('evidence-extractor R9.1: the Firebase port is wired', () => {
+  expect(FIREBASE_PORT_WIRED).toBe(true);
 });
 
 test('evidence-extractor R9.1: the planned config names are exactly the five public client names', () => {

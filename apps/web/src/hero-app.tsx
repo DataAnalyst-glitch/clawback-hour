@@ -10,7 +10,27 @@ import { getPack, type CountryCode, type Pack } from '@clawback/packs';
 import type { Helpline } from '@clawback/core';
 import { Button } from '@clawback/ui-kit';
 import { ArrowLeftIcon } from '@clawback/ui-kit/icons/arrow-left-icon';
-import { useMemo, useState, type ReactNode } from 'react';
+import { useEffect, useMemo, useState, type ReactNode } from 'react';
+import { setScreenId } from './screen-context';
+import type { NavView } from './ritual/nav-history';
+import './nav/view-transition.css';
+import { go } from './nav/view-transition';
+import { TopAppBar } from './nav/top-app-bar';
+import { barModel, homePlan, type BarScreen } from './nav/top-bar-model';
+import { ResumeChoice } from './ritual/resume-choice';
+import type { StepNavProps } from './ritual/step-screen';
+import {
+  frontierIndex,
+  maxViewIndex,
+  reopen,
+  shownIndex,
+  stepBack,
+  stepForward,
+  stepStates,
+  type StepViewInput,
+} from './ritual/step-view';
+import { useRitualHistory } from './ritual/use-ritual-history';
+import { useStepView } from './ritual/use-step-view';
 import { HeadingRefProvider, ScreenHeading } from './a11y/screen-heading';
 import { useScreenFocus } from './a11y/use-screen-focus';
 import { chooseScreen, type Route } from './app-screen';
@@ -46,7 +66,7 @@ function PreviewError({
         <ReadAloud t={t} screen={{ id: 'preview-error' }} />
         <p>{t('ritual.error.generic')}</p>
         <p>{t('preview.error.next')}</p>
-        <Button variant="secondary" onClick={onBack} icon={<ArrowLeftIcon size={20} />}>
+        <Button variant="primary" onClick={onBack} icon={<ArrowLeftIcon size={20} />}>
           {t('preview.back')}
         </Button>
       </section>
@@ -84,6 +104,28 @@ export function HeroApp({
     [],
   );
   const controller = useSession(context.init, storage);
+  // ui-calm-polish R9.4: `restored` stays true after Continue, so the choice is hidden by this flag.
+  const [continued, setContinued] = useState(false);
+  const resumePending = controller.restored && !controller.restoreFailed && !continued;
+  // ui-final-polish R1.3: Home with a saved case sets this web-state flag only. No storage call, no case event.
+  const [homeOpen, setHomeOpen] = useState(false);
+  const resuming = resumePending || (homeOpen && controller.view.opened);
+  // ui-calm-polish R9.1: the View_Pointer (null follows the frontier). Web state only; no case event.
+  const stepView = useStepView();
+  const { pointer, setPointer } = stepView;
+  // ui-calm-polish R9.3: one id per page load, made once.
+  const [loadId] = useState(() => Date.now().toString(36));
+
+  const steps = context.init.config.steps;
+  const stepInput: StepViewInput = {
+    stepIds: steps.map((entry) => entry.id),
+    completed: controller.view.completedSteps,
+    nextId: controller.view.next?.id ?? null,
+  };
+  const frontier = frontierIndex(stepInput);
+  const shown = shownIndex(stepInput, pointer);
+  const reopenedNow = controller.view.opened && pointer !== null && shown < frontier;
+  const shownDef = reopenedNow ? (steps[shown] ?? null) : controller.view.next;
 
   const fullFlow = options.find((option) => option.code === country)?.full ?? false;
   const screen = chooseScreen({
@@ -95,19 +137,21 @@ export function HeroApp({
   const previewPack = useMemo(() => (fullFlow ? null : getPack(country)), [fullFlow, country]);
   const after = useAfterGate();
   const screens = after.state.status === 'ready' ? after.state.screens : null;
-  const needsAfterGate =
-    screen === 'preview'
+  const needsAfterGate = resuming
+    ? false
+    : screen === 'preview'
       ? previewPack?.ok === true
       : screen === 'card' || screen === 'packet' || screen === 'seal'
         ? true
         : controller.view.opened
-          ? controller.view.next !== null
+          ? shownDef !== null
           : route === 'check';
   const pending = notReady(after.state, t, after.retry);
 
   // One id per victim screen. A change moves focus to the new heading (the Check result keeps its screen id).
-  const screenId =
-    needsAfterGate && screens === null
+  const screenId = resuming
+    ? 'resume'
+    : needsAfterGate && screens === null
       ? after.state.status
       : screen === 'preview'
         ? previewPack?.ok === true
@@ -116,19 +160,176 @@ export function HeroApp({
         : screen === 'card' || screen === 'packet' || screen === 'seal'
           ? screen
           : controller.view.opened
-            ? controller.view.next === null
+            ? shownDef === null
               ? 'finale'
-              : `step:${controller.view.next.id}`
+              : `step:${shownDef.id}`
             : route;
   const headingRef = useScreenFocus(screenId, t);
+  useEffect(() => {
+    setScreenId(screenId);
+    return () => {
+      setScreenId('');
+    };
+  }, [screenId]);
+
+  // ui-calm-polish R9.3: the view for the history rule. The first screen is never intercepted (no entry for it).
+  let navView: NavView = { kind: 'before' };
+  // Home keeps the view for the history rule, so Home then Continue pushes no extra entry.
+  if (!resumePending) {
+    if (screen === 'card' || screen === 'packet' || screen === 'seal') {
+      navView = { kind: 'after', name: screen };
+    } else if (screen === 'ritual' && controller.view.opened) {
+      navView =
+        shownDef === null
+          ? { kind: 'after', name: 'finale' }
+          : { kind: 'step', index: shown, id: shownDef.id };
+    }
+  }
+  const historyControl = useRitualHistory({
+    load: loadId,
+    stepIds: stepInput.stepIds,
+    view: navView,
+    maxIndex: maxViewIndex(stepInput),
+    onShow: (target) => {
+      setHomeOpen(false);
+      if (target.kind === 'before') return;
+      if (target.kind === 'step') {
+        setRoute('gate');
+        setPointer(target.index >= frontierIndex(stepInput) ? null : target.index);
+      } else if (target.name === 'finale') {
+        setRoute('gate');
+        setPointer(null);
+      } else {
+        setRoute(target.name);
+      }
+    },
+  });
+
+  const stepNav: StepNavProps = {
+    ...(reopenedNow ? { reopened: true } : {}),
+    onForward: () => {
+      go(() => {
+        setPointer(stepForward(stepInput, pointer));
+      });
+    },
+    onOpenCard: () => {
+      go(() => {
+        setRoute('card');
+      });
+    },
+    states: stepStates(stepInput, pointer),
+    onOpenStep: (index) => {
+      go(() => {
+        setPointer(reopen(stepInput, pointer, index));
+      });
+    },
+  };
+  const backToSteps = () => {
+    go(() => {
+      setRoute('gate');
+      setPointer(null);
+    });
+  };
+
+  // ui-calm-polish R3.4 to R3.6: clear the saved case, reset the session and return to the start screen.
+  const handleNewCase = () => {
+    go(() => {
+      controller.startNew();
+      setContinued(false);
+      setPointer(null);
+      setRoute('gate');
+      setTicked([]);
+      setResult(null);
+      setCopied(null);
+      setFailed(null);
+      setChecked(false);
+      setDemo(null);
+      setHomeOpen(false);
+    });
+  };
+
+  // ui-final-polish R1.3 (design C1): Home never writes. A saved case shows the Resume_Choice; otherwise the Gate.
+  const handleHome = () => {
+    go(() => {
+      // Owner decision 4: Home from a country preview goes back to India, so the Gate shows and not the preview again.
+      setCountry('IN');
+      if (homePlan(controller.view.opened) === 'resume') {
+        setHomeOpen(true);
+      } else {
+        setRoute('gate');
+      }
+    });
+  };
 
   const backToIndia = () => {
-    setCountry('IN');
-    setRoute('gate');
+    go(() => {
+      setCountry('IN');
+      setRoute('gate');
+    });
+  };
+
+  // ui-final-polish R1.1 to R1.5 (design C1): which bar the screen gets, and what its Back does.
+  const inFinale = !resuming && screen === 'ritual' && controller.view.opened && shownDef === null;
+  const inStep = !resuming && screen === 'ritual' && controller.view.opened && shownDef !== null;
+  let bar: BarScreen | null;
+  let directBack: () => void = handleHome;
+  if (resuming) {
+    bar = { kind: 'resume' };
+  } else if (screen === 'preview') {
+    bar = previewPack?.ok === true ? { kind: 'preview' } : null;
+    directBack = backToIndia;
+  } else if (screen === 'card') {
+    bar = { kind: 'card' };
+    directBack = backToSteps;
+  } else if (screen === 'packet' || screen === 'seal') {
+    bar = { kind: screen };
+    directBack = () => {
+      setRoute('card');
+    };
+  } else if (inFinale) {
+    bar = { kind: 'finale' };
+    directBack = () => {
+      setPointer(Math.max(0, steps.length - 1));
+    };
+  } else if (inStep) {
+    bar = { kind: 'step', index: shown, total: steps.length };
+    if (shown > 0) {
+      directBack = () => {
+        setPointer(stepBack(stepInput, pointer));
+      };
+    }
+  } else {
+    bar = route === 'check' ? { kind: 'check' } : { kind: 'gate' };
+    directBack = () => {
+      setResult(null);
+      setRoute('gate');
+    };
+  }
+  // Step 1 has no earlier step, and the views before the ritual have no history entry: both use the direct handler.
+  const usesHistory = navView.kind === 'after' || (navView.kind === 'step' && navView.index > 0);
+  const handleBack = () => {
+    go(() => {
+      if (usesHistory && historyControl.goBack()) return;
+      directBack();
+    });
   };
 
   let content: ReactNode;
-  if (screen === 'preview') {
+  if (resuming) {
+    content = (
+      <>
+        <ResumeChoice
+          t={t}
+          onContinue={() => {
+            setContinued(true);
+            setHomeOpen(false);
+          }}
+          onStartNew={handleNewCase}
+        />
+        <HelplineBar t={t} helpline={controller.view.helpline} pack={context.pack} />
+      </>
+    );
+  } else if (screen === 'preview') {
     content =
       previewPack?.ok === true ? (
         screens === null ? (
@@ -174,6 +375,8 @@ export function HeroApp({
             setDemo(null);
             setRoute('seal');
           }}
+          onStartNew={handleNewCase}
+          onBackToSteps={backToSteps}
         />
       );
   } else if (screen === 'packet') {
@@ -196,6 +399,7 @@ export function HeroApp({
           onBack={() => {
             setRoute('card');
           }}
+          onBackToSteps={backToSteps}
         />
       );
   } else if (screen === 'seal') {
@@ -217,6 +421,7 @@ export function HeroApp({
           onBack={() => {
             setRoute('card');
           }}
+          onBackToSteps={backToSteps}
         />
       );
   } else {
@@ -228,9 +433,13 @@ export function HeroApp({
         controller={controller}
         {...(screens === null ? {} : { StepView: screens.StepScreen })}
         stepPending={pending}
+        stepNav={stepNav}
+        {...(reopenedNow && shownDef !== null ? { shownStep: shownDef } : {})}
+        onBackToSteps={backToSteps}
         onOpenCard={() => {
           setRoute('card');
         }}
+        onStartNew={handleNewCase}
         preOpen={(send) => {
           if (route === 'check') {
             return screens === null ? (
@@ -249,10 +458,6 @@ export function HeroApp({
                 }}
                 result={result}
                 onResult={setResult}
-                onBack={() => {
-                  setResult(null);
-                  setRoute('gate');
-                }}
               />
             );
           }
@@ -273,10 +478,14 @@ export function HeroApp({
               options={options}
               onCountry={setCountry}
               onYes={() => {
-                setRoute('ritual-start');
+                go(() => {
+                  setRoute('ritual-start');
+                });
               }}
               onNo={() => {
-                setRoute('check');
+                go(() => {
+                  setRoute('check');
+                });
               }}
             />
           );
@@ -285,5 +494,12 @@ export function HeroApp({
     );
   }
 
-  return <HeadingRefProvider value={headingRef}>{content}</HeadingRefProvider>;
+  return (
+    <HeadingRefProvider value={headingRef}>
+      {bar !== null && (
+        <TopAppBar t={t} model={barModel(bar)} onBack={handleBack} onHome={handleHome} />
+      )}
+      {content}
+    </HeadingRefProvider>
+  );
 }

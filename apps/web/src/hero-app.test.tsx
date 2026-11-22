@@ -46,13 +46,13 @@ test('hero-path R1.8: the India helpline bar is on the Gate, with the 1930 link'
   expect(markup).toContain('href="tel:1930"');
 });
 
-test('hero-path R2.1: the country picker is on the Gate with India pressed', () => {
+test('hero-path R2.1: the country picker is on the Gate with India checked', () => {
   expect(markup).toContain(esc(EN['picker.label'] ?? ''));
-  const pressed = [
-    ...markup.matchAll(/<button\b[^>]*aria-pressed="true"[^>]*>[\s\S]*?<\/button>/g),
-  ];
-  expect(pressed).toHaveLength(1);
-  expect(pressed[0]?.[0]).toContain(esc(EN['picker.country.IN'] ?? ''));
+  const checked = [...markup.matchAll(/<label\b[^>]*>[\s\S]*?<\/label>/g)].filter((m) =>
+    /<input\b[^>]*type="radio"[^>]*\schecked(=""|\s|\/|>)/.test(m[0]),
+  );
+  expect(checked).toHaveLength(1);
+  expect(checked[0]?.[0]).toContain(esc(EN['picker.country.IN'] ?? ''));
 });
 
 test('hero-path R1.2: the OTP notice is on the first screen', () => {

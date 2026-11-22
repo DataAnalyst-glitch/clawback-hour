@@ -24,6 +24,7 @@ A scam victim in panic must never be stopped by a failure. When in doubt, degrad
 | E-STORAGE | Storage full or private mode | "Saving is limited here. Download your case card." | Offer export; keep in memory |
 | E-RATE-LIMIT | Too many AI calls | "Please wait a moment, or continue manually." | Back off; manual path |
 | E-KILL-SWITCH | AI quota or limit reached, or the AI call is refused (no AI key on any server, D100(b)) | Demo/manual mode banner | Switch adapters to fixtures |
+| E-AI-NO-DEVICE | (19 Nov 2026, D124) The on-device helper is not ready (model missing, downloading or unavailable) and the person has not agreed to cloud help | "The helper on this device is not ready. Please fill these fields yourself." and the consent panel that offers cloud help on the masked text | Reject before any model call; open the consent panel; never call the cloud without the person's tap |
 
 ## Patterns
 - React error boundary per screen with a "Continue safely" button that returns to the last saved step.

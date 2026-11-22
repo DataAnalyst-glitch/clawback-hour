@@ -13,13 +13,24 @@ function cspDirectives(): Map<string, string[]> {
   return map;
 }
 
+// T-074 (19 Nov 2026): Firebase AI Logic and reCAPTCHA Enterprise hosts, each listed exactly (see the reasons in
+// security-headers.mjs). Any other host, or a change to one of these, fails the test.
+const RECAPTCHA = 'https://www.google.com/recaptcha/';
 const REQUIRED: Record<string, string[]> = {
   'default-src': ["'none'"],
-  'script-src': ["'self'"],
+  'script-src': ["'self'", RECAPTCHA, 'https://www.gstatic.com/recaptcha/'],
   'style-src': ["'self'"],
   'img-src': ["'self'", 'data:'],
   'font-src': ["'self'"],
-  'connect-src': ["'self'"],
+  'connect-src': [
+    "'self'",
+    'https://firebasevertexai.googleapis.com',
+    'https://content-firebaseappcheck.googleapis.com',
+    'https://firebaseremoteconfig.googleapis.com',
+    'https://firebaseinstallations.googleapis.com',
+    RECAPTCHA,
+  ],
+  'frame-src': [RECAPTCHA, 'https://recaptcha.google.com/recaptcha/'],
   'manifest-src': ["'self'"],
   'worker-src': ["'self'"],
   'base-uri': ["'none'"],
@@ -28,39 +39,48 @@ const REQUIRED: Record<string, string[]> = {
   'object-src': ["'none'"],
   'upgrade-insecure-requests': [],
   'require-trusted-types-for': ["'script'"],
-  'trusted-types': ['clawback'],
+  'trusted-types': ['clawback', 'firebase-js-sdk-policy', 'default', 'goog#html'],
 };
 
 describe('security headers', () => {
-  test('foundation R12.2: CSP has every required directive with the exact sources', () => {
+  test('foundation R12.2: CSP has every required directive with the exact sources, and no other directive', () => {
     const d = cspDirectives();
     for (const [name, values] of Object.entries(REQUIRED)) {
       expect(d.get(name), name).toEqual(values);
     }
+    expect([...d.keys()].sort()).toEqual(Object.keys(REQUIRED).sort());
   });
 
-  test('foundation R12.2: CSP has no unsafe keyword, wildcard, http: source or host', () => {
+  test('foundation R12.2: CSP has no unsafe keyword, wildcard, http: source or unlisted host', () => {
     const csp = headers['Content-Security-Policy'] ?? '';
     expect(csp).not.toContain("'unsafe-inline'");
     expect(csp).not.toContain("'unsafe-eval'");
     expect(csp).not.toContain('*');
     expect(csp).not.toMatch(/(^|\s)http:/);
-    // Every source token is a quoted keyword, the data: scheme or the Trusted Types policy name.
+    // Every source token is a quoted keyword, the data: scheme, a listed https host or a listed policy name.
     for (const [name, values] of cspDirectives()) {
       for (const v of values) {
         const allowed =
           /^'(self|none|script)'$/.test(v) ||
           v === 'data:' ||
-          (name === 'trusted-types' && v === 'clawback');
+          (v.startsWith('https://') && (REQUIRED[name] ?? []).includes(v)) ||
+          (name === 'trusted-types' && (REQUIRED[name] ?? []).includes(v));
         expect(allowed, `${name} ${v}`).toBe(true);
       }
     }
   });
 
-  test('foundation R12.3: CSP requires Trusted Types with the clawback policy only', () => {
+  // T-074 (19 Nov 2026): plus "default", for the reCAPTCHA-only default policy. Never '*' or 'allow-duplicates'.
+  test('foundation R12.3: CSP requires Trusted Types with the clawback, Firebase SDK and default policies only', () => {
     const d = cspDirectives();
     expect(d.get('require-trusted-types-for')).toEqual(["'script'"]);
-    expect(d.get('trusted-types')).toEqual(['clawback']);
+    expect(d.get('trusted-types')).toEqual([
+      'clawback',
+      'firebase-js-sdk-policy',
+      'default',
+      'goog#html',
+    ]);
+    expect(d.get('trusted-types')).not.toContain("'allow-duplicates'");
   });
 
   test('foundation R12.5: Permissions-Policy disables camera, microphone and geolocation', () => {

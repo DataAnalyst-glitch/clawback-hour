@@ -1,13 +1,14 @@
-/* inclusive-ui R5 (design 2): the only file with raw colour values. Night-sky palette of design-system.md.
+/* inclusive-ui R5 (design 2): the only file with raw colour values.
+   ui-calm-polish R1: calm blue light theme in :root; the night-sky palette is kept for /judge below.
    Every pair that is used is listed in token-pairs.ts and checked by a unit test. */
 :root {
-  --color-ink: #0e1021;
-  --color-panel: #1a1d36;
-  --color-moon: #e8e6f2;
-  --color-flame: #f2b84b;
-  --color-ember: #e07a3f;
-  --color-mist: #8c90b3;
-  --color-calm: #6fcf97;
+  --color-ink: #f3f8fd;
+  --color-panel: #ffffff;
+  --color-moon: #14283c;
+  --color-flame: #1a5a9e;
+  --color-ember: #b4531a;
+  --color-mist: #4a5d70;
+  --color-calm: #1e6b3a;
 
   --font-body: 1rem;
   --font-small: 1rem;
@@ -33,6 +34,16 @@
   --focus-offset: 2px;
 
   --motion-fast: 150ms;
+}
+
+[data-theme='night'] {
+  --color-ink: #0e1021;
+  --color-panel: #1a1d36;
+  --color-moon: #e8e6f2;
+  --color-flame: #f2b84b;
+  --color-ember: #e07a3f;
+  --color-mist: #8c90b3;
+  --color-calm: #6fcf97;
 }
 
 /* Text size (design 2.3): the root size is set by the data-text-size attribute on html. */

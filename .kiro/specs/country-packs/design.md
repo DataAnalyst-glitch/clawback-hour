@@ -382,7 +382,7 @@ Numbers are the owner's numbers from the step 1 list. Nothing here changes a D d
 | 8 | `E-CONFIG-INVALID` reused; `GATE-PACK` developer only | As designed |
 | 9 | `packs` links to `core` | `"@clawback/core": "workspace:*"` in `packages/packs/package.json` |
 | 10 | Copy | No unsourced or legal-sounding claims; numbers only through `{value}` and `{count}`; `fact.investment` neutral ("These signs can point to an investment scam. Check before you pay.") |
-| 11 | Content with no home spec is not built | Listed with a home spec in `docs/TODO.md`. `packetFields` kept, each entry gets no source field in the schema, so the pack carries `packetFieldsSource: Source` with `status: 'needs-official-url'` |
+| 11 | Content with no home spec is not built | Listed with a home spec in the planning list. `packetFields` kept, each entry gets no source field in the schema, so the pack carries `packetFieldsSource: Source` with `status: 'needs-official-url'` |
 
 Consequences the owner did not spell out (the build used these defaults; they need a yes or no):
 

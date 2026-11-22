@@ -19,6 +19,7 @@ export const CASE_STORAGE_KEY = 'clawback.case.v1';
 export interface KeyValueStorage {
   getItem(key: string): string | null;
   setItem(key: string, value: string): void;
+  removeItem(key: string): void;
 }
 
 export interface StorageError {
@@ -36,6 +37,16 @@ export function saveCase(storage: KeyValueStorage, log: CaseLog): Result<true, C
     storage.setItem(CASE_STORAGE_KEY, text.value);
   } catch {
     // Storage is full or blocked (private mode): E-STORAGE, and the caller keeps the log in memory.
+    return err(STORAGE_ERROR);
+  }
+  return ok<true>(true);
+}
+
+// ui-calm-polish R3.4, R3.5: "Start a new case" removes the one case key. Clearing twice equals clearing once.
+export function clearCase(storage: KeyValueStorage): Result<true, StorageError> {
+  try {
+    storage.removeItem(CASE_STORAGE_KEY);
+  } catch {
     return err(STORAGE_ERROR);
   }
   return ok<true>(true);

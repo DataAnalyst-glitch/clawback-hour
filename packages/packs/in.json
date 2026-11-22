@@ -26,17 +26,10 @@
       "source": { "asOf": "2026-11-15", "status": "needs-official-url" }
     },
     {
-      "id": "confirm",
-      "titleKey": "ritual.step.confirm.title",
-      "critical": true,
-      "requires": ["evidence"],
-      "source": { "asOf": "2026-11-15", "status": "needs-official-url" }
-    },
-    {
       "id": "call-1930",
       "titleKey": "ritual.step.call1930.title",
       "critical": true,
-      "requires": ["confirm"],
+      "requires": ["evidence"],
       "contactRef": "helpline-1930",
       "source": { "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2226441", "asOf": "2026-02-11" }
     },
@@ -213,7 +206,6 @@
     "en": {
       "ritual.step.tell.title": "Tell someone you trust",
       "ritual.step.evidence.title": "Keep your evidence",
-      "ritual.step.confirm.title": "Confirm the details",
       "ritual.step.call1930.title": "Call the cyber crime helpline",
       "ritual.step.saveAck.title": "Save your acknowledgement number",
       "ritual.step.bankBlock.title": "Contact your bank",
@@ -235,7 +227,6 @@
     "te": {
       "ritual.step.tell.title": "మీరు నమ్మే వారికి చెప్పండి",
       "ritual.step.evidence.title": "మీ ఆధారాలను భద్రపరచండి",
-      "ritual.step.confirm.title": "వివరాలను నిర్ధారించండి",
       "ritual.step.call1930.title": "సైబర్ క్రైమ్ హెల్ప్‌లైన్‌కు కాల్ చేయండి",
       "ritual.step.saveAck.title": "రసీదు సంఖ్యను భద్రపరచండి",
       "ritual.step.bankBlock.title": "మీ బ్యాంకును సంప్రదించండి",
@@ -257,7 +248,6 @@
     "hi": {
       "ritual.step.tell.title": "किसी भरोसेमंद व्यक्ति को बताएं",
       "ritual.step.evidence.title": "अपने सबूत सुरक्षित रखें",
-      "ritual.step.confirm.title": "विवरण की पुष्टि करें",
       "ritual.step.call1930.title": "साइबर क्राइम हेल्पलाइन पर कॉल करें",
       "ritual.step.saveAck.title": "पावती संख्या सुरक्षित रखें",
       "ritual.step.bankBlock.title": "अपने बैंक से संपर्क करें",

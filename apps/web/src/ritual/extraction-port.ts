@@ -36,8 +36,19 @@ export const MANUAL_CODES = [
   'E-RATE-LIMIT',
   'E-KILL-SWITCH',
   'E-OFFLINE',
+  // T-074, D124 (19 Nov 2026): the on-device model is missing, not supported or still downloading, and the
+  // person has not agreed to cloud help yet. The screen offers cloud help with the exact masked text (T-218).
+  'E-AI-NO-DEVICE',
 ] as const;
 export type ManualCode = (typeof MANUAL_CODES)[number];
+
+/**
+ * The exact text the helper may send: masked first, then cut to 2000 characters (evidence-extractor R5.1). The
+ * consent panel shows this same string, so the person sees what would leave the device (D124).
+ */
+export function textForHelper(text: string): string {
+  return cutMasked(maskSensitive(text).text, MAX_TEXT_LENGTH);
+}
 
 export type ExtractionOutcome =
   | { readonly kind: 'proposed'; readonly fields: Details }
@@ -104,7 +115,7 @@ export function runExtraction(
 ): Promise<ExtractionOutcome> {
   const timeoutMs = deps.timeoutMs ?? EXTRACTION_TIMEOUT_MS;
   const request: ExtractionRequest = {
-    text: cutMasked(maskSensitive(text).text, MAX_TEXT_LENGTH),
+    text: textForHelper(text),
     locale,
   };
   return new Promise<ExtractionOutcome>((resolve) => {

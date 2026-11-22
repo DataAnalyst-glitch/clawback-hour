@@ -9,6 +9,7 @@ const SHOWN_CODES: readonly string[] = [
   'E-KILL-SWITCH',
   'E-RATE-LIMIT',
   'E-OFFLINE',
+  'E-AI-NO-DEVICE',
 ];
 
 export function errorMessageKey(code: string): string {

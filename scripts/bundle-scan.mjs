@@ -7,6 +7,20 @@ import { pathToFileURL } from 'node:url';
 const LINE = /^([A-Z][A-Z0-9_]*)=/;
 
 /**
+ * Public Firebase client config names (D100(b), T-172, T-074). They are not server-only: the web app reads them
+ * by name, so they may appear in the bundle. Exactly these five; VITE_APPCHECK_DEBUG_TOKEN is NOT public and is
+ * still scanned.
+ */
+export const PUBLIC_CLIENT_NAMES = Object.freeze([
+  'VITE_FIREBASE_API_KEY',
+  'VITE_FIREBASE_AUTH_DOMAIN',
+  'VITE_FIREBASE_PROJECT_ID',
+  'VITE_FIREBASE_APP_ID',
+  'VITE_FIREBASE_APPCHECK_SITE_KEY',
+]);
+
+/**
+ * Names from `.env.example` that must not appear in the bundle (every name except PUBLIC_CLIENT_NAMES).
  * @param {string} text contents of `.env.example`
  * @returns {string[]}
  */
@@ -15,7 +29,7 @@ export function envNames(text) {
   const names = [];
   for (const raw of text.split(/\r?\n/)) {
     const m = LINE.exec(raw.trim());
-    if (m?.[1] !== undefined) names.push(m[1]);
+    if (m?.[1] !== undefined && !PUBLIC_CLIENT_NAMES.includes(m[1])) names.push(m[1]);
   }
   return names;
 }

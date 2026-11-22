@@ -39,6 +39,7 @@ function render(
     nextStepId?: string | null;
     incidentDate?: string | null;
     locale?: 'en' | 'te';
+    withoutStartNew?: boolean;
   } = {},
 ): string {
   const locale = over.locale ?? 'en';
@@ -52,6 +53,7 @@ function render(
       incidentDate: over.incidentDate === undefined ? null : over.incidentDate,
       onOpenPacket: () => undefined,
       onOpenSeal: () => undefined,
+      ...(over.withoutStartNew === true ? {} : { onStartNew: () => undefined }),
     }),
   );
 }
@@ -142,14 +144,21 @@ test('hero-path R3.5: no countdown, no overdue, no missed, no met-or-missed sent
   }
 });
 
-test('hero-path R3.1: there are buttons to open the packet and the seal, and no primary button of their own', () => {
+test('hero-path R3.1: there are buttons to open the packet and the seal; the packet button is the one content primary', () => {
   const markup = render();
   expect(markup).toContain(esc(EN['card.packet.cta'] ?? ''));
   expect(markup).toContain(esc(EN['card.seal.cta'] ?? ''));
   expect(EN['card.packet.cta']).toBe('Open the complaint packet');
   expect(EN['card.seal.cta']).toBe('Open the case seal');
-  // The helpline call link is the one primary button on the screen (hero-path R6.4).
-  expect(count(markup, 'button-primary')).toBeLessThanOrEqual(1);
+  // Owner decision: the one-primary rule counts screen content only. The helpline bar (its call link is also
+  // button-primary, hero-path R6.4) is excluded. 'Open the complaint packet' is the card's one content primary.
+  const barStart = markup.indexOf('<div class="helpline"');
+  expect(barStart).toBeGreaterThan(-1);
+  const content = markup.slice(0, barStart);
+  expect(count(content, 'button-primary')).toBe(1);
+  const packetButton =
+    /<button\b[^>]*button-primary[^>]*>[\s\S]*?<\/button>/.exec(content)?.[0] ?? '';
+  expect(packetButton).toContain(esc(EN['card.packet.cta'] ?? ''));
 });
 
 test('hero-path R6.4: the helpline bar is on the card, with "Cannot call? Report online"', () => {
@@ -198,4 +207,37 @@ test('hero-path R3.1: a pack text with markup characters is escaped, never injec
   const markup = render({ pack: evil });
   expect(markup).not.toContain('<img');
   expect(markup).toContain('&lt;img');
+});
+
+// ui-calm-polish task 1.3 (R3.1): the case card shows "Start a new case" after the seal button.
+// Contract (design.md Component 3): CaseCard gets the prop `onStartNew: () => void`; with it the screen shows
+// NewCaseControl, whose closed state is one button with the catalog key ritual.newCase.cta. Expected RED until task 3.3.
+function buttonLabels(markup: string): string[] {
+  return [...markup.matchAll(/<button\b[^>]*>([\s\S]*?)<\/button>/g)].map((m) =>
+    (m[1] ?? '').replace(/<[^>]*>/g, '').trim(),
+  );
+}
+
+test('ui-calm-polish R3.1: the case card shows the "Start a new case" button, once, after the seal button', () => {
+  const cta = EN['ritual.newCase.cta'];
+  expect(cta).toBeTruthy();
+  const labels = buttonLabels(render());
+  expect(labels.filter((l) => l === esc(cta ?? ''))).toHaveLength(1);
+  const sealAt = labels.indexOf(esc(EN['card.seal.cta'] ?? '(missing seal key)'));
+  const newAt = labels.indexOf(esc(cta ?? ''));
+  expect(sealAt).toBeGreaterThanOrEqual(0);
+  expect(newAt).toBeGreaterThan(sealAt);
+});
+
+test('ui-calm-polish R3.1: the card button also shows in Telugu', () => {
+  const cta = TE['ritual.newCase.cta'];
+  expect((cta ?? '').trim().length).toBeGreaterThan(0);
+  expect(buttonLabels(render({ locale: 'te' }))).toContain(esc(cta ?? ''));
+});
+
+test('ui-calm-polish R3.1: the card shows no new-case button when no handler is given, and keeps its helpline', () => {
+  expect(buttonLabels(render({ withoutStartNew: true }))).not.toContain(
+    esc(EN['ritual.newCase.cta'] ?? '(missing)'),
+  );
+  expect(count(render(), 'data-testid="helpline"')).toBe(1);
 });

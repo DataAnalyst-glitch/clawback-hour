@@ -1,4 +1,5 @@
-// Entry: create the Trusted Types policy first, then render, then register the worker.
+// Entry: catch the install offer first, create the Trusted Types policy, then render, then register the worker.
+import './install-capture';
 import { createRoot } from 'react-dom/client';
 import { App } from './app';
 import './app.css';

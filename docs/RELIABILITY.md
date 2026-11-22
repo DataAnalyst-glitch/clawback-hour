@@ -1,41 +1,50 @@
 # Reliability: failure modes and how they are handled
 
-Each row: what fails, what the user sees, what the system does, and the test that proves it. Status is **Planned** until the test exists and passes.
+Each row: what fails, what the user sees, what the system does, and the test that covers it.
+
+Status words (truth pass, 22 Nov 2026):
+- **Verified (CI)**: the named test file exists and runs in the CI gate. CI was green on PR #62 (3125 unit tests, 161 e2e tests; owner report, 22 Nov 2026).
+- **Tested in CI, pending browser check**: the same, for offline and install claims. A real-browser check on the dev deploy is still open, so these rows do not say "verified".
+- **Not verified**: no test or recorded run covers the row. The row says what is missing.
 
 | Failure | User sees | System does | Covering test | Status |
 | --- | --- | --- | --- | --- |
-| No network during triage | Cached steps + 1930 button | Serves offline cache; queues sync | e2e: failure-drill offline | Planned |
-| AI timeout | Manual fields with a calm note | Falls back; no retry storm | e2e: failure-drill ai-down | Planned |
-| AI returns invalid JSON | Same as timeout | Discards output; logs code only | unit: ai-contract schema | Planned |
-| Prompt injection in pasted SMS | Normal extraction, no instructions obeyed | Text treated as data; schema-only output | eval suite: injection fixtures | Planned |
-| Slow 3G, weak phone | Hero flow still completes | Lightweight shell; deferred assets | e2e: hero under throttling | Planned |
-| Page refresh / back button | Same step, data intact | Autosave + restore | e2e: refresh-offline-back | Planned |
-| Storage full / private mode | Export case card prompt | Keeps case in memory | unit: storage adapter | Planned |
-| Wrong device clock | Correct deadlines | Core receives `now`; dates from user input | property: deadline order | Planned |
-| Edited sealed case | "Not genuine" on verify | Hash mismatch | property: seal tamper | Planned |
-| Identifier in share text | Redacted preview | redactForShare | property: redaction | Planned |
-| AI quota or limit reached, or the AI call is refused (no server holds an AI key, D100(b)) | Demo/manual mode banner | Kill switch flips adapters to fixtures; the limit is set in the Firebase console (T-073) | integration: kill-switch | Planned |
-| Site down during judging | Uptime alert to owner | Rollback per `RUNBOOK.md` | manual drill | Planned |
-| Script tags or fake links in a paste | Plain text, links inert | Escape and sanitise; never render pasted HTML | e2e: hostile-input | Planned |
-| Canary account number in demo data | Never shown in outputs | Redaction on every share path and log | property: canary never leaks | Planned |
-| Trusted Types policy setup fails (E-TRUSTED-TYPES) | App and 1930 helpline still render | `safeInstall` catches, logs the code only, continues without a policy | unit: apps/web/src/main.test.ts | Planned |
-| Service worker registration fails (E-SW-REGISTER) | App works online; offline cache may be missing | Registration result is reported as a code; app keeps running | unit: register-worker (test not written yet, see T-070) | Planned |
-| Judge Board sample case cannot be read (E-VALIDATION) | The Seal section says the sample could not be read, shows the code and says to reload or go back; other sections work | `runSampleTamperOf` returns "invalid" with no input text; the board shows the code only | unit: `apps/web/src/judge/tamper-sample.test.ts` (judge-board R3.4) | Planned (written, awaiting owner run) |
+| No network during triage | Cached steps + 1930 button | Serves the offline cache | `e2e/ritual-failure.spec.ts`, `e2e/ritual.spec.ts`, `e2e/shell.spec.ts` (offline reload) | Tested in CI, pending browser check |
+| AI timeout | Manual fields with a calm note | Falls back; no retry storm | `e2e/ritual-failure.spec.ts` (`?drill=ai-down`, `?drill=slow`), `apps/web/src/ai/pipeline-port.test.ts` | Verified (CI) |
+| AI returns invalid JSON | Same as timeout | Discards output; logs the code only | `apps/web/src/ai/validate-answer.test.ts`, `apps/web/src/ai/schema.test.ts` | Verified (CI) |
+| Too many AI calls (E-RATE-LIMIT) | "Please wait a moment, or continue manually." | The code reaches the manual path unchanged. No test covers a back-off delay | `apps/web/src/ai/pipeline-port.test.ts` | Verified (CI) for the manual path; back-off Not verified |
+| Prompt injection in pasted SMS | Normal extraction, no instructions obeyed | Text treated as data; schema-only output; every value has to quote the input | `apps/web/src/ai/evals/evals.test.ts`, `apps/web/src/ai/cite.prop.test.ts` | Verified (CI) |
+| Slow 3G, weak phone | Goal: the hero flow still completes. Not tested under throttling | Lightweight shell; lazy screens and lazy AI code | `lighthouserc.json` and `budgets.json` budgets, `apps/web/src/lazy-screens.test.tsx`. No throttled hero e2e exists | Not verified (budgets only) |
+| Page refresh / back button | Same step, data intact | Autosave and restore; the Resume choice | `e2e/no-dead-ends.spec.ts`, `apps/web/src/hero-app.resume.test.tsx` | Verified (CI) |
+| Storage full / private mode | "Saving is limited here" notice | Keeps the case in memory | `apps/web/src/ritual/case-store.prop.test.ts`, `apps/web/src/ritual/browser-storage.test.ts` | Verified (CI) |
+| Wrong device clock | Correct deadlines | Core receives `now`; dates come from user input | `packages/core/src/compute-deadline.prop.test.ts` | Verified (CI) |
+| Edited sealed case | "The seal does not match" on verify | Hash mismatch | `packages/core/src/verify-chain.prop.test.ts`, `apps/web/src/case/seal-view.prop.test.ts`, `apps/web/src/case/tamper-copy.prop.test.ts` | Verified (CI) |
+| Identifier in a share message | A message with the helpline and portal name only | The family message is built from fixed text; no digit run and no canary | `apps/web/src/help/family-message.prop.test.ts` | Verified (CI) |
+| AI quota reached, or the AI call is refused (no server holds an AI key) | A calm note and the manual path | The kill switch (Remote Config `ai_kill_switch`) or a refusal gives E-KILL-SWITCH and the manual path | `apps/web/src/ai/firebase-runtime-start.test.ts`, `apps/web/src/ai/pipeline-port.test.ts` | Verified (CI) |
+| Site down during judging | Uptime alert to the owner | Rollback per `RUNBOOK.md` | No test. A manual drill was not recorded | Not verified |
+| Script tags or fake links in a paste | Plain text, links inert | Pasted text is never rendered as HTML | `apps/web/src/ritual/screens-hygiene.test.ts` | Verified (CI) |
+| Canary strings in demo data | Never shown in outputs | Error and view objects carry codes, not values | `apps/web/src/case/seal-view.prop.test.ts`, `apps/web/src/case/copy-port.test.ts`, `apps/web/src/judge/tamper-sample.test.ts` | Verified (CI) |
+| Trusted Types policy setup fails (E-TRUSTED-TYPES) | App and 1930 helpline still render | `safeInstall` catches, logs the code only, continues without a policy | `apps/web/src/main.test.ts` | Verified (CI) |
+| Service worker registration fails (E-SW-REGISTER) | App works online; offline cache may be missing | The result is reported as a code; the app keeps running | No unit test for the failure path of `apps/web/src/register-worker.ts`. The offline e2e specs cover a successful registration | Not verified (failure path) |
+| On-device model missing, unsupported or still downloading, no cloud consent (E-AI-NO-DEVICE) | At once: "The helper on this device is not ready", then a panel with the exact masked text and two choices (cloud help for this message, or fill it myself); 1930 bar stays | No model call; the download starts once after a tap; cloud only after the person taps "Use cloud help for this message" | `apps/web/src/ai/firebase-port-gate.test.ts`, `apps/web/src/ritual/details-body.consent.test.tsx` | Verified (CI) for the logic; real-browser check pending |
+| Helper setup hangs or fails: runtime chunk, Remote Config, App Check (E-KILL-SWITCH) | "The helper is not available now", never "slow" | Each setup step is bounded (3.5 s), Remote Config falls back to defaults after 3 s, App Check gives one token before any cloud call | `apps/web/src/ai/firebase-runtime-start.test.ts`, `apps/web/src/ai/firebase-runtime.test.ts` | Verified (CI) for the logic; real-browser check pending |
+| Judge Board sample case cannot be read (E-VALIDATION) | The Seal section says the sample could not be read, shows the code and says to reload or go back; other sections work | `runSampleTamperOf` returns "invalid" with no input text; the board shows the code only | `apps/web/src/judge/tamper-sample.test.ts` | Verified (CI) |
+| Case removal throws on Start a new case (E-STORAGE) | "Saving is limited here. Please keep this page open." | Resets the in-memory case anyway and shows the notice | `apps/web/src/ritual/case-store.prop.test.ts`, `apps/web/src/hero-app.reset.test.tsx` | Verified (CI) |
 
-## Core error codes (foundation task 8.2, R14.4)
+## Core error codes
 
-Core returns these codes as `Result` errors and never throws for them. A code carries no payload value and no user text (R14.3). The message keys `errors.<code>` are reserved for the English and Telugu messages added by the `i18n-toggle` spec. Status is **Planned** until the human reports a green run of the named test.
+Core returns these codes as `Result` errors and never throws for them. A code carries no payload value and no user text. The message keys `errors.<code>` hold the English and Telugu messages. Status is **Verified (CI)** when the named test file exists and runs in the CI gate.
 
 | Code | When | Covering test (file: title) | Status |
 | --- | --- | --- | --- |
-| E-EVENT-INVALID | Draft has an unknown type, an unknown payload key or a bad value; a non-JSON value is canonicalised; a bad `now` | `append-event.prop.test.ts`: "foundation R8.7: %s is E-EVENT-INVALID"; `canonical-json.prop.test.ts`: "foundation R7.5: any value containing a non-JSON part is E-EVENT-INVALID"; `apply-action.prop.test.ts`: "foundation R10.9: an unknown type or an extra payload key is E-EVENT-INVALID and the log is unchanged" | Planned |
-| E-EVENT-CONFLICT | An `id` is reused with a different type or payload | `append-event.prop.test.ts`: "foundation R8.6: an existing id with different content is E-EVENT-CONFLICT"; `apply-action.order.test.ts`: "foundation R10.2: a valid log and a draft with the same id but other content gives E-EVENT-CONFLICT" | Planned |
-| E-CHAIN-BROKEN | A log was edited, reordered, truncated in the middle or imported with a bad hash | `verify-chain.prop.test.ts`: "foundation R8.8: a re-hashed edit still breaks the link to the next event"; `parse-log.prop.test.ts`: "foundation R8.10: a tampered import is E-CHAIN-BROKEN; a malformed one is E-EVENT-INVALID"; `reduce-case.prop.test.ts`: "foundation R9.4: a tampered log is E-CHAIN-BROKEN, checked before the order is" | Planned |
-| E-TRANSITION-DENIED | An action is illegal in the phase, a step is not ready, a deadline moves back, or the case is closed | `apply-action.prop.test.ts`: "foundation R10.9: an illegal draft is E-TRANSITION-DENIED and the log is unchanged"; `case-machine.prop.test.ts`: "foundation R10.7: CLOSED denies every action and leaves the log unchanged"; `reduce-case.prop.test.ts`: "foundation R9.4: a valid chain with an illegal order is E-TRANSITION-DENIED" | Planned |
-| E-CONFIG-INVALID | A machine config breaks a rule (duplicate ids, missing prerequisite, cycle, no critical step, bad helpline) | `machine-config.prop.test.ts`: "foundation R10.11: a prerequisite cycle is refused" and the other R10.11 tests in that file | Planned |
-| E-CONFIG-INVALID (deadline input) | A deadline rule, offset, holiday date or anchor time is invalid (country-packs R9.2); an unknown anchor is NOT an error and returns "unknown" (R9.1) | `compute-deadline.prop.test.ts`, `deadline-rule.prop.test.ts`: titles `country-packs R9.1`, `R9.2` | Planned (written, awaiting owner run) |
-| GATE-PACK (developer only) | A pack file breaks a validation rule (country-packs R1 to R12); the issue holds a rule id and a path, never a pack value (R9.3) | `validate-pack.prop.test.ts`, `validate-source.prop.test.ts`, `validate-meta.prop.test.ts`, `validate-steps.prop.test.ts`, `validate-messages.prop.test.ts`: titles `country-packs R1.1`, `R5.1`, `R9.3`, `R10.x` | Planned (written, awaiting owner run) |
-| E-SPEECH-UNSUPPORTED (UI state, no log line) | The browser has no `speechSynthesis` | `speech-controller.test.ts`, `read-aloud-button.test.tsx`: titles `inclusive-ui R2.7` | Planned (written, awaiting owner run) |
-| E-SPEECH-NO-VOICE (UI state, no log line) | No local voice for the current language | `pick-voice.prop.test.ts`, `speech-controller.test.ts`: titles `inclusive-ui R2.5`, `R2.6` | Planned (written, awaiting owner run) |
-| E-SHARE-FAILED (UI state, no log line) | Share sheet and copy both fail; the message stays on screen as text | `share-adapter.test.ts`: titles `inclusive-ui R4.5` | Planned (written, awaiting owner run) |
-| E-COPY-FAILED (UI state, no log line) | The clipboard is missing or refuses the write; the value stays on screen as text | `copy-port.test.ts`, `copy-port.prop.test.ts`, `packet-screen.test.tsx`: titles `hero-path R4.3`; e2e `hero-path.spec.ts`: "hero-path R4.3: when copying fails ..." | Planned (written, awaiting owner run) |
+| E-EVENT-INVALID | Draft has an unknown type, an unknown payload key or a bad value; a non-JSON value is canonicalised; a bad `now` | `packages/core/src/append-event.prop.test.ts`, `canonical-json.prop.test.ts`, `apply-action.prop.test.ts` | Verified (CI) |
+| E-EVENT-CONFLICT | An `id` is reused with a different type or payload | `packages/core/src/append-event.prop.test.ts`, `apply-action.order.test.ts` | Verified (CI) |
+| E-CHAIN-BROKEN | A log was edited, reordered, truncated in the middle or imported with a bad hash | `packages/core/src/verify-chain.prop.test.ts`, `parse-log.prop.test.ts`, `reduce-case.prop.test.ts` | Verified (CI) |
+| E-TRANSITION-DENIED | An action is illegal in the phase, a step is not ready, a deadline moves back, or the case is closed | `packages/core/src/apply-action.prop.test.ts`, `case-machine.prop.test.ts`, `reduce-case.prop.test.ts` | Verified (CI) |
+| E-CONFIG-INVALID | A machine config breaks a rule (duplicate ids, missing prerequisite, cycle, no critical step, bad helpline) | `packages/core/src/machine-config.prop.test.ts` | Verified (CI) |
+| E-CONFIG-INVALID (deadline input) | A deadline rule, offset, holiday date or anchor time is invalid; an unknown anchor is not an error and returns "unknown" | `packages/core/src/compute-deadline.prop.test.ts`, `deadline-rule.prop.test.ts` | Verified (CI) |
+| GATE-PACK (developer only) | A pack file breaks a validation rule; the issue holds a rule id and a path, never a pack value | `packages/packs/src/validate-pack.prop.test.ts`, `validate-source.prop.test.ts`, `validate-meta.prop.test.ts`, `validate-steps.prop.test.ts`, `validate-messages.prop.test.ts` | Verified (CI) |
+| E-SPEECH-UNSUPPORTED (UI state, no log line) | The browser has no `speechSynthesis` | `apps/web/src/read-aloud/speech-controller.test.ts`, `packages/ui-kit/src/read-aloud-button.test.tsx` | Verified (CI) |
+| E-SPEECH-NO-VOICE (UI state, no log line) | No local voice for the current language | `apps/web/src/read-aloud/pick-voice.prop.test.ts`, `speech-controller.test.ts` | Verified (CI) |
+| E-SHARE-FAILED (UI state, no log line) | Share sheet and copy both fail; the message stays on screen as text | `apps/web/src/help/share-adapter.test.ts` | Verified (CI) |
+| E-COPY-FAILED (UI state, no log line) | The clipboard is missing or refuses the write; the value stays on screen as text | `apps/web/src/case/copy-port.test.ts`, `copy-port.prop.test.ts`, `packet-screen.test.tsx` | Verified (CI) |
