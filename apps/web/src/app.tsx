@@ -44,6 +44,11 @@ const LANGUAGE_NAMES: Readonly<Record<AppLocale, string>> = {
   te: '\u0c24\u0c46\u0c32\u0c41\u0c17\u0c41',
 };
 
+/** seal-crack R7.1, R7.2: text size and language controls show on the start screen (the Gate) only, never on /judge. */
+export function showDisplayControls(screenId: string, pathname: string): boolean {
+  return screenId === 'gate' && !isJudgePath(pathname);
+}
+
 /** judge-board R1.1: the page path, read once per render of the shell; "/" when there is no window. */
 function currentPath(): string {
   return typeof window === 'undefined' ? '/' : window.location.pathname;
@@ -82,32 +87,36 @@ export function App({ pathname = currentPath() }: AppProps) {
     <main>
       <AnnouncerProvider>
         <h1>{PRODUCT_NAME}</h1>
-        <TextSizeControl
-          groupLabel={t('text.size.label')}
-          names={{
-            normal: t('text.size.normal'),
-            large: t('text.size.large'),
-            largest: t('text.size.largest'),
-          }}
-          value={textSize}
-          onChange={setTextSize}
-        />
-        <div className="lang" role="group" aria-label={t('ritual.lang.label')}>
-          {APP_LOCALES.map((code) => (
-            <button
-              key={code}
-              type="button"
-              lang={code}
-              className="button button-secondary"
-              aria-pressed={code === locale}
-              onClick={() => {
-                setLocale(code);
+        {showDisplayControls(screenId, pathname) && (
+          <>
+            <TextSizeControl
+              groupLabel={t('text.size.label')}
+              names={{
+                normal: t('text.size.normal'),
+                large: t('text.size.large'),
+                largest: t('text.size.largest'),
               }}
-            >
-              {LANGUAGE_NAMES[code]}
-            </button>
-          ))}
-        </div>
+              value={textSize}
+              onChange={setTextSize}
+            />
+            <div className="lang" role="group" aria-label={t('ritual.lang.label')}>
+              {APP_LOCALES.map((code) => (
+                <button
+                  key={code}
+                  type="button"
+                  lang={code}
+                  className="button button-secondary"
+                  aria-pressed={code === locale}
+                  onClick={() => {
+                    setLocale(code);
+                  }}
+                >
+                  {LANGUAGE_NAMES[code]}
+                </button>
+              ))}
+            </div>
+          </>
+        )}
         {isJudgePath(pathname) ? (
           <>
             <Suspense fallback={<p role="status">{t('judge.loading')}</p>}>

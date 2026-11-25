@@ -37,9 +37,12 @@ test('golden-hour-ritual R1.4: the first screen has no progress counter, timer, 
   expect(markup).not.toMatch(/timer|countdown|candle/i);
 });
 
-test('golden-hour-ritual R1.1: both language buttons are present, and English is pressed first', () => {
-  expect(markup).toContain('lang="te"');
-  expect(markup).toMatch(/aria-pressed="true"[^>]*>English|lang="en"[^>]*aria-pressed="true"/);
+// seal-crack R7.1 R7.2 (flagged change, owner approved): the language buttons now show on the start screen only.
+// Static markup has no reported screen id, so the language buttons are absent here; the start screen shows them
+// (rule in display-controls.prop.test.ts, browser check in e2e/inclusive.spec.ts and e2e/shell.spec.ts).
+test('seal-crack R7.2: the static first render has no language buttons until the start screen reports', () => {
+  expect(markup).not.toContain('lang="te"');
+  expect(markup).not.toContain('aria-pressed');
 });
 
 test('foundation R13.1: the markup holds no inline style and no script', () => {

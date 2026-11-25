@@ -11,7 +11,9 @@ import { getPack } from '@clawback/packs';
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import fc from 'fast-check';
 import { expect, test } from 'vitest';
+import { fcConfig } from '../../../../test/fc';
 import { DETAIL_KEYS } from '../ritual/details';
 import { CATALOGS } from './catalogs';
 
@@ -192,4 +194,48 @@ test('golden-hour-ritual P16: every literal key a screen asks for exists in both
     expect(Object.hasOwn(EN, key), `en ${key}`).toBe(true);
     expect(Object.hasOwn(TE, key), `te ${key}`).toBe(true);
   }
+});
+
+// seal-crack R8.1, R8.2, R8.3 (Property 7): the new seal keys exist in en and te, filled, and calm.
+const SEAL_CRACK_KEYS = [
+  'seal.broken.stamp',
+  'seal.broken.announce',
+  'seal.sound.label',
+  'seal.sound.on',
+  'seal.sound.off',
+] as const;
+
+test('seal-crack R8.1: Property 7 every new seal key exists in en and te with text', () => {
+  fc.assert(
+    fc.property(fc.constantFrom(...SEAL_CRACK_KEYS), fc.constantFrom('en', 'te'), (key, locale) => {
+      const value = CATALOGS[locale][key];
+      expect(Object.hasOwn(CATALOGS[locale], key), `${locale} ${key}`).toBe(true);
+      expect((value ?? '').trim().length, `${locale} ${key}`).toBeGreaterThan(0);
+    }),
+    fcConfig(),
+  );
+});
+
+test('seal-crack R8.1: the English stamp and announcement texts are fixed by the spec', () => {
+  // Owner decision (25 Nov): the text is "Broken"; the screen shows caps through CSS text-transform (paper.css).
+  expect(EN['seal.broken.stamp']).toBe('Broken');
+  expect(EN['seal.broken.announce']).toBe('Seal broken');
+});
+
+test('seal-crack R8.2: new seal keys have no promise, pressure or "!" words and the same placeholders', () => {
+  for (const key of SEAL_CRACK_KEYS) {
+    for (const [locale, value] of [
+      ['en', EN[key] ?? ''],
+      ['te', TE[key] ?? ''],
+    ] as const) {
+      for (const re of [...PRESSURE, ...PROMISE])
+        expect(re.test(value), `${locale} ${key}`).toBe(false);
+      expect(value.includes('!'), `${locale} ${key}`).toBe(false);
+    }
+    expect(placeholders(TE[key] ?? ''), key).toEqual(placeholders(EN[key] ?? ''));
+  }
+});
+
+test('seal-crack R8.3: new key names follow <screen>.<element>.<purpose>', () => {
+  for (const key of SEAL_CRACK_KEYS) expect(key).toMatch(/^seal\.[a-z]+\.[a-z]+$/);
 });

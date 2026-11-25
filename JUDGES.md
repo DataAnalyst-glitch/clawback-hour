@@ -14,7 +14,7 @@ What to look for:
 - A calm screen with one main button, and the 1930 call button on every screen.
 - Masking happens first. AI values have to quote your own text, or they are dropped. You confirm each one.
 - AI is optional. The device model runs first. The cloud is used only after you tap to allow it.
-- Telugu is an AI draft pending the owner's review. Offline use and install are tested in CI and pending a browser check.
+- Telugu was first drafted with AI. The owner reviewed it as a native speaker on 22 Nov 2026. Offline use and install are tested in CI and pending a browser check.
 
 CI: 3125 unit tests and 161 e2e tests passed on PR #62 (22 Nov 2026, owner report).
 
@@ -44,8 +44,8 @@ Configured = the file exists. Executed = used in a session and recorded. Verifie
 | Feature | Configured | Executed | Verified | Evidence |
 | --- | --- | --- | --- | --- |
 | Kiro IDE | Yes | Yes | Partly (CI checks the code written in it, owner report) | [`.kiro/`](.kiro/) |
-| Kiro CLI | Yes (owner report) | No | No | [`docs/FRICTION_LOG.md`](docs/FRICTION_LOG.md) F-019 |
-| Kiro Web | No | No | No | Not claimed |
+| Kiro CLI | Yes (owner report) | Yes (owner report) | No | [`docs/FRICTION_LOG.md`](docs/FRICTION_LOG.md) F-019 |
+| Kiro Web | No | Yes (owner report: brainstorming of the idea and scope; no saved file) | No | None in the repository |
 | Kiro Crew | No | No | No | Not claimed |
 | Custom agents | Yes | Yes | No (review verdicts are reading proof) | [`.kiro/agents/`](.kiro/agents/), [`docs/COVEN.md`](docs/COVEN.md) |
 | Hooks | Yes | Yes (H1, H2, H5, H6) | Partly (H1 and H9 logic by CI) | [`.kiro/hooks/`](.kiro/hooks/), [`scripts/hooks/`](scripts/hooks/) |
@@ -56,7 +56,7 @@ Configured = the file exists. Executed = used in a session and recorded. Verifie
 | Powers | Yes (draft) | No | No | [`power/clawback-pack-builder/POWER.md`](power/clawback-pack-builder/POWER.md) |
 | Agent skill | Yes | Yes | No | [`.kiro/skills/safety-review/SKILL.md`](.kiro/skills/safety-review/SKILL.md) |
 
-Kiro's command sandbox stayed on for the whole build: agents wrote specs, tests and code; the owner ran the full gate; CI verified every PR.
+Least privilege by design. Kiro agents, in the IDE and in Kiro CLI, worked inside Kiro's command sandbox, which keeps git and system shell scripts out of an agent's reach. We kept it on and split duties the way a release pipeline does: agents wrote specs, code and tests; the owner ran the targeted tests, the full quality gate and every git step in the owner's own terminal; CI on a clean machine gave the final proof. Three levels of verification, and no AI agent ever pushed code.
 
 ## Provenance
 
@@ -65,7 +65,7 @@ Kiro's command sandbox stayed on for the whole build: agents wrote specs, tests 
 | Real | Helpline numbers, portal names and the 3-working-day deadline from official pages, each with a source and date. The steps "tell", "evidence" and "save-ack", the "report as soon as possible" deadline, the scam fact cards and the packet field list are still marked "needs-official-url" | [`packages/packs/in.json`](packages/packs/in.json), [`docs/facts.json`](docs/facts.json) |
 | Synthetic | Demo cases and test canaries. No real victim data and no real brand names | [`demo/cases`](demo/cases/), tests under [`apps/web/src/`](apps/web/src/) |
 | Data-only | UK and US packs: official contacts and steps, no full flow | [`packages/packs/gb.json`](packages/packs/gb.json), [`packages/packs/us.json`](packages/packs/us.json) |
-| AI draft | Telugu text, Hindi pack text and the AI helper's proposals. Telugu is pending the owner's review | [`apps/web/locales/te.json`](apps/web/locales/te.json), [`packages/packs/in.json`](packages/packs/in.json) |
+| AI draft | Telugu text (first drafted with AI; reviewed by the owner as a native speaker on 22 Nov 2026; the seal-crack strings approved on 25 Nov 2026), Hindi pack text and the AI helper's proposals | [`apps/web/locales/te.json`](apps/web/locales/te.json), [`packages/packs/in.json`](packages/packs/in.json) |
 | Drafted outside Kiro | Early planning notes, brought in as records and listed by day | [`docs/kiro-journal.md`](docs/kiro-journal.md) |
 
 ## Notes

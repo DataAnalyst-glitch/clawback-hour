@@ -78,6 +78,13 @@ const SCREENS: readonly (readonly [string, (page: Page) => Promise<void>])[] = [
 
 const SIZES: readonly Size[] = ['normal', 'large', 'largest'];
 
+// seal-crack R7.2: neither the text size group nor the language group is on the page.
+async function expectNoDisplayControls(page: Page): Promise<void> {
+  await expect(page.getByRole('group', { name: 'Text size' })).toHaveCount(0);
+  await expect(page.getByRole('group', { name: 'Language' })).toHaveCount(0);
+  await expect(page.getByRole('button', { name: 'English', exact: true })).toHaveCount(0);
+}
+
 async function overflow(page: Page): Promise<number> {
   return page.evaluate(
     () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
@@ -107,18 +114,25 @@ test.describe('Inclusive UI: text sizes, keyboard, report online', () => {
       await expect.poll(() => overflow(page)).toBeLessThanOrEqual(0);
     });
 
-    test(`inclusive-ui R1.1: the text size control comes before the screen heading on ${name}`, async ({
+    // seal-crack R7.1 R7.2 (flagged change, owner approved): the control comes before the heading on the start
+    // screen, and is absent on every other screen.
+    test(`seal-crack R7.1 R7.2: the display controls are ${name === 'Gate' ? 'before the heading' : 'absent'} on ${name}`, async ({
       page,
     }) => {
       await page.goto('/');
       await open(page);
-      const before = await page.evaluate(() => {
-        const group = document.querySelector('[role="group"][aria-label="Text size"]');
-        const heading = document.querySelector('main h2');
-        if (group === null || heading === null) return false;
-        return (group.compareDocumentPosition(heading) & Node.DOCUMENT_POSITION_FOLLOWING) !== 0;
-      });
-      expect(before).toBe(true);
+      if (name === 'Gate') {
+        const before = await page.evaluate(() => {
+          const group = document.querySelector('[role="group"][aria-label="Text size"]');
+          const heading = document.querySelector('main h2');
+          if (group === null || heading === null) return false;
+          return (group.compareDocumentPosition(heading) & Node.DOCUMENT_POSITION_FOLLOWING) !== 0;
+        });
+        expect(before).toBe(true);
+        await expect(page.getByRole('group', { name: 'Language' })).toBeVisible();
+      } else {
+        await expectNoDisplayControls(page);
+      }
     });
   }
 
@@ -129,17 +143,50 @@ test.describe('Inclusive UI: text sizes, keyboard, report online', () => {
     await expect(page.locator('html')).toHaveAttribute('data-text-size', 'largest');
   });
 
-  test('inclusive-ui R1.2: changing the text size keeps what was typed and the step', async ({
+  // Flagged change (seal-crack R7.1 R7.3, owner approved): the size is now chosen on the start screen, so the
+  // chosen size must still apply on the step screen, with the typed value and the step kept.
+  test('seal-crack R7.3: a size chosen on the start screen applies on the step, and typed values stay', async ({
     page,
   }) => {
     await page.goto('/');
+    await setSize(page, 'large');
     await page.getByRole('button', { name: 'Yes, I have' }).click();
     await page.getByRole('button', { name: 'I lost money' }).click();
     await page.getByRole('button', { name: 'Done, next step' }).click();
     await page.locator('#field-reference').fill('123456789012');
-    await setSize(page, 'large');
+    await expect(page.locator('html')).toHaveAttribute('data-text-size', 'large');
     await expect(page.locator('#field-reference')).toHaveValue('123456789012');
     await expect(page.getByTestId('ritual-progress')).toBeVisible();
+    await expectNoDisplayControls(page);
+  });
+
+  test('seal-crack R7.2 R7.3: no display controls on /judge, and the saved size still applies there', async ({
+    page,
+  }) => {
+    await page.goto('/');
+    await setSize(page, 'largest');
+    await page.goto('/judge');
+    await expect(page.locator('html')).toHaveAttribute('data-text-size', 'largest');
+    await expectNoDisplayControls(page);
+  });
+
+  test('seal-crack R7.3 R7.4: a language chosen on the start screen applies on the next screens, and Home stays', async ({
+    page,
+  }) => {
+    await page.goto('/');
+    await page.getByRole('button', { name: '\u0c24\u0c46\u0c32\u0c41\u0c17\u0c41' }).click();
+    await expect(page.locator('html')).toHaveAttribute('lang', 'te');
+    await page.reload();
+    await expect(page.locator('html')).toHaveAttribute('lang', 'te');
+    // The check screen: Telugu still applies, the display controls are gone, and Home is in the top bar.
+    await page
+      .getByRole('button', {
+        name: '\u0c32\u0c47\u0c26\u0c41, \u0c07\u0c02\u0c15\u0c3e \u0c32\u0c47\u0c26\u0c41',
+      })
+      .click();
+    await expect(page.locator('html')).toHaveAttribute('lang', 'te');
+    await expect(page.locator('.lang')).toHaveCount(0);
+    await expect(page.locator('.top-bar').getByRole('button').last()).toBeVisible();
   });
 });
 
@@ -574,24 +621,26 @@ test.describe('ui-calm-polish: compact text-size control', () => {
     await page.getByRole('button', { name: 'Yes, I have' }).click();
     await page.getByRole('button', { name: 'I lost money' }).click();
     await nextStep(page);
-    await test.step('details', () => expectCompact(page));
+    // seal-crack R7.2 (owner approved): the control is on the start screen only, so it is absent on the details step.
+    await test.step('details', () => expectNoDisplayControls(page));
   });
 
-  test('ui-calm-polish R7.4 R7.5: typing, then picking a size, keeps the typed value and the step', async ({
+  test('ui-calm-polish R7.4 R7.5: the size picked on the start screen shows as pressed there, and a later step keeps it and the typed value', async ({
     page,
   }) => {
     await page.goto('/');
-    await page.getByRole('button', { name: 'Yes, I have' }).click();
-    await page.getByRole('button', { name: 'I lost money' }).click();
-    await nextStep(page);
-    await page.locator('#field-amount').fill('5,000');
     await setSize(page, 'largest');
-    await expect(page.locator('#field-amount')).toHaveValue('5,000');
-    await expect(page.getByTestId('ritual-progress')).toHaveText('Step 2 of 6');
     await expect(
       page
         .getByRole('group', { name: 'Text size' })
         .getByRole('button', { name: SIZE_BUTTON.largest, exact: true }),
     ).toHaveAttribute('aria-pressed', 'true');
+    await page.getByRole('button', { name: 'Yes, I have' }).click();
+    await page.getByRole('button', { name: 'I lost money' }).click();
+    await nextStep(page);
+    await page.locator('#field-amount').fill('5,000');
+    await expect(page.locator('html')).toHaveAttribute('data-text-size', 'largest');
+    await expect(page.locator('#field-amount')).toHaveValue('5,000');
+    await expect(page.getByTestId('ritual-progress')).toHaveText('Step 2 of 6');
   });
 });

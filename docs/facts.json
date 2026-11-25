@@ -65,11 +65,11 @@
     },
     {
       "id": "F7",
-      "claim": "Golden hour: reporting quickly to 1930 lets banks freeze the money before it is moved or withdrawn; delay sharply lowers the chance.",
-      "source": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2226441",
-      "asOf": "2026-02-11",
-      "status": "needs-official-url",
-      "note": "Concept described in MHA/I4C material and news; find an official page that states the freeze-before-withdrawal logic in words before quoting it as a fact.",
+      "claim": "The official purpose of the 1930 helpline and the CFCFRMS is \"for immediate reporting of financial frauds and to stop siphoning off funds by the fraudsters\".",
+      "source": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2290377 ; https://www.mha.gov.in/MHA1/Par2017/pdfs/par2026-pdfs/LS21072026/251.pdf",
+      "asOf": "2026-07-21",
+      "status": "verified-official",
+      "note": "Golden hour is product framing only and is not an official term. The official purpose is quoted in the claim. The asOf date is taken from the MHA reply's file path (LS21072026); check the date on the page before release.",
       "usedIn": [
         "video"
       ]

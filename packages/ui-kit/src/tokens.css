@@ -9,6 +9,8 @@
   --color-ember: #b4531a;
   --color-mist: #4a5d70;
   --color-calm: #1e6b3a;
+  /* seal-crack (D143): the broken-seal red, 4.5:1 or more on --color-panel. Listed as a pair in token-pairs.ts. */
+  --seal-red: #a01c1c;
 
   --font-body: 1rem;
   --font-small: 1rem;
@@ -44,6 +46,8 @@
   --color-ember: #e07a3f;
   --color-mist: #8c90b3;
   --color-calm: #6fcf97;
+  /* seal-crack (D143): the night red, 4.5:1 or more on the night --color-panel. */
+  --seal-red: #ff9696;
 }
 
 /* Text size (design 2.3): the root size is set by the data-text-size attribute on html. */

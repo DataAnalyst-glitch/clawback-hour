@@ -8,6 +8,11 @@ export interface SealView {
   code: 'OK' | 'E-CHAIN-BROKEN' | 'E-EVENT-INVALID';
 }
 
+/** seal-crack R1.1, R1.3: the crack and stamp show only when the seal check failed. */
+export function isBroken(view: SealView): boolean {
+  return view.code !== 'OK';
+}
+
 export function sealView(log: CaseLog): SealView {
   const checked = verifyChain(log);
   let code: SealView['code'] = 'OK';

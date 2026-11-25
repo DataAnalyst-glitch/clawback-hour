@@ -11,7 +11,7 @@ import {
   type EventDraft,
 } from '@clawback/core';
 import { expect, test } from 'vitest';
-import { sealView } from './seal-view';
+import { isBroken, sealView } from './seal-view';
 
 const CANARY = 'CANARY-SEAL-7731';
 
@@ -79,4 +79,18 @@ test('hero-path R5.1: the log is not changed and the view repeats', () => {
   const first = sealView(log);
   expect(sealView(log)).toEqual(first);
   expect(log).toEqual(before);
+});
+
+test('seal-crack R1.1: isBroken is true for E-CHAIN-BROKEN and E-EVENT-INVALID', () => {
+  expect(isBroken({ head: GENESIS_HASH, count: 1, code: 'E-CHAIN-BROKEN' })).toBe(true);
+  expect(isBroken({ head: GENESIS_HASH, count: 1, code: 'E-EVENT-INVALID' })).toBe(true);
+});
+
+test('seal-crack R1.3: isBroken is false for OK', () => {
+  expect(isBroken({ head: GENESIS_HASH, count: 0, code: 'OK' })).toBe(false);
+  expect(isBroken(sealView(build(THREE)))).toBe(false);
+});
+
+test('seal-crack R1.1: an edited real log is broken', () => {
+  expect(isBroken(sealView(broken(build(THREE), 1)))).toBe(true);
 });

@@ -102,8 +102,11 @@ const backButton = (page: Page): Locator => page.getByRole('button', { name: 'Ba
 const continueButton = (page: Page): Locator =>
   page.getByRole('button', { name: 'Continue', exact: true });
 
-async function openRitual(page: Page): Promise<void> {
+// seal-crack R7.1 R7.3: the text size is chosen on the start screen (the only place with the control), before the
+// ritual opens, and still applies on every later screen.
+async function openRitual(page: Page, largest = false): Promise<void> {
   await page.goto('/');
+  if (largest) await setLargest(page);
   await page.getByRole('button', { name: 'Yes, I have' }).click();
   await page.getByRole('button', { name: 'I lost money' }).click();
   await expect(progress(page, 1)).toBeVisible();
@@ -128,8 +131,8 @@ async function completeStep(page: Page, index: number): Promise<void> {
 }
 
 // Opens the ritual and completes the steps before `target` (1 to 6).
-async function reachStep(page: Page, target: number): Promise<void> {
-  await openRitual(page);
+async function reachStep(page: Page, target: number, largest = false): Promise<void> {
+  await openRitual(page, largest);
   for (let i = 1; i < target; i += 1) await completeStep(page, i);
 }
 
@@ -288,8 +291,7 @@ test.describe('ui-calm-polish R9: no dead ends', () => {
   test('ui-calm-polish R9.2 R9.18: (b) at 360 px and A++ the stepper has six dots on one row, each at least 48 by 48', async ({
     page,
   }) => {
-    await openRitual(page);
-    await setLargest(page);
+    await openRitual(page, true);
     for (let i = 1; i <= 3; i += 1) await completeStep(page, i);
     await expect(progress(page, 4)).toBeVisible();
 
@@ -540,8 +542,7 @@ test.describe('ui-calm-polish R9: no dead ends', () => {
   test('ui-calm-polish R9.7: (f) after Done, Back, a dot tap and Continue, focus is on the step heading and the page is at the top', async ({
     page,
   }) => {
-    await openRitual(page);
-    await setLargest(page);
+    await openRitual(page, true);
 
     await scrollToBottom(page);
     await completeStep(page, 1);
@@ -582,25 +583,27 @@ test.describe('ui-calm-polish R9: no dead ends', () => {
     await expectNoAxeViolations(page);
   });
 
-  test('ui-calm-polish R9.2 R9.18: (g) no axe violation on the stepper and a reopened step, at normal and A++ text', async ({
-    page,
-  }) => {
-    await reachStep(page, 3);
-    await expect(stepper(page)).toBeVisible();
-    await expectNoAxeViolations(page);
+  // Flagged change (seal-crack R7.1, owner approved): the size is chosen on the start screen, so the same checks
+  // run once at normal text and once at A++, each from a fresh start.
+  for (const largest of [false, true]) {
+    test(`ui-calm-polish R9.2 R9.18: (g) no axe violation on the stepper and a reopened step, at ${largest ? 'A++' : 'normal'} text`, async ({
+      page,
+    }) => {
+      await reachStep(page, 3, largest);
+      await expect(stepper(page)).toBeVisible();
+      await expectNoAxeViolations(page);
 
-    await stepper(page)
-      .getByRole('button', { name: dotName(1, STATE.done), exact: true })
-      .click();
-    await expect(page.getByText('You finished this step. You can check it again.')).toBeVisible();
-    await expectNoAxeViolations(page);
+      await stepper(page)
+        .getByRole('button', { name: dotName(1, STATE.done), exact: true })
+        .click();
+      await expect(page.getByText('You finished this step. You can check it again.')).toBeVisible();
+      await expectNoAxeViolations(page);
 
-    await setLargest(page);
-    await expectNoAxeViolations(page);
-    await continueButton(page).click();
-    await expect(progress(page, 2)).toBeVisible();
-    await expectNoAxeViolations(page);
-  });
+      await continueButton(page).click();
+      await expect(progress(page, 2)).toBeVisible();
+      await expectNoAxeViolations(page);
+    });
+  }
 
   test('ui-calm-polish R9.8: (g) no axe violation on the step 6 and the case card with the new buttons', async ({
     page,

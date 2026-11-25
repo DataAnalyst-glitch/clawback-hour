@@ -47,9 +47,38 @@ test('ui-final-polish R6.3: paper.css has no raw hex colour', () => {
   expect(CSS).not.toMatch(/#[0-9a-fA-F]{3,8}\b/);
 });
 
-test('ui-final-polish R6.3: paper.css has no url( and no animation', () => {
+/** `text` with every block whose prelude matches `prelude` removed (prelude and braces included). */
+function stripBlocks(text: string, prelude: RegExp): string {
+  let out = text;
+  for (;;) {
+    const re = new RegExp(prelude.source, 'g');
+    let found = false;
+    let m: RegExpExecArray | null;
+    while ((m = re.exec(out)) !== null) {
+      const open = out.indexOf('{', m.index);
+      if (open < 0) break;
+      const end = open + blockAt(out, open).length + 2;
+      out = out.slice(0, m.index) + out.slice(end);
+      found = true;
+      break;
+    }
+    if (!found) return out;
+  }
+}
+
+// Narrowed with the owner's approval (25 Nov 2026) and D143 (seal-crack): animation and @keyframes
+// are allowed only inside .seal-broken-stamp, .seal-crack, @keyframes seal-stamp and the
+// prefers-reduced-motion rule. Everything else must stay free of them.
+const OUTSIDE_SEAL_CRACK = [
+  /@media\s*\(\s*prefers-reduced-motion[^{]*\)\s*\{/,
+  /@keyframes\s+seal-stamp\s*\{/,
+  /\.seal-broken-stamp\s*\{/,
+  /\.seal-crack\s*\{/,
+].reduce((text, re) => stripBlocks(text, re), CSS);
+
+test('ui-final-polish R6.3: paper.css has no url( and no animation outside the seal-crack rules (owner approval 25 Nov 2026, D143)', () => {
   expect(CSS).not.toMatch(/url\s*\(/i);
-  expect(CSS).not.toMatch(/animation|@keyframes/i);
+  expect(OUTSIDE_SEAL_CRACK).not.toMatch(/animation|@keyframes/i);
 });
 
 test('ui-final-polish R6.2: the .seal-stamp rule has a double border and no text-transform', () => {
@@ -57,7 +86,7 @@ test('ui-final-polish R6.2: the .seal-stamp rule has a double border and no text
   expect(bodies.length).toBeGreaterThanOrEqual(1);
   const all = bodies.join(';');
   expect(all).toMatch(/border(-style)?\s*:[^;]*\bdouble\b/);
-  expect(CSS).not.toMatch(/text-transform/i);
+  expect(all).not.toMatch(/text-transform/i);
 });
 
 test('ui-final-polish R6.4: an @media print block hides .top-bar, .helpline and .button', () => {
