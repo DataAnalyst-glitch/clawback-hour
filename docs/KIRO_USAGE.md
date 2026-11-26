@@ -1,5 +1,7 @@
 # How Kiro was used (judge-facing)
 
+Kiro was the safety harness for an emergency app: steering, hooks and the two-key agent rule kept unsafe advice, secrets and unchecked facts out of the build. Our MCP server and Power are reusable: install the clawback-pack-builder Power and the clawback-pack-validator server, and Kiro checks a new country pack against official-source rules before it ships.
+
 ## The judges' questions, answered
 
 1. **IDE, CLI, Web and Crew.** I built the app with Kiro in the Kiro IDE: Kiro wrote most of the specs, code, tests and hooks. Tasks also ran in Kiro CLI 3.3.0 first (owner report). Kiro Web only helped brainstorm the idea and scope, with no saved file (owner report). Crew is not used yet; the Crew Pack Watcher is planned as its own repository and is not built.
@@ -42,7 +44,7 @@ Est. Credits Used: pending (the agent cannot see the credit counter, see F-002 i
 | Hooks H2 and H6: review on save | Fired on saves. H2's text told the agent to stop after its report, so two agents stopped mid-task (F-020); I changed the wording (F-052). H6 found a spec gap on 18 Nov 2026 (owner report). On 19 Nov 2026 the wording of H6 changed so it reports and continues (F-052). On 26 Nov 2026 both fired on saves again, and H6 sharpened R1.2, R1.4, R2.5, R3.1 and R4.5 of smoke-fixes | `.kiro/hooks/h2-pack-review-on-save.json`, `.kiro/hooks/h6-requirements-review-on-save.json`, `.kiro/specs/smoke-fixes/requirements.md`, `docs/FRICTION_LOG.md` F-020, F-052, [day summary](kiro-journal.md#26-nov-2026-day-summary) | Executed | Auto (underlying model not shown) |
 | Hooks H3 and H4: tests on save, check on stop | H4 fired, but vitest did not load in the hook environment (cause not investigated, F-017); I disabled H3 and H4 and kept the full check as my own terminal step | `.kiro/hooks/h3-core-tests-on-save.json`, `.kiro/hooks/h4-check-on-stop.json`, `docs/FRICTION_LOG.md` F-017 | Configured (disabled) | Auto (underlying model not shown) |
 | Hook H9: block bare `npm` and `npx` | Added after F-045 so agents use `npm.cmd` and `npx.cmd` in the sandbox. Fired live on 26 Nov 2026, the first time (owner report). The script logic is covered by unit tests | `.kiro/hooks/h9-block-bare-npm.json`, `scripts/hooks/block-bare-npm.test.ts`, [day summary](kiro-journal.md#26-nov-2026-day-summary) | Executed (26 Nov live firing); logic Verified by CI | Auto (underlying model not shown) |
-| Hooks H7, H10 and compaction | H7 (gate check) is disabled. H10 (task journal line) is disabled since 27 Nov 2026 as a parked probe (F-068). Files: [hook](../.kiro/hooks/h10-task-journal.json), [spec](../.kiro/specs/h10-task-journal-hook/). H10 was a quick probe. It could not cover our spec tasks, which run in subagents, where hooks do not trigger (Kiro docs: https://kiro.dev/docs/custom-agents/subagents/); I parked it the same day and now check a feature's docs page before building on it. The pre-compaction hook asked the agent to save state when a long chat was compacted (F-050). The post-compaction hook (`.kiro/hooks/compaction-post-reload.json`, trigger PostCompact) asks the agent to re-read AGENTS.md and the steering files in `.kiro/steering/` before it continues | `.kiro/hooks/gate-check.json`, `.kiro/hooks/h10-task-journal.json`, `.kiro/specs/h10-task-journal-hook/`, `.kiro/hooks/compaction-pre-save-state.json`, `.kiro/hooks/compaction-post-reload.json`, `docs/FRICTION_LOG.md` F-050, F-068 | Configured | Auto (underlying model not shown) |
+| Hooks H7, H10 and compaction | H7 (gate check) is disabled. H10 (task journal line) is disabled since 27 Nov 2026 as a parked probe (F-068). Files: [hook](../.kiro/hooks/h10-task-journal.json), [spec](../.kiro/specs/h10-task-journal-hook/). H10 was a quick probe. It could not cover our spec tasks, which run in subagents, and the Kiro docs list hook triggers and spec state as isolated per sub-agent (https://kiro.dev/docs/custom-agents/subagents/); I parked it the same day and now check a feature's docs page before building on it. The pre-compaction hook asked the agent to save state when a long chat was compacted (F-050). The post-compaction hook (`.kiro/hooks/compaction-post-reload.json`, trigger PostCompact) asks the agent to re-read AGENTS.md and the steering files in `.kiro/steering/` before it continues | `.kiro/hooks/gate-check.json`, `.kiro/hooks/h10-task-journal.json`, `.kiro/specs/h10-task-journal-hook/`, `.kiro/hooks/compaction-pre-save-state.json`, `.kiro/hooks/compaction-post-reload.json`, `docs/FRICTION_LOG.md` F-050, F-068 | Configured | Auto (underlying model not shown) |
 | Custom agents and the two-key rule | web-weaver wrote tests, pumpkin-smith wrote code and does not edit tests; the slips are logged. ghost-scribe drafted records. night-watch, count-architect and grim-judge reviewed in fresh contexts. crystal-ball wrote the research files in `docs/evidence/research/` (UK and US packs 15 Nov, reCAPTCHA 19 and 21 Nov). safety-reviewer and pack-researcher were drafted outside Kiro and imported (journal). safety-reviewer wrote review files in `docs/evidence/reviews/`. pack-researcher was stopped mid-task by hook H2 during country-packs step 2 (F-020). night-janitor is configured; its permissions were smoke-tested on 14 Nov 2026 (`docs/evidence/agent-team-smoke-2026-11-14.md`), with no overnight run. ghost-scribe may write only its overnight draft file; the main chat pasted its drafts into the records. Slips are logged: one agent wrote both tests and code (F-035), one agent was named in a prompt but did not take over (F-056), and a third slip on 26 Nov 2026: one main-chat session took both the source and test roles in a fix round because my prompt asked for both. On 26 Nov 2026 the first review round (night-watch) caught a real bug: 25000.50 was spoken as 25,001; the fix came after a test | `.kiro/agents/`, `.kiro/specs/ui-final-polish/tasks.md`, `docs/evidence/reviews/`, `docs/evidence/research/`, `docs/FRICTION_LOG.md` F-020, F-035, F-056, commit 522db0f (paise bug fix), [review file](evidence/reviews/2026-11-26-smoke-fixes-review.md), [day summary](kiro-journal.md#26-nov-2026-day-summary) | Executed. Review verdicts are reading proof only | Auto (underlying model not shown) |
 | Property-based tests | Property tests found failing cases that reviews missed. A CI seed found an idempotence failure in `maskSensitive` (F-036) and a CI seed found a model case that did not follow the spec (journal, 20 Nov 2026). Each shrunk case was pinned as an example | `packages/core/src/mask-sensitive.prop.test.ts`, `apps/web/src/ritual/session.model.prop.test.ts`, `docs/FRICTION_LOG.md` F-036 | Verified (CI) | Auto (underlying model not shown) |
 | MCP server `clawback-pack-validator` (our own) | Kiro called its `lint_copy` tool on new UI strings, including in ui-final-polish task 5.1. Its `validate_pack` tool returned PASS for the IN pack while the real validator failed (F-064, 21 Nov 2026), caught by the owner's test run; the real validator tests caught it. 26 Nov 2026 live calls in check mode: `validate_pack` (IN) PASS, Issues 0; `lint_copy` on 5 new English strings PASS; `check_deadlines` (IN, 2026-11-26) 5 of 10 sources older than 90 days. 26 Nov 2026 restart finding: our server kept the pack it loaded at start and showed stale asOf values until the owner restarted it; after the restart, `check_deadlines` matched `packages/packs/in.json` on all 10 sources (0 of 10 older than 90 days). Cause: our design, the server loads the pack once at start (F-064). Fix: restart the server after each pack edit. F-064 closed | `mcp/pack-validator/`, `.kiro/settings/mcp.json`, `docs/FRICTION_LOG.md` F-064, `.kiro/specs/ui-final-polish/tasks.md` task 5.1, commit 74325e1 (India pack update) | Executed | Auto (underlying model not shown) |
@@ -117,3 +119,35 @@ Status as of 27 Nov 2026. Status words: **shipped** (CI covers the shipped code 
 | recovery-shield | feature | not built (docs/ROADMAP.md, D115) | `.kiro/specs/recovery-shield/requirements.md` |
 | safe-word | feature | not built (docs/ROADMAP.md, D115) | `.kiro/specs/safe-word/requirements.md` |
 | h10-task-journal-hook | feature | parked (F-068) | `.kiro/specs/h10-task-journal-hook/tasks.md` |
+
+## Real output, copied from the repository
+
+Source: `scripts/hooks/block-bare-npm.mjs` (the `REASON` text, printed to stderr when the hook blocks a command)
+
+```
+H9: in the Kiro sandbox on Windows use npm.cmd and npx.cmd; bare npm and npx run PowerShell scripts that the sandbox blocks.
+```
+
+Source: `docs/kiro-journal.md`, 26 Nov 2026 entries (MCP results)
+
+```
+- 2026-11-26, pack check with the clawback-pack-builder Power (check mode, Claude Haiku 5.5, no pack or app file written, no shell, no tests): ran `validate_pack` (IN, PASS, 0 issues), `lint_copy` (5 strings, PASS) and `check_deadlines` (IN, 5 of 10 sources older than 90 days). Credits: pending | Task: pack check (Power) | Model: Claude Haiku 5.5
+- 2026-11-26, F-064 MCP re-check after the owner restarted the validator server (Claude Haiku 5.5, main chat; no shell, no tests, no git): validate_pack (IN) PASS, 0 issues; check_deadlines (IN, 2026-11-26) matches `packages/packs/in.json` on all 10 sources, 0 older than 90 days. Root cause: the MCP server keeps the pack it loaded at start; fix: restart after pack edits; F-064 Closed. meta.note now reads "Sources with an official URL re-checked on 2026-11-26."; night-watch returned FAIL because chakshu, upi-dispute and tele-manas are dated 2026-11-13, so the note overstates; not changed, since in.json was locked for this task. Credits: pending | Task: F-064 MCP re-check | Model: Claude Haiku 5.5
+```
+
+Source: `apps/web/src/ritual/format-amount.test.ts` (the paise test)
+
+```
+test('smoke-fixes R2.1: keeps paise', () => {
+  expect(formatRupees('25000.50', 'en')).toBe('\u20b925,000.50');
+  expect(formatRupees('25000', 'en')).toBe('\u20b925,000');
+});
+```
+
+## One requirement, end to end
+
+- Requirement: `smoke-fixes R2.1` in `.kiro/specs/smoke-fixes/requirements.md`.
+- Acceptance text: "WHEN the confirmed amount is a plain number, THE Call_Script SHALL show it with the rupee sign and Indian grouping (for example "I sent ₹25,000."), using the same formatting as the amount hint on the Evidence_Step."
+- Test: `smoke-fixes R2.1: a plain number is said with the rupee sign and Indian grouping` in `apps/web/src/ritual/format-amount.test.ts`.
+- Code: `apps/web/src/ritual/format-amount.ts`.
+- Commit: `522db0f` (paise bug fix).

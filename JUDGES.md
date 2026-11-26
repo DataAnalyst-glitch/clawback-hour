@@ -1,5 +1,7 @@
 # For judges
 
+**If you have 60 seconds:** open [/judge](https://clawback-hour.netlify.app/judge) and run the Seal tamper demo.
+
 Clawback Hour guides a scam victim through the first hour after money leaves their account. Built with Kiro for Kiroween 2026 (Frankenstein) and also entered in #BuildHybridAI.
 
 Links: [README](README.md) · [Live app](https://clawback-hour.netlify.app) · Demo video: added on submission day · [Architecture](docs/ARCHITECTURE.md) · [How Kiro was used](docs/KIRO_USAGE.md) · [Accessibility](docs/ACCESSIBILITY.md) · [Privacy](docs/PRIVACY.md)
