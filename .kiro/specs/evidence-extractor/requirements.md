@@ -481,6 +481,7 @@ Status: the time limits are in code and tests (`ON_DEVICE_EXTRACTION_TIMEOUT_MS`
 3. AN on-device answer that arrives before the 20 second limit SHALL be kept and shown as a proposal.
 4. WITH no answer, THE 20 second on-device limit SHALL end the wait with the manual-path code `E-AI-TIMEOUT`, and the manual fields SHALL stay visible and usable.
 5. WHILE the on-device path waits, THE screen SHALL show "Reading your message on this device." in `en`, and a Telugu line in `te` that differs from the English line. The Telugu wording is an AI draft for the owner's review.
+6. WHILE the on-device path waits, A second status line SHALL say "This can take up to 20 seconds. The 1930 button stays ready." in `en`, and a Telugu line in `te` that differs from the English line (AI draft for the owner's review). THE cloud path SHALL NOT show this line.
 
 ## Records and owner commands for Requirements 19 to 22
 

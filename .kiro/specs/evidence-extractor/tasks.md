@@ -259,6 +259,14 @@ Common rules for tasks 5.1 to 5.4:
   - Cross-reference: the golden-hour-ritual spec needs one line pointing here. This section does not edit that
     spec; the owner decides.
 
+- [ ] 5.5 Say how long the on-device wait can be (R23.6, D146 (b)). Written; owner run pending.
+  - Requirements: R23.6.
+  - Steps: (a) web-weaver: catalog tests in `apps/web/src/ritual/extraction-timeout.test.ts` and a component test
+    `apps/web/src/ritual/details-body.wait.test.tsx` (line shows while the on-device path is busy, not on the cloud
+    path). (b) pumpkin-smith: key `ritual.details.extracting.wait` in `en.json` and `te.json`; `details-body.tsx`
+    renders it as a second `role="status"` line only when `cloudAgreed` is false.
+  - Copy: Telugu line is an AI draft for the owner's review. `ritual.details.extracting.device` is unchanged.
+
 ### Records after section 5 (gate 4, before STOP)
 
 - Update `docs/kiro-journal.md`, `docs/FRICTION_LOG.md` (live-test findings), `docs/KIRO_USAGE.md` with Est.

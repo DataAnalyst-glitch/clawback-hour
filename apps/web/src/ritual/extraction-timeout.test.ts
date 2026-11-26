@@ -98,4 +98,13 @@ describe('evidence-extractor D143 (a): the waiting line', () => {
     expect(te).toBe('మీ సందేశాన్ని ఈ పరికరంలోనే చదువుతున్నాం.');
     expect(te).not.toBe(en);
   });
+
+  test('evidence-extractor R23.6: the wait line says up to 20 seconds in en, and te has a different line', () => {
+    const en = CATALOGS.en['ritual.details.extracting.wait'];
+    const te = CATALOGS.te['ritual.details.extracting.wait'];
+    expect(en).toBe('This can take up to 20 seconds. The 1930 button stays ready.');
+    expect(te).toBeDefined();
+    expect(te).not.toBe('');
+    expect(te).not.toBe(en);
+  });
 });

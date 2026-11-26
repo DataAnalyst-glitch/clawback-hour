@@ -23,6 +23,7 @@
   "ritual.details.extract": "Fill the fields from my message",
   "ritual.details.extracting": "Reading your message.",
   "ritual.details.extracting.device": "Reading your message on this device.",
+  "ritual.details.extracting.wait": "This can take up to 20 seconds. The 1930 button stays ready.",
   "ritual.details.proposed": "Suggested. Please check it.",
   "ritual.details.manual": "Please fill these fields yourself. Your steps are saved.",
   "ritual.details.fields": "Details",

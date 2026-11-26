@@ -22,6 +22,7 @@
   "ritual.details.describe.hint": "దయచేసి OTP, PIN లేదా పాస్‌వర్డ్ ఏదీ రాయకండి.",
   "ritual.details.extract": "నా సందేశం నుంచి వివరాలు నింపండి",
   "ritual.details.extracting": "మీ సందేశాన్ని చదువుతున్నాం.",
+  "ritual.details.extracting.wait": "దీనికి 20 సెకన్ల వరకు పట్టవచ్చు. 1930 బటన్ సిద్ధంగా ఉంటుంది.",
   "ritual.details.extracting.device": "మీ సందేశాన్ని ఈ పరికరంలోనే చదువుతున్నాం.",
   "ritual.details.proposed": "సూచన మాత్రమే. దయచేసి చూడండి.",
   "ritual.details.manual": "దయచేసి ఈ వివరాలను మీరే నింపండి. మీ అడుగులు సేవ్ అయ్యాయి.",
