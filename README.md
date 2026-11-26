@@ -16,6 +16,31 @@ Built with Kiro for Kiroween 2026 (Frankenstein category).
 
 ![Clawback Hour share image](apps/web/public/share.png)
 
+## Built with Kiro, in numbers
+
+Counted 26 Nov 2026: 131 commits (7 to 26 Nov 2026), 21 merged PRs, 17 specs, 10 hooks, 8 Coven agents, 23 steering files, 145 decisions, 147 friction-log rows, 1 MCP server (3 tools), 1 Power.
+
+How the work moves from a spec to the live app. Each box links to its evidence.
+
+```mermaid
+flowchart LR
+  Spec["Spec"] --> Hooks["Hooks"]
+  Hooks --> Agents["Agents: two-key review"]
+  Agents --> Sandbox["Sandbox"]
+  Sandbox --> CI["CI gates"]
+  CI --> Live["Live app"]
+  click Spec ".kiro/specs" "Kiro specs"
+  click Hooks ".kiro/hooks" "Kiro hooks"
+  click Agents ".kiro/agents" "Coven agents"
+  click Sandbox ".kiro/settings/sandbox.json" "Sandbox settings"
+  click CI ".github/workflows" "CI workflows"
+  click Live "docs/KIRO_USAGE.md" "How Kiro was used"
+```
+
+Evidence: [specs](.kiro/specs) · [hooks](.kiro/hooks) · [agents](.kiro/agents) · [sandbox](.kiro/settings/sandbox.json) · [CI](.github/workflows) · [how Kiro was used](docs/KIRO_USAGE.md)
+
+**Layout shift (CLS).** On the home page, Lighthouse CLS was 0.142 because the display controls appeared after the first paint. The shifted element pointed to the cause, and the fix in seal-crack R7.1 brought CLS to 0 in 3 runs. The fix shipped in [PR #65](https://github.com/DataAnalyst-glitch/clawback-hour/pull/65) with CI green, and the full record is in [F-072](docs/FRICTION_LOG.md).
+
 ## The problem in 30 seconds
 
 Many victims tell someone, often family. But the family may not know what to do either: what to say on 1930, what goes in which field of the cybercrime portal, what to write to the bank, or that the bank's time limits can matter. For some unauthorised electronic transactions, an RBI circular (6 Jul 2017, listed in [`docs/facts.json`](docs/facts.json) as F5) sets zero customer liability when the bank is told within 3 working days of its message. It may not apply to your case, so ask your bank. People then search online, and the first "help" they find can be a recovery scammer. In 2025, 24,02,579 financial cyber fraud complaints were reported on India's national portal ([PIB, 11 Feb 2026](https://www.pib.gov.in/PressReleasePage.aspx?PRID=2226441), F2 in `docs/facts.json`).
@@ -49,7 +74,7 @@ No login and no key. Details and what to look for are in [JUDGES.md](JUDGES.md).
 
 ## Proof table
 
-CI result: 3125 unit tests and 161 e2e tests passed on [PR #62](https://github.com/DataAnalyst-glitch/clawback-hour/pull/62), merged to dev on 22 Nov 2026 (owner report). Status words are explained in [`docs/KIRO_USAGE.md`](docs/KIRO_USAGE.md).
+CI result: 3125 unit tests and 161 e2e tests passed on [PR #62](https://github.com/DataAnalyst-glitch/clawback-hour/pull/62), merged to dev on 22 Nov 2026 (my report). Status words are explained in [`docs/KIRO_USAGE.md`](docs/KIRO_USAGE.md).
 
 | Claim | Code | Test | Status |
 | --- | --- | --- | --- |
@@ -63,15 +88,16 @@ CI result: 3125 unit tests and 161 e2e tests passed on [PR #62](https://github.c
 | The 1930 button and first steps load offline | [`apps/web/src/ritual/helpline-bar.tsx`](apps/web/src/ritual/helpline-bar.tsx) | [`e2e/ritual-failure.spec.ts`](e2e/ritual-failure.spec.ts), [`e2e/shell.spec.ts`](e2e/shell.spec.ts) | Tested in CI, pending browser check |
 | Strict CSP, Trusted Types, no camera or location | [`apps/web/security-headers.mjs`](apps/web/security-headers.mjs) | [`security-headers.test.ts`](apps/web/security-headers.test.ts), [`trusted-types-csp.test.ts`](apps/web/trusted-types-csp.test.ts) | Verified (CI); real-browser check pending |
 | Top bar, radio cards, one main button per screen | [`apps/web/src/nav/`](apps/web/src/nav/), [`apps/web/src/country/`](apps/web/src/country/) | [`e2e/ui-final-polish.spec.ts`](e2e/ui-final-polish.spec.ts) | Verified (CI) |
-| `npm run judge-demo` prints one line per check | [`scripts/judge-demo.mjs`](scripts/judge-demo.mjs) | [`judge-demo.test.ts`](scripts/judge-demo.test.ts) | Test verified (CI); no owner run recorded |
+| `npm run judge-demo` prints one line per check | [`scripts/judge-demo.mjs`](scripts/judge-demo.mjs) | [`judge-demo.test.ts`](scripts/judge-demo.test.ts) | Test verified (CI); no run by me recorded |
 
 ## How Kiro is used
+
+Full answers to the judges' questions, with evidence, are in [docs/KIRO_USAGE.md](docs/KIRO_USAGE.md#the-judges-questions-answered).
 
 - **Specs first.** Requirements, design and tasks live in [`.kiro/specs/`](.kiro/specs/); the last spec, ui-final-polish, ran tests first, then code in waves.
 - **Steering and hooks.** Rules in [`.kiro/steering/`](.kiro/steering/) (tone, safety, legal limits, testing) and hooks in [`.kiro/hooks/`](.kiro/hooks/).
 - **A team of custom agents** in [`.kiro/agents/`](.kiro/agents/): one writes tests, another writes code and never edits a test, reviewers read in a fresh context.
 - **Our own MCP server** [`mcp/pack-validator`](mcp/pack-validator/) checks pack data and copy; a Kiro Power draft is in [`power/clawback-pack-builder`](power/clawback-pack-builder/).
-- Least privilege by design. Kiro agents, in the IDE and in Kiro CLI, worked inside Kiro's command sandbox, which keeps git and system shell scripts out of an agent's reach. We kept it on and split duties the way a release pipeline does: agents wrote specs, code and tests; the owner ran the targeted tests, the full quality gate and every git step in the owner's own terminal; CI on a clean machine gave the final proof. Three levels of verification, and no AI agent ever pushed code. Full table, spec versus vibe coding, and what needed a fix: [`docs/KIRO_USAGE.md`](docs/KIRO_USAGE.md).
 
 ## Architecture
 
@@ -137,16 +163,17 @@ flowchart LR
 ## Known limits
 
 - UK and US are data-only: official contacts and steps, with no full flow.
-- The on-device AI model is not proven in a real Chrome on the owner's PC. The disk was too small for the model.
+- The on-device AI model is not proven in a real Chrome on my PC. The disk was too small for the model.
 - No user drill has been run yet.
 - Case data saved by an older app version is not migrated. The app then shows "We could not open your saved case."
-- The automatic Telugu end-to-end walk does not cover the case screens. The language controls moved to the start screen, so the test matrix no longer walks the case in Telugu. The Telugu text itself is owner-reviewed.
+- The automatic Telugu end-to-end walk does not cover the case screens. The language controls moved to the start screen, so the test matrix no longer walks the case in Telugu. I reviewed the Telugu text myself.
 - In the India pack, the contacts and the 3-working-day deadline carry official sources. The steps "tell", "evidence" and "save-ack", the "report as soon as possible" deadline, the scam fact cards and the packet field list are still marked "needs-official-url" in [`packages/packs/in.json`](packages/packs/in.json). Treat them as general guidance; official sources are added after the hackathon. Some figures in [`docs/facts.json`](docs/facts.json) are marked the same way and are not quoted here.
-- Telugu was first drafted with AI. The owner reviewed it as a native speaker on 22 Nov 2026, and approved the seal-crack Telugu strings on 25 Nov 2026.
+- Telugu was first drafted with AI. I reviewed it as a native speaker on 22 Nov 2026, and I approved the seal-crack Telugu strings on 25 Nov 2026.
 - AI output is a draft. You confirm every value, and the app never says a check means a message is genuine.
 - Offline use and install are tested in CI and are pending a browser check on the deployed app.
 - Family mode and exporting a sealed copy to another phone are not built.
 - No promise of recovery. These steps give you the best chance, and no outcome is assured.
+- The own-bank contact cites the RBI circular, which covers liability rather than the bank's phone line.
 
 ## Run it locally
 
@@ -163,6 +190,14 @@ No key is needed. Without Firebase settings the AI stays off and the manual path
 ## Notices
 
 Clawback Hour is not a law firm or a bank. This is not legal advice. It is an independent project, not affiliated with any government, bank or police body. We never ask for your OTP, PIN or password, and never submit anything on your behalf. We never call you and never ask for money.
+
+## Who built this
+
+**Kiro** did most of the building, inside the Kiro IDE. Kiro wrote the specs in `.kiro/specs/`, most of the code, the tests (unit, property and end-to-end), the steering files in `.kiro/steering/`, the hooks in `.kiro/hooks/`, the eight Coven agents in `.kiro/agents/`, the MCP server `mcp/pack-validator`, a Power draft in `power/clawback-pack-builder`, and the working records. The details, with evidence and the friction each part caused, are in [docs/KIRO_USAGE.md](docs/KIRO_USAGE.md).
+
+I, Venkateswara Rao Pathuri, had the idea, made every decision, gave every approval, ran the deploys and ran the live tests.
+
+Claude was used outside the repo as a planning and review assistant; it also opened and merged pull requests and co-authored some commit messages. It did not write app code.
 
 ## Licence
 
