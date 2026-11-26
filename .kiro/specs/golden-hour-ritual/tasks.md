@@ -1,5 +1,7 @@
 # Implementation Plan: Golden Hour Ritual
 
+Status (27 Nov 2026): Open boxes were never ticked: a box is ticked only after an owner run, and none were back-filled. The shipped code is covered by CI on dev.
+
 Status (16 Nov 2026): written, not reviewed. Nothing was run; no box is ticked. Read with `requirements.md` and `design.md`.
 
 ## How to run this plan

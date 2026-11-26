@@ -14,6 +14,8 @@ Most scam tools try to stop a scam before it happens. Clawback Hour is for the h
 
 Built with Kiro for Kiroween 2026 (Frankenstein category).
 
+Frankenstein because it stitches together an on-device model and a cloud model, a hash-chained tamper-evident case file, an offline PWA, official-source country packs checked by our own MCP server, and English and Telugu in one calm flow.
+
 ![Clawback Hour share image](apps/web/public/share.png)
 
 ## Built with Kiro, in numbers
@@ -96,7 +98,7 @@ Full answers to the judges' questions, with evidence, are in [docs/KIRO_USAGE.md
 
 - **Specs first.** Requirements, design and tasks live in [`.kiro/specs/`](.kiro/specs/); the last spec, ui-final-polish, ran tests first, then code in waves.
 - **Steering and hooks.** Rules in [`.kiro/steering/`](.kiro/steering/) (tone, safety, legal limits, testing) and hooks in [`.kiro/hooks/`](.kiro/hooks/).
-- **A team of custom agents** in [`.kiro/agents/`](.kiro/agents/): one writes tests, another writes code and never edits a test, reviewers read in a fresh context.
+- **A team of custom agents** in [`.kiro/agents/`](.kiro/agents/): one writes tests, another writes code and does not edit tests; the slips are logged. Reviewers read in a fresh context.
 - **Our own MCP server** [`mcp/pack-validator`](mcp/pack-validator/) checks pack data and copy; a Kiro Power draft is in [`power/clawback-pack-builder`](power/clawback-pack-builder/).
 
 ## Architecture
