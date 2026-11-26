@@ -9,6 +9,7 @@ export function TeleprompterBody({ t, locale, view }: ScreenProps) {
   const built = buildTeleprompter({
     catalog: CATALOGS[locale],
     details: view.details,
+    locale,
     ...ackInput,
   });
   const lines = built.ok

@@ -12,6 +12,7 @@ import { useEffect, useRef, useState } from 'react';
 import { useAnnounce } from '../a11y/announcer';
 import { DETAIL_KEYS, type DetailKey } from './details';
 import { inputModeOf, referenceHint } from './field-input';
+import { formatRupees as inRupees } from './format-amount';
 import { paymentModeOf } from './session';
 import { errorMessageKey } from './error-text';
 import {
@@ -21,7 +22,7 @@ import {
   textForHelper,
   type ManualCode,
 } from './extraction-port';
-import { grantCloudConsent, portFor, type HelperAnswer } from './ai-ports';
+import { grantCloudConsent, portFor, warmHelper, type HelperAnswer } from './ai-ports';
 import { browserScheduler } from './scheduler';
 import type { ScreenProps } from './screen-props';
 
@@ -36,17 +37,6 @@ function seconds(latencyMs: number, locale: string): string {
     minimumFractionDigits: 1,
     maximumFractionDigits: 1,
   }).format(latencyMs / 1000);
-}
-
-/** The typed amount as rupees (for example ₹4,500), or null when the text is not a plain number. */
-function inRupees(value: string | undefined, locale: string): string | null {
-  const digits = (value ?? '').replaceAll(',', '').replaceAll(' ', '');
-  if (!/^\d{1,15}(\.\d{1,2})?$/.test(digits)) return null;
-  return new Intl.NumberFormat(`${locale}-IN`, {
-    style: 'currency',
-    currency: 'INR',
-    maximumFractionDigits: 0,
-  }).format(Number(digits));
 }
 
 export function DetailsBody(props: ScreenProps) {
@@ -65,6 +55,14 @@ export function DetailsBody(props: ScreenProps) {
   useEffect(() => {
     if (offer !== null) offerHeading.current?.focus();
   }, [offer]);
+
+  // smoke-fixes R1.1 to R1.4 (D144 a): warm the on-device model in the background; destroyed when the person leaves.
+  useEffect(() => {
+    const warm = warmHelper(typeof window === 'undefined' ? '' : window.location.search);
+    return () => {
+      warm.release();
+    };
+  }, []);
 
   const extract = async (source: string, agreed: boolean): Promise<void> => {
     setBusy(true);

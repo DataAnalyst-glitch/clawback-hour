@@ -679,3 +679,17 @@ The owner accepts the items marked "needs-official-url" in `packages/packs/in.js
 
 A scope-lock exception under D102 and D140. It adds no new fact. D1 to D142 are unchanged. Spec: `.kiro/specs/seal-crack`. Nothing here is run or verified.
 (a) Dated note, 25 Nov 2026 (owner decision, measured on the owner's PC, Chrome 158, F-071): the on-device extraction path gets its own time limit of 20 seconds. The cloud path keeps 8 seconds. While the on-device path is waiting, the screen shows "Reading your message on this device." and keeps the manual fields visible. The English and Telugu strings are in the code; the owner reviews the Telugu. The code is in: `ON_DEVICE_EXTRACTION_TIMEOUT_MS` in `extraction-port.ts`, used by `details-body.tsx`, with tests in `apps/web/src/ritual/extraction-timeout.test.ts`. Not run yet; the owner runs the checks.
+
+## D144 Smoke fixes: warm-up, call script and packet, update banner, README line (owner decision, 26 Nov 2026)
+
+A scope-lock exception under D102 and D140, like D143. It adds no new fact and no new dependency, and the 6 ritual steps do not change. D1 to D143 are unchanged. Spec: `.kiro/specs/smoke-fixes`. Written from the smoke walk of 26 Nov 2026 (deploy-preview-65 and live). Nothing here is run or verified.
+
+(a) B, on-device warm-up. The first on-device extraction on a cold model took over 20 s once; a second try took 14.7 s, live 17.7 s. Measured: `LanguageModel.create()` 87 ms warm, 12.6 s cold (F-071). Decision: when the evidence step opens and the browser reports the on-device model as `available`, the app creates one on-device session in the background, and destroys it when the person leaves. It never blocks the screen. Errors fall back silently with an existing `E-` code. Owner decision, 26 Nov 2026: the warm-up uses only the browser on-device API (`LanguageModel.availability()` and `create()`), with no network. It does not start Remote Config or App Check when the step opens; the kill switch and App Check stay checked at the first tap, as today. Dated note: the Firebase SDK creates its own session per request, so the warm session keeps the model loaded; it is not the same object the SDK uses. The speed-up is not claimed until the owner measures it.
+
+(b) C, call script and packet. Script lines use the formatted amount (₹25,000) and name the payment method when given ("I paid by UPI from <bank>."). The packet "Incident description" is built from confirmed fields only, never from the raw pasted text.
+
+(c) D, update banner. The PWA keeps `registerType: 'prompt'`. When a new version is waiting, a small calm banner says "A new version is ready" with a "Reload" button. The app never reloads on its own. The Telugu strings are AI drafts; the owner reviews them.
+
+(d) E, README. One line in Known limits: a case saved by an older version is not migrated, and the app then shows "We could not open your saved case".
+
+Dated note, 26 Nov 2026 (build): tasks 1 to 6 are implemented and not run (F-074). The call script uses the rupee text only when the screen passes the language; the packet description reuses the script sentences. One existing e2e file, `e2e/confirm-flow.spec.ts`, now expects "₹4,500" in the script (the amount wording changed by (b)). The owner reviews the Telugu strings (`ritual.teleprompter.method`, `ritual.teleprompter.methodBank`, `packet.description.intro`, `app.update.message`, `app.update.reload`).

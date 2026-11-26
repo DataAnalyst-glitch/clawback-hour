@@ -10,6 +10,7 @@ import { CATALOGS } from './i18n/catalogs';
 import { APP_LOCALES, createTranslator, type AppLocale } from './i18n/translate';
 import { InstallButton } from './install-button';
 import { useScreenId } from './screen-context';
+import { UpdateBanner } from './update-banner';
 import { useInstallPrompt } from './use-install-prompt';
 import { usePreferences } from './preferences/use-preferences';
 import { HelplineBar } from './ritual/helpline-bar';
@@ -147,6 +148,7 @@ export function App({ pathname = currentPath() }: AppProps) {
             </p>
           </>
         )}
+        <UpdateBanner t={t} />
         <footer>
           <p className="hint footer-notice">{t('ritual.notice.footer')}</p>
           <InstallButton

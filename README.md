@@ -139,7 +139,7 @@ flowchart LR
 - UK and US are data-only: official contacts and steps, with no full flow.
 - The on-device AI model is not proven in a real Chrome on the owner's PC. The disk was too small for the model.
 - No user drill has been run yet.
-- Case data saved by an older app version is not migrated.
+- Case data saved by an older app version is not migrated. The app then shows "We could not open your saved case."
 - The automatic Telugu end-to-end walk does not cover the case screens. The language controls moved to the start screen, so the test matrix no longer walks the case in Telugu. The Telugu text itself is owner-reviewed.
 - In the India pack, the contacts and the 3-working-day deadline carry official sources. The steps "tell", "evidence" and "save-ack", the "report as soon as possible" deadline, the scam fact cards and the packet field list are still marked "needs-official-url" in [`packages/packs/in.json`](packages/packs/in.json). Treat them as general guidance; official sources are added after the hackathon. Some figures in [`docs/facts.json`](docs/facts.json) are marked the same way and are not quoted here.
 - Telugu was first drafted with AI. The owner reviewed it as a native speaker on 22 Nov 2026, and approved the seal-crack Telugu strings on 25 Nov 2026.

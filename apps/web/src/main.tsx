@@ -5,6 +5,7 @@ import { App } from './app';
 import './app.css';
 import { registerWorker } from './register-worker';
 import { installTrustedTypes, type ScriptUrlPolicy } from './trusted-types';
+import { updateStore } from './update-ready';
 
 /** If the policy cannot be created the app still renders; only the error code is logged. */
 function safeInstall(): ScriptUrlPolicy | null {
@@ -21,4 +22,8 @@ const policy = safeInstall();
 const rootEl = document.getElementById('root');
 if (rootEl !== null) createRoot(rootEl).render(<App />);
 
-void registerWorker('serviceWorker' in navigator ? navigator.serviceWorker : undefined, policy);
+void registerWorker(
+  'serviceWorker' in navigator ? navigator.serviceWorker : undefined,
+  policy,
+  updateStore.markReady,
+);
