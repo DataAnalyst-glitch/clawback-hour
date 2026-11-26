@@ -5,7 +5,7 @@
 Smoke fixes is a small scope-lock exception recorded in D144 (owner decision, 26 Nov 2026, under D102 and D140). A smoke walk on 26 Nov 2026 (deploy-preview-65 and live) found three code issues and one documentation gap:
 
 - B: the first on-device extraction on a cold model took over 20 s once ("The helper is slow"). A second try took 14.7 s, live 17.7 s. Measured: `LanguageModel.create()` took 87 ms warm and 12.6 s cold (F-071).
-- C: the 1930 call script says "I sent 25000" and "I paid through SBI" (no rupee sign, and no UPI even when "How you paid" is UPI). The complaint packet shows "Incident description: To fill".
+- C: the 1930 call script says "I sent 25000" and "I paid through Test Bank" (no rupee sign, and no UPI even when "How you paid" is UPI). The complaint packet shows "Incident description: To fill".
 - D: a returning visitor keeps the old version until all tabs close, because the new service worker stays "waiting". The owner chose an update banner, not an automatic reload.
 - E: a case saved by an older version shows "We could not open your saved case". This needs one line in the README (no code).
 
@@ -39,7 +39,7 @@ Files in scope (read before editing): `apps/web/src/ritual/details-body.tsx`, `r
 3. THE App SHALL create at most one Warm_Session per visit to the Evidence_Step (two starts give one create call), and SHALL destroy it exactly once when the person leaves the Evidence_Step, including when the create call finishes after the person has left.
 4. WHEN the person taps the helper button, THE extraction SHALL run through the existing port with the existing limits (`ON_DEVICE_EXTRACTION_TIMEOUT_MS` before consent, `EXTRACTION_TIMEOUT_MS` after), and the request and outcome SHALL be identical whether or not a Warm_Session is held.
 5. IF Warm_Up fails or is refused (model not `available`, API missing, `?drill=` active, or any error), THEN THE App SHALL fall back silently with an existing `E-` code (`E-AI-NO-DEVICE` when the model is not ready or the API is missing, `E-AI-INVALID` for any other error), show nothing on screen, log only the code, and leave the extraction path unchanged.
-6. THE Warm_Up SHALL use only the browser on-device API: no network request, no Remote Config read, no App Check start, no Firebase import, no user text, no model download. It SHALL add no code to the entry chunk (the AI code stays behind `import()`, `tech.md`).
+6. THE Warm_Up SHALL make no third-party or AI network request before the first tap on the helper button. A same-origin app chunk (the warm-up module, precached by the service worker) MAY load before that tap. THE Warm_Up SHALL use only the browser on-device API: no Remote Config read, no App Check start, no Firebase import, no user text, no model download. It SHALL add no code to the entry chunk (the AI code stays behind `import()`, `tech.md`). (Owner ruling (a), 26 Nov 2026.)
 
 ### Requirement 2: Call script uses the rupee amount and the payment method (C, script)
 
@@ -51,7 +51,7 @@ Files in scope (read before editing): `apps/web/src/ritual/details-body.tsx`, `r
 2. IF the confirmed amount is not a plain number, THEN THE Call_Script SHALL show it exactly as entered.
 3. WHEN both "How you paid" and "Bank or app" are confirmed, THE Call_Script SHALL show one line "I paid by UPI from <bank>." with the method as entered (the text "upi" in any case is shown as "UPI").
 4. WHEN only one of the two is confirmed, THE Call_Script SHALL show a line with just that value, and WHEN neither is, THE Call_Script SHALL show no payment line.
-5. THE Call_Script SHALL use only Confirmed_Fields, SHALL keep the line ids and order, and the plain fallback lines (`plainTeleprompterLines`) SHALL keep working.
+5. THE Call_Script SHALL use only Confirmed_Fields, SHALL keep the line ids and order, and the plain fallback lines (`plainTeleprompterLines`) SHALL return the same lines as before this change.
 6. THE new strings SHALL exist in `en` and `te`, with the method and bank passed as placeholders and never translated.
 
 ### Requirement 3: Packet "Incident description" from confirmed fields (C, packet)
@@ -60,7 +60,7 @@ Files in scope (read before editing): `apps/web/src/ritual/details-body.tsx`, `r
 
 #### Acceptance Criteria
 
-1. WHEN at least one Confirmed_Field that feeds the script exists, THE Packet SHALL show a non-empty "Incident description" value built from the same sentences as the Call_Script, without the greeting and without the acknowledgement line, after one short opening sentence.
+1. WHEN at least one Confirmed_Field that feeds the script exists, THE Packet SHALL show a non-empty "Incident description" value built from the same sentences as the Call_Script, without the greeting and without the acknowledgement line, after the opening sentence of the key `packet.description.intro`.
 2. THE description SHALL be built from Confirmed_Fields only, and SHALL never contain pasted text, a proposed value, an edited-but-unconfirmed value, or a sensitive value (card-like or masked).
 3. IF no Confirmed_Field feeds the description, THEN THE Packet SHALL keep "To fill" for that entry.
 4. THE description SHALL contain only numbers, dates and names from Confirmed_Fields (`product.md` AI rule), and SHALL be copyable like every other Packet entry.
@@ -76,7 +76,7 @@ Files in scope (read before editing): `apps/web/src/ritual/details-body.tsx`, `r
 2. WHEN a Waiting_Worker exists and the page is already controlled by an older worker, THE App SHALL show the Update_Banner with "A new version is ready" and a "Reload" button, once per waiting worker.
 3. WHEN the person taps "Reload", THE App SHALL send `SKIP_WAITING` to the Waiting_Worker and reload the page once the new worker takes control, and a second tap SHALL do nothing more.
 4. THE App SHALL never reload on its own, and SHALL not show the Update_Banner on the very first visit (no older worker).
-5. THE Update_Banner SHALL use existing classes and token colours only, SHALL not cover the helpline, SHALL not use fear or countdown language, and SHALL pass axe-core.
+5. THE Update_Banner SHALL use existing classes and token colours only, SHALL not cover the helpline, SHALL show no countdown, SHALL pass the `lint_copy` check, and SHALL pass axe-core.
 6. THE strings SHALL exist in `en` and `te`. The Telugu is an AI draft that the owner reviews.
 
 ### Requirement 5: README known limit (E, no code)
@@ -86,7 +86,7 @@ Files in scope (read before editing): `apps/web/src/ritual/details-body.tsx`, `r
 #### Acceptance Criteria
 
 1. THE README "Known limits" section SHALL say, in one line, that a case saved by an older app version is not migrated and that the app then shows "We could not open your saved case".
-2. THE change SHALL be one line and SHALL not claim a fix.
+2. THE change SHALL add exactly one line to the "Known limits" section, and that line SHALL NOT state that an older saved case is migrated, repaired or fixed.
 
 ### Requirement 6: Tests
 

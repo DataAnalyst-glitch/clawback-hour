@@ -694,6 +694,11 @@ A scope-lock exception under D102 and D140, like D143. It adds no new fact and n
 
 Dated note, 26 Nov 2026 (build): tasks 1 to 6 are implemented and not run (F-074). The call script uses the rupee text only when the screen passes the language; the packet description reuses the script sentences. One existing e2e file, `e2e/confirm-flow.spec.ts`, now expects "₹4,500" in the script (the amount wording changed by (b)). The owner reviews the Telugu strings (`ritual.teleprompter.method`, `ritual.teleprompter.methodBank`, `packet.description.intro`, `app.update.message`, `app.update.reload`).
 
+Dated note, 26 Nov 2026 (owner rulings on the Round 2 review, `docs/evidence/reviews/2026-11-26-smoke-fixes-review.md`; no code change, nothing run):
+(a) R1.6, ruling (a). A same-origin app chunk (the warm-up module, precached by the service worker) may load before the first tap on the helper button. No third-party or AI network request happens before that tap. The warm-up uses no Remote Config, no App Check, no Firebase import and no model download.
+(b) Reload path. The update banner's "Reload" sends `SKIP_WAITING` to the waiting worker and reloads the page once the new worker takes control. `clientsClaim` stays `false`, because it is not needed for this reload. Sources cited by the owner: Chrome Workbox, "Handling service worker updates" (https://developer.chrome.com/docs/workbox/handling-service-worker-updates). It describes `generateSW` with `skipWaiting` false (the default), `messageSkipWaiting` on user consent, and "Once activated, the new service worker will take control of any existing clients". A Chromium engineer on the W3C ServiceWorker thread (2019-09) states that `skipWaiting` affects clients already using the registration, and that `claim()` only changes the registration a client uses.
+Status: a live reload check on the deploy preview is pending (Round 3). This note records a ruling and cited sources. It is not a run result.
+
 ## D145 India pack asOf update to the 26 Nov 2026 check (owner decision, 26 Nov 2026; pack data only)
 
 Recorded from the owner's instruction of 26 Nov 2026. A scope-lock exception under D102 and D140, like D143 and D144. It adds no new fact. D1 to D144 are unchanged. Nothing here was verified by a CI run.

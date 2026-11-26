@@ -8,6 +8,7 @@ export function formatRupees(value: string | undefined, locale: string): string 
   return new Intl.NumberFormat(`${locale}-IN`, {
     style: 'currency',
     currency: 'INR',
-    maximumFractionDigits: 0,
+    minimumFractionDigits: digits.includes('.') ? 2 : 0,
+    maximumFractionDigits: 2,
   }).format(Number(digits));
 }

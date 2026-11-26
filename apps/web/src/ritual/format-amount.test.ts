@@ -12,6 +12,11 @@ test('smoke-fixes R2.1: a plain number is said with the rupee sign and Indian gr
   expect(formatRupees('4500.50', 'en')).toBe(formatRupees('4500.5', 'en'));
 });
 
+test('smoke-fixes R2.1: keeps paise', () => {
+  expect(formatRupees('25000.50', 'en')).toBe('\u20b925,000.50');
+  expect(formatRupees('25000', 'en')).toBe('\u20b925,000');
+});
+
 test('smoke-fixes R2.1: the Telugu locale gives the same text as the formatter it names', () => {
   const reference = new Intl.NumberFormat('te-IN', {
     style: 'currency',

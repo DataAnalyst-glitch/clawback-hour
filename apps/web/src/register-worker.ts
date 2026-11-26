@@ -1,6 +1,5 @@
 // Registers the service worker through the Trusted Types policy (foundation R12.4, R13.9).
 // Updates are prompt-style: the worker only skips waiting when the page posts SKIP_WAITING
-// (the update prompt screen arrives with a later spec, R13.11).
 import type { ScriptUrlPolicy } from './trusted-types';
 import { watchForUpdate, type WaitingWorker, type WorkerHost } from './update-ready';
 

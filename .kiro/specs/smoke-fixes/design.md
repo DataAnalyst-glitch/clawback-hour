@@ -38,7 +38,7 @@ No new `E-` code. Warm failures use `E-AI-NO-DEVICE` and `E-AI-INVALID` from `do
 
 - New `apps/web/src/ritual/format-amount.ts` exports `formatRupees(value, locale): string | null` (the body of `inRupees` in `details-body.tsx`, moved without change in behaviour). `details-body.tsx` imports it, so the hint and the script cannot differ.
 - `teleprompter.ts`:
-  - `buildTeleprompter` input gains `locale: 'en' | 'te'`. The amount line gets `formatRupees(amount, locale) ?? amount`.
+  - `buildTeleprompter` input gains an optional `locale?: string`. When it is given, the amount line gets `formatRupees(amount, locale) ?? amount`; when it is not, the amount is said as entered. `TeleprompterBody` passes the screen's locale. `hero-app.tsx` takes `locale` as a prop and passes it to `RitualApp` and to the screens it renders. (Link from `RitualApp` to the step screens was not re-read in round 2.)
   - The `bank` line becomes a payment line. Source kind `payment` reads `paymentMode` and `bankOrApp` through `confirmedValue`. Both: template `ritual.teleprompter.methodBank`. Method only: `ritual.teleprompter.method`. Bank only: the existing `ritual.teleprompter.bank`, unchanged. Neither: no line. The line id stays `bank`, so ids and order do not change.
   - Method text: trimmed value, and `upi` in any case becomes `UPI`. Nothing else is rewritten.
   - `plainTeleprompterLines` is unchanged (raw confirmed values, same ids).
@@ -63,8 +63,9 @@ No new `E-` code. Warm failures use `E-AI-NO-DEVICE` and `E-AI-INVALID` from `do
 - `register-worker.ts`: `registerWorker(container, policy, onUpdate?)`. After `register` resolves with a registration-like object, call the new `watchForUpdate`. The existing return codes and tests are unchanged.
 - New `apps/web/src/update-ready.ts`:
   - `watchForUpdate(registration, container, notify)`: if `registration.waiting` and `container.controller` are set, call `notify(waiting)` once; on `updatefound`, when the installing worker reaches `installed` and `container.controller` is set, call `notify(registration.waiting)`.
-  - `applyUpdate(waiting, container, reload)`: the first call posts `{ type: 'SKIP_WAITING' }` and registers one `controllerchange` listener that calls `reload()` once. Later calls do nothing.
-  - A tiny store (`subscribe`, `getSnapshot`, `markReady(waiting)`) for `useSyncExternalStore`.
+  - `createUpdateStore()` returns the store for `useSyncExternalStore`: `subscribe`, `getSnapshot`, `markReady(waiting)` (remembers the worker and tells the banner) and `apply(host, reload)`. `updateStore` is the one instance the app uses.
+  - `apply(host, reload)`: the first call posts `{ type: 'SKIP_WAITING' }` to the waiting worker and registers one `controllerchange` listener on `host` that calls `reload()` once. Later calls do nothing and return false.
+  - Reload path (owner ruling (b), 26 Nov 2026). `vite.config.ts` keeps `skipWaiting: false` and `clientsClaim: false`. These are build options: they stop the worker from skipping waiting by itself. The Reload tap posts `SKIP_WAITING`, and the worker then calls `skipWaiting()`, which makes the new worker control the open pages and fires `controllerchange`. The reload runs on that event. `clientsClaim` only matters for pages that have no controller yet, and the banner never shows for those (R4.4). This path is built as described here. The owner confirms it live on a deploy preview. Status: live reload check pending.
 - `main.tsx` passes `markReady` to `registerWorker`.
 - `apps/web/src/update-banner.tsx`: reads the store; renders nothing when no update is waiting. Otherwise a `section.notice-box` with `role="status"`, the text and a `button button-secondary` "Reload". It is rendered in `app.tsx` just above the footer, so the helpline bar is untouched.
 - New keys: `app.update.message` "A new version is ready", `app.update.reload` "Reload", plus Telugu drafts.
@@ -81,7 +82,7 @@ One line edited in "Known limits": the existing "Case data saved by an older app
 2. `smoke-fixes R1.5`: any failure in any warm step resolves with an existing code and never rejects.
 3. `smoke-fixes R2.2`: for any confirmed amount string, the amount line equals the formatted rupee text for plain numbers and the unchanged string otherwise (edge values: empty string, `__proto__`, unicode, very long strings, NaN-like text).
 4. `smoke-fixes R3.2`: for any details object, every value in the description is a confirmed, non-sensitive value (compared with a reference built from the input, not by searching for short strings); proposed and edited values never appear.
-5. `smoke-fixes R4.3`: any number of `applyUpdate` calls gives one `SKIP_WAITING` message and at most one reload.
+5. `smoke-fixes R4.3`: any number of `store.apply` calls gives one `SKIP_WAITING` message and at most one reload.
 
 ## Tests (names start with `smoke-fixes R<x.y>:`)
 
