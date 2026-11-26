@@ -14,7 +14,13 @@ import { DETAIL_KEYS, type DetailKey } from './details';
 import { inputModeOf, referenceHint } from './field-input';
 import { paymentModeOf } from './session';
 import { errorMessageKey } from './error-text';
-import { runExtraction, textForHelper, type ManualCode } from './extraction-port';
+import {
+  EXTRACTION_TIMEOUT_MS,
+  ON_DEVICE_EXTRACTION_TIMEOUT_MS,
+  runExtraction,
+  textForHelper,
+  type ManualCode,
+} from './extraction-port';
 import { grantCloudConsent, portFor, type HelperAnswer } from './ai-ports';
 import { browserScheduler } from './scheduler';
 import type { ScreenProps } from './screen-props';
@@ -71,7 +77,11 @@ export function DetailsBody(props: ScreenProps) {
         heard.meta = meta;
       },
     });
-    const outcome = await runExtraction(port, source, locale, { scheduler: browserScheduler });
+    // Before consent the request is on-device only (D143 (a)); after consent it may reach the cloud (8 s, unchanged).
+    const outcome = await runExtraction(port, source, locale, {
+      scheduler: browserScheduler,
+      timeoutMs: agreed ? EXTRACTION_TIMEOUT_MS : ON_DEVICE_EXTRACTION_TIMEOUT_MS,
+    });
     setBusy(false);
     if (outcome.kind === 'proposed') {
       setText('');
@@ -144,7 +154,11 @@ export function DetailsBody(props: ScreenProps) {
         >
           {t('ritual.details.extract')}
         </button>
-        {busy && <p role="status">{t('ritual.details.extracting')}</p>}
+        {busy && (
+          <p role="status">
+            {t(cloudAgreed ? 'ritual.details.extracting' : 'ritual.details.extracting.device')}
+          </p>
+        )}
         {manual !== null && <p role="status">{t(errorMessageKey(manual))}</p>}
         {declined && <p role="status">{t('ritual.details.manual')}</p>}
         {offer !== null && (

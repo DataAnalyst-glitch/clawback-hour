@@ -27,3 +27,8 @@ export function useScreenId(): string {
     () => '',
   );
 }
+
+/** The current screen id, read without a hook (used by tests). */
+export function getScreenId(): string {
+  return current;
+}

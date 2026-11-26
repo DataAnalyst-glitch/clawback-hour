@@ -59,15 +59,17 @@ test.describe('Golden hour ritual: Failure Drill', () => {
   test('golden-hour-ritual R2.3: drill slow waits, shows the helpline all the time, then the manual path', async ({
     page,
   }) => {
+    // Before consent the path is on-device only and its limit is 20 s (D143 (a)); the wait needs more than the default.
+    test.setTimeout(60_000);
     await openDetails(page, '/?drill=slow');
     await askHelper(page);
-    await expect(page.getByText('Reading your message.')).toBeVisible();
+    await expect(page.getByText('Reading your message on this device.')).toBeVisible();
     await expectHelpline(page);
-    // The limit is 8 seconds; the message follows it.
+    // The on-device limit is 20 seconds; the message follows it.
     await expect(
       page.getByText('The helper is slow. Please fill these fields yourself.'),
-    ).toBeVisible({ timeout: 15_000 });
-    await expect(page.getByText('Reading your message.')).toHaveCount(0);
+    ).toBeVisible({ timeout: 30_000 });
+    await expect(page.getByText('Reading your message on this device.')).toHaveCount(0);
     await expectManualPathWorks(page);
   });
 

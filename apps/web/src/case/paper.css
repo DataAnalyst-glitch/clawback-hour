@@ -1,4 +1,7 @@
-/* ui-final-polish R6 (design C6): soft paper look and the seal stamp. Tokens only, no image, no motion. */
+/* ui-final-polish R6 (design C6): soft paper look and the seal stamp. Tokens only, no image.
+   seal-crack (D143): the broken-seal red, --seal-red, is defined in packages/ui-kit/src/tokens.css for both themes.
+   This file only uses it, together with one short stamp animation. */
+
 .paper {
   background: var(--color-panel);
   color: var(--color-moon);
@@ -16,6 +19,52 @@
   border-radius: var(--radius-1);
   color: var(--color-flame);
   font-weight: 700;
+}
+
+/* seal-crack R1, R2: one thin crack across the seal and one tilted stamp. */
+.seal-crack {
+  display: block;
+  width: 100%;
+  max-width: 16rem;
+  height: 2rem;
+  margin: var(--space-2) 0;
+  fill: none;
+  stroke: var(--seal-red);
+  stroke-width: 2;
+}
+
+.seal-broken-stamp {
+  display: inline-block;
+  margin: var(--space-3) 0;
+  padding: var(--space-2) var(--space-4);
+  border: 4px double var(--seal-red);
+  border-radius: var(--radius-1);
+  background: var(--color-panel);
+  color: var(--seal-red);
+  font-weight: 700;
+  text-transform: uppercase;
+  transform: rotate(-4deg);
+  animation: seal-stamp 0.6s ease-out both;
+}
+
+@keyframes seal-stamp {
+  from {
+    opacity: 0;
+    transform: rotate(-4deg) scale(1.3);
+  }
+
+  to {
+    opacity: 1;
+    transform: rotate(-4deg) scale(1);
+  }
+}
+
+/* seal-crack R3: with reduced motion the crack and the stamp sit in their final position. */
+@media (prefers-reduced-motion: reduce) {
+  .seal-broken-stamp,
+  .seal-crack {
+    animation: none;
+  }
 }
 
 @media print {

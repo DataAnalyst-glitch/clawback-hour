@@ -10,7 +10,13 @@ import { cutMasked } from './cut-masked';
 import { isDetailKey, proposeFields, type DetailKey, type Details } from './details';
 import { validationError, type ValidationError } from './ritual-error';
 
+/** The cloud path (after consent): the request limit, unchanged. */
 export const EXTRACTION_TIMEOUT_MS = 8000;
+/**
+ * The on-device path (before consent, and the device-only mode). Owner decision 25 Nov 2026: the Chrome 158 answer
+ * was correct but took 11.7 s, so the 8 s limit dropped it (D143 (a), F-071).
+ */
+export const ON_DEVICE_EXTRACTION_TIMEOUT_MS = 20000;
 const MAX_TEXT_LENGTH = 2000;
 const MAX_VALUE_LENGTH = 64;
 const LINE_BREAK = /[\n\r\u2028\u2029\u0085\v\f]/;

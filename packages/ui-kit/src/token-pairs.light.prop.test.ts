@@ -120,14 +120,15 @@ const palettes: fc.Arbitrary<Palette> = fc.record({
   ember: value,
   mist: value,
   calm: value,
+  seal: value,
 });
 
 test('ui-calm-polish R1.3: Feature: ui-calm-polish, Property 1: pairsFor uses only colours of its palette, by role', () => {
   fc.assert(
     fc.property(palettes, (palette) => {
-      const own = new Set<string>(NAMES.map((n) => palette[n]));
+      const own = new Set<string>([...NAMES, 'seal' as const].map((n) => palette[n]));
       const pairs = pairsFor(palette);
-      expect(pairs.length).toBe(15);
+      expect(pairs.length).toBe(16);
       for (const p of pairs) {
         expect(own.has(p.foreground), p.use).toBe(true);
         expect(own.has(p.background), p.use).toBe(true);

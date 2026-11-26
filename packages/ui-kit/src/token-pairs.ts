@@ -9,7 +9,7 @@ export interface TokenPair {
   readonly use: string;
 }
 
-/** The seven colour roles. `ink` is the page background and `moon` the text colour in both themes. */
+/** The colour roles. `ink` is the page background and `moon` the text colour in both themes. `seal` is the broken-seal red (seal-crack D143). */
 export interface Palette {
   readonly ink: string;
   readonly panel: string;
@@ -18,6 +18,7 @@ export interface Palette {
   readonly ember: string;
   readonly mist: string;
   readonly calm: string;
+  readonly seal: string;
 }
 
 export const NIGHT_PALETTE: Palette = {
@@ -28,6 +29,7 @@ export const NIGHT_PALETTE: Palette = {
   ember: '#E07A3F',
   mist: '#8C90B3',
   calm: '#6FCF97',
+  seal: '#FF9696',
 };
 
 export const LIGHT_PALETTE: Palette = {
@@ -38,6 +40,7 @@ export const LIGHT_PALETTE: Palette = {
   ember: '#B4531A',
   mist: '#4A5D70',
   calm: '#1E6B3A',
+  seal: '#A01C1C',
 };
 
 export function pairsFor(p: Palette): readonly TokenPair[] {
@@ -62,6 +65,12 @@ export function pairsFor(p: Palette): readonly TokenPair[] {
     { foreground: p.calm, background: p.ink, minimum: 4.5, use: 'confirmed text' },
     { foreground: p.calm, background: p.panel, minimum: 4.5, use: 'confirmed text in a card' },
     { foreground: p.ink, background: p.moon, minimum: 4.5, use: 'pressed chip' },
+    {
+      foreground: p.seal,
+      background: p.panel,
+      minimum: 4.5,
+      use: 'broken seal stamp on the panel',
+    },
     { foreground: p.moon, background: p.ink, minimum: 3, use: 'focus ring' },
     { foreground: p.moon, background: p.panel, minimum: 3, use: 'focus ring inside inputs' },
     { foreground: p.mist, background: p.ink, minimum: 3, use: 'input border' },

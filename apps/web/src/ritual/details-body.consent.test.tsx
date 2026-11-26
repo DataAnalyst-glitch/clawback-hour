@@ -713,7 +713,8 @@ describe('evidence-extractor R9.1: the consent panel is accessible', () => {
     expect(buttonLabelled('ritual.details.extract')?.props['disabled']).toBe(false);
     await click(buttonLabelled('ritual.details.extract'));
     expect(buttonLabelled('ritual.details.extract')?.props['disabled']).toBe(true);
-    expect(statusTexts()).toContain(t('ritual.details.extracting'));
+    // Before consent the on-device path is used, so the device line shows (R23.5).
+    expect(statusTexts()).toContain(t('ritual.details.extracting.device'));
     for (const release of sim.held.splice(0)) release(PROPOSAL);
     await settle();
     // The answer arrived: busy is over, the box was cleared, so a new message enables the button again.

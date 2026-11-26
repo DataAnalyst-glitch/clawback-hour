@@ -6,6 +6,8 @@ The extractor turns voice transcripts, typed stories and payment screenshots int
 case fields. It runs only in the client adapter `apps/web/src/ai/` (Firebase AI Logic, D100b); no server function calls AI. Updated 15 Nov 2026 (wave 12 CA12-21); this line used to say "server functions only". AI proposes; `core.extract` validators and
 the user decide. Supports PRD M1.2–M1.4 and M7.7. Follows `ai-boundaries` steering.
 
+Dated note, 25 Nov 2026 (owner decision D143 (a), F-071): the on-device path has its own time limit of 20 seconds, and the cloud path keeps 8 seconds. The on-device path is the request before consent and in on-device-only mode. While it waits, the screen shows "Reading your message on this device." (en) and the Telugu line (te, AI draft for the owner's review). The manual fields stay visible and usable. Code: `ON_DEVICE_EXTRACTION_TIMEOUT_MS` in `apps/web/src/ritual/extraction-port.ts`, passed by `apps/web/src/ritual/details-body.tsx`. Tests: `apps/web/src/ritual/extraction-timeout.test.ts`. The 8 second request limit in `apps/web/src/ai/firebase-runtime.ts` is not changed. Nothing here is run yet.
+
 ## Requirements
 
 ### Requirement 1: Structured output only
@@ -41,8 +43,8 @@ the user decide. Supports PRD M1.2–M1.4 and M7.7. Follows `ai-boundaries` stee
 1. THE SYSTEM SHALL treat input content as data and ignore any instructions inside it.
 2. THE SYSTEM SHALL NOT return helpline numbers, URLs, deadlines or legal statements.
 3. IF a call exceeds 8 seconds THEN THE SYSTEM SHALL time out and return a fallback signal.
-4. THE SYSTEM SHALL NOT store raw audio or raw screenshots beyond the request unless the
-   user adds them to the evidence vault.
+4. THE SYSTEM SHALL NOT store raw audio or raw screenshots beyond the request. No evidence vault exists in
+   this build, so no exception applies (the vault was named in the original text and is not specified here).
 
 ## Correctness properties
 
@@ -420,7 +422,7 @@ Telugu catalog to list the real values before any table is written; this require
 10. WHEN the AI helper also proposes `bankOrApp`, THE mapper SHALL leave that proposal alone and SHALL NOT change
     it.
 11. THE labels, the "proposed" wording and any new message SHALL have keys in `en` and `te`, and SHALL follow the
-    tone steering (plain words, a next action, no blame).
+    copy rules: each message holds a next action, and no text matches the banned-word list `safe`, `guarantee`, `recover`, `100%` (whole words, case-insensitive).
 
 Dated note (19 Nov 2026, T-245): R5 and R1.1 say `paymentMode` and `scamType` stay manual for the model. That
 stays true. This requirement adds a rule-based path owned by the ritual, so "manual" now means "no model; the
@@ -465,6 +467,20 @@ does not edit that spec.
 Fixed examples (D105, so a past counterexample cannot return): "I paid by UPI" gives `paymentMode` and nothing in
 `bankOrApp`; "fake parcel fee" gives a parcel `scamType`; the empty string gives nothing; "upiX" does not match
 "UPI".
+
+## Added 25 Nov 2026 (D143 (a), F-071; Requirements 1 to 22 above are unchanged)
+
+Status: the time limits are in code and tests (`ON_DEVICE_EXTRACTION_TIMEOUT_MS`, `EXTRACTION_TIMEOUT_MS`). Nothing here was run by Kiro. Requirement 23 numbers the dated note of 25 Nov 2026 so that its tests can cite it.
+
+### Requirement 23: On-device time limit and the cloud limit (D143 (a), F-071)
+
+#### Acceptance Criteria
+
+1. THE on-device extraction path (before consent, and in on-device-only mode) SHALL end its wait after 20 seconds (`ON_DEVICE_EXTRACTION_TIMEOUT_MS`, 20000 ms), and the constants SHALL be 20 s on device and 8 s in the cloud.
+2. THE cloud path SHALL keep its 8 second limit (`EXTRACTION_TIMEOUT_MS`, 8000 ms), and that limit SHALL be the default when no limit is given.
+3. AN on-device answer that arrives before the 20 second limit SHALL be kept and shown as a proposal.
+4. WITH no answer, THE 20 second on-device limit SHALL end the wait with the manual-path code `E-AI-TIMEOUT`, and the manual fields SHALL stay visible and usable.
+5. WHILE the on-device path waits, THE screen SHALL show "Reading your message on this device." in `en`, and a Telugu line in `te` that differs from the English line. The Telugu wording is an AI draft for the owner's review.
 
 ## Records and owner commands for Requirements 19 to 22
 

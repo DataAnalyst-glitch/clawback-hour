@@ -674,3 +674,8 @@ Recorded from the owner's closeout prompt. Adds no feature and no fact. D1 to D1
 ## D142 Unsourced India pack items accepted as general guidance for the submission (owner decision, 22 Nov 2026)
 
 The owner accepts the items marked "needs-official-url" in `packages/packs/in.json` as clearly labelled general guidance for this submission: the steps "tell", "evidence" and "save-ack", the "report as soon as possible" deadline, the scam fact cards and the packet field list. Official sources are added after the hackathon (see `docs/ROADMAP.md`). This does not change D1 to D141, and the README and JUDGES.md keep naming these items as unsourced. Nothing here is run or verified.
+
+## D143 Seal crack: one small exception to the code freeze (owner decision, 25 Nov 2026)
+
+A scope-lock exception under D102 and D140. It adds no new fact. D1 to D142 are unchanged. Spec: `.kiro/specs/seal-crack`. Nothing here is run or verified.
+(a) Dated note, 25 Nov 2026 (owner decision, measured on the owner's PC, Chrome 158, F-071): the on-device extraction path gets its own time limit of 20 seconds. The cloud path keeps 8 seconds. While the on-device path is waiting, the screen shows "Reading your message on this device." and keeps the manual fields visible. The English and Telugu strings are in the code; the owner reviews the Telugu. The code is in: `ON_DEVICE_EXTRACTION_TIMEOUT_MS` in `extraction-port.ts`, used by `details-body.tsx`, with tests in `apps/web/src/ritual/extraction-timeout.test.ts`. Not run yet; the owner runs the checks.
