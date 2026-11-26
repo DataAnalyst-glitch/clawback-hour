@@ -4,6 +4,8 @@
 
 Seal crack makes a failed seal check visible with one Crack_Line and a red Broken_Stamp, adds an optional Web Audio wax-crack sound (off by default), and moves the text size and language controls to the Start_Screen only. It adds no fact, pack data or AI use. Scope exception D143 (under D102, D140). Language: TypeScript, React. Core is untouched.
 
+Dated note (26 Nov 2026, Lighthouse CLS fix, owner approved): the controls show from the first paint on the start screen; a returning person may see them for one render before the resume screen. An empty screen id (not yet reported) counts as the start screen, so `showDisplayControls` returns true for `''` and `gate` on any path except `/judge`.
+
 ## Architecture
 
 - `case/seal-view.ts` stays the single source of "failed". Add one pure helper `isBroken(view: SealView): boolean` (`code !== 'OK'`). Judge_Seal uses the same rule on `SampleTamper` (`kind === 'done' && !copyPasses`).

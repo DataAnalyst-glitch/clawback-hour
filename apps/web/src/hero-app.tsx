@@ -10,7 +10,7 @@ import { getPack, type CountryCode, type Pack } from '@clawback/packs';
 import type { Helpline } from '@clawback/core';
 import { Button } from '@clawback/ui-kit';
 import { ArrowLeftIcon } from '@clawback/ui-kit/icons/arrow-left-icon';
-import { useEffect, useMemo, useState, type ReactNode } from 'react';
+import { useLayoutEffect, useMemo, useState, type ReactNode } from 'react';
 import { setScreenId } from './screen-context';
 import type { NavView } from './ritual/nav-history';
 import './nav/view-transition.css';
@@ -165,7 +165,8 @@ export function HeroApp({
               : `step:${shownDef.id}`
             : route;
   const headingRef = useScreenFocus(screenId, t);
-  useEffect(() => {
+  // Before paint, so the first paint already shows the start-screen controls (no layout shift).
+  useLayoutEffect(() => {
     setScreenId(screenId);
     return () => {
       setScreenId('');

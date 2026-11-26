@@ -144,10 +144,15 @@ describe('seal-crack R4.2: Property 3, one announcement per failed check', () =>
   const texts = fc.oneof(fc.string({ minLength: 1, maxLength: 40 }), fc.constantFrom(...EDGE_TEXT));
   const sequences = fc.array(fc.boolean(), { maxLength: 12 });
 
+  // NaN is not a valid data-check-id (React warns on stderr); the other edge values stay.
+  function validCheckId(id: number | undefined, fallback: number): number {
+    return id === undefined || Number.isNaN(id) ? fallback : id;
+  }
+
   function announcementsFor(sequence: readonly boolean[], text: string, ids: readonly number[]) {
     const t: Translate = (key) => (key === 'seal.broken.announce' ? text : key);
     return sequence.map((broken, i) =>
-      regionText(liveRegions(render({ t, broken, checkId: ids[i] ?? i }))[0] ?? ''),
+      regionText(liveRegions(render({ t, broken, checkId: validCheckId(ids[i], i) }))[0] ?? ''),
     );
   }
 

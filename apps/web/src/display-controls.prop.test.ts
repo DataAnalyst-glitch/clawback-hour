@@ -42,15 +42,15 @@ const pathArb = fc.oneof(
   fc.string({ unit: 'binary' }),
 );
 
-// A reference written from the requirement, not copied from the implementation: the controls show only for the
-// exact start screen id on a path that is not the judge page (the judge page is the path /judge, with or without
-// a trailing slash).
+// A reference written from the requirement, not copied from the implementation: the controls show for the start
+// screen id and for the empty id before HeroApp reports (first paint), on a path that is not the judge page (the
+// judge page is the path /judge, with or without a trailing slash).
 const isJudge = (path: string): boolean => path === '/judge' || path === '/judge/';
 
-test('seal-crack R7.1 R7.2: controls render iff the screen is gate and the path is not /judge', () => {
+test('seal-crack R7.1 R7.2: controls render iff the screen is gate or not yet reported, and the path is not /judge', () => {
   fc.assert(
     fc.property(idArb, pathArb, (id, path) => {
-      expect(showDisplayControls(id, path)).toBe(id === 'gate' && !isJudge(path));
+      expect(showDisplayControls(id, path)).toBe((id === 'gate' || id === '') && !isJudge(path));
     }),
   );
 });
@@ -58,19 +58,19 @@ test('seal-crack R7.1 R7.2: controls render iff the screen is gate and the path 
 test('seal-crack R7.1 R7.2: fixed examples', () => {
   expect(showDisplayControls('gate', '/')).toBe(true);
   expect(showDisplayControls('gate', '/judge')).toBe(false);
-  expect(showDisplayControls('', '/')).toBe(false);
+  expect(showDisplayControls('', '/')).toBe(true);
   expect(showDisplayControls('seal', '/')).toBe(false);
   expect(showDisplayControls('', '/judge')).toBe(false);
   expect(showDisplayControls('__proto__', '/')).toBe(false);
 });
 
-test('seal-crack R7.2: with no screen reported yet, and on /judge, no display control is in the markup', () => {
-  for (const path of ['/', '/judge']) {
-    const markup = renderToStaticMarkup(createElement(App, { pathname: path }));
-    expect(markup).not.toContain('class="lang"');
-    expect(markup).not.toContain('class="text-size');
-    expect(markup).not.toContain('aria-pressed');
-  }
+test('seal-crack R7.2: on the first paint of "/" the controls are in the markup, and on /judge none are', () => {
+  const home = renderToStaticMarkup(createElement(App, { pathname: '/' }));
+  expect(home).toContain('class="lang"');
+  const judge = renderToStaticMarkup(createElement(App, { pathname: '/judge' }));
+  expect(judge).not.toContain('class="lang"');
+  expect(judge).not.toContain('class="text-size');
+  expect(judge).not.toContain('aria-pressed');
 });
 
 test('seal-crack R7.4: Home stays on every screen, so the shell does not tie it to the display controls', () => {

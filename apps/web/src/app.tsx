@@ -44,9 +44,13 @@ const LANGUAGE_NAMES: Readonly<Record<AppLocale, string>> = {
   te: '\u0c24\u0c46\u0c32\u0c41\u0c17\u0c41',
 };
 
-/** seal-crack R7.1, R7.2: text size and language controls show on the start screen (the Gate) only, never on /judge. */
+/**
+ * seal-crack R7.1, R7.2: text size and language controls show on the start screen (the Gate) only, never on /judge.
+ * An empty screen id means HeroApp has not reported yet (first paint); the controls show then too, so the page does
+ * not shift when the id arrives (Lighthouse CLS 0.142).
+ */
 export function showDisplayControls(screenId: string, pathname: string): boolean {
-  return screenId === 'gate' && !isJudgePath(pathname);
+  return (screenId === 'gate' || screenId === '') && !isJudgePath(pathname);
 }
 
 /** judge-board R1.1: the page path, read once per render of the shell; "/" when there is no window. */
