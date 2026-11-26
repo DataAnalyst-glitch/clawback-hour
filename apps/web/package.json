@@ -21,7 +21,7 @@
   "devDependencies": {
     "@types/react": "19.3.0",
     "@types/react-dom": "19.3.0",
-    "fast-check": "4.10.2",
+    "fast-check": "4.11.0",
     "vite-plugin-pwa": "2.0.0"
   }
 }
