@@ -1,5 +1,7 @@
 # Implementation Plan: Hero Path
 
+Status (27 Nov 2026): shipped; the notes below date from when each task was written; e2e/hero-path.spec.ts covers it.
+
 Status (16 Nov 2026): written for owner approval. Nothing was run; no box is ticked. Read with `requirements.md` and
 `design.md`. Phase A (this file) is the only phase done so far. Phase B is tasks 1 to 5 and starts only after the
 owner approves. Tasks 6 to 8 are for the next run.

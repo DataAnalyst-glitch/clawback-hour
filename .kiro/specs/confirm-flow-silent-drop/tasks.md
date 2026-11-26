@@ -1,5 +1,7 @@
 # Implementation Plan
 
+Status (27 Nov 2026): shipped; the notes below date from when each task was written; e2e/confirm-flow.spec.ts covers it.
+
 ## Overview
 
 Status: written, not built. Nothing below has run. Kiro runs no tests and no git. The owner runs every check. Requirement IDs are in `bugfix.md`, Introduction.

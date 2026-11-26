@@ -1,6 +1,6 @@
 # Implementation Plan: Evidence Extractor (pipeline without the real SDK call)
 
-Status (27 Nov 2026): Open boxes were never ticked: a box is ticked only after an owner run, and none were back-filled. The shipped code is covered by CI on dev.
+Status (27 Nov 2026): Open boxes were never ticked: a box is ticked only after an owner run, and none were back-filled. The shipped code is covered by CI on dev. The notes below date from when each task was written.
 
 Status (16 Nov 2026): Phase A written. Phase B tests and code are written by sub-agents and are "built, awaiting
 owner run" until the owner runs the checks. Nothing was run by Kiro. Read with `requirements.md` (Requirements 5 to
