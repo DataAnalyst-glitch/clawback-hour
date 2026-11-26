@@ -391,6 +391,7 @@ export function HeroApp({
           helpline={controller.view.helpline}
           details={controller.view.details}
           ackRef={controller.view.ackRef}
+          locale={locale}
           copied={copied}
           failed={failed}
           onCopied={(copiedField, failedField) => {

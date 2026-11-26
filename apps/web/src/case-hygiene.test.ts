@@ -132,6 +132,8 @@ const EXPECTED_EN: Readonly<Record<string, string>> = {
   'card.source.link': 'Source',
   'packet.title': 'Complaint packet',
   'packet.hint': 'Copy each value into the official form yourself. We never send anything for you.',
+  // smoke-fixes R3.1 added the opening sentence of the Incident description.
+  'packet.description.intro': 'I was targeted by an online scam.',
   'packet.toFill': 'To fill',
   'packet.copy': 'Copy {field}',
   'packet.copied': 'Copied',

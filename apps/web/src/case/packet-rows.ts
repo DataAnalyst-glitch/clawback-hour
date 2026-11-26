@@ -12,12 +12,24 @@ export interface PacketEntry {
   value: string | null;
 }
 
+export interface PacketOptions {
+  /**
+   * smoke-fixes R3.1 (D144 b): the "Incident description" text built from confirmed fields (incident-description.ts).
+   * Left out or null: that entry stays "To fill".
+   */
+  readonly description?: string | null;
+}
+
 export function packetRows(
   pack: Pack,
   details: Details,
   ackRef: string | undefined,
+  options: PacketOptions = {},
 ): readonly PacketEntry[] {
   const values = portalValues(details, ackRef);
+  if (typeof options.description === 'string' && options.description !== '') {
+    values['description'] = options.description;
+  }
   return pack.packetFields.map((field) => {
     const found = Object.hasOwn(values, field.caseField) ? values[field.caseField] : undefined;
     const shown = found !== undefined && found !== '' && !isSensitiveValue(found) ? found : null;
