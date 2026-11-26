@@ -34,3 +34,6 @@ check-out.txt
 e2e-out.txt
 lint.json
 lint-out.txt
+
+# local check output
+*-out.txt
