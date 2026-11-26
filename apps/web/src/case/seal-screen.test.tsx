@@ -6,9 +6,11 @@
 // The state (checked, demo) lives outside this file, so the markup test sets it directly.
 import { appendEvent, type CaseLog, type EventDraft, type Helpline } from '@clawback/core';
 import { getPack, type Pack } from '@clawback/packs';
+import fc from 'fast-check';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { expect, test } from 'vitest';
+import { fcConfig } from '../../../../test/fc';
 import { CATALOGS } from '../i18n/catalogs';
 import { createTranslator } from '../i18n/translate';
 import { SealScreen } from './seal-screen';
@@ -227,4 +229,79 @@ test('hero-path R5.1: in Telugu the screen shows the Telugu title and keeps the 
 test('hero-path R5.2: the seal screen never promises a result', () => {
   const markup = strip(render(GOOD, { checked: true }));
   expect(markup).not.toMatch(/guarantee|money back|you must/i);
+});
+
+// seal-crack task 4 (R1.1, R1.3, R1.4, R9.1): the broken mark on the seal screen. The sound tests (effects) are in
+// seal-screen.sound.test.tsx, because they need the stand-in renderer.
+function hasCrack(markup: string): boolean {
+  return /class="[^"]*\bseal-crack\b/.test(markup);
+}
+function hasStamp(markup: string): boolean {
+  return /class="[^"]*\bseal-broken-stamp\b/.test(markup);
+}
+
+test('seal-crack R1.1: a failed check shows one crack and the stamp', () => {
+  expect(BAD.code).toBe('E-CHAIN-BROKEN');
+  const markup = render(BAD, { checked: true });
+  expect(markup.match(/class="[^"]*\bseal-crack\b/g)).toHaveLength(1);
+  expect(markup.match(/class="[^"]*\bseal-broken-stamp\b/g)).toHaveLength(1);
+  expect(markup).toContain(esc(EN['seal.broken.stamp'] ?? ''));
+});
+
+test('seal-crack R1.3: a passing check shows neither the crack nor the stamp', () => {
+  for (const view of [GOOD, EMPTY]) {
+    const markup = render(view, { checked: true });
+    expect(hasCrack(markup)).toBe(false);
+    expect(hasStamp(markup)).toBe(false);
+    expect(markup).not.toContain(esc(EN['seal.broken.stamp'] ?? ''));
+  }
+});
+
+test('seal-crack R1.1: before the person taps check, a broken log shows no mark', () => {
+  const markup = render(BAD, { checked: false });
+  expect(hasCrack(markup)).toBe(false);
+  expect(hasStamp(markup)).toBe(false);
+});
+
+test('seal-crack R1.4: the mark holds no event contents in any state, in English or Telugu', () => {
+  for (const locale of ['en', 'te'] as const) {
+    for (const view of [GOOD, BAD, EMPTY]) {
+      for (const checked of [false, true]) {
+        const markup = render(view, { checked, locale });
+        expect(markup).not.toContain(CANARY);
+        const mark =
+          /<div class="seal-mark"[\s\S]*?<div role="status"[^>]*>[\s\S]*?<\/div>/.exec(
+            markup,
+          )?.[0] ?? '';
+        expect(mark).not.toContain(CANARY);
+      }
+    }
+  }
+});
+
+test('seal-crack R1.1: in Telugu the stamp and the announcement are the Telugu strings', () => {
+  const markup = render(BAD, { checked: true, locale: 'te' });
+  expect(TE['seal.broken.stamp']).toBeDefined();
+  expect(markup).toContain(esc(TE['seal.broken.stamp'] ?? ''));
+  expect(markup).toContain(esc(TE['seal.broken.announce'] ?? ''));
+});
+
+test('seal-crack R1.3: the mark follows the check result alone (Property 1 on the screen)', () => {
+  fc.assert(
+    fc.property(
+      fc.integer({ min: 0, max: DRAFTS.length - 1 }),
+      fc.boolean(),
+      fc.boolean(),
+      (index, tamper, checked) => {
+        const log = tamper ? LOG.map((e, i) => (i === index ? { ...e, at: e.at + 1 } : e)) : LOG;
+        const view = sealView(log);
+        const markup = render(view, { checked });
+        const expected = checked && view.code !== 'OK';
+        expect(hasCrack(markup)).toBe(expected);
+        expect(hasStamp(markup)).toBe(expected);
+        expect(markup).not.toContain(CANARY);
+      },
+    ),
+    fcConfig(),
+  );
 });

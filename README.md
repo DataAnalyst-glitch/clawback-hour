@@ -4,9 +4,15 @@
 
 [![CI](https://github.com/DataAnalyst-glitch/clawback-hour/actions/workflows/ci.yml/badge.svg)](https://github.com/DataAnalyst-glitch/clawback-hour/actions/workflows/ci.yml)
 
-Clawback Hour guides a person through the first hour after money leaves their account, then keeps a case card for the weeks that follow. It was built with Kiro for Kiroween 2026 (Frankenstein category).
+The first-hour emergency kit for online-scam victims in India, built for the golden hour, when an immediate 1930 report can still stop the money being siphoned off.
 
-[Live app](https://clawback-hour.netlify.app) · Demo video: added on submission day · [JUDGES.md](JUDGES.md) · [Architecture](docs/ARCHITECTURE.md)
+Verified steps to 1930 and the bank, a tamper-evident case file, and AI that helps but never decides. UK and US: official reporting contacts as a data-only preview.
+
+Most scam tools try to stop a scam before it happens. Clawback Hour is for the hour after it already has.
+
+[Try it in 60 seconds](https://clawback-hour.netlify.app/judge) · [Live app](https://clawback-hour.netlify.app) · Demo video: added on submission day · [JUDGES.md](JUDGES.md) · [Architecture](docs/ARCHITECTURE.md)
+
+Built with Kiro for Kiroween 2026 (Frankenstein category).
 
 ![Clawback Hour share image](apps/web/public/share.png)
 
@@ -30,6 +36,8 @@ The 1930 call button stays on every screen. We never call you and never ask for 
 ## Hybrid AI in one paragraph
 
 Pasted messages are masked on the device first (OTP, PIN, card numbers). A small model on the device (Gemini Nano in Chrome) is tried first. Only if you tap "Use cloud help for this message" does the masked text go to a cloud model through Firebase AI Logic, protected by App Check, with Remote Config holding a kill switch and the model name. Every value the AI proposes has to quote text from your own message, or it is dropped, and you confirm each value yourself. If AI is off, slow or returns bad output, you fill the fields by hand: plain steps. Code: [`apps/web/src/ai/`](apps/web/src/ai/). Diagram: [Architecture, flow B](docs/ARCHITECTURE.md).
+
+Hybrid AI: how it works and where to see it -> [docs/HYBRID_AI.md](docs/HYBRID_AI.md)
 
 ## For judges: 2-minute path
 
@@ -63,7 +71,7 @@ CI result: 3125 unit tests and 161 e2e tests passed on [PR #62](https://github.c
 - **Steering and hooks.** Rules in [`.kiro/steering/`](.kiro/steering/) (tone, safety, legal limits, testing) and hooks in [`.kiro/hooks/`](.kiro/hooks/).
 - **A team of custom agents** in [`.kiro/agents/`](.kiro/agents/): one writes tests, another writes code and never edits a test, reviewers read in a fresh context.
 - **Our own MCP server** [`mcp/pack-validator`](mcp/pack-validator/) checks pack data and copy; a Kiro Power draft is in [`power/clawback-pack-builder`](power/clawback-pack-builder/).
-- Kiro's command sandbox stayed on for the whole build: agents wrote specs, tests and code; the owner ran the full gate; CI verified every PR. Full table, spec versus vibe coding, and what needed a fix: [`docs/KIRO_USAGE.md`](docs/KIRO_USAGE.md).
+- Least privilege by design. Kiro agents, in the IDE and in Kiro CLI, worked inside Kiro's command sandbox, which keeps git and system shell scripts out of an agent's reach. We kept it on and split duties the way a release pipeline does: agents wrote specs, code and tests; the owner ran the targeted tests, the full quality gate and every git step in the owner's own terminal; CI on a clean machine gave the final proof. Three levels of verification, and no AI agent ever pushed code. Full table, spec versus vibe coding, and what needed a fix: [`docs/KIRO_USAGE.md`](docs/KIRO_USAGE.md).
 
 ## Architecture
 
@@ -126,11 +134,15 @@ flowchart LR
 - A manual screen-reader pass has not been done yet. The statement says which checks are automated.
 - Privacy: no account, no server copy of the case, no OTP, PIN or card number stored, AI optional. Notice: [`docs/PRIVACY.md`](docs/PRIVACY.md). Threat model: [`SECURITY.md`](SECURITY.md).
 
-## Honest limits
+## Known limits
 
-- The UK and US packs are data only: official contacts and steps, with no full flow.
+- UK and US are data-only: official contacts and steps, with no full flow.
+- The on-device AI model is not proven in a real Chrome on the owner's PC. The disk was too small for the model.
+- No user drill has been run yet.
+- Case data saved by an older app version is not migrated.
+- The automatic Telugu end-to-end walk does not cover the case screens. The language controls moved to the start screen, so the test matrix no longer walks the case in Telugu. The Telugu text itself is owner-reviewed.
 - In the India pack, the contacts and the 3-working-day deadline carry official sources. The steps "tell", "evidence" and "save-ack", the "report as soon as possible" deadline, the scam fact cards and the packet field list are still marked "needs-official-url" in [`packages/packs/in.json`](packages/packs/in.json). Treat them as general guidance; official sources are added after the hackathon. Some figures in [`docs/facts.json`](docs/facts.json) are marked the same way and are not quoted here.
-- The Telugu text is an AI draft pending the owner's review.
+- Telugu was first drafted with AI. The owner reviewed it as a native speaker on 22 Nov 2026, and approved the seal-crack Telugu strings on 25 Nov 2026.
 - AI output is a draft. You confirm every value, and the app never says a check means a message is genuine.
 - Offline use and install are tested in CI and are pending a browser check on the deployed app.
 - Family mode and exporting a sealed copy to another phone are not built.

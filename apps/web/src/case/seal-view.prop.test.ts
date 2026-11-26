@@ -11,7 +11,7 @@ import {
 import fc from 'fast-check';
 import { expect, test } from 'vitest';
 import { fcConfig } from '../../../../test/fc';
-import { sealView } from './seal-view';
+import { isBroken, sealView } from './seal-view';
 
 const CANARY = 'CANARY-SEAL-7731';
 const TEXTS: readonly string[] = [
@@ -122,3 +122,19 @@ test('hero-path R5.1: fixed example with the largest safe time and an emoji id',
   expect(log.length).toBeGreaterThanOrEqual(1);
   expect(sealView(log)).toEqual({ head: log.at(-1)?.hash, count: log.length, code: 'OK' });
 });
+
+test('seal-crack R1.1, R1.3, R1.4: Property 1 the mark shows if and only if verifyChain fails, never from contents', () => {
+  fc.assert(
+    fc.property(logs, fc.nat({ max: 20 }), fc.boolean(), (log, pick, edit) => {
+      fc.pre(!edit || log.length > 0);
+      const subject = edit
+        ? log.map((e, i) => (i === pick % log.length ? { ...e, at: e.at + 1 } : e))
+        : log;
+      const view = sealView(subject);
+      expect(isBroken(view)).toBe(!verifyChain(subject).ok);
+      expect(isBroken(view)).toBe(view.code !== 'OK');
+      expect(edit).toBe(isBroken(view));
+    }),
+    fcConfig(),
+  );
+}, 60_000);

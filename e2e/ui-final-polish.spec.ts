@@ -202,11 +202,19 @@ test.describe('ui-final-polish R1: top app bar', () => {
     test(`ui-final-polish R1.4: bar buttons are at least 48 by 48, the bar is at most 64 px and one row (${large ? 'A++' : 'normal'}, en and te)`, async ({
       page,
     }) => {
-      await page.goto('/');
-      if (large) await setLargest(page);
-      await page.getByRole('button', { name: 'No, not yet' }).click();
       for (const language of ['English', TELUGU]) {
+        // seal-crack R7.1 (owner approved): the language is chosen on the start screen, then the check screen opens.
+        await page.goto('/');
+        if (large) await setLargest(page);
         await page.getByRole('button', { name: language, exact: true }).click();
+        await page
+          .getByRole('button', {
+            name:
+              language === 'English'
+                ? 'No, not yet'
+                : '\u0c32\u0c47\u0c26\u0c41, \u0c07\u0c02\u0c15\u0c3e \u0c32\u0c47\u0c26\u0c41',
+          })
+          .click();
         // Polled until the layout is stable: every rule below must hold, and the list of broken rules is the
         // failure message. A single read can catch a half-settled layout on a slower machine.
         await expect
@@ -524,35 +532,49 @@ test.describe('ui-final-polish R7: quality matrix at 360 px, A++, en and te', ()
     await page.goto('/');
     await setLargest(page);
 
-    // Runs the checks in English, then in Telugu, then goes back to English so the walk can continue.
-    const checkBoth = async (name: string): Promise<void> => {
+    // Flagged change (seal-crack R7.1 R7.2, owner approved): the language button is on the start screen only, so
+    // this walk checks English on every screen. The Telugu checks are in the next test, on the screens that can be
+    // reached with the language chosen on the start screen.
+    const checkEn = async (name: string): Promise<void> => {
       await test.step(`${name} (en)`, async () => {
         await expectNoClippedText(page);
         await expectNoAxeViolations(page);
       });
-      await page.getByRole('button', { name: TELUGU, exact: true }).click();
-      await test.step(`${name} (te)`, async () => {
-        await expect(page.getByRole('button', { name: 'Home', exact: true })).toHaveCount(0);
-        await expectNoClippedText(page);
-        await expectNoAxeViolations(page);
-      });
-      await page.getByRole('button', { name: 'English', exact: true }).click();
-      await expect(page.getByRole('button', { name: 'Home', exact: true }).first()).toBeVisible();
     };
 
-    await checkBoth('gate');
+    await checkEn('gate');
     await page.getByRole('button', { name: 'No, not yet' }).click();
-    await checkBoth('check');
+    await checkEn('check');
     await backButton(page).click();
     await chooseCountry(page, /United Kingdom/);
     await expect(page.getByText('Official sources, data-only preview').first()).toBeVisible();
-    await checkBoth('preview');
+    await checkEn('preview');
     await page.getByRole('button', { name: 'Back to India' }).click();
 
-    await walkCaseScreens(page, (name) => checkBoth(name));
+    await walkCaseScreens(page, (name) => checkEn(name));
 
     await homeButton(page).click();
     await expect(page.getByRole('button', { name: 'Continue where you left off' })).toBeVisible();
-    await checkBoth('resume');
+    await checkEn('resume');
+  });
+
+  test('ui-final-polish R7.1 R7.2: with Telugu chosen on the start screen, the gate and check screens have no clipped text and no axe violation', async ({
+    page,
+  }) => {
+    test.setTimeout(120_000);
+    await page.goto('/');
+    await setLargest(page);
+    await page.getByRole('button', { name: TELUGU, exact: true }).click();
+    await expect(page.locator('html')).toHaveAttribute('lang', 'te');
+    await expectNoClippedText(page);
+    await expectNoAxeViolations(page);
+    await page
+      .getByRole('button', {
+        name: '\u0c32\u0c47\u0c26\u0c41, \u0c07\u0c02\u0c15\u0c3e \u0c32\u0c47\u0c26\u0c41',
+      })
+      .click();
+    await expect(page.getByRole('button', { name: 'Home', exact: true })).toHaveCount(0);
+    await expectNoClippedText(page);
+    await expectNoAxeViolations(page);
   });
 });

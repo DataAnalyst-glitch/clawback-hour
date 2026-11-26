@@ -154,6 +154,13 @@ const EXPECTED_EN: Readonly<Record<string, string>> = {
   'seal.stamp.label': 'Sealed',
   'seal.stamp.note':
     'This seal matches the case kept on this device. It does not check that the report is true.',
+  // seal-crack (D143, tasks 1 and 4) added the broken stamp, the announcement and the sound toggle keys.
+  // The stamp is shown in capitals by CSS (text-transform on .seal-broken-stamp), not by the text itself.
+  'seal.broken.stamp': 'Broken',
+  'seal.broken.announce': 'Seal broken',
+  'seal.sound.label': 'Wax-crack sound',
+  'seal.sound.on': 'On',
+  'seal.sound.off': 'Off',
 };
 
 test('hero-path R6.2: the English text of every card., packet. and seal. key is the agreed text', () => {

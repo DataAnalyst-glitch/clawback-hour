@@ -141,16 +141,19 @@ test.describe('Hero path: Pause Gate, Check and country preview', () => {
     await expectNoAxeViolations(page);
   });
 
-  test('hero-path R2.7: switching language and back keeps what was typed in the ritual', async ({
+  // Flagged change (seal-crack R7.1 R7.3, owner approved): the language is switched on the start screen only, so
+  // it is switched there and back, then the ritual keeps what was typed and the language buttons are gone.
+  test('hero-path R2.7: switching language and back on the start screen keeps the ritual typing, and no language button shows on a step', async ({
     page,
   }) => {
     await page.goto('/');
+    await page.getByRole('button', { name: '\u0c24\u0c46\u0c32\u0c41\u0c17\u0c41' }).click();
+    await page.getByRole('button', { name: 'English' }).click();
     await page.getByRole('button', { name: 'Yes, I have' }).click();
     await page.getByRole('button', { name: 'I lost money' }).click();
     await page.getByRole('button', { name: 'Done, next step' }).click();
     await page.locator('#field-reference').fill(REFERENCE);
-    await page.getByRole('button', { name: '\u0c24\u0c46\u0c32\u0c41\u0c17\u0c41' }).click();
-    await page.getByRole('button', { name: 'English' }).click();
+    await expect(page.getByRole('button', { name: 'English', exact: true })).toHaveCount(0);
     await expect(page.locator('#field-reference')).toHaveValue(REFERENCE);
     await expect(page.getByTestId('ritual-progress')).toBeVisible();
     await expectIndiaHelpline(page);
@@ -271,9 +274,11 @@ async function horizontalOverflow(page: Page): Promise<number> {
 }
 
 // The same path as e2e/ritual.spec.ts, to the finale (every critical step done).
-async function reachFinale(page: Page): Promise<void> {
+async function reachFinale(page: Page, size: TextSize = 'normal'): Promise<void> {
   const next = () => page.getByRole('button', { name: 'Done, next step' }).click();
   await page.goto('/');
+  // seal-crack R7.1 R7.3: the size is chosen on the start screen and still applies on every later screen.
+  await setTextSize(page, size);
   await page.getByRole('button', { name: 'Yes, I have' }).click();
   await page.getByRole('button', { name: 'I lost money' }).click();
   await next();
@@ -480,8 +485,8 @@ test.describe('Hero path: case card, complaint packet and case seal', () => {
     test(`hero-path R6.4: the card, packet and seal pass axe with no sideways scroll at ${size} text size`, async ({
       page,
     }) => {
-      await reachFinale(page);
-      await setTextSize(page, size);
+      await reachFinale(page, size);
+      await expect(page.locator('html')).toHaveAttribute('data-text-size', size);
       await openCard(page);
       await expect.poll(() => horizontalOverflow(page)).toBeLessThanOrEqual(0);
       await expectNoAxeViolations(page);

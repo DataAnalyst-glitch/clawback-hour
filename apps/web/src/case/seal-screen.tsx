@@ -10,8 +10,10 @@ import { ScreenHeading } from '../a11y/screen-heading';
 import type { Translate } from '../i18n/translate';
 import { ReadAloud } from '../read-aloud/read-aloud';
 import { HelplineBar } from '../ritual/helpline-bar';
+import { useState } from 'react';
 import './paper.css';
-import type { SealView } from './seal-view';
+import { SealMark } from './seal-mark';
+import { isBroken, type SealView } from './seal-view';
 import type { TamperDemo } from './tamper-copy';
 
 export function SealScreen({
@@ -38,6 +40,11 @@ export function SealScreen({
   /** ui-calm-polish R9.5 */
   readonly onBackToSteps?: () => void;
 }) {
+  // seal-crack R5.2, R6.1: sound is off on every visit and lives in memory only. checkId goes up on each check, so
+  // each failed check is announced and played once.
+  const [soundOn, setSoundOn] = useState(false);
+  const [checkId, setCheckId] = useState(0);
+  const broken = checked && isBroken(view);
   return (
     <>
       <section aria-labelledby="seal-title">
@@ -55,7 +62,15 @@ export function SealScreen({
             <p className="hint">{t('seal.stamp.note')}</p>
           </>
         )}
-        <Button variant="primary" onClick={onCheck} icon={<CheckIcon size={20} />}>
+        <SealMark t={t} broken={broken} checkId={checkId} soundOn={soundOn} onSound={setSoundOn} />
+        <Button
+          variant="primary"
+          onClick={() => {
+            setCheckId((n) => n + 1);
+            onCheck();
+          }}
+          icon={<CheckIcon size={20} />}
+        >
           {t('seal.check.cta')}
         </Button>
         {checked && (

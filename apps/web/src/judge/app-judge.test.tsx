@@ -77,10 +77,12 @@ test('judge-board R1.1: "/judge/" chooses the board like "/judge"', () => {
   expect(judgeSlash.match(/<h1[ >]/g)).toHaveLength(1);
 });
 
-test('judge-board R1.4: at "/judge" the footer notice, the language buttons and the text size control stay', () => {
+// Flagged change (seal-crack R7.2, owner approved, no exception for /judge): the language buttons and the text
+// size control are gone from /judge. The footer notice stays.
+test('judge-board R1.4: at "/judge" the footer notice stays and the language buttons and text size control are gone', () => {
   expect(judge).toContain(esc(EN['ritual.notice.footer'] ?? ''));
-  expect(judge).toContain('lang="te"');
-  expect(judge).toContain(esc(EN['text.size.label'] ?? ''));
+  expect(judge).not.toContain('lang="te"');
+  expect(judge).not.toContain(esc(EN['text.size.label'] ?? ''));
 });
 
 test('judge-board R1.3: at "/judge" the footer link to the board is present', () => {

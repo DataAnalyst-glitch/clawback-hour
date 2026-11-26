@@ -67,8 +67,10 @@ test.describe('Judge board', () => {
     const h2 = await page.locator('main h2').allTextContents();
     const sections = h2.map((t) => t.trim()).filter((t) => SECTIONS.includes(t));
     expect(sections).toEqual([...SECTIONS]);
-    await expect(page.getByRole('group', { name: 'Text size' })).toBeVisible();
-    await expect(page.getByRole('button', { name: 'English' })).toBeVisible();
+    // seal-crack R7.2 (owner approved, no exception for /judge): the display controls are not on /judge.
+    await expect(page.getByRole('group', { name: 'Text size' })).toHaveCount(0);
+    await expect(page.getByRole('group', { name: 'Language' })).toHaveCount(0);
+    await expect(page.getByRole('button', { name: 'English' })).toHaveCount(0);
     await page.getByRole('link', { name: 'Back to the app' }).click();
     await expect(page).toHaveURL(`${ORIGIN}/`);
     await expect(page.getByRole('button', { name: 'Yes, I have' })).toBeVisible();
@@ -161,15 +163,19 @@ test.describe('Judge board', () => {
     test(`judge-board R1.6: no axe violation with every section opened at ${size} text`, async ({
       page,
     }) => {
-      await page.goto('/judge');
+      await page.goto('/');
       await setSize(page, size);
+      await page.goto('/judge');
+      await expect(page.locator('html')).toHaveAttribute('data-text-size', size);
       await openAll(page);
       await expectNoAxeViolations(page);
     });
 
     test(`judge-board R1.6: no horizontal scroll at 360 px at ${size} text`, async ({ page }) => {
-      await page.goto('/judge');
+      await page.goto('/');
       await setSize(page, size);
+      await page.goto('/judge');
+      await expect(page.locator('html')).toHaveAttribute('data-text-size', size);
       await openAll(page);
       await expect.poll(() => overflow(page)).toBeLessThanOrEqual(0);
     });
@@ -194,9 +200,15 @@ test.describe('Judge board', () => {
   test('judge-board R1.4: the Telugu button keeps the board and the five section headings change', async ({
     page,
   }) => {
-    await page.goto('/judge');
+    // seal-crack R7.2 R7.3: Telugu is chosen on the start screen, and /judge shows it with no language button.
+    await page.goto('/');
     await page.getByRole('button', { name: '\u0c24\u0c46\u0c32\u0c41\u0c17\u0c41' }).click();
+    await page.goto('/judge');
     await expect(page.getByRole('heading', { level: 1 })).toHaveCount(1);
+    // The board is a lazy chunk (app.tsx), so the h2s arrive after the shell h1. Wait for them, do not read once.
+    await expect
+      .poll(async () => (await page.locator('main h2').allTextContents()).length)
+      .toBeGreaterThanOrEqual(SECTIONS.length);
     const h2 = (await page.locator('main h2').allTextContents()).map((t) => t.trim());
     expect(h2.length).toBeGreaterThanOrEqual(SECTIONS.length);
     for (const english of SECTIONS) expect(h2).not.toContain(english);

@@ -37,9 +37,17 @@ test('golden-hour-ritual R1.4: the first screen has no progress counter, timer, 
   expect(markup).not.toMatch(/timer|countdown|candle/i);
 });
 
-test('golden-hour-ritual R1.1: both language buttons are present, and English is pressed first', () => {
+// seal-crack R7.1 R7.2: the controls show from the first paint on the start screen (an empty screen id counts, see
+// showDisplayControls), so the static render of "/" includes the language buttons, and /judge has none.
+test('seal-crack R7.2: the static first render of "/" shows the language buttons', () => {
   expect(markup).toContain('lang="te"');
-  expect(markup).toMatch(/aria-pressed="true"[^>]*>English|lang="en"[^>]*aria-pressed="true"/);
+  expect(markup).toContain('aria-pressed');
+});
+
+test('seal-crack R7.2: the static first render of /judge shows no language buttons', () => {
+  const judgeMarkup = renderToStaticMarkup(createElement(App, { pathname: '/judge' }));
+  expect(judgeMarkup).not.toContain('lang="te"');
+  expect(judgeMarkup).not.toContain('aria-pressed');
 });
 
 test('foundation R13.1: the markup holds no inline style and no script', () => {

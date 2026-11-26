@@ -1,0 +1,27 @@
+{
+  "pbtResults": {},
+  "executionHistory": {
+    "5.2 Trusted Types for reCAPTCHA Enterprise, narrowest safe rule (D89e, D124, T-074, T-243). Written, not": [
+      {
+        "executionId": "4e08d0ca-fdcf-4064-a26c-0e088d2a8329",
+        "chatSessionId": "sess_2d6629d5-1b01-4db9-bfc6-77cd95046955",
+        "timestamp": 1795207583738
+      },
+      {
+        "executionId": "4e08d0ca-fdcf-4064-a26c-0e088d2a8329",
+        "chatSessionId": "sess_2d6629d5-1b01-4db9-bfc6-77cd95046955",
+        "timestamp": 1795208348776
+      },
+      {
+        "executionId": "1e1c6c50-1300-4186-8d99-35192349fc2e",
+        "chatSessionId": "sess_2d6629d5-1b01-4db9-bfc6-77cd95046955",
+        "timestamp": 1795210890200
+      },
+      {
+        "executionId": "1e1c6c50-1300-4186-8d99-35192349fc2e",
+        "chatSessionId": "sess_2d6629d5-1b01-4db9-bfc6-77cd95046955",
+        "timestamp": 1795211033296
+      }
+    ]
+  }
+}

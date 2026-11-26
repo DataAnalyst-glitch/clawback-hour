@@ -152,19 +152,22 @@ test.describe('Golden hour ritual: hero flow', () => {
     await expect(page.getByText(/Saved on this device/)).toHaveCount(0);
   });
 
-  test('i18n rule 4 R1.3: switching language keeps the step and the typed values', async ({
+  // Flagged change (seal-crack R7.1 R7.3, owner approved): the language is switched on the start screen only. It
+  // is switched there, the ritual keeps the step and the typed values, and no language button shows on a step.
+  test('i18n rule 4 R1.3: a language chosen on the start screen keeps the step and the typed values', async ({
     page,
   }) => {
+    await page.goto('/');
+    await page.getByRole('button', { name: '\u0c24\u0c46\u0c32\u0c41\u0c17\u0c41' }).click();
+    await expect(page.locator('html')).toHaveAttribute('lang', 'te');
+    await page.getByRole('button', { name: 'English' }).click();
+    await expect(page.locator('html')).toHaveAttribute('lang', 'en');
     await start(page);
     await done(page);
     await page.locator('#field-reference').fill(REFERENCE);
-    await page.getByRole('button', { name: '\u0c24\u0c46\u0c32\u0c41\u0c17\u0c41' }).click();
+    await expect(page.getByRole('button', { name: 'English', exact: true })).toHaveCount(0);
     await expect(page.locator('#field-reference')).toHaveValue(REFERENCE);
-    await expect(page.getByTestId('ritual-progress')).toContainText('6');
-    await expect(page.locator('html')).toHaveAttribute('lang', 'te');
     await expectHelpline(page);
-    await page.getByRole('button', { name: 'English' }).click();
-    await expect(page.locator('#field-reference')).toHaveValue(REFERENCE);
     await expectStep(page, 2);
   });
 
