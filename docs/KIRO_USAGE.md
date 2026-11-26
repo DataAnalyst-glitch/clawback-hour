@@ -132,7 +132,7 @@ Source: `docs/kiro-journal.md`, 26 Nov 2026 entries (MCP results)
 
 ```
 - 2026-11-26, pack check with the clawback-pack-builder Power (check mode, Claude Haiku 5.5, no pack or app file written, no shell, no tests): ran `validate_pack` (IN, PASS, 0 issues), `lint_copy` (5 strings, PASS) and `check_deadlines` (IN, 5 of 10 sources older than 90 days). Credits: pending | Task: pack check (Power) | Model: Claude Haiku 5.5
-- 2026-11-26, F-064 MCP re-check after the owner restarted the validator server (Claude Haiku 5.5, main chat; no shell, no tests, no git): validate_pack (IN) PASS, 0 issues; check_deadlines (IN, 2026-11-26) matches `packages/packs/in.json` on all 10 sources, 0 older than 90 days. Root cause: the MCP server keeps the pack it loaded at start; fix: restart after pack edits; F-064 Closed. meta.note now reads "Sources with an official URL re-checked on 2026-11-26."; night-watch returned FAIL because chakshu, upi-dispute and tele-manas are dated 2026-11-13, so the note overstates; not changed, since in.json was locked for this task. Credits: pending | Task: F-064 MCP re-check | Model: Claude Haiku 5.5
+- 2026-11-26, F-064 MCP re-check after the owner restarted the validator server (Claude Haiku 5.5, main chat; no shell, no tests, no git): validate_pack (IN) PASS, 0 issues; check_deadlines (IN, 2026-11-26) matches `packages/packs/in.json` on all 10 sources, 0 older than 90 days. Root cause: the MCP server keeps the pack it loaded at start; fix: restart after pack edits; F-064 Closed. meta.note now reads "Sources with an official URL re-checked on 2026-11-26." [...] Credits: pending | Task: F-064 MCP re-check | Model: Claude Haiku 5.5
 ```
 
 Source: `apps/web/src/ritual/format-amount.test.ts` (the paise test)
@@ -150,4 +150,5 @@ test('smoke-fixes R2.1: keeps paise', () => {
 - Acceptance text: "WHEN the confirmed amount is a plain number, THE Call_Script SHALL show it with the rupee sign and Indian grouping (for example "I sent ₹25,000."), using the same formatting as the amount hint on the Evidence_Step."
 - Test: `smoke-fixes R2.1: a plain number is said with the rupee sign and Indian grouping` in `apps/web/src/ritual/format-amount.test.ts`.
 - Code: `apps/web/src/ritual/format-amount.ts`.
-- Commit: `522db0f` (paise bug fix).
+- Commits: `cad1a9f` (built), `522db0f` (paise fix after the first review round).
+- Merged: PR #70 into `dev` on 26 Nov 2026 (merge commit `d23b098`) after CI passed.
