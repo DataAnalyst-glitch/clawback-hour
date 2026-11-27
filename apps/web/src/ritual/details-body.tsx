@@ -157,6 +157,7 @@ export function DetailsBody(props: ScreenProps) {
             {t(cloudAgreed ? 'ritual.details.extracting' : 'ritual.details.extracting.device')}
           </p>
         )}
+        {busy && !cloudAgreed && <p role="status">{t('ritual.details.extracting.wait')}</p>}
         {manual !== null && <p role="status">{t(errorMessageKey(manual))}</p>}
         {declined && <p role="status">{t('ritual.details.manual')}</p>}
         {offer !== null && (

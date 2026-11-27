@@ -1,5 +1,7 @@
 # Implementation Plan: Country Packs
 
+Status (27 Nov 2026): Open boxes were never ticked: a box is ticked only after an owner run, and none were back-filled. The shipped code is covered by CI on dev.
+
 ## How to run this plan
 
 - Branch: one branch per task or small wave from `main` (`commit-pr-hygiene.md`). The calendar day for this spec is 17 Nov 2026. Step 2 of 2 runs the waves below in one pass; stop and report after each wave (`credits-budget.md`).

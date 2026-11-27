@@ -14,3 +14,7 @@ Status words follow [`KIRO_USAGE.md`](KIRO_USAGE.md): **Configured** means the c
 | AI off, slow or wrong: manual path | [`ai-ports.ts`](../apps/web/src/ritual/ai-ports.ts) (`createUnavailablePort`, drill ports). Time limit 8 s in [`firebase-runtime.ts`](../apps/web/src/ai/firebase-runtime.ts). Manual path in [`e2e/ritual-failure.spec.ts`](../e2e/ritual-failure.spec.ts) | Open `/?drill=ai-down` (AI returns an invalid answer) or `/?drill=slow` (AI never answers). The fields stay editable and the 1930 button stays on screen | Verified in CI (e2e); live check not done |
 
 Where to start: open the app and paste a made-up message on the details step, or read the judge page at `/judge`. The safety rules behind this are in [`docs/PRIVACY.md`](PRIVACY.md) and [`SECURITY.md`](../SECURITY.md).
+
+## Built during #BuildHybridAI (11 to 30 Nov 2026)
+
+One commit came before 11 Nov: the scope-lock kit, dated 7 Nov 2026, was drafted outside Kiro. The app code, the Firebase AI Logic hybrid layer, App Check, Remote Config, the tests and the CI were built after 11 Nov 2026.

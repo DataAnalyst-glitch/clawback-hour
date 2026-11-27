@@ -1,5 +1,7 @@
 # Implementation Plan: Evidence Extractor (pipeline without the real SDK call)
 
+Status (27 Nov 2026): Open boxes were never ticked: a box is ticked only after an owner run, and none were back-filled. The shipped code is covered by CI on dev. The notes below date from when each task was written.
+
 Status (16 Nov 2026): Phase A written. Phase B tests and code are written by sub-agents and are "built, awaiting
 owner run" until the owner runs the checks. Nothing was run by Kiro. Read with `requirements.md` (Requirements 5 to
 10) and `design.md`.
@@ -256,6 +258,14 @@ Common rules for tasks 5.1 to 5.4:
     and `te`; tone steering applies.
   - Cross-reference: the golden-hour-ritual spec needs one line pointing here. This section does not edit that
     spec; the owner decides.
+
+- [ ] 5.5 Say how long the on-device wait can be (R23.6, D146 (b)). Written; owner run pending.
+  - Requirements: R23.6.
+  - Steps: (a) web-weaver: catalog tests in `apps/web/src/ritual/extraction-timeout.test.ts` and a component test
+    `apps/web/src/ritual/details-body.wait.test.tsx` (line shows while the on-device path is busy, not on the cloud
+    path). (b) pumpkin-smith: key `ritual.details.extracting.wait` in `en.json` and `te.json`; `details-body.tsx`
+    renders it as a second `role="status"` line only when `cloudAgreed` is false.
+  - Copy: Telugu line is an AI draft for the owner's review. `ritual.details.extracting.device` is unchanged.
 
 ### Records after section 5 (gate 4, before STOP)
 

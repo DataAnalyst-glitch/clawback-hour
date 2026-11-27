@@ -710,3 +710,10 @@ Recorded from the owner's instruction of 26 Nov 2026. A scope-lock exception und
 (f) Open: the MCP check tools returned older dates than the saved file (see the journal entry of 26 Nov 2026). Night-watch returned FAIL on cite-or-drop gaps, which D142 accepts for this submission. Nothing here is verified by a run.
 (g) NPCI 404 fix (owner decision, 26 Nov 2026): the UPI dispute URL `https://www.npci.org.in/what-we-do/upi/dispute-redressal-mechanism` returned 404 in the owner's browser. It is replaced by `https://www.npci.org.in/product/myupi.html` ("UPI Transaction Grievance Redressal") in `packages/packs/in.json` (contacts `upi-dispute`, value and source.url, asOf 2026-11-26) and in `docs/facts.json` F11 (source only; F11 asOf stays 2026-11-13, by design under D145).
 (h) Three re-checks on 26 Nov 2026 (owner's browser): `sancharsaathi.gov.in` is live with "Chakshu - Report Suspected Fraud Communication" (contact `chakshu`, asOf 2026-11-26); `telemanas.mohfw.gov.in/home` is live with "14416 OR 1-800 891 4416" (contact `tele-manas`, asOf 2026-11-26); the NPCI replacement is live (see g). The same in.json edit replaced the brand name "FedEx" in the courier-parcel red flags with "a courier company". The validator (`validate_pack`, IN) returned PASS with 0 issues, and `check_deadlines` (IN, 2026-11-26) returned the 2026-11-26 values. Night-watch returned PASS with non-blocking notes. Nothing here is verified by a CI run.
+
+## D146 Open spec boxes, on-device wait status line, and the BuildHybridAI entry (owner decision, 27 Nov 2026)
+
+Recorded from the owner's decision of 27 Nov 2026. Process and documentation only. D1 to D145 are unchanged. Nothing here is run or verified.
+(a) Open spec boxes are never back-filled. Each open or requirements-only spec carries a dated Status line, and `docs/KIRO_USAGE.md` has a Spec status table.
+(b) The on-device wait gets one more status line, "This can take up to 20 seconds. The 1930 button stays ready.", as a separate change.
+(c) The #BuildHybridAI entry links the `firebase-submission` tag. After 30 Nov 2026 only docs change on the live branch.

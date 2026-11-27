@@ -1,5 +1,7 @@
 # Implementation Plan: submission-docs
 
+Status (27 Nov 2026): partial; open boxes were never ticked; requirement 8 dropped.
+
 Docs and hygiene only (D102 exception, D137). Requirement 8 was dropped by the owner. Agents never run git, `npm run check` or the full test suite; the Owner runs the Check. Each task ends with the Undo_Block in the chat output (R11). Status: nothing started, nothing verified.
 
 Task notes for every task: Kiro features used = this spec's requirement IDs, steering `factory-line`, `legal-safety`, `no-spec-gaming`; custom agent as named; MCP `lint_copy` on edited public text.

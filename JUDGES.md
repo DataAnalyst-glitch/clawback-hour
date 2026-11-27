@@ -1,5 +1,7 @@
 # For judges
 
+**If you have 60 seconds:** open [/judge](https://clawback-hour.netlify.app/judge) and run the Seal tamper demo.
+
 Clawback Hour guides a scam victim through the first hour after money leaves their account. Built with Kiro for Kiroween 2026 (Frankenstein) and also entered in #BuildHybridAI.
 
 Links: [README](README.md) · [Live app](https://clawback-hour.netlify.app) · Demo video: added on submission day · [Architecture](docs/ARCHITECTURE.md) · [How Kiro was used](docs/KIRO_USAGE.md) · [Accessibility](docs/ACCESSIBILITY.md) · [Privacy](docs/PRIVACY.md)
@@ -56,7 +58,7 @@ Configured = the file exists. Executed = used in a session and recorded. Verifie
 | Powers | Yes (draft) | No | No | [`power/clawback-pack-builder/POWER.md`](power/clawback-pack-builder/POWER.md) |
 | Agent skill | Yes | Yes | No | [`.kiro/skills/safety-review/SKILL.md`](.kiro/skills/safety-review/SKILL.md) |
 
-Least privilege by design. Kiro agents, in the IDE and in Kiro CLI, worked inside Kiro's command sandbox, which keeps git and system shell scripts out of an agent's reach. I kept it on and split duties the way a release pipeline does: agents wrote specs, code and tests; I ran the targeted tests, the full quality gate and every git step in my own terminal; CI on a clean machine gave the final proof. Three levels of verification, and no AI agent ever pushed code.
+Least privilege by design. Kiro agents, in the IDE and in Kiro CLI, worked inside Kiro's command sandbox, which keeps git and system shell scripts out of an agent's reach. I kept it on and split duties the way a release pipeline does: agents wrote specs, code and tests; I ran the targeted tests and the full quality gate in my own terminal. I made every commit and push in my own terminal; pull requests were merged through the GitHub API with my approval. CI on a clean machine gave the final proof. Three levels of verification, and no AI agent ever pushed code.
 
 ## Provenance
 
