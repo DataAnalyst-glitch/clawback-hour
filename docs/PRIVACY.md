@@ -9,4 +9,20 @@ Status (22 Nov 2026): each point says what exists. **Verified (CI)** means the n
 - **Retention.** We keep no case on any server we run. If you allow the cloud helper, the provider's own retention of the masked text is not verified (see the AI point above). On your device the case stays until you clear it. A 90-day reminder is **Planned**.
 - **Sharing** is always your action. The family message holds the helpline and the portal name, with no identifier. The app never submits anything to police, banks or any authority for you. Evidence: `apps/web/src/help/family-message.prop.test.ts`, `apps/web/src/ritual/no-submit.test.ts`. Status: Verified (CI).
 
+## Data inventory
+
+This table lists what the app keeps and where. It is based on the code and docs in this repository (read 28 Nov 2026). Browser checks of what each store holds are pending.
+
+| Data | Where it lives | What it holds | Leaves your device? | Evidence |
+| --- | --- | --- | --- | --- |
+| Case log | Your browser storage, key `clawback.case.v1` | Reference numbers, dates, step states and amount ranges. No raw pasted message. | No. No server stores a case. | `apps/web/src/ritual/case-store.ts`, `apps/web/src/ritual/browser-storage.ts` |
+| Preferences | Your browser storage, key `clawback.prefs.v1` | Language and text size. | No. | `apps/web/src/preferences/use-preferences.ts`, `apps/web/src/preferences/preferences.ts` |
+| Pasted text | Memory only, while you use the screen | The message you paste. The app hides OTP, PIN, CVV, passwords and card numbers first. It is not saved. | Only the masked text, and only after you tap "Use cloud help for this message". | `packages/core/src/mask-sensitive.prop.test.ts`, `apps/web/src/ai/consent.ts` |
+| Cloud helper request | Google, through Firebase AI Logic | The masked text you agreed to send. | Yes, only with your tap. We do not store it. The provider's own retention is not verified. | `apps/web/src/ai/firebase-port-gate.test.ts` |
+| App Check and settings | Google (reCAPTCHA, Remote Config) | Standard service signals when the cloud helper is used, and the on/off switch for AI. | Yes, when the cloud helper is used. | `docs/RUNBOOK.md` |
+| App Check debug token | The owner's own browser only, key `clawback.appcheck.debugToken` | A development token the owner sets by hand. The app reads it and never writes it. | No. | `apps/web/src/ai/appcheck-debug.ts` |
+| Our server | None | The app has no server code that stores case data. | Not applicable. | `apps/web/src/ritual/case-store.prop.test.ts` |
+
+"Start a new case" removes the case log from your device. If your browser blocks storage, the save fails and the case stays in memory for that visit (code path E-STORAGE in `apps/web/src/ritual/case-store.ts`).
+
 To report a privacy problem, follow [`SECURITY.md`](../SECURITY.md). Clawback Hour is not a law firm or a bank. This is not legal advice.
