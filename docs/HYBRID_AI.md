@@ -6,7 +6,7 @@ Why hybrid: bank details stay on the device, the helper works with weak or no ne
 
 This page stands on its own. You do not need the README to follow it.
 
-Status words follow [`KIRO_USAGE.md`](KIRO_USAGE.md): **Configured** means the code exists. **Verified** means a CI run covers it. A live check is listed separately where it has not been done.
+Status words follow [`KIRO_USAGE.md`](KIRO_USAGE.md): **Configured** means the code exists. **Verified** means a CI run covers it. A live check is listed separately where it has not been done. Still open: the airplane-mode check, a manual screen-reader pass, the final judge-demo run and the video link.
 
 ## 60-second path
 
@@ -21,15 +21,19 @@ Use only made-up text. Never paste a real OTP, PIN or card number.
 
 ## Live evidence
 
-Each row is one dated report from the Owner, who ran the check by hand. Each is labelled "owner report". Nothing here is a CI result.
+Each row is one dated report from the Owner, who ran the check by hand. Each is labelled "owner report". The CI row is the Owner's reading of a CI run, not a check the Owner ran by hand.
 
 | Label | Date | What the Owner saw | Result |
 | --- | --- | --- | --- |
 | Owner report | 25 and 26 Nov 2026 | Gemini Nano answered on the device in the Owner's Chrome | Answers took 14.7 to 17.7 s |
+| Owner report | 28 Nov 2026 | On-device AI on the live site, in Chrome | The fields were filled in 17.1 s |
 | Owner report | 26 Nov 2026 | Production cloud answer through Firebase AI Logic, with App Check (reCAPTCHA Enterprise) | Answer took 3.1 s |
 | Owner report | 28 Nov 2026 | Live `/?drill=ai-down` | The manual path showed |
 | Owner report | 28 Nov 2026 | Remote Config `ai_kill_switch=true` on the live site | The app showed "The helper is not available now..." The Owner set it back to `false` |
-| Owner report | 28 Nov 2026 | Offline readiness: service worker active, 25 precached files including every index asset, a `tel:1930` link | Found as listed. The airplane-mode check is **not yet done**. It follows the release deploy |
+| Owner report | 28 Nov 2026 | Offline readiness in real Chrome: service worker active, 26 precached files covering every page asset, a `tel:1930` link | Found as listed. The airplane-mode check is **not yet done** |
+| Owner report | 28 Nov 2026 | The live site served `index-Rxi1YLTI.js`. A reload moved an old bundle to the new one | The update path worked |
+| Owner report | 28 Nov 2026 | An injected Netlify script on the page, in real Chrome | The Trusted Types CSP blocked it |
+| Owner report | 28 Nov 2026 | CI run 46165256364 on PR #74 | 3307 tests in 269 files and 174 e2e tests passed. Entry JavaScript 80.40 kB gzip. Budgets PASS. No Lighthouse score is claimed |
 
 ## How one request flows
 
@@ -66,9 +70,9 @@ sequenceDiagram
 
 | Rule | Code | How to see it on the live site | Status |
 | --- | --- | --- | --- |
-| Masking runs on the device before any AI call | [`apps/web/src/ai/mask-before-cut.test.ts`](../apps/web/src/ai/mask-before-cut.test.ts), [`apps/web/src/ai/build-request.ts`](../apps/web/src/ai/build-request.ts), [`apps/web/src/ai/pipeline.ts`](../apps/web/src/ai/pipeline.ts) | The consent panel shows the masked text, with digits hidden, before anything is sent | Verified in CI (unit and property tests) |
-| Firebase AI Logic is imported and called at runtime | [`apps/web/src/ai/firebase-runtime.ts`](../apps/web/src/ai/firebase-runtime.ts) imports `firebase/ai` and calls `getGenerativeModel` and `generateContent`. [`apps/web/src/ritual/ai-ports.ts`](../apps/web/src/ritual/ai-ports.ts) loads it with `import()` on the first AI request, so the SDK is not in the first load. Test: [`apps/web/src/ritual/ai-ports-lazy.test.ts`](../apps/web/src/ritual/ai-ports-lazy.test.ts) | After a paste, a cloud answer is marked "Filled by cloud AI (masked text) in N s" on the details step. The marker is text, not a visual badge | Verified in CI (unit tests); live browser check of the Firebase path pending |
-| On-device first, cloud as the fallback | [`apps/web/src/ai/consent.ts`](../apps/web/src/ai/consent.ts) (`inferenceModeFor`: `only_on_device` before consent, `prefer_on_device` after). [`firebase-runtime.ts`](../apps/web/src/ai/firebase-runtime.ts) reads `inferenceSource` on each answer. Warm-up: [`apps/web/src/ai/warm-device.ts`](../apps/web/src/ai/warm-device.ts) | An answer made on the device is marked "Filled by on-device AI in N s". This needs Chrome with the Prompt API and a downloaded model | Verified in CI for the logic. Owner report: Gemini Nano answers ran in the owner's Chrome on 25 and 26 Nov 2026, in 14.7 to 17.7 s |
+| Masking runs on the device before any AI call | [`apps/web/src/ai/mask-before-cut.test.ts`](../apps/web/src/ai/mask-before-cut.test.ts), [`apps/web/src/ai/build-request.ts`](../apps/web/src/ai/build-request.ts), [`apps/web/src/ai/pipeline.ts`](../apps/web/src/ai/pipeline.ts) | The consent panel shows the masked text, with digits hidden, before anything is sent. The Lab on `/judge` has a prompt-injection case ("A line that asks for your OTP") and a Telugu-digits case ("Digits written in Telugu"), both defined in [`apps/web/src/judge/lab-presets.ts`](../apps/web/src/judge/lab-presets.ts) | Verified in CI (unit and property tests) |
+| Firebase AI Logic is imported and called at runtime | [`apps/web/src/ai/firebase-runtime.ts`](../apps/web/src/ai/firebase-runtime.ts) imports `firebase/ai` and calls `getGenerativeModel` and `generateContent`. [`apps/web/src/ritual/ai-ports.ts`](../apps/web/src/ritual/ai-ports.ts) loads it with `import()` on the first AI request, so the SDK is not in the first load. Test: [`apps/web/src/ritual/ai-ports-lazy.test.ts`](../apps/web/src/ritual/ai-ports-lazy.test.ts) | After a paste, a cloud answer is marked "Filled by cloud AI (masked text) in N s" on the details step. The marker is text, not a visual badge | Verified in CI (unit tests); live check passed once (owner report, cloud answer in 3.1 s on 26 Nov 2026) |
+| On-device first, cloud as the fallback | [`apps/web/src/ai/consent.ts`](../apps/web/src/ai/consent.ts) (`inferenceModeFor`: `only_on_device` before consent, `prefer_on_device` after). [`firebase-runtime.ts`](../apps/web/src/ai/firebase-runtime.ts) reads `inferenceSource` on each answer. Warm-up: [`apps/web/src/ai/warm-device.ts`](../apps/web/src/ai/warm-device.ts) | An answer made on the device is marked "Filled by on-device AI in N s". This needs Chrome with the Prompt API and a downloaded model | Verified in CI for the logic. Owner report: Gemini Nano answers ran in the owner's Chrome on 25 and 26 Nov 2026, in 14.7 to 17.7 s, and on 28 Nov 2026 on-device AI filled the fields in 17.1 s |
 | Ask before cloud | [`consent.ts`](../apps/web/src/ai/consent.ts) (`recordCloudConsent`, in memory for this page only). [`ai-ports.ts`](../apps/web/src/ritual/ai-ports.ts) (`grantCloudConsent`). Texts: `ritual.cloud.*` in [`en.json`](../apps/web/locales/en.json). Test: [`details-body.consent.test.tsx`](../apps/web/src/ritual/details-body.consent.test.tsx) | The panel "Use cloud help for this message?" shows the masked text that would be sent. Nothing goes to the cloud without the tap | Verified in CI |
 | App Check protects cloud calls | [`firebase-runtime.ts`](../apps/web/src/ai/firebase-runtime.ts) (`startApp` with the reCAPTCHA Enterprise provider; `appCheckReady` gets a token before a cloud call). The debug token is loaded only in dev through [`dev-debug-token.ts`](../apps/web/src/ai/dev-debug-token.ts) | No screen shows App Check. It shows only as a cloud call that works or fails. Owner report: the production cloud answer took 3.1 s through Firebase AI Logic with App Check | Executed; live check on production passed once (owner report, 26 Nov 2026) |
 | Remote Config kill switch and model name | [`firebase-runtime.ts`](../apps/web/src/ai/firebase-runtime.ts) (`REMOTE_KEYS.killSwitch`, read once at start, bounded to 3 s, defaults in code). Acts on the value in [`firebase-port.ts`](../apps/web/src/ai/firebase-port.ts). Test: [`firebase-runtime-start.test.ts`](../apps/web/src/ai/firebase-runtime-start.test.ts) | When the switch is on, the app shows "The helper is not available now. Please fill these fields yourself." Owner report: seen on the live site on 28 Nov 2026, then switched back off | Verified in CI; live check done once (owner report) |
@@ -85,6 +89,90 @@ Failure codes and what each one does are in [`RELIABILITY.md`](RELIABILITY.md) (
 - AI never decides. Rules and the person do.
 
 The safety rules behind this are in [`PRIVACY.md`](PRIVACY.md) and [`SECURITY.md`](../SECURITY.md). Clawback Hour is not a law firm or a bank. This is not legal advice.
+
+## Goals
+
+Each goal names the decision or ADR it comes from.
+
+- Bank details stay on the device, the helper works with weak or no network, and the cloud sees only masked text after consent ([D124](DECISIONS.md) (a)).
+- AI proposes, rules decide, the person approves. Every claim quotes the input or is dropped ([ADR 0004](adr/0004-ai-proposes-validators-decide.md)).
+- AI is optional. When it fails, times out or is switched off, the person uses the manual form and the helpline stays in reach ([ADR 0003](adr/0003-ai-only-in-one-client-adapter.md)).
+- All AI calls live in one adapter, `apps/web/src/ai/`, and no AI key sits on any server ([D100](DECISIONS.md) (a), (b), [ADR 0003](adr/0003-ai-only-in-one-client-adapter.md)).
+- Every AI output shows a source badge with measured latency, and a consent screen shows the exact masked text before any cloud call ([D124](DECISIONS.md) (b)).
+- The Firebase SDK and the AI code load lazily and never sit in the entry chunk ([D124](DECISIONS.md) (e)).
+
+## Non-goals
+
+- AI does not produce helpline numbers, links, amounts or dates. Those come from the country packs or from the person's input ([D100](DECISIONS.md) (l)). Dates, deadlines and amounts are computed by pure code in `packages/core` ([ADR 0004](adr/0004-ai-proposes-validators-decide.md)).
+- AI does not do the masking. Masking is deterministic code that runs on the device before any cloud call ([D100](DECISIONS.md) (k)).
+- AI does not run in `packages/core`, and no server function calls AI ([ADR 0003](adr/0003-ai-only-in-one-client-adapter.md)).
+- There is no server-side spend cap, because no server calls AI. Limits come from Firebase quota settings and the Remote Config kill switch ([ADR 0003](adr/0003-ai-only-in-one-client-adapter.md)).
+- The on-device model is not promised in every browser. A judge's browser may lack it, so the cloud path and the manual path must each work and have a test ([D100](DECISIONS.md) (d), [ADR 0003](adr/0003-ai-only-in-one-client-adapter.md)).
+- The helper does not decide anything about the case. Where the AI is unsure or a check fails, a fixed template or the manual form is shown ([ADR 0004](adr/0004-ai-proposes-validators-decide.md)).
+
+## Alternatives considered
+
+Only what [`DECISIONS.md`](DECISIONS.md) and the [ADRs](adr/) record is used here.
+
+| Alternative | What the records say | Why it was not chosen |
+| --- | --- | --- |
+| Cloud only | D124 (a) gives the reason for hybrid: bank details stay on the device, the app works with weak or no network, the cloud sees only masked text after consent. D100 (d) keeps the cloud as the fallback and requires a test for it | A cloud-only helper would send every paste off the device and would do nothing offline. The cloud stays as the fallback only |
+| On-device only | ADR 0003: judges' browsers may lack the on-device model, so the cloud path must always work. On-device answers were measured at several seconds on the owner's machine. D100 (d): no Nano means cloud | Many browsers have no model, so on-device only would leave them with the manual form. The device is tried first, and the cloud is used after the person's tap |
+| Own server proxy | D100 (a) and (b): no other provider and no AI key on any server. ADR 0003: an AI key on a server is a secret to protect and a bill to cap. tech.md: no backend in this build | A proxy would need a secret and a spend cap. The cost accepted instead: no server-side spend cap, with limits from Firebase quota and a kill switch |
+| Regex only | D100 (k): masking is deterministic code and stays so. ADR 0003 context: the app needs help with messy pasted text. No decision text records a regex-only field extractor as a measured option | Regex is used where it must be exact (masking, validators). It is not used to read free-form messages. The manual path is the fallback when the AI is not available. No accuracy comparison between regex and AI is recorded, so none is claimed |
+
+## The math, from the code
+
+Three rules hold the design together. Each is written once as a formula, then linked to the code and the test that checks it. A test passing means the rule holds on the cases the test generates. It is not a proof.
+
+### 1. Case Seal: any edit to the log is detected
+
+Let an event be $e_i = (v, i, \mathit{id}_i, \mathit{at}_i, \mathit{type}_i, \mathit{payload}_i, p_i)$, where $p_i$ is the stored `prevHash`. Let $G$ be the genesis hash (64 zeros), and let $\mathrm{canon}$ be the canonical JSON of the event without its hash. The event hash is
+
+$$h_i = \mathrm{SHA256}\big(\texttt{clawback-hour/event/v1} \,\Vert\, \texttt{LF} \,\Vert\, \mathrm{canon}(e_i)\big), \qquad h_{-1} = G .$$
+
+`verifyChain` accepts a log $L = (e_0, \dots, e_{n-1})$ exactly when, for every $i$ with $0 \le i < n$,
+
+$$\mathrm{seq}_i = i \;\wedge\; p_i = h_{i-1} \;\wedge\; \mathrm{hash}_i = h_i \;\wedge\; \mathrm{id}_i \notin \{\mathrm{id}_0, \dots, \mathrm{id}_{i-1}\} .$$
+
+The first three terms give E-CHAIN-BROKEN at the first bad index. A repeated id gives E-EVENT-INVALID at its second occurrence. Changing any field of event $j$ changes $h_j$, so the check fails at $j$ or earlier, unless a SHA-256 collision is found. The empty log is valid, and its head is $G$.
+
+Here `LF` is the line feed after the version prefix. Limit: a log cut at the tail is still a valid chain. The head hash (which is $G$ for the empty log and the last event hash otherwise) changes when the tail is cut or grown, so something that stores the head can tell.
+
+- Code: [`packages/core/src/event-hash.ts`](../packages/core/src/event-hash.ts), [`packages/core/src/verify-chain.ts`](../packages/core/src/verify-chain.ts)
+- Property test: [`packages/core/src/verify-chain.prop.test.ts`](../packages/core/src/verify-chain.prop.test.ts) (R11.3: any field change, reorder, delete or insert is detected; R8.9: the head hash changes when the tail is cut or grown)
+
+### 2. Cite or drop: a value survives only if it quotes the paste
+
+Let $p$ be the masked paste, $V$ the values the model proposes, and $N$ the normal form: Unicode NFKC, every decimal digit mapped to its ASCII value, white space, zero-width marks and commas removed, lower case. The kept set is
+
+$$K = \{\, v \in V \;:\; N(v) \neq \varepsilon \;\wedge\; N(v) \sqsubseteq N(p) \,\},$$
+
+where $\sqsubseteq$ means "is a substring of". A value that normalises to nothing is never kept. Every value in $V \setminus K$ is dropped. A kept value is still only proposed until the person confirms it.
+
+- Code: [`apps/web/src/ai/cite.ts`](../apps/web/src/ai/cite.ts), [`apps/web/src/ai/normalise.ts`](../apps/web/src/ai/normalise.ts)
+- Property test: [`apps/web/src/ai/cite.prop.test.ts`](../apps/web/src/ai/cite.prop.test.ts) (evidence-extractor R7.1: for any value and paste, `isCited` equals an independent reference; a value from a disjoint alphabet is never cited; the script of the digits does not matter)
+
+### 3. Routing: the cloud is reachable only after the person's tap
+
+Let $c \in \{0, 1\}$ be cloud consent and $k \in \{0, 1\}$ the Remote Config kill switch. Consent starts at $0$, is set to $1$ only by the person's tap on "Use cloud help for this message", lives in page memory and is never stored or sent. The inference mode is
+
+$$\mathrm{mode}(c) = \begin{cases} \texttt{only\_on\_device} & c = 0 \\ \texttt{prefer\_on\_device} & c = 1 \end{cases}$$
+
+and a request may reach the cloud only when
+
+$$\mathrm{cloud\_call} \;\Rightarrow\; c = 1 \;\wedge\; k = 0 .$$
+
+With $c = 0$ and no ready device model, the request ends with E-AI-NO-DEVICE before any model call. With $k = 1$ it ends with E-KILL-SWITCH, even when the device is offline.
+
+- Code: [`apps/web/src/ai/consent.ts`](../apps/web/src/ai/consent.ts) (`inferenceModeFor`, `recordCloudConsent`), [`apps/web/src/ai/firebase-port.ts`](../apps/web/src/ai/firebase-port.ts) (kill switch checked first, then the consent gate)
+- Tests: [`apps/web/src/ai/firebase-port.test.ts`](../apps/web/src/ai/firebase-port.test.ts) (evidence-extractor R9.1 and R9.2). These are example tests, not a property test: they fix the two mode strings, the consent toggle, "before consent generate runs on-device only", and "the kill switch wins even when the device is offline". There is no generated-input property test for this rule yet.
+
+## The SDK boundary
+
+- [`apps/web/src/ai/firebase-runtime.ts`](../apps/web/src/ai/firebase-runtime.ts) is the only non-test file that imports `firebase/ai`. A search of `apps`, `packages`, `scripts`, `netlify` and `mcp` on 28 Nov 2026 found that import there and in test files only. The mentions in `consent.ts` and `firebase-errors.ts` are comments. `consent.ts` holds the two mode strings as plain constants so it stays out of the SDK chunk.
+- [`apps/web/src/ritual/ai-ports.ts`](../apps/web/src/ritual/ai-ports.ts) loads the runtime with `import()` on the first AI request, so the SDK is not in the first load.
+- [`apps/web/src/ai/entry-graph.test.ts`](../apps/web/src/ai/entry-graph.test.ts) (evidence-extractor R9.5) walks the static imports from `main.tsx` and fails if any `firebase` package or `firebase-runtime.ts` is reachable. It also fails if `recaptcha-trusted-types.ts` is reachable, and it checks that `firebase-runtime.ts` is the only file that imports that policy. The CI run of 28 Nov 2026 measured the entry JavaScript at 80.40 kB gzip against the 200 KB budget (owner report).
 
 ## Built during #BuildHybridAI (11 to 30 Nov 2026)
 
