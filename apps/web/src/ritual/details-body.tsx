@@ -32,6 +32,33 @@ const BADGE_KEY: Readonly<Record<HelperAnswer['source'], string>> = {
   unknown: 'ritual.details.badge.unknown',
 };
 
+// D147 (28 Nov 2026): one decorative icon per source. Each icon is an SVG with no text, hidden from screen readers;
+// the translated sentence next to it carries the meaning.
+// A plain function, not a component, so the element tree the screen returns contains the icon itself.
+function badgeIcon(source: HelperAnswer['source']) {
+  const common = {
+    viewBox: '0 0 16 16',
+    width: 16,
+    height: 16,
+    fill: 'none',
+    stroke: 'currentColor',
+    strokeWidth: 1.5,
+    focusable: 'false',
+    'aria-hidden': true,
+  } as const;
+  return (
+    <span className="ai-badge-icon" data-icon={source} aria-hidden={true}>
+      <svg {...common}>
+        {source === 'device' && <rect x="4" y="1.5" width="8" height="13" rx="1.5" />}
+        {source === 'cloud' && (
+          <path d="M4.5 12.5h7a3 3 0 0 0 .4-5.97A4 4 0 0 0 4.3 6.3 2.8 2.8 0 0 0 4.5 12.5z" />
+        )}
+        {source === 'unknown' && <circle cx="8" cy="8" r="6" />}
+      </svg>
+    </span>
+  );
+}
+
 function seconds(latencyMs: number, locale: string): string {
   return new Intl.NumberFormat(`${locale}-IN`, {
     minimumFractionDigits: 1,
@@ -195,7 +222,12 @@ export function DetailsBody(props: ScreenProps) {
         )}
       </div>
       {badge !== null && (
-        <p className="hint" data-testid="ai-source">
+        <p
+          className={`hint ai-badge ai-badge-${badge.source}`}
+          data-testid="ai-source"
+          data-source={badge.source}
+        >
+          {badgeIcon(badge.source)}
           {t(BADGE_KEY[badge.source], { seconds: seconds(badge.latencyMs, locale) })}
         </p>
       )}
