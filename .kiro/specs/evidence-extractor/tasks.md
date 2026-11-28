@@ -267,6 +267,11 @@ Common rules for tasks 5.1 to 5.4:
     renders it as a second `role="status"` line only when `cloudAgreed` is false.
   - Copy: Telugu line is an AI draft for the owner's review. `ritual.details.extracting.device` is unchanged.
 
+- [ ] 5.6 Source badge as a visible badge with an icon (D147, 28 Nov 2026). Written; test first, code second; owner run pending.
+  - Requirements: R23.7 (Requirement 23, item 7 in `requirements.md`).
+  - Steps: (a) web-weaver: tests in `apps/web/src/ritual/details-body.consent.test.tsx` (`evidence-extractor R23.7`) for the `ai-badge` class, `data-source` and one icon per source. (b) pumpkin-smith: `details-body.tsx` renders the existing `ritual.details.badge.*` text with a decorative SVG icon; the inferenceSource value is unchanged.
+  - Copy: none new. Keys `ritual.details.badge.device`, `.cloud` and `.unknown` are unchanged in `en.json` and `te.json`.
+
 ### Records after section 5 (gate 4, before STOP)
 
 - Update `docs/kiro-journal.md`, `docs/FRICTION_LOG.md` (live-test findings), `docs/KIRO_USAGE.md` with Est.

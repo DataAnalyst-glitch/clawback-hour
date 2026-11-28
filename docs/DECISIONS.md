@@ -717,3 +717,12 @@ Recorded from the owner's decision of 27 Nov 2026. Process and documentation onl
 (a) Open spec boxes are never back-filled. Each open or requirements-only spec carries a dated Status line, and `docs/KIRO_USAGE.md` has a Spec status table.
 (b) The on-device wait gets one more status line, "This can take up to 20 seconds. The 1930 button stays ready.", as a separate change.
 (c) The #BuildHybridAI entry links the `firebase-submission` tag. After 30 Nov 2026 only docs change on the live branch.
+
+## D147 Source badge with an icon on the details step (owner decision, 28 Nov 2026)
+
+Recorded from the owner's decision of 28 Nov 2026. A presentation change only. D1 to D146 are unchanged. It adds no new text key, no new fact and no new dependency. Nothing here is run or verified.
+
+(a) The existing AI source text on the details step is a visible badge with a decorative icon. The three sources are device, cloud (with the masked text) and unknown, and the badge shows the seconds the answer took.
+(b) The keys stay `ritual.details.badge.device`, `ritual.details.badge.cloud` and `ritual.details.badge.unknown` in `en.json` and `te.json`. The value comes from the real `inferenceSource` (`HelperAnswer.source`), not a guess.
+(c) The code is in `apps/web/src/ritual/details-body.tsx`. Tests are `evidence-extractor R23.7` in `details-body.consent.test.tsx`, written before the code. The requirement is R23.7 in `.kiro/specs/evidence-extractor/requirements.md`. The spec task is 5.6 in `.kiro/specs/evidence-extractor/tasks.md`.
+(d) The icon is hidden from screen readers. The sentence next to it carries the meaning.
