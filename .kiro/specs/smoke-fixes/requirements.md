@@ -85,7 +85,7 @@ Files in scope (read before editing): `apps/web/src/ritual/details-body.tsx`, `r
 
 #### Acceptance Criteria
 
-1. THE README "Known limits" section SHALL say, in one line, that a case saved by an older app version is not migrated and that the app then shows "We could not open your saved case".
+1. THE README "Scope (renamed from Known limits on 28 Nov 2026)" section SHALL say, in one line, that a case saved by an older app version is not migrated and that the app then shows "We could not open your saved case".
 2. THE change SHALL add exactly one line to the "Known limits" section, and that line SHALL NOT state that an older saved case is migrated, repaired or fixed.
 
 ### Requirement 6: Tests

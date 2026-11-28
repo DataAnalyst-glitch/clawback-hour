@@ -15,7 +15,6 @@ We read every report. We cannot promise a response time or an outcome.
 ## What is in scope
 
 - The web app in `apps/web`.
-- The server functions in `netlify/functions`.
 - The country packs in `packages/packs`.
 - The core logic in `packages/core`.
 
@@ -48,16 +47,18 @@ Legal limits are in [.kiro/steering/legal-safety.md](.kiro/steering/legal-safety
 
 ### STRIDE summary (D82d)
 
-Each row names one control and where to read it in this repository. This is a summary, not a guarantee.
+Each row names one threat, one control, where to read it in this repository, and one limit we know about.
+This is a summary and does not promise protection. A test file that exists has not been run by the writer of this page; the Owner's
+Check run is the proof.
 
-| Letter                 | Threat (plain words)                                     | Control                                                                                                  | Evidence path                                                                      |
-| ---------------------- | -------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- |
-| Spoofing               | Someone else's app calls the AI helper as if it were us. | The cloud helper waits for an App Check token before it answers.                                         | `apps/web/src/ai/firebase-port.ts`                                                 |
-| Tampering              | A saved case is edited after the fact.                   | Each event holds the SHA-256 of the one before it. A check finds any break in the chain.                  | `packages/core/src/verify-chain.ts`, `packages/core/src/verify-chain.prop.test.ts` |
-| Repudiation            | A step is later said not to have happened.               | The case is an append-only log. New events are added at the end only.                                    | `packages/core/src/append-event.ts`, `packages/core/src/append-event.prop.test.ts` |
-| Information disclosure | A pasted OTP, PIN or card number reaches the AI or a log. | Sensitive values are masked on the device before anything else sees the text.                            | `packages/core/src/mask-sensitive.ts`, `packages/core/src/mask-sensitive.prop.test.ts` |
-| Denial of service      | The AI helper is slow, refused or over its quota.        | Slow, refused and over-quota replies map to calm error codes. The person continues on the manual path.   | `apps/web/src/ai/firebase-errors.ts`, `apps/web/src/ai/firebase-errors.test.ts`    |
-| Elevation of privilege | Injected script runs with the page's power.              | The Content-Security-Policy requires Trusted Types and allows no inline scripts.                         | `apps/web/trusted-types-csp.test.ts`, `apps/web/security-headers.mjs`              |
+| Letter                 | Threat (plain words)                                      | Control                                                                                                | Evidence path                                                                          | Known limit                                                                  |
+| ---------------------- | --------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
+| Spoofing               | Someone else's app calls the AI helper as if it were us.  | The cloud helper waits for an App Check token before it answers.                                       | `apps/web/src/ai/firebase-port.ts`                                                     | App Check lowers abuse. It does not stop every automated caller.             |
+| Tampering              | A saved case is edited after the fact.                    | Each event holds the SHA-256 of the one before it. A check finds any break in the chain.               | `packages/core/src/verify-chain.ts`, `packages/core/src/verify-chain.prop.test.ts`     | The chain shows a change. It does not stop someone with the device editing.  |
+| Repudiation            | A step is later said not to have happened.                | The case is an append-only log. New events are added at the end only.                                  | `packages/core/src/append-event.ts`, `packages/core/src/append-event.prop.test.ts`     | The log lives on the device. No server keeps a second copy.                  |
+| Information disclosure | A pasted OTP, PIN or card number reaches the AI or a log. | Sensitive values are masked on the device before anything else sees the text.                          | `packages/core/src/mask-sensitive.ts`, `packages/core/src/mask-sensitive.prop.test.ts` | Masking follows known patterns. An unusual format may slip through.          |
+| Denial of service      | The AI helper is slow, refused or over its quota.         | Slow, refused and over-quota replies map to calm error codes. The person continues on the manual path. | `apps/web/src/ai/firebase-errors.ts`, `apps/web/src/ai/firebase-errors.test.ts`        | No server-side rate limit exists (see the note below).                       |
+| Elevation of privilege | Injected script runs with the page's power.               | The Content-Security-Policy requires Trusted Types and allows no inline scripts.                       | `apps/web/trusted-types-csp.test.ts`, `apps/web/security-headers.mjs`                  | The browser check of the live headers is still open.                         |
 
 Also in place: the AI answer must match a fixed JSON schema or it is dropped
 (`apps/web/src/ai/validate-answer.ts`, `apps/web/src/ai/validate-answer.test.ts`).

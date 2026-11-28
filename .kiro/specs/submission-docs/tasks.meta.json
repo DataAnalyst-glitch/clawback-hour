@@ -198,6 +198,419 @@
         "chatSessionId": "sess_5bd3e0c5-8786-4366-8980-e038dd56ce46",
         "timestamp": 1795204674098
       }
+    ],
+    "13.1 Top half of `README.md`, in this order: one line with badges; Live, Video and \"For judges (60 s)\" links; the problem in 3 lines; what it does; a \"Why it is different\" box; \"Built with Kiro\" (numbers strip marked \"counted 26 Nov\", five \"what Kiro caught\" stories each with an Evidence_Link, link to the Crew repository `DataAnalyst-glitch/clawback-pack-watcher`).": [
+      {
+        "executionId": "a2eb78e2-3bc0-428f-b747-28dad1521671",
+        "chatSessionId": "sess_10bfec6c-4861-4312-a12f-8e8e93898117",
+        "timestamp": 1795823530709
+      },
+      {
+        "executionId": "a2eb78e2-3bc0-428f-b747-28dad1521671",
+        "chatSessionId": "sess_10bfec6c-4861-4312-a12f-8e8e93898117",
+        "timestamp": 1795823546072
+      },
+      {
+        "executionId": "a2eb78e2-3bc0-428f-b747-28dad1521671",
+        "chatSessionId": "sess_10bfec6c-4861-4312-a12f-8e8e93898117",
+        "timestamp": 1795823829822
+      }
+    ],
+    "13.2 Bottom half of `README.md`: Engineering depth table (Risk, Guard, Proof link, Status with date; every path must exist); architecture diagram that marks the trust boundary and gives the failure behaviour of each part; one line linking `docs/HYBRID_AI.md`; Scope with four to five user-facing limits only; Roadmap with Now, Next and Later; run-locally steps; notices. Replace the sentence naming a chat tool with \"Outside the repository the owner used a general AI assistant for planning and review.\" Keep the links to `JUDGES.md`, `SECURITY.md` and `THIRD_PARTY_NOTICES.md`.": [
+      {
+        "executionId": "a2eb78e2-3bc0-428f-b747-28dad1521671",
+        "chatSessionId": "sess_10bfec6c-4861-4312-a12f-8e8e93898117",
+        "timestamp": 1795823530872
+      },
+      {
+        "executionId": "a2eb78e2-3bc0-428f-b747-28dad1521671",
+        "chatSessionId": "sess_10bfec6c-4861-4312-a12f-8e8e93898117",
+        "timestamp": 1795823978775
+      },
+      {
+        "executionId": "a2eb78e2-3bc0-428f-b747-28dad1521671",
+        "chatSessionId": "sess_10bfec6c-4861-4312-a12f-8e8e93898117",
+        "timestamp": 1795824443498
+      }
+    ],
+    "14.1 Rewrite the top of `JUDGES.md` with a 60-second path, a 3-minute path and a 10-minute path. Each step ends with a \"You should see\" line. Remove the self-graded status columns from the Kiroween criteria and Kiro-features tables; keep the Evidence_Link in each row.": [
+      {
+        "executionId": "a2eb78e2-3bc0-428f-b747-28dad1521671",
+        "chatSessionId": "sess_10bfec6c-4861-4312-a12f-8e8e93898117",
+        "timestamp": 1795823531074
+      },
+      {
+        "executionId": "a2eb78e2-3bc0-428f-b747-28dad1521671",
+        "chatSessionId": "sess_10bfec6c-4861-4312-a12f-8e8e93898117",
+        "timestamp": 1795823546357
+      },
+      {
+        "executionId": "a2eb78e2-3bc0-428f-b747-28dad1521671",
+        "chatSessionId": "sess_10bfec6c-4861-4312-a12f-8e8e93898117",
+        "timestamp": 1795823830902
+      }
+    ],
+    "14.2 Add a table mapping each Kiroween rule to where it can be seen, and testing steps with copy-paste sample data that is fictional (no real number, name or brand; `legal-safety` Data). Keep the dual-entry, built-in-the-period and two legal lines from Requirement 4.": [
+      {
+        "executionId": "a2eb78e2-3bc0-428f-b747-28dad1521671",
+        "chatSessionId": "sess_10bfec6c-4861-4312-a12f-8e8e93898117",
+        "timestamp": 1795823531223
+      },
+      {
+        "executionId": "a2eb78e2-3bc0-428f-b747-28dad1521671",
+        "chatSessionId": "sess_10bfec6c-4861-4312-a12f-8e8e93898117",
+        "timestamp": 1795823979059
+      },
+      {
+        "executionId": "a2eb78e2-3bc0-428f-b747-28dad1521671",
+        "chatSessionId": "sess_10bfec6c-4861-4312-a12f-8e8e93898117",
+        "timestamp": 1795824438690
+      }
+    ],
+    "15.1 Create `docs/HYBRID_AI.md`: a 60-second path; a table mapping each #BuildHybridAI rule to where it is seen; a mermaid sequence diagram with the steps mask, device, consent, cloud, cite check, person confirms. The page must read complete without the README.": [
+      {
+        "executionId": "a2eb78e2-3bc0-428f-b747-28dad1521671",
+        "chatSessionId": "sess_10bfec6c-4861-4312-a12f-8e8e93898117",
+        "timestamp": 1795823531368
+      },
+      {
+        "executionId": "a2eb78e2-3bc0-428f-b747-28dad1521671",
+        "chatSessionId": "sess_10bfec6c-4861-4312-a12f-8e8e93898117",
+        "timestamp": 1795823547355
+      },
+      {
+        "executionId": "a2eb78e2-3bc0-428f-b747-28dad1521671",
+        "chatSessionId": "sess_10bfec6c-4861-4312-a12f-8e8e93898117",
+        "timestamp": 1795823831771
+      }
+    ],
+    "15.2 Add the live evidence table, one row per dated owner report, each labelled \"owner report\": Gemini Nano on-device answers in the Owner's Chrome on 25 and 26 Nov 2026, 14.7 to 17.7 s; production cloud answer 3.1 s through Firebase AI Logic with App Check (reCAPTCHA Enterprise); 28 Nov 2026 live `/?drill=ai-down` showed the manual path; Remote Config `ai_kill_switch=true` showed \"The helper is not available now...\" and was set back to false; 28 Nov 2026 offline readiness (service worker active, 25 precached files including every index asset, a `tel:1930` link; the airplane-mode check follows the release deploy, so state it as not yet done); Pack Watcher in `DataAnalyst-glitch/clawback-pack-watcher`, Kiro Crew 0.13.1, weekly Monday 09:00 cron, first real run on 28 Nov 2026 found the PIB link answers 302 REDIRECT and `telemanas.mohfw.gov.in` UNREACHABLE. Add a statement that the project was built in the submission period.": [
+      {
+        "executionId": "a2eb78e2-3bc0-428f-b747-28dad1521671",
+        "chatSessionId": "sess_10bfec6c-4861-4312-a12f-8e8e93898117",
+        "timestamp": 1795823531514
+      },
+      {
+        "executionId": "a2eb78e2-3bc0-428f-b747-28dad1521671",
+        "chatSessionId": "sess_10bfec6c-4861-4312-a12f-8e8e93898117",
+        "timestamp": 1795823981395
+      },
+      {
+        "executionId": "a2eb78e2-3bc0-428f-b747-28dad1521671",
+        "chatSessionId": "sess_10bfec6c-4861-4312-a12f-8e8e93898117",
+        "timestamp": 1795824442094
+      }
+    ],
+    "16.1 `docs/KIRO_USAGE.md`: open with the story of Kiro as the safety harness of an emergency app. Add the Kiro impact ledger with the columns Feature, What it caught or saved, Evidence, How measured.": [
+      {
+        "executionId": "a2eb78e2-3bc0-428f-b747-28dad1521671",
+        "chatSessionId": "sess_10bfec6c-4861-4312-a12f-8e8e93898117",
+        "timestamp": 1795823531660
+      },
+      {
+        "executionId": "a2eb78e2-3bc0-428f-b747-28dad1521671",
+        "chatSessionId": "sess_10bfec6c-4861-4312-a12f-8e8e93898117",
+        "timestamp": 1795823548124
+      },
+      {
+        "executionId": "a2eb78e2-3bc0-428f-b747-28dad1521671",
+        "chatSessionId": "sess_10bfec6c-4861-4312-a12f-8e8e93898117",
+        "timestamp": 1795823832756
+      }
+    ],
+    "16.2 Answer what the Crew app did (Pack Watcher facts from the Owner facts list only). Remove the Model column and the \"Not claimed\" section. Add one line naming the retired hooks. Keep every Est. Credits Used value or \"pending\" as it is.": [
+      {
+        "executionId": "a2eb78e2-3bc0-428f-b747-28dad1521671",
+        "chatSessionId": "sess_10bfec6c-4861-4312-a12f-8e8e93898117",
+        "timestamp": 1795823531807
+      },
+      {
+        "executionId": "a2eb78e2-3bc0-428f-b747-28dad1521671",
+        "chatSessionId": "sess_10bfec6c-4861-4312-a12f-8e8e93898117",
+        "timestamp": 1795823982319
+      },
+      {
+        "executionId": "a2eb78e2-3bc0-428f-b747-28dad1521671",
+        "chatSessionId": "sess_10bfec6c-4861-4312-a12f-8e8e93898117",
+        "timestamp": 1795824444659
+      }
+    ],
+    "17.1 Create `docs/KIRO_FEEDBACK.md` from the cause audit in `docs/FRICTION_LOG.md`: the ten highest-impact items (design and model behaviour), each with a suggested fix.": [
+      {
+        "executionId": "a2eb78e2-3bc0-428f-b747-28dad1521671",
+        "chatSessionId": "sess_10bfec6c-4861-4312-a12f-8e8e93898117",
+        "timestamp": 1795823531941
+      },
+      {
+        "executionId": "a2eb78e2-3bc0-428f-b747-28dad1521671",
+        "chatSessionId": "sess_10bfec6c-4861-4312-a12f-8e8e93898117",
+        "timestamp": 1795823548822
+      },
+      {
+        "executionId": "a2eb78e2-3bc0-428f-b747-28dad1521671",
+        "chatSessionId": "sess_10bfec6c-4861-4312-a12f-8e8e93898117",
+        "timestamp": 1795823833458
+      }
+    ],
+    "17.2 `docs/RUNBOOK.md`: add a \"Lessons to guardrails\" section. Each setup lesson names the rule, test or hook that now prevents it, with a path that exists.": [
+      {
+        "executionId": "a2eb78e2-3bc0-428f-b747-28dad1521671",
+        "chatSessionId": "sess_10bfec6c-4861-4312-a12f-8e8e93898117",
+        "timestamp": 1795823532092
+      },
+      {
+        "executionId": "a2eb78e2-3bc0-428f-b747-28dad1521671",
+        "chatSessionId": "sess_10bfec6c-4861-4312-a12f-8e8e93898117",
+        "timestamp": 1795823983148
+      },
+      {
+        "executionId": "a2eb78e2-3bc0-428f-b747-28dad1521671",
+        "chatSessionId": "sess_10bfec6c-4861-4312-a12f-8e8e93898117",
+        "timestamp": 1795824440135
+      }
+    ],
+    "18.1 Create `docs/adr/` with one record per top-five decision of `docs/DECISIONS.md`, each with Context, Decision and Consequences. Pick the five and name them in the task note.": [
+      {
+        "executionId": "a2eb78e2-3bc0-428f-b747-28dad1521671",
+        "chatSessionId": "sess_10bfec6c-4861-4312-a12f-8e8e93898117",
+        "timestamp": 1795823532242
+      },
+      {
+        "executionId": "a2eb78e2-3bc0-428f-b747-28dad1521671",
+        "chatSessionId": "sess_10bfec6c-4861-4312-a12f-8e8e93898117",
+        "timestamp": 1795823846886
+      },
+      {
+        "executionId": "a2eb78e2-3bc0-428f-b747-28dad1521671",
+        "chatSessionId": "sess_10bfec6c-4861-4312-a12f-8e8e93898117",
+        "timestamp": 1795823968984
+      }
+    ],
+    "18.2 Root `SECURITY.md`: show the STRIDE threat model as a table. Keep the single reporting section.": [
+      {
+        "executionId": "a2eb78e2-3bc0-428f-b747-28dad1521671",
+        "chatSessionId": "sess_10bfec6c-4861-4312-a12f-8e8e93898117",
+        "timestamp": 1795823532377
+      },
+      {
+        "executionId": "a2eb78e2-3bc0-428f-b747-28dad1521671",
+        "chatSessionId": "sess_10bfec6c-4861-4312-a12f-8e8e93898117",
+        "timestamp": 1795823847171
+      },
+      {
+        "executionId": "a2eb78e2-3bc0-428f-b747-28dad1521671",
+        "chatSessionId": "sess_10bfec6c-4861-4312-a12f-8e8e93898117",
+        "timestamp": 1795823969453
+      }
+    ],
+    "18.3 `docs/PRIVACY.md`: add a data inventory table.": [
+      {
+        "executionId": "a2eb78e2-3bc0-428f-b747-28dad1521671",
+        "chatSessionId": "sess_10bfec6c-4861-4312-a12f-8e8e93898117",
+        "timestamp": 1795823532510
+      },
+      {
+        "executionId": "a2eb78e2-3bc0-428f-b747-28dad1521671",
+        "chatSessionId": "sess_10bfec6c-4861-4312-a12f-8e8e93898117",
+        "timestamp": 1795823847637
+      },
+      {
+        "executionId": "a2eb78e2-3bc0-428f-b747-28dad1521671",
+        "chatSessionId": "sess_10bfec6c-4861-4312-a12f-8e8e93898117",
+        "timestamp": 1795823970253
+      }
+    ],
+    "18.4 `docs/RELIABILITY.md`: state the service level objectives and a test pyramid, each backed by a named test file that exists.": [
+      {
+        "executionId": "a2eb78e2-3bc0-428f-b747-28dad1521671",
+        "chatSessionId": "sess_10bfec6c-4861-4312-a12f-8e8e93898117",
+        "timestamp": 1795823532644
+      },
+      {
+        "executionId": "a2eb78e2-3bc0-428f-b747-28dad1521671",
+        "chatSessionId": "sess_10bfec6c-4861-4312-a12f-8e8e93898117",
+        "timestamp": 1795823848318
+      },
+      {
+        "executionId": "a2eb78e2-3bc0-428f-b747-28dad1521671",
+        "chatSessionId": "sess_10bfec6c-4861-4312-a12f-8e8e93898117",
+        "timestamp": 1795823971010
+      }
+    ],
+    "19.1 Delete the files under `docs/evidence/rules/` only (agents may write `docs/evidence/`; list each path in chat before deleting, files only, no recursive switch). Keep `docs/evidence/transcripts/` because `scripts/transcripts.mjs` needs its `raw/` folder. Search for references to `docs/evidence/rules/` and fix or remove them in public files. Check that no script or test reads that path; a test edit is a `web-weaver` step.": [
+      {
+        "executionId": "a2eb78e2-3bc0-428f-b747-28dad1521671",
+        "chatSessionId": "sess_10bfec6c-4861-4312-a12f-8e8e93898117",
+        "timestamp": 1795823532806
+      },
+      {
+        "executionId": "a2eb78e2-3bc0-428f-b747-28dad1521671",
+        "chatSessionId": "sess_10bfec6c-4861-4312-a12f-8e8e93898117",
+        "timestamp": 1795824452235
+      },
+      {
+        "executionId": "a2eb78e2-3bc0-428f-b747-28dad1521671",
+        "chatSessionId": "sess_10bfec6c-4861-4312-a12f-8e8e93898117",
+        "timestamp": 1795824606324
+      }
+    ],
+    "19.2 OWNER STEP (agents cannot write `.kiro/**`, `agent-team.md`): the Owner deletes `.kiro/steering/delivery-plan.md` by hand after tasks 13 to 18 are done. The Documentation_Editor does not edit it and lists it in the chat output.": [
+      {
+        "executionId": "a2eb78e2-3bc0-428f-b747-28dad1521671",
+        "chatSessionId": "sess_10bfec6c-4861-4312-a12f-8e8e93898117",
+        "timestamp": 1795823532981
+      },
+      {
+        "executionId": "a2eb78e2-3bc0-428f-b747-28dad1521671",
+        "chatSessionId": "sess_10bfec6c-4861-4312-a12f-8e8e93898117",
+        "timestamp": 1795824452862
+      },
+      {
+        "executionId": "a2eb78e2-3bc0-428f-b747-28dad1521671",
+        "chatSessionId": "sess_10bfec6c-4861-4312-a12f-8e8e93898117",
+        "timestamp": 1795824607231
+      }
+    ],
+    "19.3 Remove every T-xxx identifier from judge-facing files (`README.md`, `JUDGES.md`, `docs/HYBRID_AI.md`, `docs/KIRO_USAGE.md`, `docs/KIRO_FEEDBACK.md`, `docs/RELIABILITY.md`, `docs/PRIVACY.md`, `docs/ARCHITECTURE.md`, `docs/ROADMAP.md`). Search first, list the files changed.": [
+      {
+        "executionId": "a2eb78e2-3bc0-428f-b747-28dad1521671",
+        "chatSessionId": "sess_10bfec6c-4861-4312-a12f-8e8e93898117",
+        "timestamp": 1795823533124
+      },
+      {
+        "executionId": "a2eb78e2-3bc0-428f-b747-28dad1521671",
+        "chatSessionId": "sess_10bfec6c-4861-4312-a12f-8e8e93898117",
+        "timestamp": 1795824613863
+      },
+      {
+        "executionId": "a2eb78e2-3bc0-428f-b747-28dad1521671",
+        "chatSessionId": "sess_10bfec6c-4861-4312-a12f-8e8e93898117",
+        "timestamp": 1795824660702
+      }
+    ],
+    "19.4 Word each unbuilt spec as \"roadmap: designed, next after launch\". Retitle `docs/ROADMAP.md` \"Roadmap\".": [
+      {
+        "executionId": "a2eb78e2-3bc0-428f-b747-28dad1521671",
+        "chatSessionId": "sess_10bfec6c-4861-4312-a12f-8e8e93898117",
+        "timestamp": 1795823533261
+      },
+      {
+        "executionId": "a2eb78e2-3bc0-428f-b747-28dad1521671",
+        "chatSessionId": "sess_10bfec6c-4861-4312-a12f-8e8e93898117",
+        "timestamp": 1795824666590
+      },
+      {
+        "executionId": "a2eb78e2-3bc0-428f-b747-28dad1521671",
+        "chatSessionId": "sess_10bfec6c-4861-4312-a12f-8e8e93898117",
+        "timestamp": 1795824808564
+      }
+    ],
+    "20.1 Give the Owner the exact commands and wait for pasted output: `npx.cmd vitest run scripts`, then `$env:CLAWBACK_HYGIENE_NO_GIT='1'; npm.cmd run check`. Mark every Phase 3 task \"implemented, awaiting owner check\" until the output is pasted.": [
+      {
+        "executionId": "a2eb78e2-3bc0-428f-b747-28dad1521671",
+        "chatSessionId": "sess_10bfec6c-4861-4312-a12f-8e8e93898117",
+        "timestamp": 1795823533406
+      },
+      {
+        "executionId": "a2eb78e2-3bc0-428f-b747-28dad1521671",
+        "chatSessionId": "sess_10bfec6c-4861-4312-a12f-8e8e93898117",
+        "timestamp": 1795824816000
+      },
+      {
+        "executionId": "a2eb78e2-3bc0-428f-b747-28dad1521671",
+        "chatSessionId": "sess_10bfec6c-4861-4312-a12f-8e8e93898117",
+        "timestamp": 1795824847641
+      }
+    ],
+    "20.2 Add one line to `docs/kiro-journal.md` with the date, the task range 13 to 20, the Est. Credits Used value or \"pending\", and a \"Model: ...\" field as the `model-log` rule requires.": [
+      {
+        "executionId": "a2eb78e2-3bc0-428f-b747-28dad1521671",
+        "chatSessionId": "sess_10bfec6c-4861-4312-a12f-8e8e93898117",
+        "timestamp": 1795823533545
+      },
+      {
+        "executionId": "a2eb78e2-3bc0-428f-b747-28dad1521671",
+        "chatSessionId": "sess_10bfec6c-4861-4312-a12f-8e8e93898117",
+        "timestamp": 1795824853731
+      },
+      {
+        "executionId": "a2eb78e2-3bc0-428f-b747-28dad1521671",
+        "chatSessionId": "sess_10bfec6c-4861-4312-a12f-8e8e93898117",
+        "timestamp": 1795824922542
+      }
+    ],
+    "20.3 List the Kiroween evidence this phase produced, with file paths, and print the full Undo_Block. STOP. The Owner runs the Check, commits and pushes. No agent runs git.": [
+      {
+        "executionId": "a2eb78e2-3bc0-428f-b747-28dad1521671",
+        "chatSessionId": "sess_10bfec6c-4861-4312-a12f-8e8e93898117",
+        "timestamp": 1795823533692
+      },
+      {
+        "executionId": "a2eb78e2-3bc0-428f-b747-28dad1521671",
+        "chatSessionId": "sess_10bfec6c-4861-4312-a12f-8e8e93898117",
+        "timestamp": 1795824928312
+      },
+      {
+        "executionId": "a2eb78e2-3bc0-428f-b747-28dad1521671",
+        "chatSessionId": "sess_10bfec6c-4861-4312-a12f-8e8e93898117",
+        "timestamp": 1795824981722
+      }
+    ],
+    "18. ADRs and engineering tables": [
+      {
+        "executionId": "a2eb78e2-3bc0-428f-b747-28dad1521671",
+        "chatSessionId": "sess_10bfec6c-4861-4312-a12f-8e8e93898117",
+        "timestamp": 1795823971166
+      }
+    ],
+    "14. JUDGES.md paths": [
+      {
+        "executionId": "a2eb78e2-3bc0-428f-b747-28dad1521671",
+        "chatSessionId": "sess_10bfec6c-4861-4312-a12f-8e8e93898117",
+        "timestamp": 1795824438969
+      }
+    ],
+    "17. KIRO_FEEDBACK and RUNBOOK lessons": [
+      {
+        "executionId": "a2eb78e2-3bc0-428f-b747-28dad1521671",
+        "chatSessionId": "sess_10bfec6c-4861-4312-a12f-8e8e93898117",
+        "timestamp": 1795824440295
+      }
+    ],
+    "15. docs/HYBRID_AI.md standalone page": [
+      {
+        "executionId": "a2eb78e2-3bc0-428f-b747-28dad1521671",
+        "chatSessionId": "sess_10bfec6c-4861-4312-a12f-8e8e93898117",
+        "timestamp": 1795824442293
+      }
+    ],
+    "13. README presentation order": [
+      {
+        "executionId": "a2eb78e2-3bc0-428f-b747-28dad1521671",
+        "chatSessionId": "sess_10bfec6c-4861-4312-a12f-8e8e93898117",
+        "timestamp": 1795824443657
+      }
+    ],
+    "16. KIRO_USAGE rewrite": [
+      {
+        "executionId": "a2eb78e2-3bc0-428f-b747-28dad1521671",
+        "chatSessionId": "sess_10bfec6c-4861-4312-a12f-8e8e93898117",
+        "timestamp": 1795824445021
+      }
+    ],
+    "19. Cleanup": [
+      {
+        "executionId": "a2eb78e2-3bc0-428f-b747-28dad1521671",
+        "chatSessionId": "sess_10bfec6c-4861-4312-a12f-8e8e93898117",
+        "timestamp": 1795824808801
+      }
+    ],
+    "20. Final check and stop": [
+      {
+        "executionId": "a2eb78e2-3bc0-428f-b747-28dad1521671",
+        "chatSessionId": "sess_10bfec6c-4861-4312-a12f-8e8e93898117",
+        "timestamp": 1795824981908
+      }
     ]
   }
 }

@@ -4,7 +4,7 @@
 
 The repository goes public on 29 Nov 2026. Judges may read only the README, the written description and the video, and judging may use automated analysis. Public files must therefore agree with each other, link to things that open, and hold no placeholders.
 
-This spec is documentation and repository hygiene only (process-only, as in D102 and D103). It adds no product feature and no scope. Steering is linked, not restated: `.kiro/steering/factory-line.md` (gates, evidence discipline), `.kiro/steering/legal-safety.md` (no recovery promises, no identifying details), `.kiro/steering/agent-team.md` (who may write where), `.kiro/steering/delivery-plan.md` (at most 6 criteria per requirement).
+This spec is documentation and repository hygiene only (process-only, as in D102 and D103). It adds no product feature and no scope. Steering is linked, not restated: `.kiro/steering/factory-line.md` (gates, evidence discipline), `.kiro/steering/legal-safety.md` (no recovery promises, no identifying details), `.kiro/steering/agent-team.md` (who may write where), the rule of at most 6 criteria per requirement (restated here; the file `.kiro/steering/delivery-plan.md` was removed on 28 Nov 2026).
 
 Owner decisions that shape this spec (recorded as D137 in `docs/DECISIONS.md`, 21 Nov 2026):
 
@@ -59,22 +59,22 @@ Sources read for this spec: `docs/TODO.md` (Locked calendar, Master plan, Master
 1. THE JUDGES_Map SHALL exist at the repository root as `JUDGES.md`.
 2. THE JUDGES_Map SHALL list the five Stage Two criteria of the Kiroween rules note (Potential Impact, Technological Implementation, Design, Innovation / Idea, Presentation), each with at least one Evidence_Link.
 3. THE JUDGES_Map SHALL list the four #BuildHybridAI criteria of the same rules note (Technological Implementation, Design, Potential Impact, Quality of the Idea), each with at least one Evidence_Link.
-4. THE JUDGES_Map SHALL show a Status_Word beside each criterion row.
-5. IF an Evidence_Link target does not exist when the file is written, THEN THE Documentation_Editor SHALL remove the link and write "Not verified" in that row.
+4. THE JUDGES_Map SHALL NOT hold a status column or a Status_Word beside a criterion row (Requirement 15 replaces it).
+5. IF an Evidence_Link target does not exist when the file is written, THEN THE Documentation_Editor SHALL remove the link from that row.
 6. THE JUDGES_Map SHALL hold at most 25 lines before its first table.
 
 ### Requirement 3: Kiro features table in JUDGES.md
 
-**User Story:** As a judge, I want one row per Kiro topic named in the submission rules, so that I can see which features were configured, executed and verified.
+**User Story:** As a judge, I want one row per Kiro topic named in the submission rules, so that I can see where each feature was used.
 
 #### Acceptance Criteria
 
 1. THE JUDGES_Map SHALL contain a Kiro-features table with one row for each of: IDE, CLI, Web and Crew (one row each or one combined row that names all four); custom agents; hooks; spec-driven versus vibe coding; steering; MCP; property-based testing; powers.
-2. THE JUDGES_Map SHALL give each row a Configured, Executed and Verified column, each filled with Yes, No or Not verified.
-3. WHEN a cell says Executed or Verified, THE JUDGES_Map SHALL link an Evidence_Link in the same row.
-4. THE Documentation_Editor SHALL copy each cell from `docs/KIRO_USAGE.md` and `docs/evidence/` only, and SHALL NOT upgrade a status the source file does not hold.
-5. IF a topic has a recorded owner statement that Kiro did not see, THEN THE JUDGES_Map SHALL label the cell "owner report" and SHALL NOT call it Verified.
-6. WHERE a row cannot be backed by an Evidence_Link, THE JUDGES_Map SHALL still keep the row and write "Not verified".
+2. THE JUDGES_Map SHALL NOT give the Kiro-features table Configured, Executed or Verified status columns (Requirement 15 replaces them).
+3. THE JUDGES_Map SHALL link an Evidence_Link in each row of the Kiro-features table.
+4. THE Documentation_Editor SHALL copy each row from `docs/KIRO_USAGE.md` and `docs/evidence/` only, and SHALL NOT state more than the source file holds.
+5. IF a topic has a recorded owner statement that Kiro did not see, THEN THE JUDGES_Map SHALL label the row "owner report".
+6. WHERE a row cannot be backed by an Evidence_Link, THE JUDGES_Map SHALL still keep the row and write "No evidence link yet".
 
 ### Requirement 4: Provenance table and entry notes
 
@@ -130,7 +130,11 @@ Sources read for this spec: `docs/TODO.md` (Locked calendar, Master plan, Master
 
 ### Requirement 8: Removed
 
-The owner dropped this requirement on 21 Nov 2026 (D137). A separate tier1-audit chat ticks task boxes. This spec does not touch any other spec's 	asks.md.
+**User Story:** As the owner, I want task ticks left to a separate tier1-audit chat, so that this spec does not change other specs.
+
+#### Acceptance Criteria
+
+1. THE Documentation_Editor SHALL NOT edit the `tasks.md` file of any other spec (the owner dropped the original requirement on 21 Nov 2026, D137).
 
 ### Requirement 9: Wording scrub of named tools, other projects and ticket IDs
 
@@ -209,3 +213,32 @@ The owner dropped this requirement on 21 Nov 2026 (D137). A separate tier1-audit
 4. THE Owner gave a written yes on 21 Nov 2026 to remove the Hygiene_List tests in the last commit after the final clean scan (D-A, D137), so `.kiro/steering/no-spec-gaming.md` rule 1 does not block that one removal; the Documentation_Editor SHALL NOT remove them at any other time.
 5. WHEN the Hygiene_List is removed, THE Documentation_Editor SHALL record that foundation R1.5 no longer applies to the GATE-WORDS check, in the spec note and the journal.
 6. WHEN the removal is done, THE Documentation_Editor SHALL mark it "awaiting owner run" until the Owner pastes the Check stage lines showing green.
+
+### Requirement 15: Presentation pass
+
+**User Story:** As a Kiroween judge, I want the README and JUDGES.md to show me what was built with Kiro and where to see it, and as a #BuildHybridAI judge, I want one standalone page, so that each of us can judge the project in the time we have.
+
+Kiroween is the main entry. The README and JUDGES.md speak to Kiroween judges. `docs/HYBRID_AI.md` is the standalone page for #BuildHybridAI judges, and Devpost links to it at the `firebase-submission` tag. This requirement extends Requirements 2 to 7 and 9; where it differs from them (for example, status columns in JUDGES.md), this requirement wins and the earlier text stays unchanged. Steering is linked, not restated: `.kiro/steering/legal-safety.md`, `.kiro/steering/safety.md`, `.kiro/steering/factory-line.md`.
+
+Constraints for every criterion below:
+
+- The only new facts allowed are the dated owner reports in the Owner facts list at the end of this requirement, plus facts an Evidence_Link in the repository supports. A real limit stays visible in the text.
+- Counts stay as they are in the files and carry the mark "counted 26 Nov" for the final pass. No images are added in this pass.
+- Text uses plain English, and the Owner runs the docs-related tests and the Check. The Documentation_Editor adds one line to `docs/kiro-journal.md` and runs no git command.
+
+#### Acceptance Criteria
+
+1. THE README SHALL present, in this order: one line with badges; Live, Video and "For judges (60 s)" links; the problem in 3 lines; what it does; a "Why it is different" box; "Built with Kiro" (a numbers strip, five "what Kiro caught" stories and a Crew link); an Engineering depth table with the columns Risk, Guard, Proof link and Status with date; an architecture diagram that marks the trust boundary and gives the failure behaviour of each part; one line with a link to `docs/HYBRID_AI.md`; Scope with four to five user-facing limits only; a Roadmap with Now, Next and Later; run-locally steps; and notices, WHERE the sentence naming a chat tool is replaced by "Outside the repository the owner used a general AI assistant for planning and review."
+2. THE JUDGES_Map SHALL give a 60-second path, a 3-minute path and a 10-minute path, each step ending in a "You should see" line, SHALL map each Kiroween rule to where it can be seen, and SHALL give testing steps with copy-paste sample data that is fictional (`.kiro/steering/legal-safety.md`, Data), without a self-graded status column.
+3. THE `docs/HYBRID_AI.md` page SHALL be complete without the README and SHALL contain a 60-second path, a table of #BuildHybridAI rules mapped to where each is seen, a mermaid sequence diagram of the steps mask, device, consent, cloud, cite check and person confirms, a live evidence table of the dated owner reports in the Owner facts list below, and a statement that the project was built in the submission period.
+4. THE `docs/KIRO_USAGE.md` file SHALL open with the story of Kiro as the safety harness of an emergency app, SHALL hold a Kiro impact ledger with the columns Feature, What it caught or saved, Evidence and How measured, SHALL answer what the Crew app did, SHALL hold one line naming the retired hooks, and SHALL have no Model column and no "Not claimed" section; THE `docs/KIRO_FEEDBACK.md` file SHALL list the ten highest-impact items from the cause audit in `docs/FRICTION_LOG.md` (design and model behaviour), each with a suggested fix; and THE `docs/RUNBOOK.md` file SHALL gain a "Lessons to guardrails" section.
+5. THE `docs/adr/` folder SHALL hold one record per top-five decision of `docs/DECISIONS.md`, each with Context, Decision and Consequences sections; THE root `SECURITY.md` SHALL hold its STRIDE threat model as a table; THE `docs/PRIVACY.md` file SHALL hold a data inventory table; and THE `docs/RELIABILITY.md` file SHALL state its service level objectives and a test pyramid, each backed by a named test file.
+6. WHEN the Owner has made the `.kiro/**` write, THE Documentation_Editor SHALL delete `.kiro/steering/delivery-plan.md` and `docs/evidence/rules/` (each listed as an Owner_Step in the task notes where an agent cannot write the path), SHALL keep `docs/evidence/transcripts/` because `scripts/transcripts.mjs` needs its `raw/` folder, SHALL remove every T-xxx identifier from judge-facing files, SHALL word each unbuilt spec as "roadmap: designed, next after launch", and SHALL retitle the Roadmap_File "Roadmap".
+
+#### Owner facts (owner report, dated)
+
+- Gemini Nano on-device answers ran in the Owner's Chrome on 25 and 26 Nov 2026, in 14.7 to 17.7 s.
+- The production cloud answer took 3.1 s through Firebase AI Logic with App Check (reCAPTCHA Enterprise).
+- On 28 Nov 2026 on the live site, `/?drill=ai-down` showed the manual path. Remote Config `ai_kill_switch=true` showed "The helper is not available now..." and was then set back to false.
+- On 28 Nov 2026 on the live site, offline readiness showed the service worker active, 25 precached files including every index asset, and a `tel:1930` link. The airplane-mode check follows the release deploy.
+- The Kiro Crew app Pack Watcher lives in its own repository `DataAnalyst-glitch/clawback-pack-watcher`, runs in Kiro Crew 0.13.1 with a weekly Monday 09:00 cron, and its first real run on 28 Nov 2026 found that the PIB link answers 302 REDIRECT and that `telemanas.mohfw.gov.in` is UNREACHABLE.

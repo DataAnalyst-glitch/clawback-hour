@@ -5,11 +5,11 @@ import { expect, test } from 'vitest';
 import { CATALOGS } from './i18n/catalogs';
 
 const readme = readFileSync(new URL('../../../README.md', import.meta.url), 'utf8');
-const section = readme.split(/^## Known limits$/m)[1]?.split(/^## /m)[0] ?? '';
+const section = readme.split(/^## Scope$/m)[1]?.split(/^## /m)[0] ?? '';
 const lines = section.split('\n').filter((line) => line.startsWith('- '));
 const line = lines.find((item) => /not migrated/i.test(item)) ?? '';
 
-test('smoke-fixes R5.1: Known limits has one line that says an older saved case is not migrated', () => {
+test('smoke-fixes R5.1: Scope has one line that says an older saved case is not migrated', () => {
   expect(section.length).toBeGreaterThan(0);
   expect(lines.filter((item) => /not migrated/i.test(item))).toHaveLength(1);
   expect(line).toMatch(/older app version/i);
