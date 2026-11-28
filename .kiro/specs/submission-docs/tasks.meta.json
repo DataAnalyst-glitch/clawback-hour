@@ -611,6 +611,180 @@
         "chatSessionId": "sess_10bfec6c-4861-4312-a12f-8e8e93898117",
         "timestamp": 1795824981908
       }
+    ],
+    "21.1 Restore the Frankenstein-category reason line. Look for the earlier text in `docs/DECISIONS.md`, `JUDGES.md` and earlier README text kept in `docs/`. If no source text exists, ask the Owner; do not invent it. Under the top links add the line \"#BuildHybridAI judges: start at docs/HYBRID_AI.md\" as a link to `docs/HYBRID_AI.md`.": [
+      {
+        "executionId": "38e00975-3b3b-4388-9b94-f15bc6109046",
+        "chatSessionId": "sess_10bfec6c-4861-4312-a12f-8e8e93898117",
+        "timestamp": 1795827720515
+      },
+      {
+        "executionId": "38e00975-3b3b-4388-9b94-f15bc6109046",
+        "chatSessionId": "sess_10bfec6c-4861-4312-a12f-8e8e93898117",
+        "timestamp": 1795827785216
+      }
+    ],
+    "22.1 Fix the two broken README anchors so they match real README headings.": [
+      {
+        "executionId": "38e00975-3b3b-4388-9b94-f15bc6109046",
+        "chatSessionId": "sess_10bfec6c-4861-4312-a12f-8e8e93898117",
+        "timestamp": 1795827721643
+      },
+      {
+        "executionId": "38e00975-3b3b-4388-9b94-f15bc6109046",
+        "chatSessionId": "sess_10bfec6c-4861-4312-a12f-8e8e93898117",
+        "timestamp": 1795827786422
+      }
+    ],
+    "23.1 `docs/HYBRID_AI.md`: move the Live evidence section right after the 60-second path. Drop the Pack Watcher row.": [
+      {
+        "executionId": "38e00975-3b3b-4388-9b94-f15bc6109046",
+        "chatSessionId": "sess_10bfec6c-4861-4312-a12f-8e8e93898117",
+        "timestamp": 1795827721916
+      },
+      {
+        "executionId": "38e00975-3b3b-4388-9b94-f15bc6109046",
+        "chatSessionId": "sess_10bfec6c-4861-4312-a12f-8e8e93898117",
+        "timestamp": 1795827786865
+      }
+    ],
+    "23.2 `docs/KIRO_USAGE.md`: add a blank line and a heading between the \"My Kiro journey\" section and the safety-harness paragraph.": [
+      {
+        "executionId": "38e00975-3b3b-4388-9b94-f15bc6109046",
+        "chatSessionId": "sess_10bfec6c-4861-4312-a12f-8e8e93898117",
+        "timestamp": 1795827722918
+      },
+      {
+        "executionId": "38e00975-3b3b-4388-9b94-f15bc6109046",
+        "chatSessionId": "sess_10bfec6c-4861-4312-a12f-8e8e93898117",
+        "timestamp": 1795827787527
+      }
+    ],
+    "23. Docs review fixes (separate files)": [
+      {
+        "executionId": "38e00975-3b3b-4388-9b94-f15bc6109046",
+        "chatSessionId": "sess_10bfec6c-4861-4312-a12f-8e8e93898117",
+        "timestamp": 1795827787734
+      }
+    ],
+    "21.2 Wording: \"Cents\" becomes \"Paise\" where it names the unit; \"a Power draft\" becomes \"the Power\"; the chat-tool sentence becomes \"Outside the repository I used a general AI assistant for planning and review.\" (first person).": [
+      {
+        "executionId": "38e00975-3b3b-4388-9b94-f15bc6109046",
+        "chatSessionId": "sess_10bfec6c-4861-4312-a12f-8e8e93898117",
+        "timestamp": 1795827793858
+      },
+      {
+        "executionId": "38e00975-3b3b-4388-9b94-f15bc6109046",
+        "chatSessionId": "sess_10bfec6c-4861-4312-a12f-8e8e93898117",
+        "timestamp": 1795827850258
+      }
+    ],
+    "22.2 Remove the recovery-shield row (not built) and the unverified account-field row from the test-data table.": [
+      {
+        "executionId": "38e00975-3b3b-4388-9b94-f15bc6109046",
+        "chatSessionId": "sess_10bfec6c-4861-4312-a12f-8e8e93898117",
+        "timestamp": 1795827794523
+      },
+      {
+        "executionId": "38e00975-3b3b-4388-9b94-f15bc6109046",
+        "chatSessionId": "sess_10bfec6c-4861-4312-a12f-8e8e93898117",
+        "timestamp": 1795827850884
+      }
+    ],
+    "21.3 Drop the duplicate screen-reader line. Tidy Roadmap \"Later\".": [
+      {
+        "executionId": "38e00975-3b3b-4388-9b94-f15bc6109046",
+        "chatSessionId": "sess_10bfec6c-4861-4312-a12f-8e8e93898117",
+        "timestamp": 1795827856609
+      },
+      {
+        "executionId": "38e00975-3b3b-4388-9b94-f15bc6109046",
+        "chatSessionId": "sess_10bfec6c-4861-4312-a12f-8e8e93898117",
+        "timestamp": 1795827941594
+      }
+    ],
+    "22.3 The Firebase path ran live on 26 Nov (journal day summary): drop \"pending\" for it. The Hooks row adds H9 (26 Nov). Drop the \"No CI check\" notes. \"Built in the period\": first work 6 Nov 2026, after the 30 Oct start.": [
+      {
+        "executionId": "38e00975-3b3b-4388-9b94-f15bc6109046",
+        "chatSessionId": "sess_10bfec6c-4861-4312-a12f-8e8e93898117",
+        "timestamp": 1795827857843
+      },
+      {
+        "executionId": "38e00975-3b3b-4388-9b94-f15bc6109046",
+        "chatSessionId": "sess_10bfec6c-4861-4312-a12f-8e8e93898117",
+        "timestamp": 1795827943159
+      }
+    ],
+    "21. README review fixes (all `README.md` only, in sequence)": [
+      {
+        "executionId": "38e00975-3b3b-4388-9b94-f15bc6109046",
+        "chatSessionId": "sess_10bfec6c-4861-4312-a12f-8e8e93898117",
+        "timestamp": 1795827942023
+      }
+    ],
+    "22. JUDGES.md review fixes (all `JUDGES.md` only, in sequence)": [
+      {
+        "executionId": "38e00975-3b3b-4388-9b94-f15bc6109046",
+        "chatSessionId": "sess_10bfec6c-4861-4312-a12f-8e8e93898117",
+        "timestamp": 1795827943595
+      }
+    ],
+    "24.1 `web-weaver`: new `apps/web/src/doc-anchors.test.ts`, beside `apps/web/src/readme-known-limits.test.ts`, the existing README guard. It asserts that every `#anchor` link in `README.md` and `JUDGES.md` matches a real heading slug (GitHub slug rules) in the target file. The test name carries \"submission-docs R15.1\". Include a fixed examples list (past broken anchors) and no weakened assertions. Mark \"awaiting owner run\". Owner runs `npx.cmd vitest run apps/web/src/doc-anchors.test.ts`; it should pass once tasks 21 and 22 are done.": [
+      {
+        "executionId": "38e00975-3b3b-4388-9b94-f15bc6109046",
+        "chatSessionId": "sess_10bfec6c-4861-4312-a12f-8e8e93898117",
+        "timestamp": 1795827950470
+      },
+      {
+        "executionId": "38e00975-3b3b-4388-9b94-f15bc6109046",
+        "chatSessionId": "sess_10bfec6c-4861-4312-a12f-8e8e93898117",
+        "timestamp": 1795828032603
+      }
+    ],
+    "24. Anchor guard test (after tasks 21 and 22)": [
+      {
+        "executionId": "38e00975-3b3b-4388-9b94-f15bc6109046",
+        "chatSessionId": "sess_10bfec6c-4861-4312-a12f-8e8e93898117",
+        "timestamp": 1795828032787
+      }
+    ],
+    "25.1 Give the Owner the exact commands and wait for pasted output: `npx.cmd vitest run scripts`, `npx.cmd vitest run apps/web/src/doc-anchors.test.ts`, then `$env:CLAWBACK_HYGIENE_NO_GIT='1'; npm.cmd run check`. Mark every Phase 4 task \"implemented, awaiting owner check\" until the output is pasted.": [
+      {
+        "executionId": "38e00975-3b3b-4388-9b94-f15bc6109046",
+        "chatSessionId": "sess_10bfec6c-4861-4312-a12f-8e8e93898117",
+        "timestamp": 1795828039467
+      }
+    ],
+    "25.2 Add one line to `docs/kiro-journal.md` with the date, the task range 21 to 25, the Est. Credits Used value or \"pending\", and a \"Model: ...\" field as the `model-log` rule requires.": [
+      {
+        "executionId": "38e00975-3b3b-4388-9b94-f15bc6109046",
+        "chatSessionId": "sess_10bfec6c-4861-4312-a12f-8e8e93898117",
+        "timestamp": 1795828046967
+      },
+      {
+        "executionId": "38e00975-3b3b-4388-9b94-f15bc6109046",
+        "chatSessionId": "sess_10bfec6c-4861-4312-a12f-8e8e93898117",
+        "timestamp": 1795828103629
+      }
+    ],
+    "25.3 List the Kiroween evidence this phase produced, with file paths, and print the full Undo_Block. STOP. The Owner runs the Check, commits and pushes. No agent runs git.": [
+      {
+        "executionId": "38e00975-3b3b-4388-9b94-f15bc6109046",
+        "chatSessionId": "sess_10bfec6c-4861-4312-a12f-8e8e93898117",
+        "timestamp": 1795828111398
+      },
+      {
+        "executionId": "38e00975-3b3b-4388-9b94-f15bc6109046",
+        "chatSessionId": "sess_10bfec6c-4861-4312-a12f-8e8e93898117",
+        "timestamp": 1795828117321
+      }
+    ],
+    "25. Final check and stop": [
+      {
+        "executionId": "38e00975-3b3b-4388-9b94-f15bc6109046",
+        "chatSessionId": "sess_10bfec6c-4861-4312-a12f-8e8e93898117",
+        "timestamp": 1795828117553
+      }
     ]
   }
 }

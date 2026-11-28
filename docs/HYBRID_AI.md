@@ -19,6 +19,18 @@ Live site: <https://clawback-hour.netlify.app>
 
 Use only made-up text. Never paste a real OTP, PIN or card number.
 
+## Live evidence
+
+Each row is one dated report from the Owner, who ran the check by hand. Each is labelled "owner report". Nothing here is a CI result.
+
+| Label | Date | What the Owner saw | Result |
+| --- | --- | --- | --- |
+| Owner report | 25 and 26 Nov 2026 | Gemini Nano answered on the device in the Owner's Chrome | Answers took 14.7 to 17.7 s |
+| Owner report | 26 Nov 2026 | Production cloud answer through Firebase AI Logic, with App Check (reCAPTCHA Enterprise) | Answer took 3.1 s |
+| Owner report | 28 Nov 2026 | Live `/?drill=ai-down` | The manual path showed |
+| Owner report | 28 Nov 2026 | Remote Config `ai_kill_switch=true` on the live site | The app showed "The helper is not available now..." The Owner set it back to `false` |
+| Owner report | 28 Nov 2026 | Offline readiness: service worker active, 25 precached files including every index asset, a `tel:1930` link | Found as listed. The airplane-mode check is **not yet done**. It follows the release deploy |
+
 ## How one request flows
 
 ```mermaid
@@ -73,19 +85,6 @@ Failure codes and what each one does are in [`RELIABILITY.md`](RELIABILITY.md) (
 - AI never decides. Rules and the person do.
 
 The safety rules behind this are in [`PRIVACY.md`](PRIVACY.md) and [`SECURITY.md`](../SECURITY.md). Clawback Hour is not a law firm or a bank. This is not legal advice.
-
-## Live evidence
-
-Each row is one dated report from the Owner, who ran the check by hand. Each is labelled "owner report". Nothing here is a CI result.
-
-| Label | Date | What the Owner saw | Result |
-| --- | --- | --- | --- |
-| Owner report | 25 and 26 Nov 2026 | Gemini Nano answered on the device in the Owner's Chrome | Answers took 14.7 to 17.7 s |
-| Owner report | 26 Nov 2026 | Production cloud answer through Firebase AI Logic, with App Check (reCAPTCHA Enterprise) | Answer took 3.1 s |
-| Owner report | 28 Nov 2026 | Live `/?drill=ai-down` | The manual path showed |
-| Owner report | 28 Nov 2026 | Remote Config `ai_kill_switch=true` on the live site | The app showed "The helper is not available now..." The Owner set it back to `false` |
-| Owner report | 28 Nov 2026 | Offline readiness: service worker active, 25 precached files including every index asset, a `tel:1930` link | Found as listed. The airplane-mode check is **not yet done**. It follows the release deploy |
-| Owner report | 28 Nov 2026 | Pack Watcher in `DataAnalyst-glitch/clawback-pack-watcher` (Kiro Crew 0.13.1, weekly Monday 09:00 cron), first real run | The PIB link answers 302 REDIRECT. `telemanas.mohfw.gov.in` was UNREACHABLE |
 
 ## Built during #BuildHybridAI (11 to 30 Nov 2026)
 

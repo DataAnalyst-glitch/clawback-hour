@@ -14,6 +14,9 @@ So I let real problems decide which Kiro feature came next:
 From 19 Nov I worked Kiro-native (D128): spec first, then tasks started from tasks.md, with hooks and steering applying to each session.
 
 I also built Pack Watcher, a Kiro Crew app in its own repository. Its first real run, on 28 Nov, found two problems in our India pack sources: the PIB link answers 302 REDIRECT, and telemanas.mohfw.gov.in is UNREACHABLE (owner report).
+
+## Kiro as a safety harness
+
 Kiro was the safety harness for an emergency app: steering, hooks and the two-key agent rule kept unsafe advice, secrets and unchecked facts out of the build. Our MCP server and Power are reusable: install the clawback-pack-builder Power and the clawback-pack-validator server, and Kiro checks a new country pack against official-source rules before it ships.
 
 ## Kiro impact ledger

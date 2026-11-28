@@ -68,8 +68,6 @@ All values below are fictional. Copy and paste them. Do not use a real number, n
 | Details step, pasted message | `Your account is blocked. Share OTP 111111 now.` | The code `111111` masked before anything else shows it |
 | Details step, pasted message | `Sent Rs 5000 to demo.user@example.test on 01 Jan 2026. Ref 000000000000.` | The helper proposes the amount, the date and the reference only if they quote your text. You confirm each one |
 | Details step, reference field | `12345` | A calm hint that the number looks short, and your input stays |
-| Details step, account field | `0000000000000000` | The number masked. It is not stored in full and does not appear on a share card |
-| Recovery shield, a "refund agent" message | `Pay a small fee to release your refund. Call 00000 00000.` | A reminder that we never call you and never ask for money |
 | Address bar | `/?drill=ai-down` | The manual path, with the 1930 button in reach |
 | Seal tamper demo on `/judge` | Tap "Try to change the case" | "The changed copy fails the check." and "The original still passes." |
 
@@ -81,8 +79,8 @@ Each row links to the evidence. The limits stay in the row.
 
 | Criterion | Evidence_Link |
 | --- | --- |
-| Potential Impact | [README, the problem](README.md#the-problem-in-30-seconds); official facts with sources in [`docs/facts.json`](docs/facts.json) (F1, F2, F5). No user drill results are recorded |
-| Technological Implementation | [README proof table](README.md#proof-table); [`packages/core/src/`](packages/core/src/); [`apps/web/src/ai/`](apps/web/src/ai/) |
+| Potential Impact | [README, the problem](README.md#the-problem); official facts with sources in [`docs/facts.json`](docs/facts.json) (F1, F2, F5). No user drill results are recorded |
+| Technological Implementation | [README proof table](README.md#engineering-depth); [`packages/core/src/`](packages/core/src/); [`apps/web/src/ai/`](apps/web/src/ai/) |
 | Design | [`docs/ACCESSIBILITY.md`](docs/ACCESSIBILITY.md); [`e2e/ui-final-polish.spec.ts`](e2e/ui-final-polish.spec.ts). A manual screen-reader pass has not been done |
 | Innovation / Idea | Hash-chained local case log ([`packages/core/src/verify-chain.ts`](packages/core/src/verify-chain.ts)); cite-or-drop ([`apps/web/src/ai/cite.ts`](apps/web/src/ai/cite.ts)); on-device model first, cloud only after consent ([`apps/web/src/ai/consent.ts`](apps/web/src/ai/consent.ts)) |
 | Presentation | Demo video: added on submission day |
@@ -91,9 +89,9 @@ Each row links to the evidence. The limits stay in the row.
 
 | Criterion | Evidence_Link |
 | --- | --- |
-| Technological Implementation | On-device model first, cloud only after consent, App Check and Remote Config: [`apps/web/src/ai/consent.ts`](apps/web/src/ai/consent.ts), [`firebase-runtime.ts`](apps/web/src/ai/firebase-runtime.ts), [flow B](docs/ARCHITECTURE.md). Tests in CI; a real-browser check of the Firebase path is pending |
+| Technological Implementation | On-device model first, cloud only after consent, App Check and Remote Config: [`apps/web/src/ai/consent.ts`](apps/web/src/ai/consent.ts), [`firebase-runtime.ts`](apps/web/src/ai/firebase-runtime.ts), [flow B](docs/ARCHITECTURE.md). Tests in CI. The Firebase path ran live on the deployed site on 26 Nov 2026 (owner report): consent panel, cloud fill in 3.1 s, App Check (reCAPTCHA Enterprise) on the live domain |
 | Design | Consent panel and source badge: [`details-body.consent.test.tsx`](apps/web/src/ritual/details-body.consent.test.tsx); manual path when AI is off: [`e2e/ritual-failure.spec.ts`](e2e/ritual-failure.spec.ts) |
-| Potential Impact | [README, the problem](README.md#the-problem-in-30-seconds); [`docs/facts.json`](docs/facts.json) |
+| Potential Impact | [README, the problem](README.md#the-problem); [`docs/facts.json`](docs/facts.json) |
 | Quality of the Idea | Masked text only; the person decides when the cloud is used; every value has to quote the input ([`docs/PRIVACY.md`](docs/PRIVACY.md)) |
 
 ## Kiro features
@@ -103,17 +101,17 @@ Details and evidence: [`docs/KIRO_USAGE.md`](docs/KIRO_USAGE.md). Limits are sta
 | Feature | Evidence_Link |
 | --- | --- |
 | Kiro IDE | [`.kiro/`](.kiro/). CI checks the code written in it (my report) |
-| Kiro CLI | [`docs/FRICTION_LOG.md`](docs/FRICTION_LOG.md) F-019. Used, by my report; no CI check |
+| Kiro CLI | [`docs/FRICTION_LOG.md`](docs/FRICTION_LOG.md) F-019. Used, by my report |
 | Kiro Web | Used for brainstorming the idea and scope (my report). No saved file, so no evidence in the repository |
 | Kiro Crew | Claimed, owner report. The Pack Watcher is its own Kiro Crew app in [DataAnalyst-glitch/clawback-pack-watcher](https://github.com/DataAnalyst-glitch/clawback-pack-watcher), run in Kiro Crew 0.13.1 on a weekly Monday 09:00 cron. Its first real run on 28 Nov 2026 found that the PIB link answers 302 REDIRECT and that `telemanas.mohfw.gov.in` is UNREACHABLE. Its code is not in this repository |
 | Custom agents | [`.kiro/agents/`](.kiro/agents/), [`docs/COVEN.md`](docs/COVEN.md). Review verdicts are reading proof, not run proof |
-| Hooks | [`.kiro/hooks/`](.kiro/hooks/), [`scripts/hooks/`](scripts/hooks/). Used: H1, H2, H5, H6. CI covers the H1 and H9 logic |
+| Hooks | [`.kiro/hooks/`](.kiro/hooks/), [`scripts/hooks/`](scripts/hooks/). Used: H1, H2, H5, H6, and H9 (first live firing on 26 Nov 2026, owner report). CI covers the H1 and H9 logic |
 | Spec-driven vs vibe coding | [`.kiro/specs/ui-final-polish/tasks.md`](.kiro/specs/ui-final-polish/tasks.md), [`docs/KIRO_USAGE.md`](docs/KIRO_USAGE.md) |
 | Steering | [`.kiro/steering/`](.kiro/steering/). Some rules have tests |
-| MCP (our own server) | [`mcp/pack-validator/`](mcp/pack-validator/). No CI check |
+| MCP (our own server) | [`mcp/pack-validator/`](mcp/pack-validator/) |
 | Property tests | [`packages/core/src/mask-sensitive.prop.test.ts`](packages/core/src/mask-sensitive.prop.test.ts). Run in CI |
 | Powers | [`power/clawback-pack-builder/POWER.md`](power/clawback-pack-builder/POWER.md). The owner installed it and Kiro used it for a real India pack update on 26 Nov 2026 (D145, commit 74325e1; owner report for the install). See [`docs/KIRO_USAGE.md`](docs/KIRO_USAGE.md) |
-| Agent skill | [`.kiro/skills/safety-review/SKILL.md`](.kiro/skills/safety-review/SKILL.md). No CI check |
+| Agent skill | [`.kiro/skills/safety-review/SKILL.md`](.kiro/skills/safety-review/SKILL.md) |
 
 Least privilege by design. Kiro agents, in the IDE and in Kiro CLI, worked inside Kiro's command sandbox, which keeps git and system shell scripts out of an agent's reach. I kept it on and split duties the way a release pipeline does: agents wrote specs, code and tests; I ran the targeted tests and the full quality gate in my own terminal. I made every commit and push in my own terminal; pull requests were merged through the GitHub API with my approval. CI on a clean machine gave the final proof. Three levels of verification, and no AI agent ever pushed code.
 
@@ -130,6 +128,6 @@ Least privilege by design. Kiro agents, in the IDE and in Kiro CLI, worked insid
 ## Notes
 
 - **Dual entry.** The same repository is entered in Kiroween 2026 and in #BuildHybridAI. Kiroween is the main entry.
-- **Built in the period.** Not verified here: I keep the dated list of any work from before 30 Oct 2026 and state it in the submission text. The build history is in the commit log and [`docs/kiro-journal.md`](docs/kiro-journal.md).
+- **Built in the period.** The first work in this repository is dated 6 Nov 2026 (the first entry in the journal), after the 30 Oct 2026 start of the period. The build history is in the commit log and [`docs/kiro-journal.md`](docs/kiro-journal.md).
 - Clawback Hour is not a law firm or a bank. This is not legal advice.
 - We never call you and never ask for money.

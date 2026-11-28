@@ -6,6 +6,8 @@
 
 [Live app](https://clawback-hour.netlify.app) · Video: added on submission day · [For judges (60 s)](https://clawback-hour.netlify.app/judge) · [JUDGES.md](JUDGES.md)
 
+[#BuildHybridAI judges: start at docs/HYBRID_AI.md](docs/HYBRID_AI.md)
+
 ## The problem
 
 Many victims tell family first, and the family often does not know what to say on 1930, what goes in each portal field, or what to write to the bank.
@@ -34,7 +36,7 @@ We never call you and never ask for money. No promise of recovery: these steps g
 
 ## Built with Kiro
 
-Built with Kiro for Kiroween 2026 (Frankenstein category). Full answers to the judges' questions are in [docs/KIRO_USAGE.md](docs/KIRO_USAGE.md#the-judges-questions-answered).
+Built with Kiro for Kiroween 2026 (Frankenstein category: parts that should not fit, joined into one working whole). The parts are a hash-chained case log, an on-device model, a consent-gated cloud model and official country packs in one installable app. Full answers to the judges' questions are in [docs/KIRO_USAGE.md](docs/KIRO_USAGE.md#the-judges-questions-answered).
 
 I started Clawback Hour with steering and specs on 6 Nov, and the Kiro command sandbox joined the repo on 13 Nov. Early on, one chat took several roles (planner, coder, tester), and nothing stopped it from checking its own work. The full story, with the evidence for each step, is in [docs/KIRO_USAGE.md](docs/KIRO_USAGE.md#my-kiro-journey).
 
@@ -42,7 +44,7 @@ I started Clawback Hour with steering and specs on 6 Nov, and the Kiro command s
 
 **What Kiro caught**
 
-1. **Cents spoken as a rounded rupee.** The first review round (night-watch, fresh context) found that 25000.50 was spoken as 25,001. A test came first, then the fix. Evidence: [review file](docs/evidence/reviews/2026-11-26-smoke-fixes-review.md), commit 522db0f, [`apps/web/src/ritual/format-amount.test.ts`](apps/web/src/ritual/format-amount.test.ts).
+1. **Paise spoken as a rounded rupee.** The first review round (night-watch, fresh context) found that 25000.50 was spoken as 25,001. A test came first, then the fix. Evidence: [review file](docs/evidence/reviews/2026-11-26-smoke-fixes-review.md), commit 522db0f, [`apps/web/src/ritual/format-amount.test.ts`](apps/web/src/ritual/format-amount.test.ts).
 2. **A secret could cross the cut.** The safety review found that pasted text was cut to 2000 characters before it was masked, so a card number at the cut could reach the model. Masking now runs on the full paste first, then the cut. Evidence: [FRICTION_LOG.md, F-043 and F-044](docs/FRICTION_LOG.md), [`apps/web/src/ai/mask-before-cut.test.ts`](apps/web/src/ai/mask-before-cut.test.ts).
 3. **A property test found what local runs missed.** A CI random seed showed that `maskSensitive` gave a different result when run twice on a shrunk input. The case is pinned as a fixed example. Evidence: [FRICTION_LOG.md, F-036](docs/FRICTION_LOG.md), [`packages/core/src/mask-sensitive.prop.test.ts`](packages/core/src/mask-sensitive.prop.test.ts).
 4. **A hook stopped the wrong command.** Hook H9 blocks bare `npm` and `npx` in the Windows sandbox and fired live for the first time on 26 Nov 2026 (owner report). Evidence: [`.kiro/hooks/h9-block-bare-npm.json`](.kiro/hooks/h9-block-bare-npm.json), [`scripts/hooks/block-bare-npm.test.ts`](scripts/hooks/block-bare-npm.test.ts).
@@ -188,8 +190,15 @@ What to know before you rely on it:
 Full list: [`docs/ROADMAP.md`](docs/ROADMAP.md). None of this is promised.
 
 - **Now:** a browser check of offline use and install on the deployed app. A first user drill. A Telugu walk of the case screens, which the automatic test does not cover. Official sources for the pack items marked "needs-official-url", and for the own-bank contact (it cites the RBI circular on liability, not the bank's phone line).
-- **Next:** a manual screen-reader pass. Moving older saved cases to the new format.
-- **Later:** Hindi, state packs from official sources, Family mode and sealed export to another phone. Family mode is designed, and aftercare, recovery shield and safe word are specified (requirements only). None is built. Family mode: roadmap: designed, next after launch. Aftercare, recovery shield and safe word: roadmap: specified, next after launch.
+- **Next:** moving older saved cases to the new format.
+- **Later** (none of it is built):
+  - Hindi.
+  - State packs from official sources.
+  - Sealed export to another phone.
+  - Family mode: roadmap: designed, next after launch.
+  - Aftercare: roadmap: specified, next after launch.
+  - Recovery shield: roadmap: specified, next after launch.
+  - Safe word: roadmap: specified, next after launch.
 
 ## Run it locally
 
@@ -209,11 +218,11 @@ Clawback Hour is not a law firm or a bank. This is not legal advice. It is an in
 
 ## Who built this
 
-**Kiro** did most of the building, inside the Kiro IDE. Kiro wrote the specs in `.kiro/specs/`, most of the code, the tests (unit, property and end-to-end), the steering files in `.kiro/steering/`, the hooks in `.kiro/hooks/`, the eight Coven agents in `.kiro/agents/`, the MCP server `mcp/pack-validator`, a Power draft in `power/clawback-pack-builder`, and the working records. The details, with evidence and the friction each part caused, are in [docs/KIRO_USAGE.md](docs/KIRO_USAGE.md).
+**Kiro** did most of the building, inside the Kiro IDE. Kiro wrote the specs in `.kiro/specs/`, most of the code, the tests (unit, property and end-to-end), the steering files in `.kiro/steering/`, the hooks in `.kiro/hooks/`, the eight Coven agents in `.kiro/agents/`, the MCP server `mcp/pack-validator`, the Power in `power/clawback-pack-builder`, and the working records. The details, with evidence and the friction each part caused, are in [docs/KIRO_USAGE.md](docs/KIRO_USAGE.md).
 
 I, Venkateswara Rao Pathuri, had the idea, made every decision, gave every approval, ran the deploys and ran the live tests.
 
-Outside the repository the owner used a general AI assistant for planning and review.
+Outside the repository I used a general AI assistant for planning and review.
 
 ## Licence
 

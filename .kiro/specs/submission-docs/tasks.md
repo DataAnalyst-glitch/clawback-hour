@@ -189,6 +189,50 @@ Task notes for every task in this phase (carry them into each task you start):
   - [x] 20.3 List the Kiroween evidence this phase produced, with file paths, and print the full Undo_Block. STOP. The Owner runs the Check, commits and pushes. No agent runs git.
     - _Requirements: 11.6, 15.1 to 15.6_
 
+## Phase 4: Review fixes (owner review of branch docs/presentation-pass)
+
+Docs only, plus one test file. Nothing in this phase is called passing until the Owner runs the Verify commands and pastes the output. Agents run no git, no `npm.cmd run check`, no test. Every task here is "implemented, awaiting owner check" until then.
+
+Task notes for every task in this phase (carry them into each task you start):
+- Edit with edit tools only. Run `lint_copy` on every edited public text. No git.
+- Never hide a real limit. Never invent text: where a source is missing, ask the Owner.
+- Tasks 21.x edit `README.md` only and run in sequence. Tasks 22.x edit `JUDGES.md` only and run in sequence. Tasks 23.1 and 23.2 touch separate files.
+- Task 24 is written after tasks 21 and 22 are done, so the anchors it checks are already fixed.
+
+- [x] 21. README review fixes (all `README.md` only, in sequence)
+  - [x] 21.1 Restore the Frankenstein-category reason line. Look for the earlier text in `docs/DECISIONS.md`, `JUDGES.md` and earlier README text kept in `docs/`. If no source text exists, ask the Owner; do not invent it. Under the top links add the line "#BuildHybridAI judges: start at docs/HYBRID_AI.md" as a link to `docs/HYBRID_AI.md`.
+    - _Requirements: 15.1, 15.2_
+  - [x] 21.2 Wording: "Cents" becomes "Paise" where it names the unit; "a Power draft" becomes "the Power"; the chat-tool sentence becomes "Outside the repository I used a general AI assistant for planning and review." (first person).
+    - _Requirements: 15.3_
+  - [x] 21.3 Drop the duplicate screen-reader line. Tidy Roadmap "Later".
+    - _Requirements: 15.1, 15.3_
+
+- [x] 22. JUDGES.md review fixes (all `JUDGES.md` only, in sequence)
+  - [x] 22.1 Fix the two broken README anchors so they match real README headings.
+    - _Requirements: 15.1, 15.5_
+  - [x] 22.2 Remove the recovery-shield row (not built) and the unverified account-field row from the test-data table.
+    - _Requirements: 15.3, 15.5_
+  - [x] 22.3 The Firebase path ran live on 26 Nov (journal day summary): drop "pending" for it. The Hooks row adds H9 (26 Nov). Drop the "No CI check" notes. "Built in the period": first work 6 Nov 2026, after the 30 Oct start.
+    - _Requirements: 15.4, 15.5_
+
+- [x] 23. Docs review fixes (separate files)
+  - [x] 23.1 `docs/HYBRID_AI.md`: move the Live evidence section right after the 60-second path. Drop the Pack Watcher row.
+    - _Requirements: 15.1, 15.4_
+  - [x] 23.2 `docs/KIRO_USAGE.md`: add a blank line and a heading between the "My Kiro journey" section and the safety-harness paragraph.
+    - _Requirements: 15.1_
+
+- [x] 24. Anchor guard test (after tasks 21 and 22)
+  - [x] 24.1 `web-weaver`: new `apps/web/src/doc-anchors.test.ts`, beside `apps/web/src/readme-known-limits.test.ts`, the existing README guard. It asserts that every `#anchor` link in `README.md` and `JUDGES.md` matches a real heading slug (GitHub slug rules) in the target file. The test name carries "submission-docs R15.1". Include a fixed examples list (past broken anchors) and no weakened assertions. Mark "awaiting owner run". Owner runs `npx.cmd vitest run apps/web/src/doc-anchors.test.ts`; it should pass once tasks 21 and 22 are done.
+    - _Requirements: 15.1, 15.5_
+
+- [x] 25. Final check and stop
+  - [x] 25.1 Give the Owner the exact commands and wait for pasted output: `npx.cmd vitest run scripts`, `npx.cmd vitest run apps/web/src/doc-anchors.test.ts`, then `$env:CLAWBACK_HYGIENE_NO_GIT='1'; npm.cmd run check`. Mark every Phase 4 task "implemented, awaiting owner check" until the output is pasted.
+    - _Requirements: 15.1 to 15.6, 1.4_
+  - [x] 25.2 Add one line to `docs/kiro-journal.md` with the date, the task range 21 to 25, the Est. Credits Used value or "pending", and a "Model: ..." field as the `model-log` rule requires.
+    - _Requirements: 15.4_
+  - [x] 25.3 List the Kiroween evidence this phase produced, with file paths, and print the full Undo_Block. STOP. The Owner runs the Check, commits and pushes. No agent runs git.
+    - _Requirements: 11.6, 15.1 to 15.6_
+
 ## Task Dependency Graph
 
 ```json
@@ -214,7 +258,14 @@ Task notes for every task in this phase (carry them into each task you start):
     { "id": 17, "tasks": ["19.4"] },
     { "id": 18, "tasks": ["20.1"] },
     { "id": 19, "tasks": ["20.2"] },
-    { "id": 20, "tasks": ["20.3"] }
+    { "id": 20, "tasks": ["20.3"] },
+    { "id": 21, "tasks": ["21.1", "22.1", "23.1", "23.2"] },
+    { "id": 22, "tasks": ["21.2", "22.2"] },
+    { "id": 23, "tasks": ["21.3", "22.3"] },
+    { "id": 24, "tasks": ["24.1"] },
+    { "id": 25, "tasks": ["25.1"] },
+    { "id": 26, "tasks": ["25.2"] },
+    { "id": 27, "tasks": ["25.3"] }
   ]
 }
 ```
