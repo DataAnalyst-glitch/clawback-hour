@@ -33,6 +33,7 @@ Each row is one dated report from the Owner, who ran the check by hand. Each is 
 | Owner report | 28 Nov 2026 | Offline readiness in real Chrome: service worker active, 26 precached files covering every page asset, a `tel:1930` link | Found as listed. The airplane-mode check is **not yet done** |
 | Owner report | 28 Nov 2026 | The live site served `index-Rxi1YLTI.js`. A reload moved an old bundle to the new one | The update path worked |
 | Owner report | 28 Nov 2026 | An injected Netlify script on the page, in real Chrome | The Trusted Types CSP blocked it |
+| Owner report | 29 Nov 2026 | Cloud answer on the live site, with the Network tab open in Edge DevTools | One request after the tap, with masked text. The app showed "Filled by cloud AI (masked text) in 2.3 s". Details in "What left the device" |
 | Owner report | 28 Nov 2026 | CI run 46165256364 on PR #74 | 3307 tests in 269 files and 174 e2e tests passed. Entry JavaScript 80.40 kB gzip. Budgets PASS. No Lighthouse score is claimed |
 
 ## How one request flows
@@ -81,6 +82,22 @@ sequenceDiagram
 | AI off, slow or wrong: manual path | [`ai-ports.ts`](../apps/web/src/ritual/ai-ports.ts) (`createUnavailablePort`, drill ports). Time limit 8 s in [`firebase-runtime.ts`](../apps/web/src/ai/firebase-runtime.ts). E2E: [`e2e/ritual-failure.spec.ts`](../e2e/ritual-failure.spec.ts) | Open `/?drill=ai-down` (AI returns an invalid answer) or `/?drill=slow` (AI never answers). The fields stay editable and the 1930 button stays on screen. Owner report: `/?drill=ai-down` showed the manual path on the live site on 28 Nov 2026 | Verified in CI (e2e); live check done once for `ai-down` (owner report) |
 
 Failure codes and what each one does are in [`RELIABILITY.md`](RELIABILITY.md) (E-AI-NO-DEVICE, E-AI-INVALID, E-KILL-SWITCH). The diagram of the whole system is in [`ARCHITECTURE.md`](ARCHITECTURE.md), flow B.
+
+## What left the device
+
+Owner report, 29 Nov 2026. The owner watched the Network tab in Edge DevTools on the live site while using a made-up paste. Nothing here is a CI result, and Kiro did not see the traffic. No token and no request header is published here.
+
+| Moment | What the owner saw |
+| --- | --- |
+| Before the consent tap | No `generateContent` request had been sent |
+| After the tap on "Use cloud help for this message" | One POST to `firebasevertexai.googleapis.com`, path ending `/gemini-3.5-flash-lite:generateContent` |
+| What the request carried | The pasted text with the code masked: "... OTP 482913." went out as "... OTP ••••". The text was sent as data, not as instructions |
+| What the request asked for | A response schema with `additionalProperties` set to `false` |
+| What the app showed | "Filled by cloud AI (masked text) in 2.3 s" |
+
+What this shows: masking ran before the request, the request waited for the tap, and the model was asked for a closed JSON shape. What it does not show: how the provider handles the masked text afterwards (see [`PRIVACY.md`](PRIVACY.md)), or that every identifier format is caught (see Limits).
+
+The model name in the request is `gemini-3.5-flash-lite`, which is also the code default (`DEFAULT_MODEL_NAME` in [`firebase-runtime.ts`](../apps/web/src/ai/firebase-runtime.ts)). [`D100`](DECISIONS.md) (m) had named `gemini-3.8-flash`. [`D148`](DECISIONS.md) keeps `gemini-3.5-flash-lite` for the release because it was tested live (2.3 s on 29 Nov 2026), the Gemini API deprecations page lists no shutdown date for it, and Google lists it among the recommended current models (the last two are the owner's reading of Google's pages). No code or Remote Config change was made. The name can still be set in Remote Config (`ai_model_name`).
 
 ## Limits
 
