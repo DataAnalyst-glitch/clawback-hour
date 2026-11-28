@@ -2,7 +2,7 @@
 
 Clawback Hour guides a scam victim through the first hour after money leaves their account. Built with Kiro for Kiroween 2026 (Frankenstein) and also entered in #BuildHybridAI.
 
-Links: [README](README.md) · [Live app](https://clawback-hour.netlify.app) · Demo video: added on submission day · [Architecture](docs/ARCHITECTURE.md) · [How Kiro was used](docs/KIRO_USAGE.md) · [Accessibility](docs/ACCESSIBILITY.md) · [Privacy](docs/PRIVACY.md)
+Links: [README](README.md) · [Live app](https://clawback-hour.netlify.app) · Demo video: added on submission day · [Hybrid AI](docs/HYBRID_AI.md) · [Sample data](docs/SAMPLE_DATA.md) · [Architecture](docs/ARCHITECTURE.md) · [How Kiro was used](docs/KIRO_USAGE.md) · [Accessibility](docs/ACCESSIBILITY.md) · [Privacy](docs/PRIVACY.md)
 
 All data is fictional. No login and no key. Pick the path that fits your time.
 
@@ -43,9 +43,11 @@ What to look for:
 - A calm screen with one main button, and the 1930 call button on every screen.
 - Masking happens first. AI values have to quote your own text, or they are dropped. You confirm each one.
 - AI is optional. The device model runs first. The cloud is used only after you tap to allow it.
-- Telugu was first drafted with AI. I reviewed it as a native speaker on 22 Nov 2026. Offline use and install are tested in CI and pending a browser check.
+- Telugu was first drafted with AI. I reviewed it as a native speaker on 22 Nov 2026. Offline use and install are tested in CI. In real Chrome the service worker is active with 26 precached files covering every page asset (28 Nov 2026, owner report). The airplane-mode check is still open.
 
-CI: 3125 unit tests and 161 e2e tests passed on PR #62 (22 Nov 2026, my report).
+CI: [run 46165256364 on PR #74](https://github.com/DataAnalyst-glitch/clawback-hour/actions/runs/46165256364) passed 3307 tests in 269 files and 174 e2e tests. Entry JavaScript was 80.40 kB gzip and the budgets passed (28 Nov 2026, owner report). The live site served `index-Rxi1YLTI.js`, and a reload moved an old bundle to the new one. In real Chrome the Trusted Types CSP blocked an injected Netlify script.
+
+Still open: airplane-mode check, a manual screen-reader pass, the final `npm run judge-demo` run and the video link. No Lighthouse score is claimed.
 
 ## Kiroween rules and where to see them
 
@@ -89,7 +91,7 @@ Each row links to the evidence. The limits stay in the row.
 
 | Criterion | Evidence_Link |
 | --- | --- |
-| Technological Implementation | On-device model first, cloud only after consent, App Check and Remote Config: [`apps/web/src/ai/consent.ts`](apps/web/src/ai/consent.ts), [`firebase-runtime.ts`](apps/web/src/ai/firebase-runtime.ts), [flow B](docs/ARCHITECTURE.md). Tests in CI. The Firebase path ran live on the deployed site on 26 Nov 2026 (owner report): consent panel, cloud fill in 3.1 s, App Check (reCAPTCHA Enterprise) on the live domain |
+| Technological Implementation | On-device model first, cloud only after consent, App Check and Remote Config: [`apps/web/src/ai/consent.ts`](apps/web/src/ai/consent.ts), [`firebase-runtime.ts`](apps/web/src/ai/firebase-runtime.ts), [flow B](docs/ARCHITECTURE.md). Tests in CI. The Firebase path ran live on the deployed site on 26 Nov 2026 (owner report): consent panel, cloud fill in 3.1 s, App Check (reCAPTCHA Enterprise) on the live domain. On-device AI filled the fields in 17.1 s on 28 Nov 2026 (owner report; 14.7 to 17.7 s on 25 and 26 Nov). Goals, alternatives and the invariants: [`docs/HYBRID_AI.md`](docs/HYBRID_AI.md) |
 | Design | Consent panel and source badge: [`details-body.consent.test.tsx`](apps/web/src/ritual/details-body.consent.test.tsx); manual path when AI is off: [`e2e/ritual-failure.spec.ts`](e2e/ritual-failure.spec.ts) |
 | Potential Impact | [README, the problem](README.md#the-problem); [`docs/facts.json`](docs/facts.json) |
 | Quality of the Idea | Masked text only; the person decides when the cloud is used; every value has to quote the input ([`docs/PRIVACY.md`](docs/PRIVACY.md)) |
