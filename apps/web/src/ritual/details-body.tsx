@@ -12,6 +12,7 @@ import { useEffect, useRef, useState } from 'react';
 import { useAnnounce } from '../a11y/announcer';
 import { DETAIL_KEYS, type DetailKey } from './details';
 import { inputModeOf, referenceHint } from './field-input';
+import { formatRupees as inRupees } from './format-amount';
 import { paymentModeOf } from './session';
 import { errorMessageKey } from './error-text';
 import {
@@ -21,7 +22,7 @@ import {
   textForHelper,
   type ManualCode,
 } from './extraction-port';
-import { grantCloudConsent, portFor, type HelperAnswer } from './ai-ports';
+import { grantCloudConsent, portFor, warmHelper, type HelperAnswer } from './ai-ports';
 import { browserScheduler } from './scheduler';
 import type { ScreenProps } from './screen-props';
 
@@ -31,22 +32,38 @@ const BADGE_KEY: Readonly<Record<HelperAnswer['source'], string>> = {
   unknown: 'ritual.details.badge.unknown',
 };
 
+// D147 (28 Nov 2026): one decorative icon per source. Each icon is an SVG with no text, hidden from screen readers;
+// the translated sentence next to it carries the meaning.
+// A plain function, not a component, so the element tree the screen returns contains the icon itself.
+function badgeIcon(source: HelperAnswer['source']) {
+  const common = {
+    viewBox: '0 0 16 16',
+    width: 16,
+    height: 16,
+    fill: 'none',
+    stroke: 'currentColor',
+    strokeWidth: 1.5,
+    focusable: 'false',
+    'aria-hidden': true,
+  } as const;
+  return (
+    <span className="ai-badge-icon" data-icon={source} aria-hidden={true}>
+      <svg {...common}>
+        {source === 'device' && <rect x="4" y="1.5" width="8" height="13" rx="1.5" />}
+        {source === 'cloud' && (
+          <path d="M4.5 12.5h7a3 3 0 0 0 .4-5.97A4 4 0 0 0 4.3 6.3 2.8 2.8 0 0 0 4.5 12.5z" />
+        )}
+        {source === 'unknown' && <circle cx="8" cy="8" r="6" />}
+      </svg>
+    </span>
+  );
+}
+
 function seconds(latencyMs: number, locale: string): string {
   return new Intl.NumberFormat(`${locale}-IN`, {
     minimumFractionDigits: 1,
     maximumFractionDigits: 1,
   }).format(latencyMs / 1000);
-}
-
-/** The typed amount as rupees (for example ₹4,500), or null when the text is not a plain number. */
-function inRupees(value: string | undefined, locale: string): string | null {
-  const digits = (value ?? '').replaceAll(',', '').replaceAll(' ', '');
-  if (!/^\d{1,15}(\.\d{1,2})?$/.test(digits)) return null;
-  return new Intl.NumberFormat(`${locale}-IN`, {
-    style: 'currency',
-    currency: 'INR',
-    maximumFractionDigits: 0,
-  }).format(Number(digits));
 }
 
 export function DetailsBody(props: ScreenProps) {
@@ -65,6 +82,14 @@ export function DetailsBody(props: ScreenProps) {
   useEffect(() => {
     if (offer !== null) offerHeading.current?.focus();
   }, [offer]);
+
+  // smoke-fixes R1.1 to R1.4 (D144 a): warm the on-device model in the background; destroyed when the person leaves.
+  useEffect(() => {
+    const warm = warmHelper(typeof window === 'undefined' ? '' : window.location.search);
+    return () => {
+      warm.release();
+    };
+  }, []);
 
   const extract = async (source: string, agreed: boolean): Promise<void> => {
     setBusy(true);
@@ -159,6 +184,7 @@ export function DetailsBody(props: ScreenProps) {
             {t(cloudAgreed ? 'ritual.details.extracting' : 'ritual.details.extracting.device')}
           </p>
         )}
+        {busy && !cloudAgreed && <p role="status">{t('ritual.details.extracting.wait')}</p>}
         {manual !== null && <p role="status">{t(errorMessageKey(manual))}</p>}
         {declined && <p role="status">{t('ritual.details.manual')}</p>}
         {offer !== null && (
@@ -196,7 +222,12 @@ export function DetailsBody(props: ScreenProps) {
         )}
       </div>
       {badge !== null && (
-        <p className="hint" data-testid="ai-source">
+        <p
+          className={`hint ai-badge ai-badge-${badge.source}`}
+          data-testid="ai-source"
+          data-source={badge.source}
+        >
+          {badgeIcon(badge.source)}
           {t(BADGE_KEY[badge.source], { seconds: seconds(badge.latencyMs, locale) })}
         </p>
       )}

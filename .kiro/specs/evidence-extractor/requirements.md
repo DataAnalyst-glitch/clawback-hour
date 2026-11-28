@@ -323,8 +323,8 @@ Requirements:
 4. THE Content-Security-Policy `trusted-types` list SHALL hold no `*` and no `allow-duplicates`, and SHALL be
    exactly as R16.1 states: `clawback firebase-js-sdk-policy default goog#html`. Any further name needs the owner's
    written yes.
-5. WHERE the chosen option lets `createHTML` return a value, THE value SHALL be a constant string that holds no
-   character of the input, and THE option SHALL be the narrowest one the research supports.
+5. WHERE `createHTML` returns a value, THE value SHALL be a constant string, and a test SHALL call `createHTML` with two
+   different inputs and check that both results are the same string and that the string holds neither input.
 6. IF the research finds no narrow safe rule, THEN THE policy SHALL keep throwing (option A), THE port SHALL map
    the App Check failure to `E-KILL-SWITCH` and the manual path, and THE finding SHALL be recorded in
    `docs/FRICTION_LOG.md` and `docs/evidence/research/`.
@@ -481,6 +481,8 @@ Status: the time limits are in code and tests (`ON_DEVICE_EXTRACTION_TIMEOUT_MS`
 3. AN on-device answer that arrives before the 20 second limit SHALL be kept and shown as a proposal.
 4. WITH no answer, THE 20 second on-device limit SHALL end the wait with the manual-path code `E-AI-TIMEOUT`, and the manual fields SHALL stay visible and usable.
 5. WHILE the on-device path waits, THE screen SHALL show "Reading your message on this device." in `en`, and a Telugu line in `te` that differs from the English line. The Telugu wording is an AI draft for the owner's review.
+6. WHILE the on-device path waits, A second status line SHALL say "This can take up to 20 seconds. The 1930 button stays ready." in `en`, and a Telugu line in `te` that differs from the English line (AI draft for the owner's review). THE cloud path SHALL NOT show this line.
+7. WHEN a proposed answer is shown, THE details screen SHALL show the source as a visible badge with a decorative icon, using the keys `ritual.details.badge.device`, `ritual.details.badge.cloud` or `ritual.details.badge.unknown` with the measured seconds, and the badge SHALL carry the real `inferenceSource` value (device, cloud or unknown) in `data-source`. THE icon SHALL be hidden from screen readers (D147, 28 Nov 2026; tests `evidence-extractor R23.7`, task 5.6).
 
 ## Records and owner commands for Requirements 19 to 22
 

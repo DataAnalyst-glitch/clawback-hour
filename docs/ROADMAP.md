@@ -1,6 +1,6 @@
-# After the hackathon (parking lot)
+# Roadmap
 
-Ideas that arrive after the FINAL LOCK (D102) go here, not into the build.
+Ideas that arrive after the FINAL LOCK (D102) go here, not into the build. Nothing on this page is built, and none of it is promised. An item marked "roadmap: designed, next after launch" has a design in `.kiro/specs/` and no shipped code. An item marked "roadmap: specified, next after launch" has requirements only in `.kiro/specs/` and no shipped code.
 
 - (D91, not now) Visual regression tests, k6 load tests, chaos tooling, full SLO dashboards.
 - Grievance Redressal Module guide for people whose own account was frozen or lien-marked (a different user from the scam victim), from the D98 research.
@@ -35,15 +35,15 @@ Ideas that arrive after the FINAL LOCK (D102) go here, not into the build.
 
 The D115(b) list minus the two items D121 keeps (Reply Decoder D50 on-device, Incident Narrator D49 in the cloud on masked text). Not built and not claimed. The reason for each is the same D121 rule, with the extra point noted.
 - Scam Alert Cards (D87): no hackathon rule or video shot needs them; each card would also need its own official-source check.
-- Aftercare build (D98, D99): no rule or video shot needs it; D98 and D99 ship together or not at all.
+- Aftercare build (D98, D99), roadmap: specified, next after launch (spec: `.kiro/specs/aftercare/`): no rule or video shot needs it; D98 and D99 ship together or not at all.
 - Link and APK check (D77): no rule or video shot needs it.
 - Curated alert feed (D101): no rule or video shot needs it; it is first in the cut order of row 5.
 - Spirit Pages (low-bandwidth text pages): no rule or video shot needs them.
 - A6 card: no rule or video shot needs it.
 - Stitch View (one case shown five ways): no rule or video shot needs it.
-- Family mode (guardian link): no rule or video shot needs it.
-- Safe-word spec: no rule or video shot needs it.
-- Recovery-shield spec: no rule or video shot needs it.
+- Family mode (guardian link), roadmap: designed, next after launch (design: `.kiro/specs/golden-hour-ritual/design.md`): no rule or video shot needs it.
+- Safe-word, roadmap: specified, next after launch (spec: `.kiro/specs/safe-word/`): no rule or video shot needs it.
+- Recovery shield, roadmap: specified, next after launch (spec: `.kiro/specs/recovery-shield/`): no rule or video shot needs it.
 
 ## Known limitation (owner decision, 20 Nov 2026; D135)
 

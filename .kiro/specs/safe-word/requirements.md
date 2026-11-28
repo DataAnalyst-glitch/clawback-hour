@@ -1,5 +1,7 @@
 # Requirements Document: Family Safe Word
 
+Status (27 Nov 2026): not built; moved to docs/ROADMAP.md (D115).
+
 ## Introduction
 
 Voice-cloning makes "family emergency" calls convincing ("It's me, I've had an accident,

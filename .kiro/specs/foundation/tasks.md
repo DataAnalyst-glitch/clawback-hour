@@ -1,5 +1,7 @@
 # Implementation Plan: Foundation
 
+Status (27 Nov 2026): Open boxes were never ticked: a box is ticked only after an owner run, and none were back-filled. The shipped code is covered by CI on dev.
+
 ## How to run this plan
 
 - Branch: `kiro/foundation`. One task = one commit (or PR if the owner wants smaller PRs). Never push to `main`.

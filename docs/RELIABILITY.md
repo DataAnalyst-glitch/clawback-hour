@@ -32,6 +32,7 @@ Status words (truth pass, 22 Nov 2026):
 | Browser has no Web Audio (E-AUDIO-UNAVAILABLE) | The "Wax-crack sound" toggle is hidden; the crack line, the BROKEN stamp and the announcement still show | `canPlay` is false, so no context is created; `playWaxCrack` returns the code and logs nothing else | `apps/web/src/case/wax-crack.test.ts`, `apps/web/src/case/wax-crack.prop.test.ts`, `apps/web/src/case/seal-mark.test.tsx` | Implemented, awaiting owner check |
 | Web Audio throws while playing the wax-crack sound (E-AUDIO-FAILED) | Nothing extra; the crack line, the BROKEN stamp and the announcement stay | The port catches, returns the code only, never throws out; no raw error text is kept | `apps/web/src/case/wax-crack.test.ts`, `apps/web/src/case/wax-crack.prop.test.ts`, `apps/web/src/case/seal-screen.sound.test.tsx` | Implemented, awaiting owner check |
 | Case removal throws on Start a new case (E-STORAGE) | "Saving is limited here. Please keep this page open." | Resets the in-memory case anyway and shows the notice | `apps/web/src/ritual/case-store.prop.test.ts`, `apps/web/src/hero-app.reset.test.tsx` | Verified (CI) |
+| On-device warm-up cannot run or fails while the evidence step is open (E-AI-NO-DEVICE when the model is missing or not ready, E-AI-INVALID for any other error) | Nothing. The warm-up is silent; the first tap works as before | `createDeviceWarmer` returns the code, never throws, creates no session unless the model is "available", and destroys its session when the person leaves; it uses no network, Remote Config or App Check | `apps/web/src/ai/warm.test.ts`, `apps/web/src/ai/warm.prop.test.ts`, `apps/web/src/ritual/details-warm.test.tsx` | Implemented, awaiting owner check |
 
 ## Core error codes
 
@@ -50,3 +51,31 @@ Core returns these codes as `Result` errors and never throws for them. A code ca
 | E-SPEECH-NO-VOICE (UI state, no log line) | No local voice for the current language | `apps/web/src/read-aloud/pick-voice.prop.test.ts`, `speech-controller.test.ts` | Verified (CI) |
 | E-SHARE-FAILED (UI state, no log line) | Share sheet and copy both fail; the message stays on screen as text | `apps/web/src/help/share-adapter.test.ts` | Verified (CI) |
 | E-COPY-FAILED (UI state, no log line) | The clipboard is missing or refuses the write; the value stays on screen as text | `apps/web/src/case/copy-port.test.ts`, `copy-port.prop.test.ts`, `packet-screen.test.tsx` | Verified (CI) |
+
+## Service level objectives
+
+These are design targets for a static site with no backend of our own. There is no uptime dashboard (full SLO dashboards are on the roadmap, `docs/ROADMAP.md`). No live measurement backs the targets. Each one is backed by a test or a budget file that runs in the Check or in CI. Pass or fail of that file is the only evidence this page claims.
+
+| Objective | Target | Backed by (file exists) | Status |
+| --- | --- | --- | --- |
+| The 1930 helpline stays reachable with no network, no AI and no server | Always | `e2e/shell.spec.ts` (offline reload), `e2e/ritual-failure.spec.ts` | Tested in CI, pending browser check |
+| An AI failure never blocks the flow | The manual path opens on timeout, invalid output, rate limit or kill switch | `apps/web/src/ai/pipeline-port.test.ts`, `apps/web/src/ai/firebase-runtime-start.test.ts` | Verified (CI) |
+| The case is never lost | Autosave after each step; restore on reload | `apps/web/src/ritual/case-store.prop.test.ts`, `apps/web/src/hero-app.resume.test.tsx` | Verified (CI) |
+| Deadlines and seals are deterministic | Same log gives the same state; an edit breaks the seal | `packages/core/src/compute-deadline.prop.test.ts`, `packages/core/src/verify-chain.prop.test.ts`, `packages/core/src/case-machine.prop.test.ts` | Verified (CI) |
+| Initial JavaScript size | Under 200 KB gzipped (D88) | `.size-limit.mjs`, `scripts/initial-js.test.ts`, `scripts/budgets-parity.test.ts` | Budget enforced by script; real-browser load time Not verified |
+| First screen on slow 3G | Within 5 seconds (D88) | `lighthouserc.json`, `budgets.json` | Not verified (budgets only, no throttled hero e2e) |
+| Screens meet WCAG 2.2 AA in axe | No violation on the hero path | `e2e/hero-path.spec.ts`, `e2e/inclusive.spec.ts` (shared check in `e2e/fixtures.ts`) | Verified (CI) |
+| Site availability during judging | Owner alert, rollback per `RUNBOOK.md` | No test | Not verified |
+
+## Test pyramid
+
+Many fast tests at the bottom, few slow ones at the top. Counts are not stated here, so they cannot go stale. The Owner runs the Check and CI runs the full gate.
+
+| Layer | What it covers | Example files (each exists) | Runs in |
+| --- | --- | --- | --- |
+| Property tests (widest) | Rules in `packages/core` and `packages/packs`: chain, deadlines, state machine, pack validation | `packages/core/src/verify-chain.prop.test.ts`, `packages/core/src/case-machine.prop.test.ts`, `packages/packs/src/validate-pack.prop.test.ts`, `apps/web/src/ai/cite.prop.test.ts` | `npm.cmd run check` and CI |
+| Unit and component tests | Screens, ports, adapters, hygiene guards | `apps/web/src/ai/pipeline-port.test.ts`, `apps/web/src/hero-app.resume.test.tsx`, `apps/web/src/ritual/screens-hygiene.test.ts`, `apps/web/security-headers.test.ts`, `scripts/hygiene.test.ts` | `npm.cmd run check` and CI |
+| AI eval suite | Recorded AI calls replayed offline against the schema and the cite check | `apps/web/src/ai/evals/evals.test.ts`, `apps/web/src/ai/ai-hygiene.test.ts` | `npm.cmd run check` and CI |
+| End-to-end and accessibility (narrowest) | Real browser, 360 px wide: hero path, offline, failure drills, axe | `e2e/hero-path.spec.ts`, `e2e/ritual-failure.spec.ts`, `e2e/no-dead-ends.spec.ts`, `e2e/judge.spec.ts` | CI (`npm run check:ci`) |
+
+Gaps, stated plainly: there is no throttled slow-3G hero test, no recorded back-off test, and no manual site-down drill. The rows above that say "pending browser check" still need a real-browser run on the deployed site.

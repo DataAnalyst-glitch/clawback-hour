@@ -96,6 +96,45 @@ function modelFor(ai: AiModules, drill: Drill | null): ModelPort {
   return sharedFirebaseModel;
 }
 
+type WarmerModule = Pick<typeof import('../ai/warm-device'), 'createDeviceWarmer'>;
+
+/**
+ * smoke-fixes R1.1 to R1.6 (D144 a): warms the on-device model while the evidence step is open. It uses only the
+ * browser on-device API (no network, no Remote Config, no App Check). Nothing is awaited by the caller and nothing is
+ * shown; a failure only leaves the first tap on the usual path. With `?drill=` it does nothing. `release` destroys the
+ * session, also when the chunk or the session arrives after the person left.
+ */
+export function warmHelper(
+  search: string,
+  load: () => Promise<WarmerModule> = () => import('../ai/warm-device'),
+): { release(): void } {
+  if (parseDrill(search) !== null) return { release: () => undefined };
+  let released = false;
+  let release: () => void = () => undefined;
+  void load().then(
+    (module) => {
+      const warmer = module.createDeviceWarmer();
+      release = () => {
+        warmer.release();
+      };
+      if (released) {
+        warmer.release();
+        return;
+      }
+      void warmer.warm();
+    },
+    () => {
+      // The chunk did not load (for example offline before it was cached): no warm-up; the first tap is unchanged.
+    },
+  );
+  return {
+    release() {
+      released = true;
+      release();
+    },
+  };
+}
+
 /** Records the person's consent to cloud help for this page (D124, T-218). Loads the tiny consent module. */
 export async function grantCloudConsent(
   load: () => Promise<{ readonly recordCloudConsent: () => void }> = () => import('../ai/consent'),

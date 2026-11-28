@@ -764,3 +764,71 @@ describe('evidence-extractor R9.1: the consent panel is accessible', () => {
     expect(markup).toContain('&lt;');
   });
 });
+
+// ---- 8: the source badge is a visible badge with an icon (D147) ------------------------------------------------
+
+describe('evidence-extractor R23.7: the source badge is a visible badge with an icon (D147)', () => {
+  const SOURCES = ['device', 'cloud', 'unknown'] as const;
+
+  test.each(SOURCES)(
+    'evidence-extractor R23.7: %s: the badge has the ai-badge class, the real source value and one matching icon',
+    async (source) => {
+      sim.script = () => ({ kind: 'ok', source, latencyMs: 1000 });
+      mount('en');
+      await fillAndExtract(MESSAGE);
+      const badge = badgeElement();
+      expect(badge).toBeDefined();
+      expect(String(badge?.props['className'])).toContain('ai-badge');
+      expect(badge?.props['data-source']).toBe(source);
+      const icons = allElements(badge).filter(
+        (element) => element.props['data-icon'] !== undefined,
+      );
+      expect(icons).toHaveLength(1);
+      expect(icons[0]?.props['data-icon']).toBe(source);
+      expect(icons[0]?.props['aria-hidden']).toBe(true);
+      expect(textOf(icons[0])).toBe('');
+    },
+  );
+
+  test('evidence-extractor R23.7: the icon is decoration only; the badge text is unchanged', async () => {
+    sim.script = () => ({ kind: 'ok', source: 'cloud', latencyMs: 800 });
+    mount('en');
+    await fillAndExtract(MESSAGE);
+    expect(badgeText()).toBe('Filled by cloud AI (masked text) in 0.8 s');
+  });
+
+  test('evidence-extractor R23.7: te: the Telugu badge also carries the icon and the real source value', async () => {
+    sim.script = () => ({ kind: 'ok', source: 'device', latencyMs: 1234 });
+    mount('te');
+    await fillAndExtract(MESSAGE);
+    const badge = badgeElement();
+    expect(badge?.props['data-source']).toBe('device');
+    expect(allElements(badge).filter((e) => e.props['data-icon'] === 'device')).toHaveLength(1);
+  });
+
+  test('evidence-extractor R23.7: property: the icon and data-source always equal the answered source', async () => {
+    await fc.assert(
+      fc.asyncProperty(
+        fc.integer({ min: 0, max: 600_000 }),
+        fc.constantFrom('en', 'te'),
+        fc.constantFrom('device', 'cloud', 'unknown'),
+        async (latencyMs, locale, source) => {
+          sim.script = () => ({ kind: 'ok', source, latencyMs });
+          mount(locale);
+          await fillAndExtract(MESSAGE);
+          const badge = badgeElement();
+          expect(badge?.props['data-source']).toBe(source);
+          const icons = allElements(badge).filter(
+            (element) => element.props['data-icon'] !== undefined,
+          );
+          expect(icons.map((element) => element.props['data-icon'])).toEqual([source]);
+        },
+      ),
+      fcConfig(),
+    );
+  });
+});
+
+function badgeElement(): El | undefined {
+  return byType('p').find((p) => p.props['data-testid'] === 'ai-source');
+}

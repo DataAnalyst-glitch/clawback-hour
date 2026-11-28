@@ -98,7 +98,7 @@ test('hero-path R3.3 R3.4: a deadline with a verified URL carries it, a marked o
   expect(rows[0]?.sourceUrl).toBe(
     'https://www.rbi.org.in/Scripts/BS_ViewMasCirculardetails.aspx?id=11040',
   );
-  expect(rows[0]?.asOf).toBe('2017-07-06');
+  expect(rows[0]?.asOf).toBe('2026-11-26');
   expect(rows[1]?.sourceUrl).toBeNull();
   expect(rows[1]?.asOf).toBe('2026-11-15');
 });

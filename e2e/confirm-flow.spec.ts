@@ -15,6 +15,7 @@ const PAID = 'upi';
 const REFERENCE = '912345678901';
 const AMOUNT = '4500';
 const AMOUNT_TYPED_WRONG = '45000';
+const AMOUNT_IN_RUPEES = '\u20b94,500'; // smoke-fixes R2.1: AMOUNT as the call script says it
 // Values that fail their checks, so they stay unconfirmed (R3.1, R4.1). "XX-BAD-REF" is a synthetic
 // reference that the pack's format check rejects (assumed; the pack rule was not read).
 const AMOUNT_BAD = 'abc';
@@ -120,7 +121,8 @@ test.describe('Confirm flow: typed values reach the script and the packet', () =
     await expect(script).toBeVisible();
     const scriptBody = page.getByTestId('teleprompter');
     await expect(scriptBody).toContainText(REFERENCE);
-    await expect(scriptBody).toContainText(AMOUNT);
+    // smoke-fixes R2.1: the script now says the amount in rupees (the requirement changed; the value is the same).
+    await expect(scriptBody).toContainText(AMOUNT_IN_RUPEES);
     await finishToPacket(page);
     await expect(page.getByText(REFERENCE, { exact: true }).first()).toBeVisible();
     await expect(page.getByText(AMOUNT, { exact: true }).first()).toBeVisible();
@@ -164,7 +166,7 @@ test.describe('Confirm flow: typed values reach the script and the packet', () =
     await page.getByLabel(LABEL_AMOUNT, { exact: true }).fill(AMOUNT);
     await next(page);
     const script = page.getByTestId('teleprompter');
-    await expect(script).toContainText(AMOUNT);
+    await expect(script).toContainText(AMOUNT_IN_RUPEES);
     await expect(script).not.toContainText(AMOUNT_TYPED_WRONG);
     await finishToPacket(page);
     await expect(page.getByText(AMOUNT, { exact: true }).first()).toBeVisible();

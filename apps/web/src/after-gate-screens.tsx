@@ -7,11 +7,14 @@
 import type { ComponentProps } from 'react';
 import { CaseCard, incidentDateOf } from './case/case-card';
 import { copyToBrowserClipboard } from './case/copy-port';
+import { incidentDescription } from './case/incident-description';
 import { packetRows } from './case/packet-rows';
 import { PacketScreen } from './case/packet-screen';
 import { SealScreen } from './case/seal-screen';
 import { sealView } from './case/seal-view';
 import { runTamperDemo, type TamperDemo } from './case/tamper-copy';
+import { CATALOGS } from './i18n/catalogs';
+import type { AppLocale } from './i18n/translate';
 import { pauseVerdict, type PauseVerdict } from './gate/pause-check';
 import { PauseCheck } from './gate/pause-check-screen';
 
@@ -30,15 +33,19 @@ export function CardRoute({
 export function PacketRoute({
   details,
   ackRef,
+  locale,
   onCopied,
   ...props
 }: Omit<ComponentProps<typeof PacketScreen>, 'rows' | 'onCopy'> & {
   readonly details: Parameters<typeof packetRows>[1];
   readonly ackRef: Parameters<typeof packetRows>[2];
+  /** The language, for the "Incident description" sentences (smoke-fixes R3.1). */
+  readonly locale: AppLocale;
   /** Called after a copy: the field that was copied, or the field that failed. */
   readonly onCopied: (copied: string | null, failed: string | null) => void;
 }) {
-  const rows = packetRows(props.pack, details, ackRef);
+  const description = incidentDescription({ catalog: CATALOGS[locale], locale, details });
+  const rows = packetRows(props.pack, details, ackRef, { description });
   return (
     <PacketScreen
       {...props}

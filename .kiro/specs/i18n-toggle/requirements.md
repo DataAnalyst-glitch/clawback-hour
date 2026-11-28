@@ -1,5 +1,7 @@
 # Requirements Document: Language Toggle (English / Telugu / Hindi)
 
+Status (27 Nov 2026): English and Telugu shipped through later specs; Hindi is later (D8). Not tracked task by task.
+
 ## Introduction
 
 Many victims think and speak in Telugu or Hindi, while official instructions are mostly
@@ -72,14 +74,16 @@ not just buttons.
 
 1. THE SYSTEM SHALL format money per country and locale: ₹ with lakh grouping in India,
    $ in the US, £ in the UK.
-2. THE SYSTEM SHALL format dates and times with the locale's conventions.
+2. THE SYSTEM SHALL format every date and time with the `Intl` formatter of the active
+   locale (en-IN, te-IN, hi-IN, en-US or en-GB), so that for a fixed timestamp the output
+   equals `Intl.DateTimeFormat` for that locale.
 
 ### Requirement 7: Mixed-language input (M7.7)
 
 #### Acceptance Criteria
 
-1. WHEN input mixes Telugu or Hindi with English words THEN THE SYSTEM SHALL still extract
-   fields from it.
+1. WHEN input mixes Telugu or Hindi with English words THEN THE SYSTEM SHALL return every
+   field value that appears verbatim in the input, unchanged.
 
 ### Requirement 8: Completeness gate (M7.8)
 

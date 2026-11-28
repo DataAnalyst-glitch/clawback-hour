@@ -1,5 +1,7 @@
 # Requirements Document: Recovery-Scam Shield
 
+Status (27 Nov 2026): not built; moved to docs/ROADMAP.md (D115).
+
 ## Introduction
 
 People who just lost money are prime targets for a second scam: fake "recovery agents",

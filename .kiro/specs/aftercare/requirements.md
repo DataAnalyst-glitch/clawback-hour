@@ -1,5 +1,7 @@
 # Requirements Document: Aftercare
 
+Status (27 Nov 2026): not built; moved to docs/ROADMAP.md (D115).
+
 ## Introduction
 
 After the golden hour, many victims abandon the follow-up: the full online complaint, the

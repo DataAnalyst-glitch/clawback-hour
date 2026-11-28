@@ -4,11 +4,11 @@
     "country": "IN",
     "version": "0.2.0-draft",
     "status": "ready",
-    "lastVerified": "2026-11-06",
+    "lastVerified": "2026-11-26",
     "locales": ["en", "te", "hi"],
     "helplineContact": "helpline-1930",
     "utcOffsetMinutes": 330,
-    "note": "DRAFT: re-verify every value on the official source before the demo. The time zone offset is approximate."
+    "note": "Sources with an official URL re-checked on 2026-11-26. Steps marked needs-official-url are guidance without an official page. The time zone offset is approximate."
   },
   "steps": [
     {
@@ -31,7 +31,7 @@
       "critical": true,
       "requires": ["evidence"],
       "contactRef": "helpline-1930",
-      "source": { "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2226441", "asOf": "2026-02-11" }
+      "source": { "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2226441", "asOf": "2026-11-26" }
     },
     {
       "id": "save-ack",
@@ -46,7 +46,7 @@
       "critical": true,
       "requires": ["save-ack"],
       "contactRef": "own-bank",
-      "source": { "url": "https://www.rbi.org.in/Scripts/BS_ViewMasCirculardetails.aspx?id=11040", "asOf": "2017-07-06" }
+      "source": { "url": "https://www.rbi.org.in/Scripts/BS_ViewMasCirculardetails.aspx?id=11040", "asOf": "2026-11-26" }
     },
     {
       "id": "portal-complaint",
@@ -54,7 +54,7 @@
       "critical": false,
       "requires": ["save-ack"],
       "contactRef": "ncrp-portal",
-      "source": { "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2226441", "asOf": "2026-02-11" }
+      "source": { "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2226441", "asOf": "2026-11-26" }
     }
   ],
   "contacts": [
@@ -64,7 +64,7 @@
       "value": "1930",
       "type": "phone",
       "purposeKey": "contact.helpline1930.purpose",
-      "source": { "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2226441", "asOf": "2026-02-11" }
+      "source": { "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2226441", "asOf": "2026-11-26" }
     },
     {
       "id": "ncrp-portal",
@@ -72,7 +72,7 @@
       "value": "https://cybercrime.gov.in",
       "type": "url",
       "purposeKey": "contact.ncrp.purpose",
-      "source": { "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2226441", "asOf": "2026-02-11" }
+      "source": { "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2226441", "asOf": "2026-11-26" }
     },
     {
       "id": "own-bank",
@@ -80,7 +80,7 @@
       "value": "Use the number printed on your card or in your bank's official app",
       "type": "instruction",
       "purposeKey": "contact.ownBank.purpose",
-      "source": { "url": "https://www.rbi.org.in/Scripts/BS_ViewMasCirculardetails.aspx?id=11040", "asOf": "2017-07-06" }
+      "source": { "url": "https://www.rbi.org.in/Scripts/BS_ViewMasCirculardetails.aspx?id=11040", "asOf": "2026-11-26" }
     },
     {
       "id": "chakshu",
@@ -88,15 +88,15 @@
       "value": "https://sancharsaathi.gov.in",
       "type": "url",
       "purposeKey": "contact.chakshu.purpose",
-      "source": { "url": "https://www.sancharsaathi.gov.in/", "asOf": "2026-11-13" }
+      "source": { "url": "https://www.sancharsaathi.gov.in/", "asOf": "2026-11-26" }
     },
     {
       "id": "upi-dispute",
       "name": "UPI dispute redressal (NPCI)",
-      "value": "https://www.npci.org.in/what-we-do/upi/dispute-redressal-mechanism",
+      "value": "https://www.npci.org.in/product/myupi.html",
       "type": "url",
       "purposeKey": "contact.upiDispute.purpose",
-      "source": { "url": "https://www.npci.org.in/what-we-do/upi/dispute-redressal-mechanism", "asOf": "2026-11-13" }
+      "source": { "url": "https://www.npci.org.in/product/myupi.html", "asOf": "2026-11-26" }
     },
     {
       "id": "tele-manas",
@@ -104,7 +104,7 @@
       "value": "14416",
       "type": "phone",
       "purposeKey": "contact.teleManas.purpose",
-      "source": { "url": "https://telemanas.mohfw.gov.in/home", "asOf": "2026-11-13" }
+      "source": { "url": "https://telemanas.mohfw.gov.in/home", "asOf": "2026-11-26" }
     }
   ],
   "deadlines": [
@@ -113,7 +113,7 @@
       "rule": { "workingDays": 3 },
       "anchor": "bank-notice",
       "messageKey": "deadline.bankZeroLiability",
-      "source": { "url": "https://www.rbi.org.in/Scripts/BS_ViewMasCirculardetails.aspx?id=11040", "asOf": "2017-07-06" }
+      "source": { "url": "https://www.rbi.org.in/Scripts/BS_ViewMasCirculardetails.aspx?id=11040", "asOf": "2026-11-26" }
     },
     {
       "id": "report-1930",
@@ -164,7 +164,7 @@
     {
       "id": "courier-parcel",
       "redFlags": {
-        "en": ["parcel", "courier", "drugs found", "customs", "FedEx", "illegal items"],
+        "en": ["parcel", "courier", "drugs found", "customs", "a courier company", "illegal items"],
         "te": ["పార్సెల్", "కొరియర్", "డ్రగ్స్", "కస్టమ్స్"],
         "hi": ["पार्सल", "कूरियर", "ड्रग्स", "कस्टम्स"]
       },
