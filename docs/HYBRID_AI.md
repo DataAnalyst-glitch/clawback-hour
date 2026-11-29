@@ -2,7 +2,7 @@
 
 Clawback Hour uses AI to suggest the fields of a pasted scam message. It runs on the device first. A cloud model is used only after the person taps to allow it, and it sees only masked text. Every AI value has to quote the person's own text, and the person confirms each value. If AI is off, slow or wrong, the person fills the fields by hand.
 
-Why hybrid: bank details stay on the device, the helper works with weak or no network, and the cloud sees only masked text after consent ([`DECISIONS.md`](DECISIONS.md), D100 and D124).
+Why hybrid: the full message stays on the device; the cloud sees only masked text, after consent, the helper works with weak or no network, and the cloud sees only masked text after consent ([`DECISIONS.md`](DECISIONS.md), D100 and D124).
 
 This page stands on its own. You do not need the README to follow it.
 
@@ -111,7 +111,7 @@ The safety rules behind this are in [`PRIVACY.md`](PRIVACY.md) and [`SECURITY.md
 
 Each goal names the decision or ADR it comes from.
 
-- Bank details stay on the device, the helper works with weak or no network, and the cloud sees only masked text after consent ([D124](DECISIONS.md) (a)).
+- The full message stays on the device; the cloud sees only masked text, after consent. The helper works with weak or no network, and the cloud sees only masked text after consent ([D124](DECISIONS.md) (a)).
 - AI proposes, rules decide, the person approves. Every claim quotes the input or is dropped ([ADR 0004](adr/0004-ai-proposes-validators-decide.md)).
 - AI is optional. When it fails, times out or is switched off, the person uses the manual form and the helpline stays in reach ([ADR 0003](adr/0003-ai-only-in-one-client-adapter.md)).
 - All AI calls live in one adapter, `apps/web/src/ai/`, and no AI key sits on any server ([D100](DECISIONS.md) (a), (b), [ADR 0003](adr/0003-ai-only-in-one-client-adapter.md)).
@@ -133,7 +133,7 @@ Only what [`DECISIONS.md`](DECISIONS.md) and the [ADRs](adr/) record is used her
 
 | Alternative | What the records say | Why it was not chosen |
 | --- | --- | --- |
-| Cloud only | D124 (a) gives the reason for hybrid: bank details stay on the device, the app works with weak or no network, the cloud sees only masked text after consent. D100 (d) keeps the cloud as the fallback and requires a test for it | A cloud-only helper would send every paste off the device and would do nothing offline. The cloud stays as the fallback only |
+| Cloud only | D124 (a) gives the reason for hybrid: the full message stays on the device, the app works with weak or no network, the cloud sees only masked text after consent. D100 (d) keeps the cloud as the fallback and requires a test for it | A cloud-only helper would send every paste off the device and would do nothing offline. The cloud stays as the fallback only |
 | On-device only | ADR 0003: judges' browsers may lack the on-device model, so the cloud path must always work. On-device answers were measured at several seconds on the owner's machine. D100 (d): no Nano means cloud | Many browsers have no model, so on-device only would leave them with the manual form. The device is tried first, and the cloud is used after the person's tap |
 | Own server proxy | D100 (a) and (b): no other provider and no AI key on any server. ADR 0003: an AI key on a server is a secret to protect and a bill to cap. tech.md: no backend in this build | A proxy would need a secret and a spend cap. The cost accepted instead: no server-side spend cap, with limits from Firebase quota and a kill switch |
 | Regex only | D100 (k): masking is deterministic code and stays so. ADR 0003 context: the app needs help with messy pasted text. No decision text records a regex-only field extractor as a measured option | Regex is used where it must be exact (masking, validators). It is not used to read free-form messages. The manual path is the fallback when the AI is not available. No accuracy comparison between regex and AI is recorded, so none is claimed |

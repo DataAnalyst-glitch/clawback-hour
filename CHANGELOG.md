@@ -22,6 +22,7 @@ Written on 28 Nov 2026 from the docs in this repository. The owner checks it aga
 - The Firebase SDK loads only on the first AI request, so it stays out of the entry chunk. Entry JavaScript was 80.40 kB gzip in CI run 46165256364 (owner report).
 - India pack: sources re-checked on 26 Nov 2026 and the dead NPCI UPI dispute link replaced ([D145](docs/DECISIONS.md), F-076 in [docs/FRICTION_LOG.md](docs/FRICTION_LOG.md)).
 - Amounts keep paise when spoken, so 25000.50 is no longer read as 25,001 (smoke-fixes R2.1).
+- Freeze audit (29 Nov 2026): the demo video link (https://youtu.be/lrI5cvOYUUk) replaces the three "added on submission day" placeholders in README and JUDGES; findings in [docs/evidence/reviews/2026-11-29-freeze-audit.md](docs/evidence/reviews/2026-11-29-freeze-audit.md).
 - Docs truth pass: stale test counts and "pending" lines replaced with the 28 Nov 2026 facts, and the Numbers line recounted.
 
 ### Verified
@@ -34,5 +35,4 @@ Written on 28 Nov 2026 from the docs in this repository. The owner checks it aga
 - The airplane-mode check of offline use.
 - A manual screen-reader pass.
 - The final `npm run judge-demo` run.
-- The demo video link.
 - No Lighthouse score is claimed.

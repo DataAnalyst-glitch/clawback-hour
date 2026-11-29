@@ -68,7 +68,7 @@ Least privilege by design. Kiro agents, in the IDE and in Kiro CLI, worked insid
 
 Latest CI numbers (owner report, 28 Nov 2026): [run 46165256364 on PR #74](https://github.com/DataAnalyst-glitch/clawback-hour/actions/runs/46165256364) passed 3307 tests in 269 files and 174 e2e tests. Entry JavaScript was 80.40 kB gzip and the budgets passed. No Lighthouse score is claimed. The earlier figure (3125 unit and 161 e2e on PR #62, 22 Nov 2026) is superseded.
 
-Live checks by the owner in real Chrome (28 Nov 2026, owner report): the live site served `index-Rxi1YLTI.js`; the service worker is active with 26 precached files covering every page asset; a reload moved an old bundle to the new one; the Trusted Types CSP blocked an injected Netlify script; on-device AI filled the fields in 17.1 s. Still open: the airplane-mode check, a manual screen-reader pass, the final judge-demo run and the video link.
+Live checks by the owner in real Chrome (28 Nov 2026, owner report): the live site served `index-Rxi1YLTI.js`; the service worker is active with 26 precached files covering every page asset; a reload moved an old bundle to the new one; the Trusted Types CSP blocked an injected Netlify script; on-device AI filled the fields in 17.1 s. Still open: the airplane-mode check, a manual screen-reader pass, and the final judge-demo run. The demo video is linked from the README.
 
 Est. Credits Used: pending (the agent cannot see the credit counter, see F-002 in `docs/FRICTION_LOG.md`).
 
