@@ -726,3 +726,11 @@ Recorded from the owner's decision of 28 Nov 2026. A presentation change only. D
 (b) The keys stay `ritual.details.badge.device`, `ritual.details.badge.cloud` and `ritual.details.badge.unknown` in `en.json` and `te.json`. The value comes from the real `inferenceSource` (`HelperAnswer.source`), not a guess.
 (c) The code is in `apps/web/src/ritual/details-body.tsx`. Tests are `evidence-extractor R23.7` in `details-body.consent.test.tsx`, written before the code. The requirement is R23.7 in `.kiro/specs/evidence-extractor/requirements.md`. The spec task is 5.6 in `.kiro/specs/evidence-extractor/tasks.md`.
 (d) The icon is hidden from screen readers. The sentence next to it carries the meaning.
+
+## D148 Live cloud model stays gemini-3.5-flash-lite for the release (owner decision, 29 Nov 2026)
+
+Recorded from the owner's decision of 29 Nov 2026. A record only: no code change and no Remote Config change. D1 to D147 are unchanged, and D100 (m) is kept as history. Nothing here is run or verified by Kiro.
+
+(a) The cloud model the live app uses is `gemini-3.5-flash-lite`. It is the code default in `apps/web/src/ai/firebase-runtime.ts` (`DEFAULT_MODEL_NAME`, line 41, read on 29 Nov 2026). The owner saw it in the live request on 29 Nov 2026, and the app showed "Filled by cloud AI (masked text) in 2.3 s" (owner report, Edge DevTools).
+(b) It is kept for the release instead of the `gemini-3.8-flash` named in D100 (m). Reasons, as stated by the owner: it is tested live; the Gemini API deprecations page lists no shutdown date for it; and Google lists it among the recommended current models. Kiro did not read the Google pages; the owner re-checks them in a browser before release.
+(c) The model name is still read from Remote Config (`ai_model_name`), with the code default as the fallback, as D100 (m) requires. If the owner later sets a different name there, this decision is replaced by a new one.

@@ -2,7 +2,7 @@
 
 Clawback Hour guides a scam victim through the first hour after money leaves their account. Built with Kiro for Kiroween 2026 (Frankenstein) and also entered in #BuildHybridAI.
 
-Links: [README](README.md) · [Live app](https://clawback-hour.netlify.app) · Demo video: added on submission day · [Architecture](docs/ARCHITECTURE.md) · [How Kiro was used](docs/KIRO_USAGE.md) · [Accessibility](docs/ACCESSIBILITY.md) · [Privacy](docs/PRIVACY.md)
+Links: [README](README.md) · [Live app](https://clawback-hour.netlify.app) · [Demo video](https://youtu.be/lrI5cvOYUUk) · [Hybrid AI](docs/HYBRID_AI.md) · [Sample data](docs/SAMPLE_DATA.md) · [Architecture](docs/ARCHITECTURE.md) · [How Kiro was used](docs/KIRO_USAGE.md) · [Accessibility](docs/ACCESSIBILITY.md) · [Privacy](docs/PRIVACY.md)
 
 All data is fictional. No login and no key. Pick the path that fits your time.
 
@@ -43,9 +43,11 @@ What to look for:
 - A calm screen with one main button, and the 1930 call button on every screen.
 - Masking happens first. AI values have to quote your own text, or they are dropped. You confirm each one.
 - AI is optional. The device model runs first. The cloud is used only after you tap to allow it.
-- Telugu was first drafted with AI. I reviewed it as a native speaker on 22 Nov 2026. Offline use and install are tested in CI and pending a browser check.
+- Telugu was first drafted with AI. I reviewed it as a native speaker on 22 Nov 2026. Offline use and install are tested in CI. In real Chrome the service worker is active with 26 precached files covering every page asset (28 Nov 2026, owner report). The airplane-mode check is still open.
 
-CI: 3125 unit tests and 161 e2e tests passed on PR #62 (22 Nov 2026, my report).
+CI: [run 46165256364 on PR #74](https://github.com/DataAnalyst-glitch/clawback-hour/actions/runs/46165256364) passed 3307 tests in 269 files and 174 e2e tests. Entry JavaScript was 80.40 kB gzip and the budgets passed (28 Nov 2026, owner report). The live site served `index-Rxi1YLTI.js`, and a reload moved an old bundle to the new one. In real Chrome the Trusted Types CSP blocked an injected Netlify script.
+
+Still open: airplane-mode check, a manual screen-reader pass, and the final `npm run judge-demo` run. The demo video is linked above. No Lighthouse score is claimed.
 
 ## Kiroween rules and where to see them
 
@@ -55,7 +57,7 @@ CI: 3125 unit tests and 161 e2e tests passed on PR #62 (22 Nov 2026, my report).
 | Built with Kiro | [`.kiro/specs/`](.kiro/specs/), [`.kiro/steering/`](.kiro/steering/), [`.kiro/hooks/`](.kiro/hooks/), [`.kiro/agents/`](.kiro/agents/); the story is in [`docs/KIRO_USAGE.md`](docs/KIRO_USAGE.md) |
 | Working app you can open | [Live app](https://clawback-hour.netlify.app), no login and no key |
 | Open source repository with a licence | [`LICENSE`](LICENSE) (MIT), [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) |
-| Demo video | Added on submission day |
+| Demo video | [Demo video on YouTube](https://youtu.be/lrI5cvOYUUk) |
 | Project made in the submission period | See "Built in the period" in the Notes below, and the commit log |
 | Written description of how Kiro was used | [`docs/KIRO_USAGE.md`](docs/KIRO_USAGE.md), [`docs/kiro-journal.md`](docs/kiro-journal.md), [`docs/FRICTION_LOG.md`](docs/FRICTION_LOG.md) |
 
@@ -83,13 +85,13 @@ Each row links to the evidence. The limits stay in the row.
 | Technological Implementation | [README proof table](README.md#engineering-depth); [`packages/core/src/`](packages/core/src/); [`apps/web/src/ai/`](apps/web/src/ai/) |
 | Design | [`docs/ACCESSIBILITY.md`](docs/ACCESSIBILITY.md); [`e2e/ui-final-polish.spec.ts`](e2e/ui-final-polish.spec.ts). A manual screen-reader pass has not been done |
 | Innovation / Idea | Hash-chained local case log ([`packages/core/src/verify-chain.ts`](packages/core/src/verify-chain.ts)); cite-or-drop ([`apps/web/src/ai/cite.ts`](apps/web/src/ai/cite.ts)); on-device model first, cloud only after consent ([`apps/web/src/ai/consent.ts`](apps/web/src/ai/consent.ts)) |
-| Presentation | Demo video: added on submission day |
+| Presentation | [Demo video](https://youtu.be/lrI5cvOYUUk) |
 
 ## #BuildHybridAI criteria
 
 | Criterion | Evidence_Link |
 | --- | --- |
-| Technological Implementation | On-device model first, cloud only after consent, App Check and Remote Config: [`apps/web/src/ai/consent.ts`](apps/web/src/ai/consent.ts), [`firebase-runtime.ts`](apps/web/src/ai/firebase-runtime.ts), [flow B](docs/ARCHITECTURE.md). Tests in CI. The Firebase path ran live on the deployed site on 26 Nov 2026 (owner report): consent panel, cloud fill in 3.1 s, App Check (reCAPTCHA Enterprise) on the live domain |
+| Technological Implementation | On-device model first, cloud only after consent, App Check and Remote Config: [`apps/web/src/ai/consent.ts`](apps/web/src/ai/consent.ts), [`firebase-runtime.ts`](apps/web/src/ai/firebase-runtime.ts), [flow B](docs/ARCHITECTURE.md). Tests in CI. The Firebase path ran live on the deployed site on 26 Nov 2026 (owner report): consent panel, cloud fill in 3.1 s, App Check (reCAPTCHA Enterprise) on the live domain. On-device AI filled the fields in 17.1 s on 28 Nov 2026 (owner report; 14.7 to 17.7 s on 25 and 26 Nov). Goals, alternatives and the invariants: [`docs/HYBRID_AI.md`](docs/HYBRID_AI.md) |
 | Design | Consent panel and source badge: [`details-body.consent.test.tsx`](apps/web/src/ritual/details-body.consent.test.tsx); manual path when AI is off: [`e2e/ritual-failure.spec.ts`](e2e/ritual-failure.spec.ts) |
 | Potential Impact | [README, the problem](README.md#the-problem); [`docs/facts.json`](docs/facts.json) |
 | Quality of the Idea | Masked text only; the person decides when the cloud is used; every value has to quote the input ([`docs/PRIVACY.md`](docs/PRIVACY.md)) |
@@ -119,9 +121,9 @@ Least privilege by design. Kiro agents, in the IDE and in Kiro CLI, worked insid
 
 | Type | What | Where |
 | --- | --- | --- |
-| Real | Helpline numbers, portal names and the 3-working-day deadline from official pages, each with a source and date. The steps "tell", "evidence" and "save-ack", the "report as soon as possible" deadline, the scam fact cards and the packet field list are still marked "needs-official-url" | [`packages/packs/in.json`](packages/packs/in.json), [`docs/facts.json`](docs/facts.json) |
+| Real | India pack only: helpline numbers, portal names and the 3-working-day deadline from official pages, each with a source and date. The steps "tell", "evidence" and "save-ack", the "report as soon as possible" deadline, the scam fact cards and the packet field list are still marked "needs-official-url" | [`packages/packs/in.json`](packages/packs/in.json), [`docs/facts.json`](docs/facts.json) |
 | Synthetic | Demo cases and test canaries. No real victim data and no real brand names | [`demo/cases`](demo/cases/), tests under [`apps/web/src/`](apps/web/src/) |
-| Data-only | UK and US packs: official contacts and steps, no full flow | [`packages/packs/gb.json`](packages/packs/gb.json), [`packages/packs/us.json`](packages/packs/us.json) |
+| Data-only | UK and US packs (status draft): official reporting contacts (Report Fraud, IC3) plus draft steps, no full flow. 159, 101, 7726 and the own-bank contact are not yet officially sourced | [`packages/packs/gb.json`](packages/packs/gb.json), [`packages/packs/us.json`](packages/packs/us.json) |
 | AI draft | Telugu text (first drafted with AI; reviewed by me as a native speaker on 22 Nov 2026; the seal-crack strings approved by me on 25 Nov 2026), Hindi pack text and the AI helper's proposals | [`apps/web/locales/te.json`](apps/web/locales/te.json), [`packages/packs/in.json`](packages/packs/in.json) |
 | Drafted outside Kiro | Early planning notes, brought in as records and listed by day | [`docs/kiro-journal.md`](docs/kiro-journal.md) |
 

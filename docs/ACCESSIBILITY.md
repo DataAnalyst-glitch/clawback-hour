@@ -3,7 +3,7 @@
 Target: WCAG 2.2 level AA on every victim screen, for older adults, people who cannot read, blind people and deaf people. Specs: `.kiro/specs/inclusive-ui/`, `.kiro/specs/ui-calm-polish/`, `.kiro/specs/ui-final-polish/`.
 
 Status words (truth pass, 22 Nov 2026):
-- **Verified (CI)**: the named test exists and runs in the CI gate. CI was green on PR #62 (3125 unit tests, 161 e2e tests; owner report).
+- **Verified (CI)**: the named test exists and runs in the CI gate. CI run 46165256364 on PR #74 passed 3307 tests in 269 files and 174 e2e tests (owner report, 28 Nov 2026). No Lighthouse score is claimed.
 - **Planned**: not built, or no test exists.
 
 Automated checks do not replace a person using the app. A manual screen-reader pass has not been done.
@@ -14,7 +14,7 @@ Automated checks do not replace a person using the app. A manual screen-reader p
 | Country choice as radio cards: one checked card, a check icon as well as colour, arrow keys move the choice | Verified (CI) | `apps/web/src/country/country-picker.radio.test.tsx`, `e2e/ui-final-polish.spec.ts` (R2) |
 | Tap targets at least 48 by 48 px, including the top bar buttons, at every text size | Verified (CI) | `e2e/inclusive.spec.ts` (R1.5), `e2e/ui-final-polish.spec.ts` (R1.4) |
 | Text size A, A+, A++, saved with the language; no clipped text and no horizontal scroll at 360 px with A++, in English and Telugu | Verified (CI) | `apps/web/src/preferences/preferences.prop.test.ts`, `e2e/inclusive.spec.ts`, `e2e/ui-final-polish.spec.ts` (clipped-text and axe matrix) |
-| Telugu: every screen checked at 360 px and A++ for clipped text. The Telugu strings are AI drafts pending the owner's review | Verified (CI) for layout; strings Planned (native review) | `e2e/ui-final-polish.spec.ts` |
+| Telugu: every screen checked at 360 px and A++ for clipped text. The Telugu strings were first drafted with AI and reviewed by the owner as a native speaker on 22 Nov 2026 (the seal-crack strings were approved on 25 Nov 2026) | Verified (CI) for layout; strings reviewed 22 Nov 2026 | `e2e/ui-final-polish.spec.ts` |
 | Focus is not obscured: a focused control is kept clear of the top bar and the fixed helpline bar by scroll padding. An axe recheck scrolls a partly covered control to the centre and tests it again, so a real size problem still fails | Verified (CI) | `e2e/fixtures.ts` (`expectNoAxeViolations`), `e2e/inclusive.spec.ts` (bar clearance) |
 | Colour contrast at 4.5:1 for text and 3:1 for focus ring and borders; the tint behind the checked country card keeps text at 4.5:1 | Verified (CI) | `packages/ui-kit/src/contrast.test.ts`, `packages/ui-kit/src/token-pairs.prop.test.ts`, `apps/web/src/tint-contrast.prop.test.ts` |
 | Reduced motion: screen changes animate only when the browser supports it and the person has not asked for less motion | Verified (CI) | `apps/web/src/nav/view-transition.prop.test.ts`, `apps/web/src/nav/view-transition-css.test.ts`, `e2e/ui-final-polish.spec.ts` (R8) |
@@ -35,7 +35,7 @@ Braille displays work through the screen reader. A braille display shows what th
 ## Honest limits
 
 - Read aloud uses only voices that run on the device. Some phones have no Telugu voice. The screen then says so and offers English. We do not use cloud voices, because they would send text to a server.
-- Telugu strings are AI drafts until a native speaker reads them.
+- Telugu was first drafted with AI. The owner, a native speaker, reviewed it on 22 Nov 2026. A Telugu walk of the case screens, which the automatic test does not cover, is still open.
 - Voice input is not built (`docs/ROADMAP.md`).
 - Victim screens are calm. The Halloween theme appears only on the separate judge route.
 

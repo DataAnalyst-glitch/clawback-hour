@@ -4,9 +4,25 @@
 
 [![CI](https://github.com/DataAnalyst-glitch/clawback-hour/actions/workflows/ci.yml/badge.svg)](https://github.com/DataAnalyst-glitch/clawback-hour/actions/workflows/ci.yml)
 
-[Live app](https://clawback-hour.netlify.app) · Video: added on submission day · [For judges (60 s)](https://clawback-hour.netlify.app/judge) · [JUDGES.md](JUDGES.md)
+Clawback Hour is a first-hour emergency kit for people targeted by an online scam in India. It walks them through the first hour after money leaves their account, one calm step per screen, and keeps the helpline in reach. A small AI helps read a pasted message, but it never decides: you confirm every value, and the app never submits anything for you.
 
-[#BuildHybridAI judges: start at docs/HYBRID_AI.md](docs/HYBRID_AI.md)
+| Quick links | |
+| --- | --- |
+| Live app | [clawback-hour.netlify.app](https://clawback-hour.netlify.app) · [For judges (60 s)](https://clawback-hour.netlify.app/judge) |
+| Video | [Demo video on YouTube](https://youtu.be/lrI5cvOYUUk) |
+| For judges | [JUDGES.md](JUDGES.md) (Kiroween 2026 and #BuildHybridAI criteria, with evidence links) |
+| Hybrid AI | [docs/HYBRID_AI.md](docs/HYBRID_AI.md) (#BuildHybridAI judges: start here) |
+| Sample data | [docs/SAMPLE_DATA.md](docs/SAMPLE_DATA.md) (made-up pastes and drill URLs) |
+| CI | [ci.yml runs](https://github.com/DataAnalyst-glitch/clawback-hour/actions/workflows/ci.yml) · [PR #74 run 46165256364](https://github.com/DataAnalyst-glitch/clawback-hour/actions/runs/46165256364) |
+
+## See it
+
+Four frames from the demo video. The full set is listed in [docs/README.md](docs/README.md#screenshots).
+
+| | | | |
+| --- | --- | --- | --- |
+| <img src="docs/screenshots/02-on-device-ai-17s.jpg" alt="The app shows the badge Filled by on-device AI in 17.1 s" width="220"> | <img src="docs/screenshots/03-cite-and-confirm.jpg" alt="AI values marked Suggested. Please check it., each with a Confirm button" width="220"> | <img src="docs/screenshots/05-one-tap-helpline.jpg" alt="The Call 1930 and Report online bar beside the phone dialer and cybercrime.gov.in" width="220"> | <img src="docs/screenshots/08-hybrid-ai-design.jpg" alt="Diagram: mask on the device, Gemini Nano on the device, the person taps to allow, then the cloud model sees masked text" width="220"> |
+| On-device AI fills the fields | You confirm each AI value | One tap to the helpline | How the hybrid AI is designed |
 
 ## The problem
 
@@ -21,7 +37,10 @@ Clawback Hour is the first-hour emergency kit for online-scam victims in India. 
 - **Six steps for India**, one per screen: tell someone you trust, keep your evidence, call the cyber crime helpline (1930), save your acknowledgement number, contact your bank, file the complaint online. Code: [`apps/web/src/ritual/`](apps/web/src/ritual/), pack: [`packages/packs/in.json`](packages/packs/in.json).
 - **A case card and a complaint packet** with who to contact, what to say, the deadlines from the country pack, and what to type in each portal field. You send it yourself. The app never submits anything for you.
 - **A Case Seal** that shows whether the saved case still matches its hash chain. Code: [`apps/web/src/case/seal-screen.tsx`](apps/web/src/case/seal-screen.tsx).
-- **An installable app, English and Telugu.** The 1930 call button stays on every screen. UK and US are official reporting contacts only (data-only preview).
+- **Help after the first hour.** The case stays on your device with the next step, the dates to know and the packet, ready when you come back. No reminders are built.
+- **Check before you pay.** If you answer "No, not yet" at the first question, you get a short tick list of red flags (rushed, asked for an OTP, asked to install an app, and others). Nothing is saved, and the app never tells you something is safe.
+- **Cannot call? Report online.** A short message for a family member, which holds the helpline and the portal name and no identifier. You send it yourself.
+- **An installable app, English and Telugu.** The 1930 call button is one tap from every screen, even offline or with the AI down. Text sizes A, A+ and A++, read aloud on the device and 48 px tap targets, designed for older adults and people who cannot read (D116), checked in CI at 360 px with A++ in English and Telugu. UK and US are official reporting contacts only (data-only preview).
 
 We never call you and never ask for money. No promise of recovery: these steps give you the best chance, and no outcome is assured.
 
@@ -34,13 +53,71 @@ We never call you and never ask for money. No promise of recovery: these steps g
 > - AI helps but never decides. A small model on the device is tried first. The masked text goes to the cloud only if you tap for it. Every value the AI proposes has to quote your own message, or it is dropped, and you confirm each value.
 > - If AI is off, slow or wrong, you fill the fields by hand and the helpline stays in reach.
 
-## Built with Kiro
+## How the hybrid AI works
+
+```mermaid
+flowchart LR
+  Paste["Pasted message"] --> Mask["1. Mask on the device"]
+  Mask --> Dev["2. On-device model"]
+  Dev -->|ready| Cite["Cite-or-drop, then you confirm"]
+  Dev -->|not ready| Consent{"3. You tap: use cloud help?"}
+  Consent -->|yes| Cloud["4. Cloud model, masked text only"]
+  Cloud --> Cite
+  Consent -->|no| Manual["Manual path: you fill the fields, 1930 stays"]
+  Dev -.->|off, slow or bad output| Manual
+  Cloud -.->|off, slow or bad output| Manual
+```
+
+Masking is plain code, not AI. The cloud is used only after your tap. Details, limits and live evidence: [docs/HYBRID_AI.md](docs/HYBRID_AI.md).
+
+## By the numbers
+
+Counted on 28 Nov 2026. Test and build numbers come from one CI run and one owner session in Chrome (owner reports); nothing here is a Lighthouse score.
+
+| Number | Value | Source |
+| --- | --- | --- |
+| Tests passed in CI | 3307 tests in 269 files | [CI run 46165256364](https://github.com/DataAnalyst-glitch/clawback-hour/actions/runs/46165256364), PR #74 (owner report) |
+| End-to-end tests passed | 174 | [same CI run](https://github.com/DataAnalyst-glitch/clawback-hour/actions/runs/46165256364) |
+| Entry JavaScript | 80.40 kB gzip, budgets PASS (budget: under 200 KB, [tech.md](.kiro/steering/tech.md)) | [same CI run](https://github.com/DataAnalyst-glitch/clawback-hour/actions/runs/46165256364) |
+| Files precached by the service worker | 26, covering every page asset | [HYBRID_AI.md, live evidence](docs/HYBRID_AI.md#live-evidence) (owner report, real Chrome) |
+| On-device AI fill, live site | 17.1 s on 28 Nov (14.7 to 17.7 s on 25 and 26 Nov) | [HYBRID_AI.md, live evidence](docs/HYBRID_AI.md#live-evidence) (owner reports) |
+| Cloud AI fill, live site | 3.1 s on 26 Nov | [HYBRID_AI.md, live evidence](docs/HYBRID_AI.md#live-evidence) (owner report) |
+| Specs | 18 | [`.kiro/specs`](.kiro/specs) |
+| Hooks | 11 files (7 enabled, 4 disabled) | [`.kiro/hooks`](.kiro/hooks) |
+| Coven agents | 8 (two older drafts also sit in the folder) | [`.kiro/agents`](.kiro/agents) |
+| Steering files | 22 | [`.kiro/steering`](.kiro/steering) |
+| Decisions | Latest is D148 | [`docs/DECISIONS.md`](docs/DECISIONS.md) |
+| Friction-log entries | 80 (F-001 to F-079) | [`docs/FRICTION_LOG.md`](docs/FRICTION_LOG.md) |
+| MCP server and Power | 1 server with 3 tools; 1 Power | [`mcp/pack-validator`](mcp/pack-validator/), [`power/clawback-pack-builder`](power/clawback-pack-builder/) |
+| Commits and merged PRs | 146 commits on `dev`; 64 merged PRs (63 by the owner, 1 by Dependabot). Counted by GitHub on 29 Nov 2026 | [Commits on dev](https://github.com/DataAnalyst-glitch/clawback-hour/commits/dev), [merged PRs](https://github.com/DataAnalyst-glitch/clawback-hour/pulls?q=is%3Apr+is%3Amerged) (owner report) |
+
+## Try it in 2 minutes
+
+No login and no key. All text below is made up.
+
+1. Open the [live app](https://clawback-hour.netlify.app), pick India, and reach the details step. Paste `Your parcel is held. Pay 499 to ref 123456789012 today.` The device model is tried first. If it is not ready, a panel shows the exact masked text and waits for your tap.
+2. Open [`/?drill=ai-down`](https://clawback-hour.netlify.app/?drill=ai-down). The drill makes the AI return an invalid answer, so you fill the fields by hand and the 1930 button stays on screen. [`/?drill=slow`](https://clawback-hour.netlify.app/?drill=slow) does the same for an AI that never answers.
+3. Open [`/judge`](https://clawback-hour.netlify.app/judge). Run the Lab with a preset, then tap "Try to change the case" in the Seal demo.
+
+More pastes and what to expect: [docs/SAMPLE_DATA.md](docs/SAMPLE_DATA.md).
+
+## Built with Kiro in 3 lines
+
+- Kiro wrote the specs, most of the code and tests, the hooks and the steering files, and eight least-privilege Coven agents split the work so that no agent approves its own change.
+- Real failures decided which Kiro feature came next. Examples: hook H9 after the Windows sandbox blocked bare `npm`, and a property test that found a masking bug in CI.
+- The honest record, with friction and the cases where Kiro was wrong, is in [docs/KIRO_USAGE.md](docs/KIRO_USAGE.md).
+
+## Deep dive
+
+Everything below is the full record: what Kiro caught, the proof table, architecture, accessibility, scope and how to run it.
+
+## Built with Kiro, in detail
 
 Built with Kiro for Kiroween 2026 (Frankenstein category: parts that should not fit, joined into one working whole). The parts are a hash-chained case log, an on-device model, a consent-gated cloud model and official country packs in one installable app. Full answers to the judges' questions are in [docs/KIRO_USAGE.md](docs/KIRO_USAGE.md#the-judges-questions-answered).
 
 I started Clawback Hour with steering and specs on 6 Nov, and the Kiro command sandbox joined the repo on 13 Nov. Early on, one chat took several roles (planner, coder, tester), and nothing stopped it from checking its own work. The full story, with the evidence for each step, is in [docs/KIRO_USAGE.md](docs/KIRO_USAGE.md#my-kiro-journey).
 
-**Numbers (counted 26 Nov):** 131 commits (7 to 26 Nov 2026), 21 merged PRs, 17 specs, 10 hooks, 8 Coven agents, 23 steering files, 145 decisions, 147 friction-log rows, 1 MCP server (3 tools), 1 Power. Sources: [specs](.kiro/specs) · [hooks](.kiro/hooks) · [agents](.kiro/agents) · [steering](.kiro/steering) · [MCP server](mcp/pack-validator/) · [Power](power/clawback-pack-builder/).
+**Numbers (recounted 28 Nov; commits and PRs counted by GitHub on 29 Nov):** 146 commits on `dev`, 64 merged PRs (63 by the owner, 1 Dependabot), 18 specs, 11 hook files (7 enabled), 8 Coven agents, 22 steering files, decisions up to D148, 80 friction-log entries (the 26 Nov figure of 147 counted the rows of two tables), 1 MCP server (3 tools), 1 Power. Sources: [specs](.kiro/specs) · [hooks](.kiro/hooks) · [agents](.kiro/agents) · [steering](.kiro/steering) · [MCP server](mcp/pack-validator/) · [Power](power/clawback-pack-builder/).
 
 **What Kiro caught**
 
@@ -93,7 +170,7 @@ No login and no key. Details and what to look for are in [JUDGES.md](JUDGES.md).
 
 ## Engineering depth
 
-CI result: 3125 unit tests and 161 e2e tests passed on [PR #62](https://github.com/DataAnalyst-glitch/clawback-hour/pull/62), merged to dev on 22 Nov 2026 (my report). Status words are explained in [`docs/KIRO_USAGE.md`](docs/KIRO_USAGE.md).
+CI result: [run 46165256364 on PR #74](https://github.com/DataAnalyst-glitch/clawback-hour/actions/runs/46165256364) passed 3307 tests in 269 files and 174 e2e tests. Entry JavaScript was 80.40 kB gzip and the budgets passed (owner report, 28 Nov 2026). On the same day the live site served `index-Rxi1YLTI.js`, and a reload moved an old bundle to the new one (owner report, real Chrome). The "Verified (CI), 22 Nov 2026" rows below were first checked on [PR #62](https://github.com/DataAnalyst-glitch/clawback-hour/pull/62) and are covered by the later runs. Status words are explained in [`docs/KIRO_USAGE.md`](docs/KIRO_USAGE.md).
 
 | Risk | Guard | Proof | Status (date) |
 | --- | --- | --- | --- |
@@ -104,9 +181,18 @@ CI result: 3125 unit tests and 161 e2e tests passed on [PR #62](https://github.c
 | A wrong helpline or deadline ships | Country packs are checked by a validator: [`packages/packs/src/validate-pack.ts`](packages/packs/src/validate-pack.ts) | [`validate-pack.prop.test.ts`](packages/packs/src/validate-pack.prop.test.ts) | Verified (CI), 22 Nov 2026 |
 | The app acts for the person | The app never submits to any authority: [`apps/web/src/ritual/`](apps/web/src/ritual/) | [`no-submit.test.ts`](apps/web/src/ritual/no-submit.test.ts) | Verified (CI), 22 Nov 2026 |
 | AI is down or slow and the person is stuck | AI down or slow gives the manual path with the helpline: [`apps/web/src/ritual/ai-ports.ts`](apps/web/src/ritual/ai-ports.ts) | [`e2e/ritual-failure.spec.ts`](e2e/ritual-failure.spec.ts) | Verified (CI), 22 Nov 2026 |
-| No network when the person needs 1930 | The 1930 button and first steps load offline: [`apps/web/src/ritual/helpline-bar.tsx`](apps/web/src/ritual/helpline-bar.tsx) | [`e2e/ritual-failure.spec.ts`](e2e/ritual-failure.spec.ts), [`e2e/shell.spec.ts`](e2e/shell.spec.ts) | Tested in CI, 22 Nov 2026; pending browser check |
-| Injected script or device access | Strict CSP, Trusted Types, no camera or location: [`apps/web/security-headers.mjs`](apps/web/security-headers.mjs) | [`security-headers.test.ts`](apps/web/security-headers.test.ts), [`trusted-types-csp.test.ts`](apps/web/trusted-types-csp.test.ts) | Verified (CI), 22 Nov 2026; real-browser check pending |
-| A reader cannot check the claims quickly | `npm run judge-demo` prints one line per check: [`scripts/judge-demo.mjs`](scripts/judge-demo.mjs) | [`judge-demo.test.ts`](scripts/judge-demo.test.ts) | Test verified (CI), 22 Nov 2026; no run by me recorded |
+| No network when the person needs 1930 | The 1930 button and first steps load offline: [`apps/web/src/ritual/helpline-bar.tsx`](apps/web/src/ritual/helpline-bar.tsx) | [`e2e/ritual-failure.spec.ts`](e2e/ritual-failure.spec.ts), [`e2e/shell.spec.ts`](e2e/shell.spec.ts) | Tested in CI. Service worker active with 26 precached files covering every page asset, in real Chrome (28 Nov 2026, owner report). Airplane-mode check still open |
+| Injected script or device access | Strict CSP, Trusted Types, no camera or location: [`apps/web/security-headers.mjs`](apps/web/security-headers.mjs) | [`security-headers.test.ts`](apps/web/security-headers.test.ts), [`trusted-types-csp.test.ts`](apps/web/trusted-types-csp.test.ts) | Verified (CI), 22 Nov 2026. In real Chrome the Trusted Types CSP blocked an injected Netlify script (28 Nov 2026, owner report) |
+| A reader cannot check the claims quickly | `npm run judge-demo` prints one line per check: [`scripts/judge-demo.mjs`](scripts/judge-demo.mjs) | [`judge-demo.test.ts`](scripts/judge-demo.test.ts) | Test verified (CI), 22 Nov 2026. The final owner run of the command is still open |
+
+## How a change reaches production
+
+1. Work lands on `dev` through a pull request. CI runs on every pull request ([`ci.yml`](.github/workflows/ci.yml)), and Netlify builds a deploy preview.
+2. When `dev` is ready, a release pull request goes to `main`. It merges only with the owner's OK and a green CI run.
+3. Netlify publishes `main` to production.
+4. If a deploy breaks the site, the one-click rollback in Netlify (Deploys, pick the last good deploy, Publish deploy) is described in [`docs/RUNBOOK.md`](docs/RUNBOOK.md). The rollback drill has not been done yet.
+
+Example: [PR #74](https://github.com/DataAnalyst-glitch/clawback-hour/pull/74), whose CI run 46165256364 is in the numbers table above.
 
 ## Architecture
 
@@ -179,7 +265,7 @@ flowchart LR
 
 What to know before you rely on it:
 
-- UK and US are data-only: official contacts and steps, with no full flow.
+- UK and US are data-only drafts: official reporting contacts (Report Fraud, IC3) plus draft steps, with no full flow. The helplines 159, 101 and 7726 and the own-bank contact are not yet officially sourced. The packs' status is draft.
 - In the India pack, the contacts and the 3-working-day deadline carry official sources. The steps "tell", "evidence" and "save-ack", the "report as soon as possible" deadline, the scam fact cards and the packet field list are still marked "needs-official-url" in [`packages/packs/in.json`](packages/packs/in.json). Treat them as general guidance.
 - AI output is a draft. You confirm every value, and the app never says a check means a message is genuine.
 - A case saved by an older app version is not migrated. The app then shows "We could not open your saved case."
@@ -189,7 +275,7 @@ What to know before you rely on it:
 
 Full list: [`docs/ROADMAP.md`](docs/ROADMAP.md). None of this is promised.
 
-- **Now:** a browser check of offline use and install on the deployed app. A first user drill. A Telugu walk of the case screens, which the automatic test does not cover. Official sources for the pack items marked "needs-official-url", and for the own-bank contact (it cites the RBI circular on liability, not the bank's phone line).
+- **Now:** the airplane-mode check of offline use on the deployed app (the service worker is active with 26 precached files, owner report 28 Nov 2026). A manual screen-reader pass. The final `npm run judge-demo` run. A first user drill. A Telugu walk of the case screens, which the automatic test does not cover. Official sources for the pack items marked "needs-official-url", and for the own-bank contact (it cites the RBI circular on liability, not the bank's phone line).
 - **Next:** moving older saved cases to the new format.
 - **Later** (none of it is built):
   - Hindi.
