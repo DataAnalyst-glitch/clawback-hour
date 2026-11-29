@@ -9,7 +9,7 @@ Clawback Hour is a first-hour emergency kit for people targeted by an online sca
 | Quick links | |
 | --- | --- |
 | Live app | [clawback-hour.netlify.app](https://clawback-hour.netlify.app) · [For judges (60 s)](https://clawback-hour.netlify.app/judge) |
-| Video | Added on submission day (link not yet available) |
+| Video | [Demo video on YouTube](https://youtu.be/lrI5cvOYUUk) |
 | For judges | [JUDGES.md](JUDGES.md) (Kiroween 2026 and #BuildHybridAI criteria, with evidence links) |
 | Hybrid AI | [docs/HYBRID_AI.md](docs/HYBRID_AI.md) (#BuildHybridAI judges: start here) |
 | Sample data | [docs/SAMPLE_DATA.md](docs/SAMPLE_DATA.md) (made-up pastes and drill URLs) |
@@ -86,7 +86,7 @@ Counted on 28 Nov 2026. Test and build numbers come from one CI run and one owne
 | Hooks | 11 files (7 enabled, 4 disabled) | [`.kiro/hooks`](.kiro/hooks) |
 | Coven agents | 8 (two older drafts also sit in the folder) | [`.kiro/agents`](.kiro/agents) |
 | Steering files | 22 | [`.kiro/steering`](.kiro/steering) |
-| Decisions | Latest is D147 | [`docs/DECISIONS.md`](docs/DECISIONS.md) |
+| Decisions | Latest is D148 | [`docs/DECISIONS.md`](docs/DECISIONS.md) |
 | Friction-log entries | 80 (F-001 to F-079) | [`docs/FRICTION_LOG.md`](docs/FRICTION_LOG.md) |
 | MCP server and Power | 1 server with 3 tools; 1 Power | [`mcp/pack-validator`](mcp/pack-validator/), [`power/clawback-pack-builder`](power/clawback-pack-builder/) |
 | Commits and merged PRs | 146 commits on `dev`; 64 merged PRs (63 by the owner, 1 by Dependabot). Counted by GitHub on 29 Nov 2026 | [Commits on dev](https://github.com/DataAnalyst-glitch/clawback-hour/commits/dev), [merged PRs](https://github.com/DataAnalyst-glitch/clawback-hour/pulls?q=is%3Apr+is%3Amerged) (owner report) |
@@ -117,7 +117,7 @@ Built with Kiro for Kiroween 2026 (Frankenstein category: parts that should not 
 
 I started Clawback Hour with steering and specs on 6 Nov, and the Kiro command sandbox joined the repo on 13 Nov. Early on, one chat took several roles (planner, coder, tester), and nothing stopped it from checking its own work. The full story, with the evidence for each step, is in [docs/KIRO_USAGE.md](docs/KIRO_USAGE.md#my-kiro-journey).
 
-**Numbers (recounted 28 Nov; commits and PRs counted by GitHub on 29 Nov):** 146 commits on `dev`, 64 merged PRs (63 by the owner, 1 Dependabot), 18 specs, 11 hook files (7 enabled), 8 Coven agents, 22 steering files, decisions up to D147, 80 friction-log entries (the 26 Nov figure of 147 counted the rows of two tables), 1 MCP server (3 tools), 1 Power. Sources: [specs](.kiro/specs) · [hooks](.kiro/hooks) · [agents](.kiro/agents) · [steering](.kiro/steering) · [MCP server](mcp/pack-validator/) · [Power](power/clawback-pack-builder/).
+**Numbers (recounted 28 Nov; commits and PRs counted by GitHub on 29 Nov):** 146 commits on `dev`, 64 merged PRs (63 by the owner, 1 Dependabot), 18 specs, 11 hook files (7 enabled), 8 Coven agents, 22 steering files, decisions up to D148, 80 friction-log entries (the 26 Nov figure of 147 counted the rows of two tables), 1 MCP server (3 tools), 1 Power. Sources: [specs](.kiro/specs) · [hooks](.kiro/hooks) · [agents](.kiro/agents) · [steering](.kiro/steering) · [MCP server](mcp/pack-validator/) · [Power](power/clawback-pack-builder/).
 
 **What Kiro caught**
 
@@ -265,7 +265,7 @@ flowchart LR
 
 What to know before you rely on it:
 
-- UK and US are data-only: official contacts and steps, with no full flow.
+- UK and US are data-only drafts: official reporting contacts (Report Fraud, IC3) plus draft steps, with no full flow. The helplines 159, 101 and 7726 and the own-bank contact are not yet officially sourced. The packs' status is draft.
 - In the India pack, the contacts and the 3-working-day deadline carry official sources. The steps "tell", "evidence" and "save-ack", the "report as soon as possible" deadline, the scam fact cards and the packet field list are still marked "needs-official-url" in [`packages/packs/in.json`](packages/packs/in.json). Treat them as general guidance.
 - AI output is a draft. You confirm every value, and the app never says a check means a message is genuine.
 - A case saved by an older app version is not migrated. The app then shows "We could not open your saved case."
@@ -275,7 +275,7 @@ What to know before you rely on it:
 
 Full list: [`docs/ROADMAP.md`](docs/ROADMAP.md). None of this is promised.
 
-- **Now:** the airplane-mode check of offline use on the deployed app (the service worker is active with 26 precached files, owner report 28 Nov 2026). A manual screen-reader pass. The final `npm run judge-demo` run. The video link. A first user drill. A Telugu walk of the case screens, which the automatic test does not cover. Official sources for the pack items marked "needs-official-url", and for the own-bank contact (it cites the RBI circular on liability, not the bank's phone line).
+- **Now:** the airplane-mode check of offline use on the deployed app (the service worker is active with 26 precached files, owner report 28 Nov 2026). A manual screen-reader pass. The final `npm run judge-demo` run. A first user drill. A Telugu walk of the case screens, which the automatic test does not cover. Official sources for the pack items marked "needs-official-url", and for the own-bank contact (it cites the RBI circular on liability, not the bank's phone line).
 - **Next:** moving older saved cases to the new format.
 - **Later** (none of it is built):
   - Hindi.

@@ -17,7 +17,7 @@ Where to find what. Start with the first row that matches your question. Clawbac
 | Topic | Read |
 | --- | --- |
 | System context, containers and flows | [`ARCHITECTURE.md`](ARCHITECTURE.md) |
-| Locked decisions (D1 to D147) | [`DECISIONS.md`](DECISIONS.md) |
+| Locked decisions (D1 to D148) | [`DECISIONS.md`](DECISIONS.md) |
 | Short decision records | [`adr/`](adr/) |
 | Official facts with sources and dates | [`facts.json`](facts.json) |
 | Licence checks for bundled data | [`LICENCE_CHECKS.md`](LICENCE_CHECKS.md) |
@@ -67,4 +67,4 @@ Ten frames from the demo video, in [`screenshots/`](screenshots/). The README sh
 
 - **Verified (CI)**: a test exists and a CI run covers it.
 - **Owner report**: the owner saw it by hand, for example in Chrome. Kiro did not run or see it.
-- **Pending** or **open**: not done yet. Open items on 28 Nov 2026: the airplane-mode check, a manual screen-reader pass, the final judge-demo run and the video link.
+- **Pending** or **open**: not done yet. Open items on 28 Nov 2026: the airplane-mode check, a manual screen-reader pass, and the final judge-demo run. The demo video is linked from the README.
