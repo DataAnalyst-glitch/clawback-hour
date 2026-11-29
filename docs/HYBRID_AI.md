@@ -2,7 +2,7 @@
 
 Clawback Hour uses AI to suggest the fields of a pasted scam message. It runs on the device first. A cloud model is used only after the person taps to allow it, and it sees only masked text. Every AI value has to quote the person's own text, and the person confirms each value. If AI is off, slow or wrong, the person fills the fields by hand.
 
-Why hybrid: the full message stays on the device; the cloud sees only masked text, after consent, the helper works with weak or no network, and the cloud sees only masked text after consent ([`DECISIONS.md`](DECISIONS.md), D100 and D124).
+Why hybrid: the full message stays on the device, the helper works with weak or no network, and the cloud sees only masked text, after consent ([`DECISIONS.md`](DECISIONS.md), D100 and D124).
 
 This page stands on its own. You do not need the README to follow it.
 
@@ -111,7 +111,7 @@ The safety rules behind this are in [`PRIVACY.md`](PRIVACY.md) and [`SECURITY.md
 
 Each goal names the decision or ADR it comes from.
 
-- The full message stays on the device; the cloud sees only masked text, after consent. The helper works with weak or no network, and the cloud sees only masked text after consent ([D124](DECISIONS.md) (a)).
+- The full message stays on the device, the helper works with weak or no network, and the cloud sees only masked text, after consent ([D124](DECISIONS.md) (a)).
 - AI proposes, rules decide, the person approves. Every claim quotes the input or is dropped ([ADR 0004](adr/0004-ai-proposes-validators-decide.md)).
 - AI is optional. When it fails, times out or is switched off, the person uses the manual form and the helpline stays in reach ([ADR 0003](adr/0003-ai-only-in-one-client-adapter.md)).
 - All AI calls live in one adapter, `apps/web/src/ai/`, and no AI key sits on any server ([D100](DECISIONS.md) (a), (b), [ADR 0003](adr/0003-ai-only-in-one-client-adapter.md)).
