@@ -6,7 +6,7 @@ Status words (truth pass, 22 Nov 2026):
 - **Verified (CI)**: the named test exists and runs in the CI gate. CI run 46165256364 on PR #74 passed 3307 tests in 269 files and 174 e2e tests (owner report, 28 Nov 2026). No Lighthouse score is claimed.
 - **Planned**: not built, or no test exists.
 
-Automated checks do not replace a person using the app. A manual screen-reader pass has not been done.
+Automated checks do not replace a person using the app. A first manual TalkBack pass was done on 30 Nov 2026 (owner report, Android Chrome): headings and every button were read by name. It was not a full audit.
 
 | Item | Status | Test |
 | --- | --- | --- |
@@ -25,7 +25,8 @@ Automated checks do not replace a person using the app. A manual screen-reader p
 | Screen reader: labels, one live region, focus moves to the new heading after Home, Back and the phone back button | Verified (CI) | `apps/web/src/a11y/announcer.test.tsx`, `apps/web/src/a11y/use-screen-focus.test.tsx`, `e2e/ui-final-polish.spec.ts` |
 | Keyboard-only walk of the hero path | Verified (CI) | `e2e/inclusive.spec.ts` (R3.4) |
 | Helpline on the country preview error screen | Verified (CI) | `apps/web/src/preview-error.test.tsx` |
-| Manual screen-reader pass (TalkBack and NVDA) | Planned | None yet. The owner records the result here |
+| Manual screen-reader pass: TalkBack, first pass | Done once (owner report, 30 Nov 2026) | Android Chrome. Headings and every button were read by name. Not a full audit. Record: `docs/evidence/2026-11-30-owner-checks.md` |
+| Manual screen-reader audit (full TalkBack walk and NVDA) | Planned | None yet. The owner records the result here |
 | Sign-language videos | Planned | See `docs/ROADMAP.md` |
 
 ## Braille displays

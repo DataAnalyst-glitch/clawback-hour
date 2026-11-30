@@ -19,7 +19,7 @@ Under D100(b) no AI API key sits on any server. AI runs only in the client adapt
 
 ## Before submission (drills)
 - [ ] Rollback drill done once
-- [ ] Kill-switch drill done once (switch AI off in a preview deploy and check the demo/manual mode banner; method per T-109)
+- [x] Kill-switch drill done once (28 Nov 2026, owner report: Remote Config `ai_kill_switch=true` on the live site showed "The helper is not available now...", then set back to `false`; see [HYBRID_AI.md](HYBRID_AI.md))
 - [ ] Uptime monitor alert received once
 
 ## Hybrid AI setup (owner, T-074, added 19 Nov 2026)
@@ -39,7 +39,7 @@ Code: `apps/web/src/ai/firebase-port.ts` (the port) and `apps/web/src/ai/firebas
    - Deploy preview or branch deploy: open the preview in your own browser, open DevTools → Console, and run `localStorage.setItem('clawback.appcheck.debugToken', '<token>')`, then reload. Remove it with `localStorage.removeItem('clawback.appcheck.debugToken')`. The key is only read, never written, by the app.
 3. **On-device model.** On-device inference needs desktop Chrome 139 or later; the first on-device request downloads the model, which can take minutes (F25). The installed SDK (firebase 13.4.0) has no origin-trial setting and its code does not mention one, so no origin-trial step is added here. The official docs mention a Prompt API origin trial token for end users: check that page and add the step here only if it is still required (not checked since 24 Nov 2026).
 4. **Kill switch.** Firebase console → Remote Config → parameter `ai_kill_switch` (Boolean) → `true` → Publish. The app reads it once per page load, on the first AI request (fetch timeout 3 s; a fetched value is cached by the SDK for 1 hour). An open page keeps the value it read; a page opened after the cache time picks up the change. With the switch on, or if Remote Config cannot be reached and the default (off) applies, the manual path always works.
-5. **Model name.** Remote Config parameter `ai_model_name` (String). The code default is `gemini-3.8-flash` (stable on the Gemini Developer API, models page read 19 Nov 2026). A value that is not an explicit `gemini-…` name, or that ends in `-latest`, is ignored and the default is used.
+5. **Model name.** Remote Config parameter `ai_model_name` (String). The code default is `gemini-3.5-flash-lite` ([D148](DECISIONS.md); tested live at 2.3 s on 29 Nov 2026, see [HYBRID_AI.md](HYBRID_AI.md)). D100 (m) had named `gemini-3.8-flash`. A value that is not an explicit `gemini-…` name, or that ends in `-latest`, is ignored and the default is used.
 
 ## Lessons to guardrails
 

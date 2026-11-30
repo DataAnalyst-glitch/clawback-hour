@@ -181,7 +181,7 @@ CI result: [run 46165256364 on PR #74](https://github.com/DataAnalyst-glitch/cla
 | A wrong helpline or deadline ships | Country packs are checked by a validator: [`packages/packs/src/validate-pack.ts`](packages/packs/src/validate-pack.ts) | [`validate-pack.prop.test.ts`](packages/packs/src/validate-pack.prop.test.ts) | Verified (CI), 22 Nov 2026 |
 | The app acts for the person | The app never submits to any authority: [`apps/web/src/ritual/`](apps/web/src/ritual/) | [`no-submit.test.ts`](apps/web/src/ritual/no-submit.test.ts) | Verified (CI), 22 Nov 2026 |
 | AI is down or slow and the person is stuck | AI down or slow gives the manual path with the helpline: [`apps/web/src/ritual/ai-ports.ts`](apps/web/src/ritual/ai-ports.ts) | [`e2e/ritual-failure.spec.ts`](e2e/ritual-failure.spec.ts) | Verified (CI), 22 Nov 2026 |
-| No network when the person needs 1930 | The 1930 button and first steps load offline: [`apps/web/src/ritual/helpline-bar.tsx`](apps/web/src/ritual/helpline-bar.tsx) | [`e2e/ritual-failure.spec.ts`](e2e/ritual-failure.spec.ts), [`e2e/shell.spec.ts`](e2e/shell.spec.ts) | Tested in CI. Service worker active with 26 precached files covering every page asset, in real Chrome (28 Nov 2026, owner report). Airplane-mode check still open |
+| No network when the person needs 1930 | The 1930 button and first steps load offline: [`apps/web/src/ritual/helpline-bar.tsx`](apps/web/src/ritual/helpline-bar.tsx) | [`e2e/ritual-failure.spec.ts`](e2e/ritual-failure.spec.ts), [`e2e/shell.spec.ts`](e2e/shell.spec.ts) | Tested in CI. Service worker active with 26 precached files covering every page asset, in real Chrome (28 Nov 2026, owner report). Airplane-mode check passed on 30 Nov 2026 (owner report, Android Chrome, installed PWA): the case resumed and Call 1930 opened the dialer |
 | Injected script or device access | Strict CSP, Trusted Types, no camera or location: [`apps/web/security-headers.mjs`](apps/web/security-headers.mjs) | [`security-headers.test.ts`](apps/web/security-headers.test.ts), [`trusted-types-csp.test.ts`](apps/web/trusted-types-csp.test.ts) | Verified (CI), 22 Nov 2026. In real Chrome the Trusted Types CSP blocked an injected Netlify script (28 Nov 2026, owner report) |
 | A reader cannot check the claims quickly | `npm run judge-demo` prints one line per check: [`scripts/judge-demo.mjs`](scripts/judge-demo.mjs) | [`judge-demo.test.ts`](scripts/judge-demo.test.ts) | Test verified (CI), 22 Nov 2026. The final owner run of the command is still open |
 
@@ -257,7 +257,7 @@ flowchart LR
 ## Accessibility and privacy
 
 - Target: WCAG 2.2 AA. Top bar, radio cards, 48 px targets, three text sizes up to A++, Telugu, focus kept clear of the bars, reduced motion. Statement: [`docs/ACCESSIBILITY.md`](docs/ACCESSIBILITY.md).
-- A manual screen-reader pass has not been done yet. The statement says which checks are automated.
+- A first manual TalkBack pass was done on 30 Nov 2026 (owner report, Android Chrome): headings and every button were read by name. It is not a full audit. NVDA and a wider walk are still open. The statement says which checks are automated.
 - Telugu was first drafted with AI. I reviewed it as a native speaker on 22 Nov 2026, and I approved the seal-crack Telugu strings on 25 Nov 2026.
 - Privacy: no account, no server copy of the case, no OTP, PIN or card number stored, AI optional. Notice: [`docs/PRIVACY.md`](docs/PRIVACY.md). Threat model: [`SECURITY.md`](SECURITY.md).
 
@@ -275,7 +275,7 @@ What to know before you rely on it:
 
 Full list: [`docs/ROADMAP.md`](docs/ROADMAP.md). None of this is promised.
 
-- **Now:** the airplane-mode check of offline use on the deployed app (the service worker is active with 26 precached files, owner report 28 Nov 2026). A manual screen-reader pass. The final `npm run judge-demo` run. A first user drill. A Telugu walk of the case screens, which the automatic test does not cover. Official sources for the pack items marked "needs-official-url", and for the own-bank contact (it cites the RBI circular on liability, not the bank's phone line).
+- **Now:** the final `npm run judge-demo` run. The rollback drill and a health check with an uptime alert. A full screen-reader audit (a first TalkBack pass is done, owner report 30 Nov 2026). More user drills (one friend, with a made-up scenario and not a victim, finished all 6 steps alone on 30 Nov 2026, owner report). A Telugu walk of the case screens, which the automatic test does not cover. Official sources for the pack items marked "needs-official-url", and for the own-bank contact (it cites the RBI circular on liability, not the bank's phone line).
 - **Next:** moving older saved cases to the new format.
 - **Later** (none of it is built):
   - Hindi.
