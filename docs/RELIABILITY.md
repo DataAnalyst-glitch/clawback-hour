@@ -4,12 +4,12 @@ Each row: what fails, what the user sees, what the system does, and the test tha
 
 Status words (truth pass, 22 Nov 2026):
 - **Verified (CI)**: the named test file exists and runs in the CI gate. CI run 46165256364 on PR #74 passed 3307 tests in 269 files and 174 e2e tests, with entry JavaScript at 80.40 kB gzip and budgets PASS (owner report, 28 Nov 2026). No Lighthouse score is claimed.
-- **Tested in CI, pending browser check**: the same, for offline and install claims. In real Chrome the service worker is active with 26 precached files covering every page asset (28 Nov 2026, owner report), but the airplane-mode check is still open, so these rows do not say "verified".
+- **Tested in CI, browser check passed once (owner report)**: the same, for offline and install claims. In real Chrome the service worker is active with 26 precached files covering every page asset (28 Nov 2026, owner report). On 30 Nov 2026 the installed PWA opened in airplane mode on Android Chrome, resumed the case, and Call 1930 opened the dialer (owner report). One phone, one run, so these rows do not say "verified".
 - **Not verified**: no test or recorded run covers the row. The row says what is missing.
 
 | Failure | User sees | System does | Covering test | Status |
 | --- | --- | --- | --- | --- |
-| No network during triage | Cached steps + 1930 button | Serves the offline cache | `e2e/ritual-failure.spec.ts`, `e2e/ritual.spec.ts`, `e2e/shell.spec.ts` (offline reload) | Tested in CI, pending browser check |
+| No network during triage | Cached steps + 1930 button | Serves the offline cache | `e2e/ritual-failure.spec.ts`, `e2e/ritual.spec.ts`, `e2e/shell.spec.ts` (offline reload) | Tested in CI. Airplane-mode check passed once on Android Chrome (30 Nov 2026, owner report) |
 | AI timeout | Manual fields with a calm note | Falls back; no retry storm | `e2e/ritual-failure.spec.ts` (`?drill=ai-down`, `?drill=slow`), `apps/web/src/ai/pipeline-port.test.ts` | Verified (CI) |
 | AI returns invalid JSON | Same as timeout | Discards output; logs the code only | `apps/web/src/ai/validate-answer.test.ts`, `apps/web/src/ai/schema.test.ts` | Verified (CI) |
 | Too many AI calls (E-RATE-LIMIT) | "Please wait a moment, or continue manually." | The code reaches the manual path unchanged. No test covers a back-off delay | `apps/web/src/ai/pipeline-port.test.ts` | Verified (CI) for the manual path; back-off Not verified |
@@ -58,7 +58,7 @@ These are design targets for a static site with no backend of our own. There is 
 
 | Objective | Target | Backed by (file exists) | Status |
 | --- | --- | --- | --- |
-| The 1930 helpline stays reachable with no network, no AI and no server | Always | `e2e/shell.spec.ts` (offline reload), `e2e/ritual-failure.spec.ts` | Tested in CI, pending browser check |
+| The 1930 helpline stays reachable with no network, no AI and no server | Always | `e2e/shell.spec.ts` (offline reload), `e2e/ritual-failure.spec.ts` | Tested in CI. Airplane-mode check passed once on Android Chrome (30 Nov 2026, owner report) |
 | An AI failure never blocks the flow | The manual path opens on timeout, invalid output, rate limit or kill switch | `apps/web/src/ai/pipeline-port.test.ts`, `apps/web/src/ai/firebase-runtime-start.test.ts` | Verified (CI) |
 | The case is never lost | Autosave after each step; restore on reload | `apps/web/src/ritual/case-store.prop.test.ts`, `apps/web/src/hero-app.resume.test.tsx` | Verified (CI) |
 | Deadlines and seals are deterministic | Same log gives the same state; an edit breaks the seal | `packages/core/src/compute-deadline.prop.test.ts`, `packages/core/src/verify-chain.prop.test.ts`, `packages/core/src/case-machine.prop.test.ts` | Verified (CI) |
@@ -78,4 +78,4 @@ Many fast tests at the bottom, few slow ones at the top. Counts are not stated h
 | AI eval suite | Recorded AI calls replayed offline against the schema and the cite check | `apps/web/src/ai/evals/evals.test.ts`, `apps/web/src/ai/ai-hygiene.test.ts` | `npm.cmd run check` and CI |
 | End-to-end and accessibility (narrowest) | Real browser, 360 px wide: hero path, offline, failure drills, axe | `e2e/hero-path.spec.ts`, `e2e/ritual-failure.spec.ts`, `e2e/no-dead-ends.spec.ts`, `e2e/judge.spec.ts` | CI (`npm run check:ci`) |
 
-Gaps, stated plainly: there is no throttled slow-3G hero test, no recorded back-off test, and no manual site-down drill. The rows above that say "pending browser check" still need the airplane-mode run on the deployed site. A manual screen-reader pass has not been done.
+Gaps, stated plainly: there is no throttled slow-3G hero test, no recorded back-off test, and no manual site-down drill. The airplane-mode run on the deployed site was done once on 30 Nov 2026 (owner report). A first TalkBack pass was done the same day; a full screen-reader audit has not been done. The rollback drill, the health check and the uptime alert are still open.

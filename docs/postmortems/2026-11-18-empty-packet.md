@@ -1,6 +1,6 @@
 # Postmortem: the empty Complaint Packet (T-201, T-228)
 
-Blameless. Status: fix built on 19 Nov 2026, owner run pending. Nothing here is verified until the owner's run and CI are green.
+Blameless. Status: fixed, CI passed on PR #74 run 46165256364 (28 Nov 2026), and on 30 Nov a confirmed amount reached the call script on a real Android phone (owner report).
 
 ## What happened
 During the owner's walk of the hero path on 18 Nov 2026, values typed in step 2 (amount, time, reference, UPI) did not reach the 1930 call script or the Complaint Packet. The packet showed every field as "to fill". The screens gave no warning.
@@ -27,7 +27,7 @@ Spec `confirm-flow-silent-drop` (decisions D132 (a) to (d)):
 Code: `apps/web/src/ritual/session.ts`, `details-body.tsx`, `step-screen.tsx`, `apps/web/locales/en.json`, `te.json` (Telugu is a draft for the owner's native check).
 
 ## Tests
-- Journey e2e: `e2e/confirm-flow.spec.ts` (R1, R3 to R6). Red run 19 Nov 2026: 5 failed. Green run: pending.
+- Journey e2e: `e2e/confirm-flow.spec.ts` (R1, R3 to R6). Red run 19 Nov 2026: 5 failed. Green run: CI passed on PR #74 run 46165256364 (28 Nov 2026), and on 30 Nov a confirmed amount reached the call script on a real Android phone (owner report).
 - Unit: `apps/web/src/ritual/details-body.suggest.test.tsx` (R2).
 - Spec: `.kiro/specs/confirm-flow-silent-drop/bugfix.md` and `tasks.md`.
 

@@ -67,4 +67,4 @@ Ten frames from the demo video, in [`screenshots/`](screenshots/). The README sh
 
 - **Verified (CI)**: a test exists and a CI run covers it.
 - **Owner report**: the owner saw it by hand, for example in Chrome. Kiro did not run or see it.
-- **Pending** or **open**: not done yet. Open items on 28 Nov 2026: the airplane-mode check, a manual screen-reader pass, and the final judge-demo run. The demo video is linked from the README.
+- **Pending** or **open**: not done yet. Open items on 30 Nov 2026: the final judge-demo run, the rollback drill, the health check and uptime alert, and a full screen-reader audit. The demo video is linked from the README.
