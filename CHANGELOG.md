@@ -25,6 +25,10 @@ Written on 28 Nov 2026 from the docs in this repository. The owner checks it aga
 - Freeze audit (29 Nov 2026): the demo video link (https://youtu.be/lrI5cvOYUUk) replaces the three "added on submission day" placeholders in README and JUDGES; findings in [docs/evidence/reviews/2026-11-29-freeze-audit.md](docs/evidence/reviews/2026-11-29-freeze-audit.md).
 - Docs truth pass: stale test counts and "pending" lines replaced with the 28 Nov 2026 facts, and the Numbers line recounted.
 
+### Owner checks (30 Nov 2026)
+
+- Airplane mode on the installed PWA, a confirmed amount kept across restart, cloud fill 3.1 s with consent, a first TalkBack pass and one friend's task run, all owner reports. Open items and the record: [docs/evidence/2026-11-30-owner-checks.md](docs/evidence/2026-11-30-owner-checks.md).
+
 ### Verified
 
 - CI run 46165256364 on PR #74: 3307 tests in 269 files and 174 e2e tests passed, and the budgets passed (owner report).

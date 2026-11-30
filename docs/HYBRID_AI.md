@@ -6,7 +6,7 @@ Why hybrid: the full message stays on the device, the helper works with weak or 
 
 This page stands on its own. You do not need the README to follow it.
 
-Status words follow [`KIRO_USAGE.md`](KIRO_USAGE.md): **Configured** means the code exists. **Verified** means a CI run covers it. A live check is listed separately where it has not been done. Still open: the airplane-mode check, a manual screen-reader pass, the final judge-demo run and the video link.
+Status words follow [`KIRO_USAGE.md`](KIRO_USAGE.md): **Configured** means the code exists. **Verified** means a CI run covers it. A live check is listed separately where it has not been done. Still open: the final judge-demo run, the rollback drill, and the health check and uptime alert. Owner checks of 30 Nov 2026 are in [`evidence/2026-11-30-owner-checks.md`](evidence/2026-11-30-owner-checks.md).
 
 ## 60-second path
 
@@ -30,7 +30,10 @@ Each row is one dated report from the Owner, who ran the check by hand. Each is 
 | Owner report | 26 Nov 2026 | Production cloud answer through Firebase AI Logic, with App Check (reCAPTCHA Enterprise) | Answer took 3.1 s |
 | Owner report | 28 Nov 2026 | Live `/?drill=ai-down` | The manual path showed |
 | Owner report | 28 Nov 2026 | Remote Config `ai_kill_switch=true` on the live site | The app showed "The helper is not available now..." The Owner set it back to `false` |
-| Owner report | 28 Nov 2026 | Offline readiness in real Chrome: service worker active, 26 precached files covering every page asset, a `tel:1930` link | Found as listed. The airplane-mode check is **not yet done** |
+| Owner report | 28 Nov 2026 | Offline readiness in real Chrome: service worker active, 26 precached files covering every page asset, a `tel:1930` link | Found as listed. The airplane-mode check was done on 30 Nov 2026 (next row) |
+| Owner report | 30 Nov 2026 | Android Chrome, installed PWA, airplane mode: the app opened, the case resumed, and Call 1930 opened the dialer | Passed |
+| Owner report | 30 Nov 2026 | Android Chrome, live site: no on-device model, so the consent panel showed. After the tap, the cloud fill took 3.1 s | Cloud fallback worked on a phone |
+| Owner report | 30 Nov 2026 | A confirmed amount survived an app restart and reached the call script | Passed |
 | Owner report | 28 Nov 2026 | The live site served `index-Rxi1YLTI.js`. A reload moved an old bundle to the new one | The update path worked |
 | Owner report | 28 Nov 2026 | An injected Netlify script on the page, in real Chrome | The Trusted Types CSP blocked it |
 | Owner report | 29 Nov 2026 | Cloud answer on the live site, with the Network tab open in Edge DevTools | One request after the tap, with masked text. The app showed "Filled by cloud AI (masked text) in 2.3 s". Details in "What left the device" |
