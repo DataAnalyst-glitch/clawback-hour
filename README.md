@@ -6,6 +6,12 @@ Built for Kiroween 2026; the same app was also entered in #BuildHybridAI 2026 (f
 
 [![CI](https://github.com/DataAnalyst-glitch/clawback-hour/actions/workflows/ci.yml/badge.svg)](https://github.com/DataAnalyst-glitch/clawback-hour/actions/workflows/ci.yml)
 
+![Pasting a message, the on-device AI filling the fields, and the person confirming each value](docs/screenshots/kiroween-demo.gif)
+
+Judges, 60 seconds: [clawback-hour.netlify.app/judge](https://clawback-hour.netlify.app/judge)
+
+India's official figure (F3 in [`docs/facts.json`](docs/facts.json)): more than Rs 8,189 crore saved through 1930 in more than 23.61 lakh complaints till 31 Dec 2025 ([PIB, 11 Feb 2026](https://www.pib.gov.in/PressReleasePage.aspx?PRID=2226441)). This is not a promise of recovery.
+
 Clawback Hour is a first-hour emergency kit for people targeted by an online scam in India. It walks them through the first hour after money leaves their account, one calm step per screen, and keeps the helpline in reach. A small AI helps read a pasted message, but it never decides: you confirm every value, and the app never submits anything for you.
 
 | Quick links | |
