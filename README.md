@@ -18,6 +18,7 @@ Clawback Hour is a first-hour emergency kit for people targeted by an online sca
 | --- | --- |
 | Kiroween video (2:55) | [Watch on YouTube](https://youtu.be/e8JuUyuPdCM) |
 | #BuildHybridAI video (frozen at tag firebase-submission) | [Watch on YouTube](https://youtu.be/lrI5cvOYUUk) |
+| Pack Watcher | [Live preview outside Crew, real 28 Nov report](https://dataanalyst-glitch.github.io/clawback-pack-watcher/) |
 | Live app | [clawback-hour.netlify.app](https://clawback-hour.netlify.app) · [For judges (60 s)](https://clawback-hour.netlify.app/judge) |
 | For judges | [JUDGES.md](JUDGES.md) (Kiroween 2026 and #BuildHybridAI criteria, with evidence links) |
 | Hybrid AI | [docs/HYBRID_AI.md](docs/HYBRID_AI.md) (#BuildHybridAI judges: start here) |
@@ -138,7 +139,7 @@ I started Clawback Hour with steering and specs on 6 Nov, and the Kiro command s
 
 Kiro did not catch everything. Our own MCP check said PASS for the India pack while the real validator failed (F-064), and the owner's walk of the hero path found a silent drop of unconfirmed values that 113 unit tests missed (F-057). Both are in [FRICTION_LOG.md](docs/FRICTION_LOG.md).
 
-**Kiro Crew.** The Pack Watcher is its own Kiro Crew app in [DataAnalyst-glitch/clawback-pack-watcher](https://github.com/DataAnalyst-glitch/clawback-pack-watcher). It runs in Kiro Crew 0.13.1 on a weekly Monday 09:00 cron. It was verified in Kiro Crew 0.13.1 on Windows on 2 Dec 2026 (owner report): install checks 10.1 to 10.5 passed, and [CI run 46753982441](https://github.com/DataAnalyst-glitch/clawback-pack-watcher/actions/runs/46753982441) passed 540 tests ([screenshot](https://github.com/DataAnalyst-glitch/clawback-pack-watcher/blob/main/docs/media/hero-light.png)). Its first real run on 28 Nov 2026 found that the PIB link answers 302 REDIRECT, and `telemanas.mohfw.gov.in` gave no answer. Checked by hand on 2 Dec 2026, that site opened, so the link in the pack stays (owner report).
+**Kiro Crew.** The Pack Watcher is its own Kiro Crew app in [DataAnalyst-glitch/clawback-pack-watcher](https://github.com/DataAnalyst-glitch/clawback-pack-watcher). It runs in Kiro Crew 0.13.1 on a weekly Monday 09:00 cron. It was verified in Kiro Crew 0.13.1 on Windows on 2 Dec 2026 (owner report): install checks 10.1 to 10.5 passed, and [CI run 46753982441](https://github.com/DataAnalyst-glitch/clawback-pack-watcher/actions/runs/46753982441) passed 540 tests ([screenshot](https://github.com/DataAnalyst-glitch/clawback-pack-watcher/blob/main/docs/media/hero-light.png)). Its first real run on 28 Nov 2026 found that the PIB link answers 302 REDIRECT, and `telemanas.mohfw.gov.in` gave no answer. Checked by hand on 2 Dec 2026, that site opened, so the link in the pack stays (owner report). [Live preview outside Crew, real 28 Nov report](https://dataanalyst-glitch.github.io/clawback-pack-watcher/).
 
 ### From spec to live app
 
