@@ -2,6 +2,8 @@
 
 **Claw back from scams in the golden hour.**
 
+Built for Kiroween 2026; the same app was also entered in #BuildHybridAI 2026 (frozen at tag firebase-submission).
+
 [![CI](https://github.com/DataAnalyst-glitch/clawback-hour/actions/workflows/ci.yml/badge.svg)](https://github.com/DataAnalyst-glitch/clawback-hour/actions/workflows/ci.yml)
 
 Clawback Hour is a first-hour emergency kit for people targeted by an online scam in India. It walks them through the first hour after money leaves their account, one calm step per screen, and keeps the helpline in reach. A small AI helps read a pasted message, but it never decides: you confirm every value, and the app never submits anything for you.
@@ -129,7 +131,7 @@ I started Clawback Hour with steering and specs on 6 Nov, and the Kiro command s
 
 Kiro did not catch everything. Our own MCP check said PASS for the India pack while the real validator failed (F-064), and the owner's walk of the hero path found a silent drop of unconfirmed values that 113 unit tests missed (F-057). Both are in [FRICTION_LOG.md](docs/FRICTION_LOG.md).
 
-**Kiro Crew.** The Pack Watcher is its own Kiro Crew app in [DataAnalyst-glitch/clawback-pack-watcher](https://github.com/DataAnalyst-glitch/clawback-pack-watcher). It runs in Kiro Crew 0.13.1 on a weekly Monday 09:00 cron. Its first real run on 28 Nov 2026 found that the PIB link answers 302 REDIRECT and that `telemanas.mohfw.gov.in` is UNREACHABLE (owner report).
+**Kiro Crew.** The Pack Watcher is its own Kiro Crew app in [DataAnalyst-glitch/clawback-pack-watcher](https://github.com/DataAnalyst-glitch/clawback-pack-watcher). It runs in Kiro Crew 0.13.1 on a weekly Monday 09:00 cron. It was verified in Kiro Crew 0.13.1 on Windows on 2 Dec 2026 (owner report): install checks 10.1 to 10.5 passed, and [CI run 46753982441](https://github.com/DataAnalyst-glitch/clawback-pack-watcher/actions/runs/46753982441) passed 540 tests ([screenshot](https://github.com/DataAnalyst-glitch/clawback-pack-watcher/blob/main/docs/media/hero-light.png)). Its first real run on 28 Nov 2026 found that the PIB link answers 302 REDIRECT, and `telemanas.mohfw.gov.in` gave no answer. Checked by hand on 2 Dec 2026, that site opened, so the link in the pack stays (owner report).
 
 ### From spec to live app
 
@@ -190,7 +192,7 @@ CI result: [run 46165256364 on PR #74](https://github.com/DataAnalyst-glitch/cla
 1. Work lands on `dev` through a pull request. CI runs on every pull request ([`ci.yml`](.github/workflows/ci.yml)), and Netlify builds a deploy preview.
 2. When `dev` is ready, a release pull request goes to `main`. It merges only with the owner's OK and a green CI run.
 3. Netlify publishes `main` to production.
-4. If a deploy breaks the site, the one-click rollback in Netlify (Deploys, pick the last good deploy, Publish deploy) is described in [`docs/RUNBOOK.md`](docs/RUNBOOK.md). The rollback drill has not been done yet.
+4. If a deploy breaks the site, the one-click rollback in Netlify (Deploys, pick the last good deploy, Publish deploy) is described in [`docs/RUNBOOK.md`](docs/RUNBOOK.md). The rollback drill was done on 30 Nov 2026 (owner report; no evidence file records it).
 
 Example: [PR #74](https://github.com/DataAnalyst-glitch/clawback-hour/pull/74), whose CI run 46165256364 is in the numbers table above.
 
@@ -275,7 +277,7 @@ What to know before you rely on it:
 
 Full list: [`docs/ROADMAP.md`](docs/ROADMAP.md). None of this is promised.
 
-- **Now:** the final `npm run judge-demo` run. The rollback drill and a health check with an uptime alert. A full screen-reader audit (a first TalkBack pass is done, owner report 30 Nov 2026). More user drills (one friend, with a made-up scenario and not a victim, finished all 6 steps alone on 30 Nov 2026, owner report). A Telugu walk of the case screens, which the automatic test does not cover. Official sources for the pack items marked "needs-official-url", and for the own-bank contact (it cites the RBI circular on liability, not the bank's phone line).
+- **Now:** the final `npm run judge-demo` run. A health check with an uptime alert (the rollback drill was done on 30 Nov 2026, owner report). A full screen-reader audit (a first TalkBack pass is done, owner report 30 Nov 2026). More user drills (one friend, with a made-up scenario and not a victim, finished all 6 steps alone on 30 Nov 2026, owner report). A Telugu walk of the case screens, which the automatic test does not cover. Official sources for the pack items marked "needs-official-url", and for the own-bank contact (it cites the RBI circular on liability, not the bank's phone line).
 - **Next:** moving older saved cases to the new format.
 - **Later** (none of it is built):
   - Hindi.

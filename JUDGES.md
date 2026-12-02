@@ -43,11 +43,11 @@ What to look for:
 - A calm screen with one main button, and the 1930 call button on every screen.
 - Masking happens first. AI values have to quote your own text, or they are dropped. You confirm each one.
 - AI is optional. The device model runs first. The cloud is used only after you tap to allow it.
-- Telugu was first drafted with AI. I reviewed it as a native speaker on 22 Nov 2026. Offline use and install are tested in CI. In real Chrome the service worker is active with 26 precached files covering every page asset (28 Nov 2026, owner report). The airplane-mode check is still open.
+- Telugu was first drafted with AI. I reviewed it as a native speaker on 22 Nov 2026. Offline use and install are tested in CI. In real Chrome the service worker is active with 26 precached files covering every page asset (28 Nov 2026, owner report). The airplane-mode check passed once on 30 Nov 2026 (owner report, Android Chrome, installed PWA; [record](docs/evidence/2026-11-30-owner-checks.md)).
 
 CI: [run 46165256364 on PR #74](https://github.com/DataAnalyst-glitch/clawback-hour/actions/runs/46165256364) passed 3307 tests in 269 files and 174 e2e tests. Entry JavaScript was 80.40 kB gzip and the budgets passed (28 Nov 2026, owner report). The live site served `index-Rxi1YLTI.js`, and a reload moved an old bundle to the new one. In real Chrome the Trusted Types CSP blocked an injected Netlify script.
 
-Still open: airplane-mode check, a manual screen-reader pass, and the final `npm run judge-demo` run. The demo video is linked above. No Lighthouse score is claimed.
+Still open: a full screen-reader audit (a first TalkBack pass was done on 30 Nov 2026, owner report), the final `npm run judge-demo` run, and a health check with an uptime alert. The rollback drill was done on 30 Nov 2026 (owner report; the 30 Nov checks file lists it as open, so no evidence file records it). The demo video is linked above. No Lighthouse score is claimed.
 
 ## Kiroween rules and where to see them
 
@@ -83,7 +83,7 @@ Each row links to the evidence. The limits stay in the row.
 | --- | --- |
 | Potential Impact | [README, the problem](README.md#the-problem); official facts with sources in [`docs/facts.json`](docs/facts.json) (F1, F2, F5). No user drill results are recorded |
 | Technological Implementation | [README proof table](README.md#engineering-depth); [`packages/core/src/`](packages/core/src/); [`apps/web/src/ai/`](apps/web/src/ai/) |
-| Design | [`docs/ACCESSIBILITY.md`](docs/ACCESSIBILITY.md); [`e2e/ui-final-polish.spec.ts`](e2e/ui-final-polish.spec.ts). A manual screen-reader pass has not been done |
+| Design | [`docs/ACCESSIBILITY.md`](docs/ACCESSIBILITY.md); [`e2e/ui-final-polish.spec.ts`](e2e/ui-final-polish.spec.ts). A first TalkBack pass was done on 30 Nov 2026 (owner report); it is not a full audit |
 | Innovation / Idea | Hash-chained local case log ([`packages/core/src/verify-chain.ts`](packages/core/src/verify-chain.ts)); cite-or-drop ([`apps/web/src/ai/cite.ts`](apps/web/src/ai/cite.ts)); on-device model first, cloud only after consent ([`apps/web/src/ai/consent.ts`](apps/web/src/ai/consent.ts)) |
 | Presentation | [Demo video](https://youtu.be/lrI5cvOYUUk) |
 
@@ -105,7 +105,7 @@ Details and evidence: [`docs/KIRO_USAGE.md`](docs/KIRO_USAGE.md). Limits are sta
 | Kiro IDE | [`.kiro/`](.kiro/). CI checks the code written in it (my report) |
 | Kiro CLI | [`docs/FRICTION_LOG.md`](docs/FRICTION_LOG.md) F-019. Used, by my report |
 | Kiro Web | Used for brainstorming the idea and scope (my report). No saved file, so no evidence in the repository |
-| Kiro Crew | Claimed, owner report. The Pack Watcher is its own Kiro Crew app in [DataAnalyst-glitch/clawback-pack-watcher](https://github.com/DataAnalyst-glitch/clawback-pack-watcher), run in Kiro Crew 0.13.1 on a weekly Monday 09:00 cron. Its first real run on 28 Nov 2026 found that the PIB link answers 302 REDIRECT and that `telemanas.mohfw.gov.in` is UNREACHABLE. Its code is not in this repository |
+| Kiro Crew | Claimed, owner report. The Pack Watcher is its own Kiro Crew app in [DataAnalyst-glitch/clawback-pack-watcher](https://github.com/DataAnalyst-glitch/clawback-pack-watcher), run in Kiro Crew 0.13.1 on a weekly Monday 09:00 cron. Verified in Kiro Crew 0.13.1 on Windows on 2 Dec 2026 (owner report): install checks 10.1 to 10.5, [CI run 46753982441](https://github.com/DataAnalyst-glitch/clawback-pack-watcher/actions/runs/46753982441) with 540 tests, [screenshot](https://github.com/DataAnalyst-glitch/clawback-pack-watcher/blob/main/docs/media/hero-light.png). Its first real run on 28 Nov 2026 found that the PIB link answers 302 REDIRECT, and `telemanas.mohfw.gov.in` gave no answer; it opened when checked by hand on 2 Dec 2026, so the pack link stays. Its code is not in this repository |
 | Custom agents | [`.kiro/agents/`](.kiro/agents/), [`docs/COVEN.md`](docs/COVEN.md). Review verdicts are reading proof, not run proof |
 | Hooks | [`.kiro/hooks/`](.kiro/hooks/), [`scripts/hooks/`](scripts/hooks/). Used: H1, H2, H5, H6, and H9 (first live firing on 26 Nov 2026, owner report). CI covers the H1 and H9 logic |
 | Spec-driven vs vibe coding | [`.kiro/specs/ui-final-polish/tasks.md`](.kiro/specs/ui-final-polish/tasks.md), [`docs/KIRO_USAGE.md`](docs/KIRO_USAGE.md) |

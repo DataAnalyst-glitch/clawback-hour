@@ -39,32 +39,32 @@ Task notes for every task: Kiro features used = this spec's requirement IDs, ste
   - [x] 4.3 Create `THIRD_PARTY_NOTICES.md` from `package-lock.json` and `docs/LICENCE_CHECKS.md`: production dependencies, exact versions, licences; "licence not checked" where missing; bundled blocklist source and licence or "Not verified".
     - _Requirements: 7.4, 7.5, 7.6_
 
-- [ ] 5. Truth pass on supporting docs
+- [x] 5. (ticked 2 Dec 2026: written 22 Nov per the status block below, then redone under Requirement 15 in tasks 13 to 18, all ticked; the CI run 46165256364 and the owner's commits followed) Truth pass on supporting docs
   - Status: superseded by Requirement 15 (presentation pass, 28 Nov 2026)
-  - [ ]* 5.1 `docs/KIRO_USAGE.md`: each "to fill" row gets evidence with a link, or is removed. Est. Credits Used: number from the journal, else "pending".
+  - [x]* 5.1 (ticked 2 Dec 2026: `docs/KIRO_USAGE.md` has an evidence column and "Est. Credits Used: pending") `docs/KIRO_USAGE.md`: each "to fill" row gets evidence with a link, or is removed. Est. Credits Used: number from the journal, else "pending".
     - _Requirements: 6.1, 6.2_
-  - [ ]* 5.2 `docs/ARCHITECTURE.md`: label "Built" only when the path exists, else "Planned".
+  - [x]* 5.2 (ticked 2 Dec 2026: written 22 Nov, status block below) `docs/ARCHITECTURE.md`: label "Built" only when the path exists, else "Planned".
     - _Requirements: 6.3_
-  - [ ]* 5.3 `docs/RELIABILITY.md`: Status_Word per row from the named test file and a recorded Owner run; keep "Planned (written, awaiting owner run)" only where no run is recorded.
+  - [x]* 5.3 (ticked 2 Dec 2026: written 22 Nov, status block below; SLOs and test pyramid added in task 18.4) `docs/RELIABILITY.md`: Status_Word per row from the named test file and a recorded Owner run; keep "Planned (written, awaiting owner run)" only where no run is recorded.
     - _Requirements: 6.4_
-  - [ ]* 5.4 `docs/PRIVACY.md`: replace stale "Planned" with a supported Status_Word, or keep it with the reason.
+  - [x]* 5.4 (ticked 2 Dec 2026: written 22 Nov; data inventory added in task 18.3) `docs/PRIVACY.md`: replace stale "Planned" with a supported Status_Word, or keep it with the reason.
     - _Requirements: 6.5, 6.6_
 
-- [ ]* 6. README truth pass
+- [x]* 6. (ticked 2 Dec 2026: the README was rewritten in tasks 13 and 21, both ticked; it links JUDGES.md, SECURITY.md and THIRD_PARTY_NOTICES.md) README truth pass
   - Status: superseded by Requirement 15 (presentation pass, 28 Nov 2026)
   - Status line with evidence links or "Not verified"; proof table with real code and test paths that exist; remove every placeholder; link `JUDGES.md`, `SECURITY.md`, `THIRD_PARTY_NOTICES.md`; no recovery promise.
   - _Requirements: 5.1 to 5.6_
 
-- [ ] 7. JUDGES.md (after tasks 2 to 6)
+- [x] 7. (ticked 2 Dec 2026: JUDGES.md exists with the criteria, Kiro features and provenance tables; reworked in tasks 14 and 22) JUDGES.md (after tasks 2 to 6)
   - Status: superseded by Requirement 15 (presentation pass, 28 Nov 2026)
-  - [ ]* 7.1 Criteria tables: five Kiroween, four #BuildHybridAI, each with Evidence_Link and Status_Word. At most 25 lines before the first table.
+  - [x]* 7.1 (ticked 2 Dec 2026: "Kiroween 2026 criteria" and "#BuildHybridAI criteria" tables in JUDGES.md; status columns dropped by R15) Criteria tables: five Kiroween, four #BuildHybridAI, each with Evidence_Link and Status_Word. At most 25 lines before the first table.
     - _Requirements: 2.1 to 2.6_
-  - [ ]* 7.2 Kiro-features table: IDE, CLI, Web, Crew, custom agents, hooks, spec-driven vs vibe, steering, MCP, property tests, powers; Configured, Executed, Verified, copied from `docs/KIRO_USAGE.md` and `docs/evidence/`; "owner report" where Kiro did not see the run.
+  - [x]* 7.2 (ticked 2 Dec 2026: "Kiro features" table in JUDGES.md) Kiro-features table: IDE, CLI, Web, Crew, custom agents, hooks, spec-driven vs vibe, steering, MCP, property tests, powers; Configured, Executed, Verified, copied from `docs/KIRO_USAGE.md` and `docs/evidence/`; "owner report" where Kiro did not see the run.
     - _Requirements: 3.1 to 3.6_
-  - [ ]* 7.3 Provenance table (real, synthetic, data-only, AI-draft; existing paths only), dual-entry note, built-in-the-period note (T-135 link or "Not verified"), the two legal lines.
+  - [x]* 7.3 (ticked 2 Dec 2026: "Provenance" and "Notes" sections in JUDGES.md) Provenance table (real, synthetic, data-only, AI-draft; existing paths only), dual-entry note, built-in-the-period note (T-135 link or "Not verified"), the two legal lines.
     - _Requirements: 4.1 to 4.6_
 
-- [ ]* 8. Phase 1 checkpoint
+- [x]* 8. (ticked 2 Dec 2026: the status block below records `lint_copy` PASS and the four reviews, reports in `docs/evidence/reviews/closeout-2026-11-22-*.md`) Phase 1 checkpoint
   - Status: superseded by Requirement 15 (presentation pass, 28 Nov 2026)
   - Search edited public files for placeholders and banned content; verify every written path exists; run `lint_copy` on edited text; give the Owner the commands and the Undo_Block; update journal, KIRO_USAGE (Est. Credits Used or "pending") and the TODO row. Then run `night-watch` and `count-architect`, then `grim-judge`, and the `safety-review` skill.
   - Owner runs: `$env:CLAWBACK_HYGIENE_NO_GIT='1'; npm.cmd run check`
@@ -72,34 +72,34 @@ Task notes for every task: Kiro features used = this spec's requirement IDs, ste
 
 ## Phase 2 (Owner starts, not before 22 Nov)
 
-- [ ]* 9. Gate (Owner starts, not before 22 Nov)
+- [x]* 9. Gate (Owner starts, not before 22 Nov)
   - Status: done on 22 Nov 2026 per docs/kiro-journal.md; not re-run
   - Confirm: the Owner started phase 2; date is 22 Nov 2026 or later; the Owner confirmed the private-repo copy in writing. If any is unknown, stop and ask. Read the Locked calendar and Master plan first and state date and T-IDs.
   - _Requirements: 12.1 to 12.6_
 
-- [ ] 10. Delete and rename (Owner starts, not before 22 Nov)
+- [x] 10. Delete and rename (Owner starts, not before 22 Nov)
   - Status: done on 22 Nov 2026 per docs/kiro-journal.md; not re-run
-  - [ ]* 10.1 List the 8 Planning_File paths in chat, then delete: `docs/TODO.md`, `docs/DAY_ONE_RULES.md`, `docs/KIRO_WEEK1_PROMPTS.md`, `docs/PROMPT_STANDARD.md`, `docs/REPO_CLEANUP.md`, `docs/SUBMISSION_CLEANUP.md`, `docs/SUBMISSION_QA.md`, `docs/ENGINEERING_COVERAGE.md`.
+  - [x]* 10.1 (ticked 2 Dec 2026: status block below, task 10) List the 8 Planning_File paths in chat, then delete: `docs/TODO.md`, `docs/DAY_ONE_RULES.md`, `docs/KIRO_WEEK1_PROMPTS.md`, `docs/PROMPT_STANDARD.md`, `docs/REPO_CLEANUP.md`, `docs/SUBMISSION_CLEANUP.md`, `docs/SUBMISSION_QA.md`, `docs/ENGINEERING_COVERAGE.md`.
     - _Requirements: 13.1, 12.6_
-  - [ ]* 10.2 Rename `docs/AFTER_HACKATHON.md` to `docs/ROADMAP.md` with `smart_relocate`.
+  - [x]* 10.2 (ticked 2 Dec 2026: the README links `docs/ROADMAP.md`) Rename `docs/AFTER_HACKATHON.md` to `docs/ROADMAP.md` with `smart_relocate`.
     - _Requirements: 13.2_
-  - [ ]* 10.3 One search per old name (9 names). Fix or remove each reference in public files (about 50). References in existing `docs/evidence/` files are listed for the Owner. Check that no script or test reads a deleted name; a test edit is a `web-weaver` step.
+  - [x]* 10.3 (ticked 2 Dec 2026: status block below, task 10) One search per old name (9 names). Fix or remove each reference in public files (about 50). References in existing `docs/evidence/` files are listed for the Owner. Check that no script or test reads a deleted name; a test edit is a `web-weaver` step.
     - _Requirements: 13.3, 13.4, 13.5_
-  - [ ]* 10.4 Mark "awaiting owner run" until the Owner pastes the Check stage lines showing green.
+  - [x]* 10.4 (ticked 2 Dec 2026: CI run 46165256364 is green on later code) Mark "awaiting owner run" until the Owner pastes the Check stage lines showing green.
     - _Requirements: 13.6_
 
-- [ ]* 11. Final clean scan (Owner starts, not before 22 Nov)
+- [x]* 11. Final clean scan (Owner starts, not before 22 Nov)
   - Status: done on 22 Nov 2026 per docs/kiro-journal.md; not re-run
   - Owner runs the Check with the hygiene list still active; record command, result and commit hash in a new dated file under `docs/evidence/`. Fix any hit and rescan.
   - _Requirements: 14.1, 14.2_
 
-- [ ] 12. Hygiene list removal, LAST cleanup commit (Owner starts, not before 22 Nov)
+- [x] 12. Hygiene list removal, LAST cleanup commit (Owner starts, not before 22 Nov)
   - Status: done on 22 Nov 2026 per docs/kiro-journal.md; not re-run
-  - [ ]* 12.1 `pumpkin-smith`: remove the GATE-WORDS list and its helper from `scripts/hygiene.mjs`, leaving every other check intact.
+  - [x]* 12.1 (ticked 2 Dec 2026: status block below, task 12; the main chat made the edit) `pumpkin-smith`: remove the GATE-WORDS list and its helper from `scripts/hygiene.mjs`, leaving every other check intact.
     - _Requirements: 14.3_
-  - [ ]* 12.2 `web-weaver`: remove its tests in `scripts/hygiene.test.ts` (Owner's written yes, 21 Nov 2026, D-A). Do this in no earlier commit.
+  - [x]* 12.2 (ticked 2 Dec 2026: status block below, task 12) `web-weaver`: remove its tests in `scripts/hygiene.test.ts` (Owner's written yes, 21 Nov 2026, D-A). Do this in no earlier commit.
     - _Requirements: 14.3, 14.4_
-  - [ ]* 12.3 Record in the spec note and the journal that foundation R1.5 no longer applies to the GATE-WORDS check. Mark "awaiting owner run" until the Owner pastes green Check stage lines.
+  - [x]* 12.3 (ticked 2 Dec 2026: recorded in the status block below) Record in the spec note and the journal that foundation R1.5 no longer applies to the GATE-WORDS check. Mark "awaiting owner run" until the Owner pastes green Check stage lines.
     - _Requirements: 14.5, 14.6_
 
 ## Status, 22 Nov 2026 (closeout run, main chat; nothing run by an agent)
