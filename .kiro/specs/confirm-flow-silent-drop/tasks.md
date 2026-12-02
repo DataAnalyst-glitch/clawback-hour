@@ -44,7 +44,7 @@ Status: written, not built. Nothing below has run. Kiro runs no tests and no git
     - Verify: the owner runs `$env:CLAWBACK_HYGIENE_NO_GIT='1'; npm.cmd run check` and `npx.cmd vitest run apps/web/src/ritual/session.model.prop.test.ts`.
     - _Requirements: confirm-flow-silent-drop R1.1; golden-hour-ritual R1.2, R1.3, R6.1, R6.2, R6.3_
 
-- [ ] 3. Update old e2e tests to the D132 behaviour. Agent: web-weaver (test files only). (Written 20 Nov 2026, awaiting owner run of `npm.cmd run check:ci`.)
+- [x] 3. Update old e2e tests to the D132 behaviour. Agent: web-weaver (test files only). (Written 20 Nov 2026. Ticked 2 Dec 2026: CI run 46165256364 on PR #74 passed 174 e2e tests, per `docs/HYBRID_AI.md` live evidence and the README numbers table; owner report.)
   - CI failed 10 old e2e tests because they tap "This is correct" on typed values. Per D132 a typed value is confirmed on entry (R1.1), so that tap no longer exists for typed values. The tap stays only for suggested values and for a typed value that failed its check.
   - `e2e/hero-path.spec.ts`, `reachFinale`: the loop of three "This is correct" taps is removed. The page now checks that "Confirmed" shows 3 times, so the removed step still has a check.
   - `e2e/ritual.spec.ts`, test "every step shows once, in order, to the finale": the same loop is removed. The existing `Confirmed` count of 3 stays.
@@ -54,7 +54,7 @@ Status: written, not built. Nothing below has run. Kiro runs no tests and no git
   - Verify: the owner runs `$env:CLAWBACK_HYGIENE_NO_GIT='1'; npm.cmd run check:ci`.
   - _Requirements: confirm-flow-silent-drop R1.1, R2.1; golden-hour-ritual R3.2, R3.3_
 
-- [ ] 4. Blank the Firebase build variables in the e2e web server. Agent: web-weaver was asked but is blocked from non-test files, so the parent chat applied the edit. (Written 20 Nov 2026, awaiting owner run of the e2e script.)
+- [x] 4. Blank the Firebase build variables in the e2e web server. Agent: web-weaver was asked but is blocked from non-test files, so the parent chat applied the edit. (Written 20 Nov 2026. Ticked 2 Dec 2026: `playwright.config.ts` `webServer.env` sets the six `VITE_FIREBASE_*` and `VITE_APPCHECK_*` names to `""`, read in this pass; CI run 46165256364 passed 174 e2e tests.)
   - Found by the blast-radius check: `apps/web/.env.local` holds `VITE_FIREBASE_*`, and the e2e `webServer` build inlines them. Locally, 2 tests in `e2e/ritual-failure.spec.ts` therefore ran with the AI configured. CI has no such file.
   - In `playwright.config.ts`, `webServer.env` sets every `VITE_FIREBASE_*` and `VITE_APPCHECK_*` name from `.env.example` to `""`. `firebase-config.ts` treats an empty value as not configured, and process env wins over `.env.local` in Vite.
   - Unit tests already inject their own env, so none of them change.
@@ -63,7 +63,7 @@ Status: written, not built. Nothing below has run. Kiro runs no tests and no git
   - Verify: the owner runs the e2e script, then `$env:CLAWBACK_HYGIENE_NO_GIT='1'; npm.cmd run check:ci`.
   - _Requirements: golden-hour-ritual R6.2 (failure paths); no new requirement_
 
-- [ ] 5. Model fix and pinned regression for the CI counterexample (seed 5253034). Agent: web-weaver (test files only); the parent chat added this entry because web-weaver cannot write under `.kiro/**`. (Written 20 Nov 2026, awaiting owner run.)
+- [ ] 5. Deferred after the hackathon: `apps/web/src/ritual/session.enter-field.test.ts` is not in the repo (checked 2 Dec 2026), so the pinned example is missing, and the open owner question on `OTP ••••` is unanswered. Model fix and pinned regression for the CI counterexample (seed 5253034). Agent: web-weaver (test files only); the parent chat added this entry because web-weaver cannot write under `.kiro/**`. (Written 20 Nov 2026, awaiting owner run.)
   - CI failed `apps/web/src/ritual/session.model.prop.test.ts`. Counterexample: open, then enterField incidentTime "OTP 481516". The model expected 1 event and the code gave 2.
   - Diagnosis: the model was wrong. `enterField` masks the typed text first (`editField`, `maskSensitive`). The check in `confirm-field.ts` then sees `OTP ••••`, which masking does not change. golden-hour-ritual C21 (owner D-4) refuses a value only when it is card-like or masking would change it. The model's extra rule "a value holding the mask token is never confirmed" is in no spec. The raw digits are never stored.
   - Change: `isSensitiveForEnter` in the model drops the mask-token clause. New `apps/web/src/ritual/session.enter-field.test.ts` pins the counterexample as an example test and checks that `481516` is in neither the log nor the view.

@@ -85,13 +85,13 @@ are the owner's, so nothing here is a CI pass. Every browser check is unticked (
 - [x] 4.7 (built; checked by reading source and unit tests) One SDK file, reached only through `import()`.
   Requirements: R17.1, R17.2 (first half), R17.3. Files: `firebase-runtime.ts`, `ai-ports.ts`, tests
   `ai-hygiene.test.ts`, `ritual/ai-ports-lazy.test.ts`, `model-ports.test.ts`.
-- [ ] 4.8 Retitle the tests listed in `design.md` ("Test-title mapping") to R11 to R18 (T-241; titles only).
-- [ ] 4.9 Browser re-test on the dev deploy (T-240, OWNER): reCAPTCHA Trusted Types error gone, App Check token,
+- [ ] 4.8 Deferred after the hackathon: title-only change with no user effect; no proof it was done. Retitle the tests listed in `design.md` ("Test-title mapping") to R11 to R18 (T-241; titles only).
+- [x] 4.9 (ticked 2 Dec 2026 on owner reports in `docs/HYBRID_AI.md` live evidence and "What left the device": App Check cloud answer in 3.1 s on 26 Nov, no `generateContent` request before the consent tap and one masked request after it on 29 Nov, source marker "Filled by cloud AI ... in 2.3 s", Remote Config read, entry JavaScript 80.40 kB gzip in CI run 46165256364. A 360 px Telugu run of this check is not recorded.) Browser re-test on the dev deploy (T-240, OWNER): reCAPTCHA Trusted Types error gone, App Check token,
   Remote Config request, no cloud request before consent, source badge, 360 px Telugu, entry chunk free of Firebase
   code (R17.2 second half). Not yet verified.
-- [ ] 4.10 A test of the consent panel in a real DOM, or an e2e test (T-238, OWNER DECISION). Not yet verified.
-- [ ] 4.11 CI spec-drift guard for `apps/web/src/ai/` and `apps/web/src/ritual/` (T-237).
-- [ ] 4.12 Independent review (night-watch, count-architect, grim-judge, `safety-review` skill) of the hybrid port and the
+- [ ] 4.10 Deferred after the hackathon: no real-DOM or e2e test of the consent panel exists; the panel is covered by a DOM stand-in test (F-051) and by owner live checks (29 and 30 Nov 2026). A test of the consent panel in a real DOM, or an e2e test (T-238, OWNER DECISION). Not yet verified.
+- [ ] 4.11 Deferred after the hackathon: no spec-drift guard was built; the app is frozen. CI spec-drift guard for `apps/web/src/ai/` and `apps/web/src/ritual/` (T-237).
+- [ ] 4.12 Deferred after the hackathon: no review report for the hybrid port was found, and the two-key review on a second model was not run (D112). Independent review (night-watch, count-architect, grim-judge, `safety-review` skill) of the hybrid port and the
   consent panel, on a model different from the builder's (agent-team steering). Not run (D112).
 
 ## Left for 19 Nov (T-073, T-074, T-076, T-172; needs the owner task T-108)
@@ -211,7 +211,7 @@ Common rules for tasks 5.1 to 5.4:
     and no Trusted Types error in a build with no debug token (R20.7). Never "verified" before that.
   - Copy: none new unless option A needs a message; then `E-KILL-SWITCH` text already exists and is reused.
 
-- [ ] 5.3 Calm update prompt for a waiting service worker (D88a, T-244). Written, not built; nothing run.
+- [ ] 5.3 Deferred after the hackathon: no test or record for the calm update prompt (R21) was found in this pass; the 28 Nov 2026 reload check (owner report) covers only the reload. Calm update prompt for a waiting service worker (D88a, T-244). Written, not built; nothing run.
   - Requirements: R21.1 to R21.11. Properties: P19, P20, P21, P22.
   - Files likely touched (read 19 Nov 2026; `registerType: 'prompt'`, `skipWaiting: false` and `clientsClaim: false`
     in `apps/web/vite.config.ts` stay as they are; the worker is registered by `apps/web/src/register-worker.ts`,
@@ -231,7 +231,7 @@ Common rules for tasks 5.1 to 5.4:
   - Copy: prompt, update button, dismiss button. `lint_copy`, then `safety-review`; keys in `en` and `te`.
   - Not covered by agents: the real service worker lifecycle in a browser. That is part of T-240 (owner).
 
-- [ ] 5.4 Keyword mapper for `paymentMode` and `scamType` (golden-hour-ritual, T-245). Written, not built; nothing
+- [ ] 5.4 Deferred after the hackathon: `apps/web/src/ritual/keyword-map.ts` is not in the repo (checked 2 Dec 2026). Keyword mapper for `paymentMode` and `scamType` (golden-hour-ritual, T-245). Written, not built; nothing
   run.
   - Requirements: R22.1 to R22.11. Properties: P23, P24, P25, P26, P27.
   - Files likely touched (read 19 Nov 2026; ritual detail keys are in `apps/web/src/ritual/details.ts`;
@@ -259,7 +259,7 @@ Common rules for tasks 5.1 to 5.4:
   - Cross-reference: the golden-hour-ritual spec needs one line pointing here. This section does not edit that
     spec; the owner decides.
 
-- [ ] 5.5 Say how long the on-device wait can be (R23.6, D146 (b)). Written; owner run pending.
+- [x] 5.5 Say how long the on-device wait can be (R23.6, D146 (b)). Ticked 2 Dec 2026: `apps/web/src/ritual/details-body.wait.test.tsx` exists (R23.6 header) and CI run 46165256364 passed 3307 tests; the component code was not re-read in this pass.
   - Requirements: R23.6.
   - Steps: (a) web-weaver: catalog tests in `apps/web/src/ritual/extraction-timeout.test.ts` and a component test
     `apps/web/src/ritual/details-body.wait.test.tsx` (line shows while the on-device path is busy, not on the cloud
@@ -267,7 +267,7 @@ Common rules for tasks 5.1 to 5.4:
     renders it as a second `role="status"` line only when `cloudAgreed` is false.
   - Copy: Telugu line is an AI draft for the owner's review. `ritual.details.extracting.device` is unchanged.
 
-- [ ] 5.6 Source badge as a visible badge with an icon (D147, 28 Nov 2026). Written; test first, code second; owner run pending.
+- [ ] 5.6 Deferred after the hackathon: `docs/HYBRID_AI.md` still says the source marker is text, not a visual badge, so the icon badge is not evidenced. Source badge as a visible badge with an icon (D147, 28 Nov 2026). Written; test first, code second; owner run pending.
   - Requirements: R23.7 (Requirement 23, item 7 in `requirements.md`).
   - Steps: (a) web-weaver: tests in `apps/web/src/ritual/details-body.consent.test.tsx` (`evidence-extractor R23.7`) for the `ai-badge` class, `data-source` and one icon per source. (b) pumpkin-smith: `details-body.tsx` renders the existing `ritual.details.badge.*` text with a decorative SVG icon; the inferenceSource value is unchanged.
   - Copy: none new. Keys `ritual.details.badge.device`, `.cloud` and `.unknown` are unchanged in `en.json` and `te.json`.

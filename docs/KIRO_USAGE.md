@@ -1,5 +1,7 @@
 # How Kiro was used (judge-facing)
 
+Videos: [Kiroween video (2:55)](https://youtu.be/e8JuUyuPdCM) · [#BuildHybridAI video (frozen at tag firebase-submission)](https://youtu.be/lrI5cvOYUUk)
+
 ## My Kiro journey
 
 I started Clawback Hour with steering and specs on 6 Nov, and the Kiro command sandbox joined the repo on 13 Nov. Early on, one chat took several roles (planner, coder, tester), and nothing stopped it from checking its own work.
@@ -13,7 +15,7 @@ So I let real problems decide which Kiro feature came next:
 
 From 19 Nov I worked Kiro-native (D128): spec first, then tasks started from tasks.md, with hooks and steering applying to each session.
 
-I also built Pack Watcher, a Kiro Crew app in its own repository. Its first real run, on 28 Nov, found two problems in our India pack sources: the PIB link answers 302 REDIRECT, and telemanas.mohfw.gov.in is UNREACHABLE (owner report).
+I also built Pack Watcher, a Kiro Crew app in its own repository. Its first real run, on 28 Nov, found the PIB link answers 302 REDIRECT, and telemanas.mohfw.gov.in gave no answer. I checked that site by hand on 2 Dec and it opened, so the link in the pack stays (owner report). On 2 Dec I verified Pack Watcher in Kiro Crew 0.13.1 on Windows (owner report): install checks 10.1 to 10.5 passed, and CI run 46753982441 in its repository passed 540 tests.
 
 ## Kiro as a safety harness
 
@@ -38,7 +40,7 @@ One row per Kiro feature. Each row says what the feature caught or saved, where 
 
 ## The judges' questions, answered
 
-1. **IDE, CLI, Web and Crew.** I built the app with Kiro in the Kiro IDE: Kiro wrote most of the specs, code, tests and hooks. Tasks also ran in Kiro CLI 3.3.0 first (owner report). Kiro Web only helped brainstorm the idea and scope, with no saved file (owner report). Crew ran one small app, the Pack Watcher. It lives in its own repository, `DataAnalyst-glitch/clawback-pack-watcher`, and runs in Kiro Crew 0.13.1 with a weekly Monday 09:00 cron. Its first real run on 28 Nov 2026 found that the PIB link answers 302 REDIRECT and that `telemanas.mohfw.gov.in` is UNREACHABLE (owner report). It is not part of this repository's code.
+1. **IDE, CLI, Web and Crew.** I built the app with Kiro in the Kiro IDE: Kiro wrote most of the specs, code, tests and hooks. Tasks also ran in Kiro CLI 3.3.0 first (owner report). Kiro Web only helped brainstorm the idea and scope, with no saved file (owner report). Crew ran one small app, the Pack Watcher. It lives in its own repository, `DataAnalyst-glitch/clawback-pack-watcher`, and runs in Kiro Crew 0.13.1 with a weekly Monday 09:00 cron. It was verified in Kiro Crew 0.13.1 on Windows on 2 Dec 2026 (owner report): install checks 10.1 to 10.5 passed, and [CI run 46753982441](https://github.com/DataAnalyst-glitch/clawback-pack-watcher/actions/runs/46753982441) passed 540 tests ([screenshot](https://github.com/DataAnalyst-glitch/clawback-pack-watcher/blob/main/docs/media/hero-light.png)). Its first real run on 28 Nov 2026 found that the PIB link answers 302 REDIRECT, and `telemanas.mohfw.gov.in` gave no answer. Checked by hand on 2 Dec 2026, that site opened, so the pack link stays (owner report). It is not part of this repository's code.
    Evidence: [FRICTION_LOG.md, F-019](FRICTION_LOG.md), [Crew repository](https://github.com/DataAnalyst-glitch/clawback-pack-watcher) (owner report).
 2. **Custom agents.** Eight Coven agents in `.kiro/agents/` split the work. web-weaver writes tests, pumpkin-smith writes code and does not edit tests; the slips are logged. Three reviewers read in fresh contexts. On 26 Nov 2026 the first review round caught a real bug: 25000.50 was spoken as 25,001. The fix came after a test.
    Evidence: [`.kiro/agents/`](../.kiro/agents/), commit 522db0f (paise bug fix), [review file](evidence/reviews/2026-11-26-smoke-fixes-review.md), [day summary](kiro-journal.md#26-nov-2026-day-summary).
@@ -68,7 +70,7 @@ Least privilege by design. Kiro agents, in the IDE and in Kiro CLI, worked insid
 
 Latest CI numbers (owner report, 28 Nov 2026): [run 46165256364 on PR #74](https://github.com/DataAnalyst-glitch/clawback-hour/actions/runs/46165256364) passed 3307 tests in 269 files and 174 e2e tests. Entry JavaScript was 80.40 kB gzip and the budgets passed. No Lighthouse score is claimed. The earlier figure (3125 unit and 161 e2e on PR #62, 22 Nov 2026) is superseded.
 
-Live checks by the owner in real Chrome (28 Nov 2026, owner report): the live site served `index-Rxi1YLTI.js`; the service worker is active with 26 precached files covering every page asset; a reload moved an old bundle to the new one; the Trusted Types CSP blocked an injected Netlify script; on-device AI filled the fields in 17.1 s. Still open: the airplane-mode check, a manual screen-reader pass, and the final judge-demo run. The demo video is linked from the README.
+Live checks by the owner in real Chrome (28 Nov 2026, owner report): the live site served `index-Rxi1YLTI.js`; the service worker is active with 26 precached files covering every page asset; a reload moved an old bundle to the new one; the Trusted Types CSP blocked an injected Netlify script; on-device AI filled the fields in 17.1 s. On 30 Nov 2026 the owner passed the airplane-mode check on an Android phone and did a first TalkBack pass ([record](evidence/2026-11-30-owner-checks.md)). The rollback drill was done on 30 Nov 2026 (owner report; that record lists it as open, so no evidence file shows it). Still open: a full screen-reader audit, the final judge-demo run, and a health check with an uptime alert. The demo video is linked from the README.
 
 Est. Credits Used: pending (the agent cannot see the credit counter, see F-002 in `docs/FRICTION_LOG.md`).
 
@@ -93,6 +95,7 @@ Est. Credits Used: pending (the agent cannot see the credit counter, see F-002 i
 | Kiro IDE | The IDE did most of the work. Specs, code, tests and hooks were written here | `.kiro/`, `docs/kiro-journal.md` | Executed |
 | Kiro CLI 3.3.0 | Tasks ran in Kiro CLI first (owner report). Its sandbox keeps git and the npm PowerShell shims out of the agent's reach by design; I kept it on and ran those checks in my own PowerShell | `docs/FRICTION_LOG.md` F-019 (owner report, not seen by Kiro) | Executed (owner report) |
 | Kiro Web | Brainstorming of the idea and scope (owner report). No saved file | None in the repository (owner report) | Executed (owner report) |
+| Kiro Crew 0.13.1 (Pack Watcher) | A separate app in `DataAnalyst-glitch/clawback-pack-watcher`, weekly Monday 09:00 cron. First real run 28 Nov 2026. Verified on Windows on 2 Dec 2026: install checks 10.1 to 10.5, CI run 46753982441, 540 tests. `telemanas.mohfw.gov.in` gave no answer on the 28 Nov run and opened by hand on 2 Dec, so the pack link stays | [Crew repository](https://github.com/DataAnalyst-glitch/clawback-pack-watcher), [screenshot](https://github.com/DataAnalyst-glitch/clawback-pack-watcher/blob/main/docs/media/hero-light.png) (owner report; code not in this repository) | Executed; verified in its own CI (owner report) |
 | Long chats and handover | A long chat reached the context limit and a new chat continued from a handover prompt (F-050) | `docs/FRICTION_LOG.md` F-050, `docs/kiro-journal.md` | Executed |
 
 ## Spec-driven vs vibe coding

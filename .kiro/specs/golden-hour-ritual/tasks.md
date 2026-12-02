@@ -57,13 +57,13 @@ Status (16 Nov 2026): written, not reviewed. Nothing was run; no box is ticked. 
 
 ### 5. Family link (R5)
 
-- [ ] 5.1 OPEN (C6, O-1). Requirements: R5.1, R5.2, R5.4. Snapshot link design is in `design.md`; nothing is built.
-- [ ] 5.2 OPEN (C6, O-1). Requirement: R5.3 (guardian language) with 5.1. Not built.
+- [ ] 5.1 Deferred after the hackathon: Family mode is not built (README Scope, D115). OPEN (C6, O-1). Requirements: R5.1, R5.2, R5.4. Snapshot link design is in `design.md`; nothing is built.
+- [ ] 5.2 Deferred after the hackathon: guardian language goes with 5.1, which is not built. OPEN (C6, O-1). Requirement: R5.3 (guardian language) with 5.1. Not built.
 
 ### 6. After Tier 1
 
-- [ ] 6.1 Read aloud in English and Telugu (Tier 1.5, D86c). Requirements: R1.2. Not started. Built under inclusive-ui wave 3 (task 3.4); to be confirmed in the spec-to-code review.
-- [ ] 6.2 Voice input (Deferred, `docs/ROADMAP.md`). Requirement: R2.1.
+- [x] 6.1 Read aloud in English and Telugu (Tier 1.5, D86c). Requirements: R1.2. Ticked 2 Dec 2026: the README "What it does" lists read aloud on the device, and the inclusive-ui spec is shipped (`docs/KIRO_USAGE.md` spec status, `e2e/inclusive.spec.ts`). Built under inclusive-ui wave 3 (task 3.4); to be confirmed in the spec-to-code review.
+- [ ] 6.2 Deferred after the hackathon: voice input is not built and sits in `docs/ROADMAP.md`. Voice input. Requirement: R2.1.
 
 ### 7. Fix wave after the 16 Nov review (Tier 1; web-weaver tests first, then pumpkin-smith code)
 
