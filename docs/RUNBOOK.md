@@ -18,7 +18,7 @@ Under D100(b) no AI API key sits on any server. AI runs only in the client adapt
 2. Decide: raise the limit slightly, or stay in demo mode until the next billing day.
 
 ## Before submission (drills)
-- [ ] Rollback drill done once
+- [x] Rollback drill done once (30 Nov 2026, owner report; no evidence file records it)
 - [x] Kill-switch drill done once (28 Nov 2026, owner report: Remote Config `ai_kill_switch=true` on the live site showed "The helper is not available now...", then set back to `false`; see [HYBRID_AI.md](HYBRID_AI.md))
 - [ ] Uptime monitor alert received once
 

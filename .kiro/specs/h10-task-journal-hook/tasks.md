@@ -18,7 +18,7 @@ Agents cannot write `.kiro/**` by hand. The hook file is created with the `creat
 
 ## Tasks
 
-- [ ] 1. Probe version of the script (R8, R1)
+- [x] 1. (ticked 2 Dec 2026: 1.1 to 1.3 are ticked; the probe hook file exists and is disabled, per the header) Probe version of the script (R8, R1)
   - Build the probe first, so the real STDIN field names are seen before the final script is written.
   - _Requirements: 8.1, 8.2, 8.3, 8.4, 1.1, 1.2, 1.3, 1.4_
 
@@ -52,10 +52,10 @@ Agents cannot write `.kiro/**` by hand. The hook file is created with the `creat
     - Not verified: the `createHook` behaviour, and whether the Kiro hook UI accepts the file as written.
     - _Requirements: 1.1, 1.2, 1.3, 1.4_
 
-- [ ] 2. Owner runs one real task and reads the probe output (R8, R2)
+- [ ] 2. Deferred after the hackathon: the probe was parked on 27 Nov 2026 (F-068) because spec tasks run in subagents. Owner runs one real task and reads the probe output (R8, R2)
   - _Requirements: 8.3, 8.4, 2.1_
 
-  - [ ] 2.1 Owner reads the probe output (Owner)
+  - [ ] 2.1 Deferred after the hackathon: parked (F-068). Owner reads the probe output (Owner)
     - Agent: Owner
     - Run one real spec task in Kiro with the probe-form hook on.
     - Read the printed top-level field names and the probe file path.
@@ -65,39 +65,39 @@ Agents cannot write `.kiro/**` by hand. The hook file is created with the `creat
     - Stop rule: if no completion field is shown, do not run task 4 or later. Tell the owner, and do not write the final script.
     - _Requirements: 8.3, 8.4, 2.1_
 
-- [ ] 3. Write the tests for the pure functions and the I/O layer (web-weaver)
+- [ ] 3. Deferred after the hackathon: parked (F-068); the stop rule of task 2.1 applies. Write the tests for the pure functions and the I/O layer (web-weaver)
   - All tests in this task are written before task 4. They fail until task 4 is built.
   - Test file: `scripts/hooks/h10-journal-line.test.ts`. Titles use the pattern `h10-task-journal-hook R<x.y>: <behaviour>`.
   - _Requirements: 2.1, 2.2, 2.3, 2.4, 3.1, 3.2, 3.3, 3.4, 3.5, 4.1, 4.2, 4.3, 4.4, 4.5, 5.1, 5.2, 5.3, 6.1, 6.2, 6.3, 6.4, 7.1, 7.2, 7.3, 7.4, 9.1, 9.2, 9.3, 9.5, 10.2, 10.3, 1.5_
 
-  - [ ] 3.1 parseHookInput tests (web-weaver)
+  - [ ] 3.1 Deferred after the hackathon: parked (F-068). parseHookInput tests (web-weaver)
     - Agent: web-weaver
     - `h10-task-journal-hook R6.1: invalid JSON gives E-HOOK-INPUT`
     - `h10-task-journal-hook R6.3: the error result never contains the input text`
     - _Requirements: 6.1, 6.3_
 
-  - [ ] 3.2 redactValue tests (web-weaver)
+  - [ ] 3.2 Deferred after the hackathon: parked (F-068). redactValue tests (web-weaver)
     - Agent: web-weaver
     - `h10-task-journal-hook R7.3: a run of 9 or more digits, with spaces or hyphens, is redacted`
     - `h10-task-journal-hook R7.3: a token containing @ is redacted`
     - `h10-task-journal-hook R7.2: pasted text is not written`
     - _Requirements: 7.2, 7.3_
 
-  - [ ] 3.3 normaliseKey tests (web-weaver)
+  - [ ] 3.3 Deferred after the hackathon: parked (F-068). normaliseKey tests (web-weaver)
     - Agent: web-weaver
     - `h10-task-journal-hook R5.1: a slug with a 9-digit run is redacted the same way in the key`
     - `h10-task-journal-hook R5.1: line breaks are removed from the key`
     - `h10-task-journal-hook R4.5: the key is trimmed`
     - _Requirements: 5.1, 4.5_
 
-  - [ ] 3.4 buildAppendText tests (web-weaver)
+  - [ ] 3.4 Deferred after the hackathon: parked (F-068). buildAppendText tests (web-weaver)
     - Agent: web-weaver
     - `h10-task-journal-hook R2.2: a journal with no final newline does not get its last line glued to the new line`
     - `h10-task-journal-hook R2.2: an empty or null journal adds no leading newline`
     - `h10-task-journal-hook R3.1: the appended text always ends with one newline`
     - _Requirements: 2.2, 3.1_
 
-  - [ ] 3.5 buildLine tests (web-weaver)
+  - [ ] 3.5 Deferred after the hackathon: parked (F-068). buildLine tests (web-weaver)
     - Agent: web-weaver
     - `h10-task-journal-hook R3.1: each line starts with a dash, a space and the date`
     - `h10-task-journal-hook R3.2: slug, task id and agent name appear in the stated order`
@@ -112,13 +112,13 @@ Agents cannot write `.kiro/**` by hand. The hook file is created with the `creat
     - `h10-task-journal-hook R7.1: a line holds only the fixed fields from R3`
     - _Requirements: 2.4, 3.1, 3.2, 3.3, 3.4, 3.5, 4.1, 4.2, 4.3, 4.4, 7.1_
 
-  - [ ] 3.6 findDuplicate tests (web-weaver)
+  - [ ] 3.6 Deferred after the hackathon: parked (F-068). findDuplicate tests (web-weaver)
     - Agent: web-weaver
     - `h10-task-journal-hook R5.3: a duplicate on any line, not only the last, is found`
     - `h10-task-journal-hook R5.1: task 2.1 does not match a 2.10 line`
     - _Requirements: 5.1, 5.3_
 
-  - [ ] 3.7 planWrite tests (web-weaver)
+  - [ ] 3.7 Deferred after the hackathon: parked (F-068). planWrite tests (web-weaver)
     - Agent: web-weaver
     - `h10-task-journal-hook R2.1: only a complete task with slug and task id appends a line`
     - `h10-task-journal-hook R4.4: a missing slug or task id writes no line and names the field`
@@ -126,13 +126,13 @@ Agents cannot write `.kiro/**` by hand. The hook file is created with the `creat
     - `h10-task-journal-hook R5.2: a skip reports the matching date, slug and task id`
     - _Requirements: 2.1, 4.4, 5.1, 5.2_
 
-  - [ ] 3.8 isSwitchedOff tests (web-weaver)
+  - [ ] 3.8 Deferred after the hackathon: parked (F-068). isSwitchedOff tests (web-weaver)
     - Agent: web-weaver
     - `h10-task-journal-hook R10.2: H10_JOURNAL set to off exits 0 and writes no line`
     - `h10-task-journal-hook R10.3: the off state is printed to stdout`
     - _Requirements: 10.2, 10.3_
 
-  - [ ] 3.9 Property tests P1 and P2 (web-weaver)
+  - [ ] 3.9 Deferred after the hackathon: parked (F-068). Property tests P1 and P2 (web-weaver)
     - Agent: web-weaver
     - Use fast-check 4.10.2, as in design.md "Correctness Properties".
     - P1 (duplicate check): `h10-task-journal-hook R5.1: a matching line makes planWrite skip for any extra lines around it` and `h10-task-journal-hook R5.3: a duplicate on any line is found`. The reference check builds its own regular expression. It does not call `findDuplicate` or `planWrite`.
@@ -141,7 +141,7 @@ Agents cannot write `.kiro/**` by hand. The hook file is created with the `creat
     - No hard-coded seed. Do not lower `numRuns`. Keep a fixed examples list for past counterexamples.
     - _Requirements: 5.1, 5.3, 7.2, 7.3_
 
-  - [ ] 3.10 I/O and config tests (web-weaver)
+  - [ ] 3.10 Deferred after the hackathon: parked (F-068). I/O and config tests (web-weaver)
     - Agent: web-weaver
     - Use a temp copy of the journal, never the real journal. No network, no git.
     - `h10-task-journal-hook R2.3: a missing journal writes nothing and reports E-STORAGE`
@@ -159,7 +159,7 @@ Agents cannot write `.kiro/**` by hand. The hook file is created with the `creat
       - A relative path resolves from the project root. This test covers a relative value.
     - _Requirements: 2.2, 2.3, 6.2, 6.4, 7.4, 9.1, 9.2, 9.3, 9.5, 10.4, 1.5_
 
-  - [ ] 3.11 Output and exit tests (web-weaver)
+  - [ ] 3.11 Deferred after the hackathon: parked (F-068). Output and exit tests (web-weaver)
     - Agent: web-weaver
     - `h10-task-journal-hook R6.1: invalid JSON writes no line, prints E-HOOK-INPUT and exits 0`
     - `h10-task-journal-hook R6.2: every path exits 0`
@@ -168,20 +168,20 @@ Agents cannot write `.kiro/**` by hand. The hook file is created with the `creat
     - `h10-task-journal-hook R1.5: an I/O failure is reported as E-STORAGE and exits 0`
     - _Requirements: 6.1, 6.2, 6.3, 10.3, 1.5_
 
-- [ ] 4. Build the final script (pumpkin-smith)
+- [ ] 4. Deferred after the hackathon: parked (F-068); no completion field was ever read from the probe. Build the final script (pumpkin-smith)
   - Build only after task 3 tests exist and fail. Make the minimum code to pass them. Do not edit any test file.
   - The script keeps the probe branch until task 6.
   - Stop rule: do not write this task if task 2.1 showed no completion field. Tell the owner instead.
   - Final output rule: stdout holds at most one short status line. The script never prints the Hook_Input or any part of it.
   - _Requirements: 2.1, 2.2, 2.3, 2.4, 3.1, 3.2, 3.3, 3.4, 3.5, 4.1, 4.2, 4.3, 4.4, 4.5, 5.1, 5.2, 5.3, 6.1, 6.2, 6.3, 6.4, 7.1, 7.2, 7.3, 7.4, 9.1, 9.2, 10.2, 10.3, 1.3, 1.5_
 
-  - [ ] 4.1 Pure functions (pumpkin-smith)
+  - [ ] 4.1 Deferred after the hackathon: parked (F-068). Pure functions (pumpkin-smith)
     - Agent: pumpkin-smith
     - Build `parseHookInput`, `redactValue`, `normaliseKey`, `buildLine`, `findDuplicate`, `planWrite`, `buildAppendText`, `buildProbeReport` (already in 1.2).
     - Stop rule: as in task 4.
     - _Requirements: 2.1, 2.2, 2.4, 3.1, 3.2, 3.3, 3.4, 3.5, 4.1, 4.2, 4.3, 4.4, 4.5, 5.1, 5.2, 5.3, 6.1, 6.3, 7.1, 7.2, 7.3, 9.1_
 
-  - [ ] 4.2 Thin I/O and main (pumpkin-smith)
+  - [ ] 4.2 Deferred after the hackathon: parked (F-068). Thin I/O and main (pumpkin-smith)
     - Agent: pumpkin-smith
     - Build `readStdin`, `readJournal`, `appendJournalLine` (flag `"a"` only), `localCalendarDay`, `main`.
     - Set `process.exitCode` to 0 on every path. A failed write is reported as E-STORAGE, with no retry loop.
@@ -190,25 +190,25 @@ Agents cannot write `.kiro/**` by hand. The hook file is created with the `creat
     - Stop rule: as in task 4.
     - _Requirements: 1.3, 1.5, 2.2, 2.3, 6.2, 6.4, 7.4, 9.2, 10.4_
 
-  - [ ] 4.3 Off switch and output rule (pumpkin-smith)
+  - [ ] 4.3 Deferred after the hackathon: parked (F-068). Off switch and output rule (pumpkin-smith)
     - Agent: pumpkin-smith
     - Build `isSwitchedOff`: true only when `H10_JOURNAL` is exactly `off`. Print `H10: off` to stdout and write nothing.
     - Build the status line output and check that stderr carries only fixed codes.
     - Stop rule: as in task 4.
     - _Requirements: 6.3, 10.2, 10.3, 1.5_
 
-- [ ] 5. Owner runs the repo check (Owner)
-  - [ ] 5.1 Run the full gate (Owner)
+- [ ] 5. Deferred after the hackathon: parked (F-068). Owner runs the repo check (Owner)
+  - [ ] 5.1 Deferred after the hackathon: parked (F-068). Run the full gate (Owner)
     - Agent: Owner
     - Run `$env:CLAWBACK_HYGIENE_NO_GIT='1'; npm.cmd run check` in a normal terminal, and paste the output into the session.
     - Nothing is passing until the pasted output shows it. The check output is the proof.
     - Not verified: that the tests pass under the check run.
     - _Requirements: 9.5_
 
-- [ ] 6. Owner approves the final script, and the probe branch is removed (Owner, pumpkin-smith)
+- [ ] 6. Deferred after the hackathon: parked (F-068). Owner approves the final script, and the probe branch is removed (Owner, pumpkin-smith)
   - _Requirements: 8.2, 9.1_
 
-  - [ ] 6.1 Remove the probe-only code and its tests (pumpkin-smith)
+  - [ ] 6.1 Deferred after the hackathon: parked (F-068); the probe is kept as evidence of the experiment. Remove the probe-only code and its tests (pumpkin-smith)
     - Agent: web-weaver removes the four probe tests first. pumpkin-smith then removes the probe code, after the owner's yes. Reviewers check both afterwards (two-key rule).
     - web-weaver writes this file. Before removing anything, save the probe's top-level field NAMES to docs/evidence/h10-probe-fields.md. Use the names printed by the owner's real probe run (task 2.1). Write names only, never field values, never the probe file contents, never the probe file path. Record in the file: the date of the owner's run, the command used (the probe-form hook command), the result (the list of names), and the commit hash, which the owner adds because agents do not run git. If the owner has not pasted the names, do not create the file and do not start this task (the same stop rule as task 2.1 applies). Existing evidence files are never edited; this file is new.
     - web-weaver removes these four tests from `scripts/hooks/h10-journal-line.test.ts` first, before any code is removed:
@@ -228,7 +228,7 @@ Agents cannot write `.kiro/**` by hand. The hook file is created with the `creat
     - Not verified: that the removal is clean, and that the remaining tests still pass. Task 6.2 gives the proof, after the removal.
     - _Requirements: 8.4, 9.1, 9.2, 1.3_
 
-  - [ ] 6.2 Owner runs the full check after the probe removal (Owner)
+  - [ ] 6.2 Deferred after the hackathon: parked (F-068). Owner runs the full check after the probe removal (Owner)
     - Agent: Owner
     - Run `$env:CLAWBACK_HYGIENE_NO_GIT='1'; npm.cmd run check` in a normal terminal after task 6.1, and paste the output into the session.
     - This run is the proof that the probe removal is clean. Nothing is passing until the pasted output shows it.
@@ -236,9 +236,9 @@ Agents cannot write `.kiro/**` by hand. The hook file is created with the `creat
     - Not verified: that the tests pass after the removal, until the pasted output shows it.
     - _Requirements: 9.5_
 
-- [ ] 7. Set the final hook file (Owner yes required)
+- [ ] 7. Deferred after the hackathon: parked (F-068). Set the final hook file (Owner yes required)
     - Depends on task 6.2. Do not start until the owner has pasted a passing check output after the probe removal.
-  - [ ] 7.1 Replace the probe-form hook with the final form (Owner)
+  - [ ] 7.1 Deferred after the hackathon: parked (F-068). Replace the probe-form hook with the final form (Owner)
     - Agent: Owner, after the owner's yes
     - Replace `.kiro/hooks/h10-task-journal.json` with the final form, created with `createHook` or in the Kiro hook UI.
     - Command: `node scripts/hooks/h10-journal-line.mjs`. No `--probe`.
@@ -247,22 +247,22 @@ Agents cannot write `.kiro/**` by hand. The hook file is created with the `creat
     - Stop rule: as in task 6.1.
     - _Requirements: 1.1, 1.2, 1.3, 10.1_
 
-- [ ] 8. Owner manual checks (Owner)
-  - [ ] 8.1 Disable and re-enable the hook (Owner)
+- [ ] 8. Deferred after the hackathon: parked (F-068). Owner manual checks (Owner)
+  - [ ] 8.1 Deferred after the hackathon: parked (F-068). Disable and re-enable the hook (Owner)
     - Agent: Owner
     - In the Kiro hook settings, disable the hook, then enable it. Do not delete the file.
     - Not verified: that the Kiro hook settings offer this switch.
     - _Requirements: 10.1_
 
-  - [ ] 8.2 Check the off switch on a copy of the journal (Owner)
+  - [ ] 8.2 Deferred after the hackathon: parked (F-068). Check the off switch on a copy of the journal (Owner)
     - Agent: Owner
     - Set `H10_JOURNAL=off`, then run one task on a copy of the journal, never the real journal.
     - Set `H10_JOURNAL_PATH` to the path of a temp copy of the journal (R10.4), so the check never touches `docs/kiro-journal.md`. The value is trimmed, and a relative path resolves from the project root.
     - Confirm that no line is written and that `H10: off` is printed.
     - _Requirements: 10.2, 10.4_
 
-- [ ] 9. Confirm the design after the probe (Spec agent, owner yes required)
-  - [ ] 9.1 Confirm or correct the Output rule in design.md (Spec agent)
+- [ ] 9. Deferred after the hackathon: parked (F-068). Confirm the design after the probe (Spec agent, owner yes required)
+  - [ ] 9.1 Deferred after the hackathon: parked (F-068). Confirm or correct the Output rule in design.md (Spec agent)
     - Agent: Spec agent. Edit `design.md` only, and only after the owner's yes.
     - Check the Output rule sentence on what reaches the agent context, using the probe output from task 2.1.
     - Move "whether stdout reaches the agent context" out of Not verified only if the probe showed it.

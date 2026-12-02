@@ -132,7 +132,7 @@ owner approves. Tasks 6 to 8 are for the next run.
 
 ### 9. Records - end of each run
 
-- [ ] 9.1 Tick finished tasks here; TODO notes (T-167, T-168 and the next run); journal, KIRO_USAGE (the `lint_copy`
+- [x] 9.1 (ticked 2 Dec 2026: `docs/kiro-journal.md`, `docs/KIRO_USAGE.md` and `docs/FRICTION_LOG.md` exist and carry the hero-path records; this file's header says shipped) Tick finished tasks here; TODO notes (T-167, T-168 and the next run); journal, KIRO_USAGE (the `lint_copy`
   call and its result), FRICTION_LOG; every line ends with "Model: <selector value>".
 
 ## Commands the owner runs after Phase B (agents run nothing)
