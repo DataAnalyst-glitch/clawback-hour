@@ -2,7 +2,7 @@
 
 Clawback Hour guides a scam victim through the first hour after money leaves their account. Built with Kiro for Kiroween 2026 (Frankenstein) and also entered in #BuildHybridAI.
 
-Links: [README](README.md) · [Live app](https://clawback-hour.netlify.app) · [Demo video](https://youtu.be/lrI5cvOYUUk) · [Hybrid AI](docs/HYBRID_AI.md) · [Sample data](docs/SAMPLE_DATA.md) · [Architecture](docs/ARCHITECTURE.md) · [How Kiro was used](docs/KIRO_USAGE.md) · [Accessibility](docs/ACCESSIBILITY.md) · [Privacy](docs/PRIVACY.md)
+Links: [Kiroween video (2:55)](https://youtu.be/e8JuUyuPdCM) · [#BuildHybridAI video (frozen at tag firebase-submission)](https://youtu.be/lrI5cvOYUUk) · [README](README.md) · [Live app](https://clawback-hour.netlify.app) · [Hybrid AI](docs/HYBRID_AI.md) · [Sample data](docs/SAMPLE_DATA.md) · [Architecture](docs/ARCHITECTURE.md) · [How Kiro was used](docs/KIRO_USAGE.md) · [Accessibility](docs/ACCESSIBILITY.md) · [Privacy](docs/PRIVACY.md)
 
 All data is fictional. No login and no key. Pick the path that fits your time.
 
@@ -57,7 +57,7 @@ Still open: a full screen-reader audit (a first TalkBack pass was done on 30 Nov
 | Built with Kiro | [`.kiro/specs/`](.kiro/specs/), [`.kiro/steering/`](.kiro/steering/), [`.kiro/hooks/`](.kiro/hooks/), [`.kiro/agents/`](.kiro/agents/); the story is in [`docs/KIRO_USAGE.md`](docs/KIRO_USAGE.md) |
 | Working app you can open | [Live app](https://clawback-hour.netlify.app), no login and no key |
 | Open source repository with a licence | [`LICENSE`](LICENSE) (MIT), [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) |
-| Demo video | [Demo video on YouTube](https://youtu.be/lrI5cvOYUUk) |
+| Demo video | [Kiroween video (2:55)](https://youtu.be/e8JuUyuPdCM); [#BuildHybridAI video (frozen at tag firebase-submission)](https://youtu.be/lrI5cvOYUUk) |
 | Project made in the submission period | See "Built in the period" in the Notes below, and the commit log |
 | Written description of how Kiro was used | [`docs/KIRO_USAGE.md`](docs/KIRO_USAGE.md), [`docs/kiro-journal.md`](docs/kiro-journal.md), [`docs/FRICTION_LOG.md`](docs/FRICTION_LOG.md) |
 

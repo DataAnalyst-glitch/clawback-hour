@@ -10,8 +10,9 @@ Clawback Hour is a first-hour emergency kit for people targeted by an online sca
 
 | Quick links | |
 | --- | --- |
+| Kiroween video (2:55) | [Watch on YouTube](https://youtu.be/e8JuUyuPdCM) |
+| #BuildHybridAI video (frozen at tag firebase-submission) | [Watch on YouTube](https://youtu.be/lrI5cvOYUUk) |
 | Live app | [clawback-hour.netlify.app](https://clawback-hour.netlify.app) · [For judges (60 s)](https://clawback-hour.netlify.app/judge) |
-| Video | [Demo video on YouTube](https://youtu.be/lrI5cvOYUUk) |
 | For judges | [JUDGES.md](JUDGES.md) (Kiroween 2026 and #BuildHybridAI criteria, with evidence links) |
 | Hybrid AI | [docs/HYBRID_AI.md](docs/HYBRID_AI.md) (#BuildHybridAI judges: start here) |
 | Sample data | [docs/SAMPLE_DATA.md](docs/SAMPLE_DATA.md) (made-up pastes and drill URLs) |
