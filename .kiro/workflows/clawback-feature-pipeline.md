@@ -2,7 +2,7 @@ Status: validated by scripts/kiro-config.test.ts in npm run check (structure and
 
 # Workflow recipe: clawback-feature-pipeline
 
-Written 16 Nov 2026 (T-128, extends T-054; D104, D103, D108, D109). This is a plain reading guide. Kiro does not load or run this file. Nothing here has been run. The first real run is planned for 18 Nov and is recorded only after it happens.
+Written 16 Nov 2026 (T-128, extends T-054; D104, D103, D108, D109). This is a plain reading guide. Kiro does not load or run this file. Nothing here has been run, and no run is claimed.
 
 ## Purpose
 

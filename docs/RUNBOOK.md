@@ -3,7 +3,7 @@
 Short, do-this-now steps for the owner. Keep it current; test each drill once before submission.
 
 ## Site down or broken deploy
-1. Check the uptime monitor and `/api/health`. (Planned, not built as of 16 Nov 2026: no `/api/health` function and no uptime monitor exist yet. Until they do, open the live site by hand.)
+1. Check the uptime monitor (UptimeRobot, home page, every 5 minutes, set up 4 Dec 2026) and open the live site by hand. There is no `/api/health` function.
 2. Netlify → Deploys → pick the last good deploy → **Publish deploy** (one-click rollback).
 3. Open an issue with what happened; fix on a branch; merge only with CI green.
 
@@ -18,8 +18,9 @@ Under D100(b) no AI API key sits on any server. AI runs only in the client adapt
 2. Decide: raise the limit slightly, or stay in demo mode until the next billing day.
 
 ## Before submission (drills)
-- [x] Rollback drill done once (30 Nov 2026, owner report; no evidence file records it)
+- [x] Rollback drill done (30 Nov 2026, owner report; recorded run on 4 Dec 2026: [record](evidence/2026-12-03-owner-checks.md))
 - [x] Kill-switch drill done once (28 Nov 2026, owner report: Remote Config `ai_kill_switch=true` on the live site showed "The helper is not available now...", then set back to `false`; see [HYBRID_AI.md](HYBRID_AI.md))
+- [x] Uptime monitor set up (4 Dec 2026, owner report)
 - [ ] Uptime monitor alert received once
 
 ## Hybrid AI setup (owner, T-074, added 19 Nov 2026)

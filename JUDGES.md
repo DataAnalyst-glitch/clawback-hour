@@ -2,6 +2,10 @@
 
 Clawback Hour guides a scam victim through the first hour after money leaves their account. Built with Kiro for Kiroween 2026 (Frankenstein) and also entered in #BuildHybridAI.
 
+**Why Frankenstein:** a hash-chained case log, an on-device model, a consent-gated cloud model and official country packs, parts that should not fit, joined into one installable app.
+
+**What Kiro caught:** a review agent found paise spoken as a rounded rupee; a safety review found that a card number could reach the model before masking; hook H9 stopped a wrong command live. Evidence: [README, Built with Kiro in detail](README.md#built-with-kiro-in-detail).
+
 Links: [Kiroween video (2:55)](https://youtu.be/e8JuUyuPdCM) · [#BuildHybridAI video (frozen at tag firebase-submission)](https://youtu.be/lrI5cvOYUUk) · [README](README.md) · [Live app](https://clawback-hour.netlify.app) · [Hybrid AI](docs/HYBRID_AI.md) · [Sample data](docs/SAMPLE_DATA.md) · [Architecture](docs/ARCHITECTURE.md) · [How Kiro was used](docs/KIRO_USAGE.md) · [Accessibility](docs/ACCESSIBILITY.md) · [Privacy](docs/PRIVACY.md)
 
 All data is fictional. No login and no key. Pick the path that fits your time.
@@ -47,7 +51,7 @@ What to look for:
 
 CI: [run 46165256364 on PR #74](https://github.com/DataAnalyst-glitch/clawback-hour/actions/runs/46165256364) passed 3307 tests in 269 files and 174 e2e tests. Entry JavaScript was 80.40 kB gzip and the budgets passed (28 Nov 2026, owner report). The live site served `index-Rxi1YLTI.js`, and a reload moved an old bundle to the new one. In real Chrome the Trusted Types CSP blocked an injected Netlify script.
 
-Still open: a full screen-reader audit (a first TalkBack pass was done on 30 Nov 2026, owner report), the final `npm run judge-demo` run, and a health check with an uptime alert. The rollback drill was done on 30 Nov 2026 (owner report; the 30 Nov checks file lists it as open, so no evidence file records it). The demo video is linked above. No Lighthouse score is claimed.
+Done on 4 Dec 2026 ([record](docs/evidence/2026-12-03-owner-checks.md)): the final `npm run judge-demo` run (5 of 5 checks passed), a rollback drill on Netlify, and an uptime monitor on the home page (UptimeRobot, HTTP check every 5 minutes, email alert to the owner; owner report). There is no `/api/health` endpoint. Still open: a full screen-reader audit (a first TalkBack pass was done on 30 Nov 2026, owner report). The demo video is linked above. No Lighthouse score is claimed.
 
 ## Kiroween rules and where to see them
 

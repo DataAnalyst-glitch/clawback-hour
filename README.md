@@ -2,13 +2,17 @@
 
 **Claw back from scams in the golden hour.**
 
-Built for Kiroween 2026; the same app was also entered in #BuildHybridAI 2026 (frozen at tag firebase-submission).
+A first-hour emergency kit for people in India right after an online scam: one calm step per screen, with the 1930 helpline one tap away.
 
 [![CI](https://github.com/DataAnalyst-glitch/clawback-hour/actions/workflows/ci.yml/badge.svg)](https://github.com/DataAnalyst-glitch/clawback-hour/actions/workflows/ci.yml)
 
 ![Pasting a message, the on-device AI filling the fields, and the person confirming each value](docs/screenshots/kiroween-demo.gif)
 
-Judges, 60 seconds: [clawback-hour.netlify.app/judge](https://clawback-hour.netlify.app/judge)
+**Example:** money just left your account after a fake parcel message. Paste the message; the app proposes the amount and the reference, you confirm each value, and they go into what to say on the 1930 call and into the complaint packet.
+
+**Why Frankenstein (Kiroween 2026):** a hash-chained case log, an on-device model, a consent-gated cloud model and official country packs, parts that should not fit, joined into one installable app.
+
+Judges, 60 seconds: [clawback-hour.netlify.app/judge](https://clawback-hour.netlify.app/judge) · paths in [JUDGES.md](JUDGES.md). The same app was also entered in #BuildHybridAI 2026 (frozen at tag firebase-submission).
 
 India's official figure (F3 in [`docs/facts.json`](docs/facts.json)): more than Rs 8,189 crore saved through 1930 in more than 23.61 lakh complaints till 31 Dec 2025 ([PIB, 11 Feb 2026](https://www.pib.gov.in/PressReleasePage.aspx?PRID=2226441)). This is not a promise of recovery.
 
@@ -113,8 +117,9 @@ More pastes and what to expect: [docs/SAMPLE_DATA.md](docs/SAMPLE_DATA.md).
 
 ## Built with Kiro in 3 lines
 
-- Kiro wrote the specs, most of the code and tests, the hooks and the steering files, and eight least-privilege Coven agents split the work so that no agent approves its own change.
+- Kiro wrote the specs, most of the code and tests, the hooks and the steering files, and eight least-privilege Coven agents (our name for the custom Kiro agents) split the work so that no agent approves its own change.
 - Real failures decided which Kiro feature came next. Examples: hook H9 after the Windows sandbox blocked bare `npm`, and a property test that found a masking bug in CI.
+- Four Kiro parts keep the country packs current, each with one job: see [How the packs stay current](#how-the-packs-stay-current).
 - The honest record, with friction and the cases where Kiro was wrong, is in [docs/KIRO_USAGE.md](docs/KIRO_USAGE.md).
 
 ## Deep dive
@@ -140,6 +145,31 @@ I started Clawback Hour with steering and specs on 6 Nov, and the Kiro command s
 Kiro did not catch everything. Our own MCP check said PASS for the India pack while the real validator failed (F-064), and the owner's walk of the hero path found a silent drop of unconfirmed values that 113 unit tests missed (F-057). Both are in [FRICTION_LOG.md](docs/FRICTION_LOG.md).
 
 **Kiro Crew.** The Pack Watcher is its own Kiro Crew app in [DataAnalyst-glitch/clawback-pack-watcher](https://github.com/DataAnalyst-glitch/clawback-pack-watcher). It runs in Kiro Crew 0.13.1 on a weekly Monday 09:00 cron. It was verified in Kiro Crew 0.13.1 on Windows on 2 Dec 2026 (owner report): install checks 10.1 to 10.5 passed, and [CI run 46753982441](https://github.com/DataAnalyst-glitch/clawback-pack-watcher/actions/runs/46753982441) passed 540 tests ([screenshot](https://github.com/DataAnalyst-glitch/clawback-pack-watcher/blob/main/docs/media/hero-light.png)). Its first real run on 28 Nov 2026 found that the PIB link answers 302 REDIRECT, and `telemanas.mohfw.gov.in` gave no answer. Checked by hand on 2 Dec 2026, that site opened, so the link in the pack stays (owner report). [Live preview outside Crew, real 28 Nov report](https://dataanalyst-glitch.github.io/clawback-pack-watcher/).
+
+### How the packs stay current
+
+A wrong helpline or an old deadline can hurt a victim, so four Kiro parts keep the country packs current. Each has one job and hands its result to the next. The owner starts each step; nothing merges on its own.
+
+| Part | Its one job | Gets | Hands on |
+| --- | --- | --- | --- |
+| Pack Watcher (Kiro Crew) | Every Monday, checks each official link in the packs | the pack files with their source links | a report of moved, failed or old links |
+| Pack Builder (Kiro Power) | Updates a pack from official sources, in the exact shape | the report and the owner's request | an edited pack |
+| pack-validator (MCP server) | Checks the pack shape, wording and deadlines | the edited pack | PASS, or errors back to the Power |
+| Review agent (safety-reviewer or night-watch) | Blocks unsafe or unsourced advice | a pack that passed the validator | PASS to merge, or FAIL back to the Power |
+
+```mermaid
+flowchart LR
+  Watcher["Pack Watcher (Kiro Crew, weekly)"] -->|report| Owner(("Owner"))
+  Owner -->|asks Kiro| Power["Pack Builder (Kiro Power)"]
+  Power -->|edited pack| Validator["pack-validator (MCP)"]
+  Validator -->|errors| Power
+  Validator -->|PASS| Review["Review agent"]
+  Review -->|FAIL| Power
+  Review -->|PASS| Merge["Merge, live app"]
+  Merge -->|new links| Watcher
+```
+
+Real runs: on 26 Nov 2026 the validator's `check_deadlines` found 5 of 10 India sources older than 90 days; the Power updated them, and night-watch gave FAIL, then PASS after the source fixes (commit 74325e1, [F-076](docs/FRICTION_LOG.md)). On 28 Nov 2026 the Watcher's first run flagged the PIB link (302 redirect). A contributor can use the same Power to start a pack for their own country: [`power/clawback-pack-builder`](power/clawback-pack-builder/).
 
 ### From spec to live app
 
@@ -170,13 +200,9 @@ Pasted messages are masked on the device first (OTP, PIN, card numbers). A small
 
 Hybrid AI: how it works and where to see it -> [docs/HYBRID_AI.md](docs/HYBRID_AI.md)
 
-## For judges: 2-minute path
+## For judges
 
-No login and no key. Details and what to look for are in [JUDGES.md](JUDGES.md).
-
-1. Open the app and walk the path: the Pause Gate, the six steps, the case card, the packet, the Seal.
-2. Open `/judge` (the "For judges" link in the footer): the Lab (hostile pastes are masked), the Seal tamper demo and the pack Ledger.
-3. Try the Failure Drill: `/?drill=ai-down` and `/?drill=slow` show the manual path with the helpline in reach.
+One set of paths (60 seconds, 3 minutes, 10 minutes) with what you should see at each step: [JUDGES.md](JUDGES.md).
 
 ## Engineering depth
 
@@ -193,14 +219,14 @@ CI result: [run 46165256364 on PR #74](https://github.com/DataAnalyst-glitch/cla
 | AI is down or slow and the person is stuck | AI down or slow gives the manual path with the helpline: [`apps/web/src/ritual/ai-ports.ts`](apps/web/src/ritual/ai-ports.ts) | [`e2e/ritual-failure.spec.ts`](e2e/ritual-failure.spec.ts) | Verified (CI), 22 Nov 2026 |
 | No network when the person needs 1930 | The 1930 button and first steps load offline: [`apps/web/src/ritual/helpline-bar.tsx`](apps/web/src/ritual/helpline-bar.tsx) | [`e2e/ritual-failure.spec.ts`](e2e/ritual-failure.spec.ts), [`e2e/shell.spec.ts`](e2e/shell.spec.ts) | Tested in CI. Service worker active with 26 precached files covering every page asset, in real Chrome (28 Nov 2026, owner report). Airplane-mode check passed on 30 Nov 2026 (owner report, Android Chrome, installed PWA): the case resumed and Call 1930 opened the dialer |
 | Injected script or device access | Strict CSP, Trusted Types, no camera or location: [`apps/web/security-headers.mjs`](apps/web/security-headers.mjs) | [`security-headers.test.ts`](apps/web/security-headers.test.ts), [`trusted-types-csp.test.ts`](apps/web/trusted-types-csp.test.ts) | Verified (CI), 22 Nov 2026. In real Chrome the Trusted Types CSP blocked an injected Netlify script (28 Nov 2026, owner report) |
-| A reader cannot check the claims quickly | `npm run judge-demo` prints one line per check: [`scripts/judge-demo.mjs`](scripts/judge-demo.mjs) | [`judge-demo.test.ts`](scripts/judge-demo.test.ts) | Test verified (CI), 22 Nov 2026. The final owner run of the command is still open |
+| A reader cannot check the claims quickly | `npm run judge-demo` prints one line per check: [`scripts/judge-demo.mjs`](scripts/judge-demo.mjs) | [`judge-demo.test.ts`](scripts/judge-demo.test.ts) | Test verified (CI), 22 Nov 2026. Owner run on 4 Dec 2026: 5 of 5 checks passed ([record](docs/evidence/2026-12-03-owner-checks.md)) |
 
 ## How a change reaches production
 
 1. Work lands on `dev` through a pull request. CI runs on every pull request ([`ci.yml`](.github/workflows/ci.yml)), and Netlify builds a deploy preview.
 2. When `dev` is ready, a release pull request goes to `main`. It merges only with the owner's OK and a green CI run.
 3. Netlify publishes `main` to production.
-4. If a deploy breaks the site, the one-click rollback in Netlify (Deploys, pick the last good deploy, Publish deploy) is described in [`docs/RUNBOOK.md`](docs/RUNBOOK.md). The rollback drill was done on 30 Nov 2026 (owner report; no evidence file records it).
+4. If a deploy breaks the site, the one-click rollback in Netlify (Deploys, pick the last good deploy, Publish deploy) is described in [`docs/RUNBOOK.md`](docs/RUNBOOK.md). A rollback drill was run on 4 Dec 2026: the older deploy was published, then the latest one again, and the site answered each time ([record](docs/evidence/2026-12-03-owner-checks.md)).
 
 Example: [PR #74](https://github.com/DataAnalyst-glitch/clawback-hour/pull/74), whose CI run 46165256364 is in the numbers table above.
 
@@ -285,7 +311,7 @@ What to know before you rely on it:
 
 Full list: [`docs/ROADMAP.md`](docs/ROADMAP.md). None of this is promised.
 
-- **Now:** the final `npm run judge-demo` run. A health check with an uptime alert (the rollback drill was done on 30 Nov 2026, owner report). A full screen-reader audit (a first TalkBack pass is done, owner report 30 Nov 2026). More user drills (one friend, with a made-up scenario and not a victim, finished all 6 steps alone on 30 Nov 2026, owner report). A Telugu walk of the case screens, which the automatic test does not cover. Official sources for the pack items marked "needs-official-url", and for the own-bank contact (it cites the RBI circular on liability, not the bank's phone line).
+- **Now:** a full screen-reader audit (a first TalkBack pass is done, owner report 30 Nov 2026). More user drills (one friend, with a made-up scenario and not a victim, finished all 6 steps alone on 30 Nov 2026, owner report). Official sources for the pack items marked "needs-official-url", and for the own-bank contact (it cites the RBI circular on liability, not the bank's phone line).
 - **Next:** moving older saved cases to the new format.
 - **Later** (none of it is built):
   - Hindi.
