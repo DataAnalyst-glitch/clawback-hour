@@ -2,13 +2,17 @@
 
 **Claw back from scams in the golden hour.**
 
-Built for Kiroween 2026; the same app was also entered in #BuildHybridAI 2026 (frozen at tag firebase-submission).
+A first-hour emergency kit for people in India right after an online scam: one calm step per screen, with the 1930 helpline one tap away.
 
 [![CI](https://github.com/DataAnalyst-glitch/clawback-hour/actions/workflows/ci.yml/badge.svg)](https://github.com/DataAnalyst-glitch/clawback-hour/actions/workflows/ci.yml)
 
 ![Pasting a message, the on-device AI filling the fields, and the person confirming each value](docs/screenshots/kiroween-demo.gif)
 
-Judges, 60 seconds: [clawback-hour.netlify.app/judge](https://clawback-hour.netlify.app/judge)
+**Example:** money just left your account after a fake parcel message. Paste the message; the app proposes the amount and the reference, you confirm each value, and they go into what to say on the 1930 call and into the complaint packet.
+
+**Why Frankenstein (Kiroween 2026):** a hash-chained case log, an on-device model, a consent-gated cloud model and official country packs, parts that should not fit, joined into one installable app.
+
+Judges, 60 seconds: [clawback-hour.netlify.app/judge](https://clawback-hour.netlify.app/judge) · paths in [JUDGES.md](JUDGES.md). The same app was also entered in #BuildHybridAI 2026 (frozen at tag firebase-submission).
 
 India's official figure (F3 in [`docs/facts.json`](docs/facts.json)): more than Rs 8,189 crore saved through 1930 in more than 23.61 lakh complaints till 31 Dec 2025 ([PIB, 11 Feb 2026](https://www.pib.gov.in/PressReleasePage.aspx?PRID=2226441)). This is not a promise of recovery.
 
@@ -113,8 +117,9 @@ More pastes and what to expect: [docs/SAMPLE_DATA.md](docs/SAMPLE_DATA.md).
 
 ## Built with Kiro in 3 lines
 
-- Kiro wrote the specs, most of the code and tests, the hooks and the steering files, and eight least-privilege Coven agents split the work so that no agent approves its own change.
+- Kiro wrote the specs, most of the code and tests, the hooks and the steering files, and eight least-privilege Coven agents (our name for the custom Kiro agents) split the work so that no agent approves its own change.
 - Real failures decided which Kiro feature came next. Examples: hook H9 after the Windows sandbox blocked bare `npm`, and a property test that found a masking bug in CI.
+- Four Kiro parts keep the country packs current, each with one job: see [How the packs stay current](#how-the-packs-stay-current).
 - The honest record, with friction and the cases where Kiro was wrong, is in [docs/KIRO_USAGE.md](docs/KIRO_USAGE.md).
 
 ## Deep dive
@@ -140,6 +145,31 @@ I started Clawback Hour with steering and specs on 6 Nov, and the Kiro command s
 Kiro did not catch everything. Our own MCP check said PASS for the India pack while the real validator failed (F-064), and the owner's walk of the hero path found a silent drop of unconfirmed values that 113 unit tests missed (F-057). Both are in [FRICTION_LOG.md](docs/FRICTION_LOG.md).
 
 **Kiro Crew.** The Pack Watcher is its own Kiro Crew app in [DataAnalyst-glitch/clawback-pack-watcher](https://github.com/DataAnalyst-glitch/clawback-pack-watcher). It runs in Kiro Crew 0.13.1 on a weekly Monday 09:00 cron. It was verified in Kiro Crew 0.13.1 on Windows on 2 Dec 2026 (owner report): install checks 10.1 to 10.5 passed, and [CI run 46753982441](https://github.com/DataAnalyst-glitch/clawback-pack-watcher/actions/runs/46753982441) passed 540 tests ([screenshot](https://github.com/DataAnalyst-glitch/clawback-pack-watcher/blob/main/docs/media/hero-light.png)). Its first real run on 28 Nov 2026 found that the PIB link answers 302 REDIRECT, and `telemanas.mohfw.gov.in` gave no answer. Checked by hand on 2 Dec 2026, that site opened, so the link in the pack stays (owner report). [Live preview outside Crew, real 28 Nov report](https://dataanalyst-glitch.github.io/clawback-pack-watcher/).
+
+### How the packs stay current
+
+A wrong helpline or an old deadline can hurt a victim, so four Kiro parts keep the country packs current. Each has one job and hands its result to the next. The owner starts each step; nothing merges on its own.
+
+| Part | Its one job | Gets | Hands on |
+| --- | --- | --- | --- |
+| Pack Watcher (Kiro Crew) | Every Monday, checks each official link in the packs | the pack files with their source links | a report of moved, failed or old links |
+| Pack Builder (Kiro Power) | Updates a pack from official sources, in the exact shape | the report and the owner's request | an edited pack |
+| pack-validator (MCP server) | Checks the pack shape, wording and deadlines | the edited pack | PASS, or errors back to the Power |
+| Review agent (safety-reviewer or night-watch) | Blocks unsafe or unsourced advice | a pack that passed the validator | PASS to merge, or FAIL back to the Power |
+
+```mermaid
+flowchart LR
+  Watcher["Pack Watcher (Kiro Crew, weekly)"] -->|report| Owner(("Owner"))
+  Owner -->|asks Kiro| Power["Pack Builder (Kiro Power)"]
+  Power -->|edited pack| Validator["pack-validator (MCP)"]
+  Validator -->|errors| Power
+  Validator -->|PASS| Review["Review agent"]
+  Review -->|FAIL| Power
+  Review -->|PASS| Merge["Merge, live app"]
+  Merge -->|new links| Watcher
+```
+
+Real runs: on 26 Nov 2026 the validator's `check_deadlines` found 5 of 10 India sources older than 90 days; the Power updated them, and night-watch gave FAIL, then PASS after the source fixes (commit 74325e1, [F-076](docs/FRICTION_LOG.md)). On 28 Nov 2026 the Watcher's first run flagged the PIB link (302 redirect). A contributor can use the same Power to start a pack for their own country: [`power/clawback-pack-builder`](power/clawback-pack-builder/).
 
 ### From spec to live app
 
@@ -170,13 +200,9 @@ Pasted messages are masked on the device first (OTP, PIN, card numbers). A small
 
 Hybrid AI: how it works and where to see it -> [docs/HYBRID_AI.md](docs/HYBRID_AI.md)
 
-## For judges: 2-minute path
+## For judges
 
-No login and no key. Details and what to look for are in [JUDGES.md](JUDGES.md).
-
-1. Open the app and walk the path: the Pause Gate, the six steps, the case card, the packet, the Seal.
-2. Open `/judge` (the "For judges" link in the footer): the Lab (hostile pastes are masked), the Seal tamper demo and the pack Ledger.
-3. Try the Failure Drill: `/?drill=ai-down` and `/?drill=slow` show the manual path with the helpline in reach.
+One set of paths (60 seconds, 3 minutes, 10 minutes) with what you should see at each step: [JUDGES.md](JUDGES.md).
 
 ## Engineering depth
 
