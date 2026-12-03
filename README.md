@@ -2,6 +2,8 @@
 
 **Claw back from scams in the golden hour.**
 
+Kiroween 2026 · Frankenstein · [Video (2:55)](https://youtu.be/e8JuUyuPdCM) · [Live app](https://clawback-hour.netlify.app) · [Judges, 60 s](https://clawback-hour.netlify.app/judge) · [JUDGES.md](JUDGES.md)
+
 A first-hour emergency kit for people in India right after an online scam: one calm step per screen, with the 1930 helpline one tap away.
 
 [![CI](https://github.com/DataAnalyst-glitch/clawback-hour/actions/workflows/ci.yml/badge.svg)](https://github.com/DataAnalyst-glitch/clawback-hour/actions/workflows/ci.yml)
