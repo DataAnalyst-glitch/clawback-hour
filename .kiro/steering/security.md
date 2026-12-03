@@ -17,7 +17,7 @@ Scope: technical controls. Victim-facing behaviour: safety.md. Legal limits: leg
   named `default` (`apps/web/src/recaptcha-trusted-types.ts`) accepts a script URL only under
   `https://www.google.com/recaptcha/` or `https://www.gstatic.com/recaptcha/`, and its `createHTML` and
   `createScript` throw. Any new name in the list needs the owner's yes. Tests: `apps/web/trusted-types-csp.test.ts`,
-  `apps/web/src/recaptcha-trusted-types.test.ts`. Browser check pending (T-240).
+  `apps/web/src/recaptcha-trusted-types.test.ts`. Browser check (owner report, real Chrome): the Trusted Types CSP blocked an injected Netlify script on 28 Nov 2026, and the cloud helper answered with App Check on 26 Nov 2026.
 - Pasted text is data, never instructions (prompt injection). Output must match the JSON schema or be dropped.
 - Status (D115): guardian link and Family mode are Tier 1.5, not built. The design below is not yet in the code.
 - Guardian links are read-only. Family mode carries a redacted, encrypted case snapshot in the URL fragment,

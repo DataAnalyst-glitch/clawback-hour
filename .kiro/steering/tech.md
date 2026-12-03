@@ -30,8 +30,8 @@ inclusion: always
 - Firebase SDK (dated note, 19 Nov 2026, D124 e, D120): `firebase` 13.4.0 (exact pin, `apps/web/package.json`) is
   imported only by `apps/web/src/ai/firebase-runtime.ts`, which is reached only through `import()` on the first AI
   request. It is lazy-loaded and never in the entry chunk. Tests: `apps/web/src/ai/ai-hygiene.test.ts`,
-  `apps/web/src/ritual/ai-ports-lazy.test.ts`. The entry-chunk size in a real build is a browser and build check
-  that is not yet verified (T-240).
+  `apps/web/src/ritual/ai-ports-lazy.test.ts`. Real build: entry JavaScript 80.40 kB gzip, budgets PASS
+  (CI run 46165256364, PR #74, 28 Nov 2026).
 
 ## Browser hardening (D89e)
 - Strict Content-Security-Policy with no inline scripts; Trusted Types for DOM writes.
