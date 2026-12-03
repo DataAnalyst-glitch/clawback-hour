@@ -85,7 +85,7 @@ Each row links to the evidence. The limits stay in the row.
 | Technological Implementation | [README proof table](README.md#engineering-depth); [`packages/core/src/`](packages/core/src/); [`apps/web/src/ai/`](apps/web/src/ai/) |
 | Design | [`docs/ACCESSIBILITY.md`](docs/ACCESSIBILITY.md); [`e2e/ui-final-polish.spec.ts`](e2e/ui-final-polish.spec.ts). A first TalkBack pass was done on 30 Nov 2026 (owner report); it is not a full audit |
 | Innovation / Idea | Hash-chained local case log ([`packages/core/src/verify-chain.ts`](packages/core/src/verify-chain.ts)); cite-or-drop ([`apps/web/src/ai/cite.ts`](apps/web/src/ai/cite.ts)); on-device model first, cloud only after consent ([`apps/web/src/ai/consent.ts`](apps/web/src/ai/consent.ts)) |
-| Presentation | [Demo video](https://youtu.be/lrI5cvOYUUk) |
+| Presentation | [Kiroween video (2:55)](https://youtu.be/e8JuUyuPdCM) |
 
 ## #BuildHybridAI criteria
 
