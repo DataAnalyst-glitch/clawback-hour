@@ -1,6 +1,6 @@
 # Architecture
 
-Truth pass, 22 Nov 2026. Status words: **Built** means the named path exists in this repository. **Planned** means it does not exist. A diagram line that names a path is checked against the repository. CI was green on PR #62 (3125 unit tests, 161 e2e tests; owner report). Offline and install behaviour is tested in CI and still pending a real-browser check.
+Truth pass, 22 Nov 2026. Status words: **Built** means the named path exists in this repository. **Planned** means it does not exist. A diagram line that names a path is checked against the repository. CI was green on PR #62 (3125 unit tests, 161 e2e tests; owner report). Offline and install behaviour is tested in CI, and on 30 Nov 2026 the installed app opened in airplane mode, resumed the case and opened the dialer for Call 1930 (owner report, [record](evidence/2026-11-30-owner-checks.md)).
 
 The Mermaid C4 syntax is experimental in Mermaid. The `hygiene` stage checks that the required diagram blocks exist, so look at the rendered page on GitHub once.
 
