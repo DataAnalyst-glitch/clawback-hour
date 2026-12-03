@@ -2,6 +2,10 @@
 
 Clawback Hour guides a scam victim through the first hour after money leaves their account. Built with Kiro for Kiroween 2026 (Frankenstein) and also entered in #BuildHybridAI.
 
+**Why Frankenstein:** a hash-chained case log, an on-device model, a consent-gated cloud model and official country packs, parts that should not fit, joined into one installable app.
+
+**What Kiro caught:** a review agent found paise spoken as a rounded rupee; a safety review found that a card number could reach the model before masking; hook H9 stopped a wrong command live. Evidence: [README, Built with Kiro in detail](README.md#built-with-kiro-in-detail).
+
 Links: [Kiroween video (2:55)](https://youtu.be/e8JuUyuPdCM) · [#BuildHybridAI video (frozen at tag firebase-submission)](https://youtu.be/lrI5cvOYUUk) · [README](README.md) · [Live app](https://clawback-hour.netlify.app) · [Hybrid AI](docs/HYBRID_AI.md) · [Sample data](docs/SAMPLE_DATA.md) · [Architecture](docs/ARCHITECTURE.md) · [How Kiro was used](docs/KIRO_USAGE.md) · [Accessibility](docs/ACCESSIBILITY.md) · [Privacy](docs/PRIVACY.md)
 
 All data is fictional. No login and no key. Pick the path that fits your time.
