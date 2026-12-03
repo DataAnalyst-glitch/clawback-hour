@@ -226,7 +226,7 @@ CI result: [run 46165256364 on PR #74](https://github.com/DataAnalyst-glitch/cla
 1. Work lands on `dev` through a pull request. CI runs on every pull request ([`ci.yml`](.github/workflows/ci.yml)), and Netlify builds a deploy preview.
 2. When `dev` is ready, a release pull request goes to `main`. It merges only with the owner's OK and a green CI run.
 3. Netlify publishes `main` to production.
-4. If a deploy breaks the site, the one-click rollback in Netlify (Deploys, pick the last good deploy, Publish deploy) is described in [`docs/RUNBOOK.md`](docs/RUNBOOK.md). The rollback drill was done on 30 Nov 2026 (owner report; no evidence file records it).
+4. If a deploy breaks the site, the one-click rollback in Netlify (Deploys, pick the last good deploy, Publish deploy) is described in [`docs/RUNBOOK.md`](docs/RUNBOOK.md). A rollback drill was run on 4 Dec 2026: the older deploy was published, then the latest one again, and the site answered each time ([record](docs/evidence/2026-12-03-owner-checks.md)).
 
 Example: [PR #74](https://github.com/DataAnalyst-glitch/clawback-hour/pull/74), whose CI run 46165256364 is in the numbers table above.
 
@@ -311,7 +311,7 @@ What to know before you rely on it:
 
 Full list: [`docs/ROADMAP.md`](docs/ROADMAP.md). None of this is promised.
 
-- **Now:** the final `npm run judge-demo` run. A health check with an uptime alert (the rollback drill was done on 30 Nov 2026, owner report). A full screen-reader audit (a first TalkBack pass is done, owner report 30 Nov 2026). More user drills (one friend, with a made-up scenario and not a victim, finished all 6 steps alone on 30 Nov 2026, owner report). A Telugu walk of the case screens, which the automatic test does not cover. Official sources for the pack items marked "needs-official-url", and for the own-bank contact (it cites the RBI circular on liability, not the bank's phone line).
+- **Now:** a full screen-reader audit (a first TalkBack pass is done, owner report 30 Nov 2026). More user drills (one friend, with a made-up scenario and not a victim, finished all 6 steps alone on 30 Nov 2026, owner report). Official sources for the pack items marked "needs-official-url", and for the own-bank contact (it cites the RBI circular on liability, not the bank's phone line).
 - **Next:** moving older saved cases to the new format.
 - **Later** (none of it is built):
   - Hindi.

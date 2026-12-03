@@ -51,7 +51,7 @@ What to look for:
 
 CI: [run 46165256364 on PR #74](https://github.com/DataAnalyst-glitch/clawback-hour/actions/runs/46165256364) passed 3307 tests in 269 files and 174 e2e tests. Entry JavaScript was 80.40 kB gzip and the budgets passed (28 Nov 2026, owner report). The live site served `index-Rxi1YLTI.js`, and a reload moved an old bundle to the new one. In real Chrome the Trusted Types CSP blocked an injected Netlify script.
 
-Still open: a full screen-reader audit (a first TalkBack pass was done on 30 Nov 2026, owner report), the final `npm run judge-demo` run, and a health check with an uptime alert. The rollback drill was done on 30 Nov 2026 (owner report; the 30 Nov checks file lists it as open, so no evidence file records it). The demo video is linked above. No Lighthouse score is claimed.
+Done on 4 Dec 2026 ([record](docs/evidence/2026-12-03-owner-checks.md)): the final `npm run judge-demo` run (5 of 5 checks passed), a rollback drill on Netlify, and an uptime monitor on the home page (UptimeRobot, HTTP check every 5 minutes, email alert to the owner; owner report). There is no `/api/health` endpoint. Still open: a full screen-reader audit (a first TalkBack pass was done on 30 Nov 2026, owner report). The demo video is linked above. No Lighthouse score is claimed.
 
 ## Kiroween rules and where to see them
 

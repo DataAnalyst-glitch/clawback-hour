@@ -21,7 +21,7 @@ Status words (truth pass, 22 Nov 2026):
 | Edited sealed case | "The seal does not match" on verify | Hash mismatch | `packages/core/src/verify-chain.prop.test.ts`, `apps/web/src/case/seal-view.prop.test.ts`, `apps/web/src/case/tamper-copy.prop.test.ts` | Verified (CI) |
 | Identifier in a share message | A message with the helpline and portal name only | The family message is built from fixed text; no digit run and no canary | `apps/web/src/help/family-message.prop.test.ts` | Verified (CI) |
 | AI quota reached, or the AI call is refused (no server holds an AI key) | A calm note and the manual path | The kill switch (Remote Config `ai_kill_switch`) or a refusal gives E-KILL-SWITCH and the manual path | `apps/web/src/ai/firebase-runtime-start.test.ts`, `apps/web/src/ai/pipeline-port.test.ts` | Verified (CI) |
-| Site down during judging | Uptime alert to the owner | Rollback per `RUNBOOK.md` | No test. A manual drill was not recorded | Not verified |
+| Site down during judging | Uptime alert to the owner | Rollback per `RUNBOOK.md` | Uptime monitor on the home page, every 5 minutes, email alert (4 Dec 2026, owner report). Rollback drill run on 4 Dec 2026 ([record](evidence/2026-12-03-owner-checks.md)) | Monitor set up; no alert received yet |
 | Script tags or fake links in a paste | Plain text, links inert | Pasted text is never rendered as HTML | `apps/web/src/ritual/screens-hygiene.test.ts` | Verified (CI) |
 | Canary strings in demo data | Never shown in outputs | Error and view objects carry codes, not values | `apps/web/src/case/seal-view.prop.test.ts`, `apps/web/src/case/copy-port.test.ts`, `apps/web/src/judge/tamper-sample.test.ts` | Verified (CI) |
 | Trusted Types policy setup fails (E-TRUSTED-TYPES) | App and 1930 helpline still render | `safeInstall` catches, logs the code only, continues without a policy | `apps/web/src/main.test.ts` | Verified (CI). Separate live check: the CSP with Trusted Types blocked an injected Netlify script in real Chrome (28 Nov 2026, owner report) |
@@ -65,7 +65,7 @@ These are design targets for a static site with no backend of our own. There is 
 | Initial JavaScript size | Under 200 KB gzipped (D88) | `.size-limit.mjs`, `scripts/initial-js.test.ts`, `scripts/budgets-parity.test.ts` | Budget enforced by script; real-browser load time Not verified |
 | First screen on slow 3G | Within 5 seconds (D88) | `lighthouserc.json`, `budgets.json` | Not verified (budgets only, no throttled hero e2e) |
 | Screens meet WCAG 2.2 AA in axe | No violation on the hero path | `e2e/hero-path.spec.ts`, `e2e/inclusive.spec.ts` (shared check in `e2e/fixtures.ts`) | Verified (CI) |
-| Site availability during judging | Owner alert, rollback per `RUNBOOK.md` | No test | Not verified |
+| Site availability during judging | Owner alert, rollback per `RUNBOOK.md` | Uptime monitor, every 5 minutes (4 Dec 2026, owner report) | Monitored; no live SLO measured |
 
 ## Test pyramid
 
@@ -78,4 +78,4 @@ Many fast tests at the bottom, few slow ones at the top. Counts are not stated h
 | AI eval suite | Recorded AI calls replayed offline against the schema and the cite check | `apps/web/src/ai/evals/evals.test.ts`, `apps/web/src/ai/ai-hygiene.test.ts` | `npm.cmd run check` and CI |
 | End-to-end and accessibility (narrowest) | Real browser, 360 px wide: hero path, offline, failure drills, axe | `e2e/hero-path.spec.ts`, `e2e/ritual-failure.spec.ts`, `e2e/no-dead-ends.spec.ts`, `e2e/judge.spec.ts` | CI (`npm run check:ci`) |
 
-Gaps, stated plainly: there is no throttled slow-3G hero test, no recorded back-off test, and no manual site-down drill. The airplane-mode run on the deployed site was done once on 30 Nov 2026 (owner report). A first TalkBack pass was done the same day; a full screen-reader audit has not been done. The rollback drill, the health check and the uptime alert are still open.
+Gaps, stated plainly: there is no throttled slow-3G hero test, no recorded back-off test, and no manual site-down drill. The airplane-mode run on the deployed site was done once on 30 Nov 2026 (owner report). A first TalkBack pass was done the same day; a full screen-reader audit has not been done. On 4 Dec 2026 a rollback drill was run and an uptime monitor was set up on the home page ([record](evidence/2026-12-03-owner-checks.md)); there is no `/api/health` endpoint.

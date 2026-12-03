@@ -6,7 +6,7 @@ Why hybrid: the full message stays on the device, the helper works with weak or 
 
 This page stands on its own. You do not need the README to follow it.
 
-Status words follow [`KIRO_USAGE.md`](KIRO_USAGE.md): **Configured** means the code exists. **Verified** means a CI run covers it. A live check is listed separately where it has not been done. Still open: the final judge-demo run, and the health check and uptime alert. The rollback drill was done on 30 Nov 2026 (owner report; no evidence file records it). Owner checks of 30 Nov 2026 are in [`evidence/2026-11-30-owner-checks.md`](evidence/2026-11-30-owner-checks.md).
+Status words follow [`KIRO_USAGE.md`](KIRO_USAGE.md): **Configured** means the code exists. **Verified** means a CI run covers it. A live check is listed separately where it has not been done. Done on 4 Dec 2026 ([record](evidence/2026-12-03-owner-checks.md)): the final judge-demo run, a rollback drill, and an uptime monitor on the home page (owner report). Owner checks of 30 Nov 2026 are in [`evidence/2026-11-30-owner-checks.md`](evidence/2026-11-30-owner-checks.md).
 
 ## 60-second path
 
