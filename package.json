@@ -39,7 +39,7 @@
     "seed:demo": "node --import tsx scripts/seed-demo.mjs"
   },
   "devDependencies": {
-    "@axe-core/playwright": "4.14.0",
+    "@axe-core/playwright": "4.14.1",
     "@eslint/js": "10.0.1",
     "@lhci/cli": "0.16.1",
     "@playwright/test": "1.65.0",
